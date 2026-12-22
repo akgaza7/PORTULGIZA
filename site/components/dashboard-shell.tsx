@@ -128,6 +128,24 @@ export function DashboardShell() {
           )}
         </div>
         <p className="mt-3 text-sm text-ink/70">When you subscribe all lessons will be available.</p>
+        <div className="mt-5 border-t border-ocean/15 pt-4" aria-label="Games by learning level">
+          <h2 className="font-display text-xl font-bold text-ink">Portuguese Arcade</h2>
+          <p className="mt-1 text-sm text-ink/75">Seven games. Hear every question in European Portuguese, answer in English.</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+            {[
+              { slug: "start", name: "START", allowed: ready && access.canAccessStart, color: "border-portugalGreen text-portugalGreen" },
+              { slug: "smooth", name: "SMOOTH", allowed: ready && access.canAccessSmooth, color: "border-portugalBlue text-portugalBlue" },
+              { slug: "sturdy", name: "STURDY", allowed: ready && access.canAccessSturdy, color: "border-portugalGold text-ink" }
+            ].map((level) => level.allowed ? (
+              <a key={level.slug} href={`/arcade/${level.slug}`} className={`rounded-xl border bg-white px-3 py-3 text-center text-sm font-bold transition hover:bg-sand/40 focus-visible:outline focus-visible:outline-2 ${level.color}`}>▶ {level.name} games</a>
+            ) : level.slug === "start" ? (
+              <Link key={level.slug} href="/sign-up" className="rounded-xl border border-portugalGreen bg-white px-3 py-3 text-center text-sm font-bold text-portugalGreen">▶ Try START games</Link>
+            ) : (
+              <span key={level.slug} aria-disabled="true" className={`rounded-xl border bg-white/60 px-3 py-3 text-center text-sm font-bold opacity-65 ${level.color}`}>🔒 {level.name} games</span>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-ink/65">All seven games are included in your 14-day START trial. Finish START and subscribe to unlock higher-level games.</p>
+        </div>
         </section>
       </div>
 
