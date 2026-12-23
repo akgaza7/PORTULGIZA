@@ -1,8 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getTrialAccess } from "@/lib/trial-access";
-import { createClient } from "@/lib/supabase/server";
-import { lessons } from "@/lib/lesson-data";
+import { getArcadeAccess } from "@/lib/arcade-access";
 import { ARCADE_QUESTIONS, type ArcadeLevel } from "@/lib/arcade-content";
 import { ARCADE_HTML } from "@/lib/arcade-html";
 
@@ -30,21 +28,16 @@ function deny(request: NextRequest, path: string) {
 export async function GET(request: NextRequest, { params }: { params: Promise<{ level: string }> }) {
   const { level } = await params;
   if (!isArcadeLevel(level)) return new NextResponse("Not found", { status: 404, headers: noStore });
-  const access = await getTrialAccess();
-  if (access.state === "signed_out") return deny(request, "/sign-up");
-  if (access.state === "expired") return deny(request, "/subscribe-required");
-  if (level !== "start") {
-    if (access.state !== "active") return deny(request, "/subscribe-required");
-    const supabase = await createClient();
-    const { data, error } = await supabase.from("learning_progress").select("progress").eq("user_id", access.user.id).maybeSingle();
-    if (error) return new NextResponse("Learning progress could not be verified. Please try again.", { status: 503, headers: noStore });
-    const progress = data?.progress as { completedLessons?: Record<string, { completed?: boolean }> } | undefined;
-    if (!lessons.every(lesson => progress?.completedLessons?.[lesson.slug]?.completed === true)) return deny(request, "/#learn");
+  const access = await getArcadeAccess(level);
+  if (!access.allowed) {
+    if (access.redirect) return deny(request, access.redirect);
+    if (request.nextUrl.searchParams.has("access")) return NextResponse.json({ allowed: false, error: "Learning service temporarily unavailable." }, { status: 503, headers: noStore });
+    return new NextResponse("Learning service temporarily unavailable. Please try again later.", { status: 503, headers: noStore });
   }
   if (request.nextUrl.searchParams.has("access")) return NextResponse.json({ allowed: true }, { headers: noStore });
-  const accountKey = createHash("sha256").update("portulgiza-arcade-v2:" + access.user.id).digest("hex").slice(0, 24);
+  const accountKey = createHash("sha256").update("portulgiza-arcade-v2:" + access.userId).digest("hex").slice(0, 24);
   // Only the authenticated learner's permitted question bank is included in this response.
-  const data = JSON.stringify({ config: { level, accountKey, backHref: backLinks[level], accessHref: "/arcade/" + level + "?access=1" }, questions: { [level]: ARCADE_QUESTIONS[level] } }).replace(/</g, "\\u003c");
+  const data = JSON.stringify({ config: { level, accountKey, backHref: backLinks[level], accessHref: "/arcade/" + level + "?access=1", progressHref: "/api/arcade/progress?level=" + level }, questions: { [level]: ARCADE_QUESTIONS[level] } }).replace(/</g, "\\u003c");
   const configScript = "const arcadeData=" + data + ";window.PORTULGIZA_ARCADE_CONFIG=arcadeData.config;window.ARCADE_QUESTIONS=arcadeData.questions;";
   return new NextResponse(ARCADE_HTML.replace("/* PORTULGIZA_ARCADE_CONFIG */", () => configScript), {
     headers: {

@@ -90,13 +90,13 @@ function isYesterday(lastDate: Date, currentDate: Date) {
   return sameDay(lastDate, clone);
 }
 
-export function loadProgress(): AppProgress {
+export function loadProgress(key = STORAGE_KEY): AppProgress {
   if (typeof window === "undefined") {
     return defaultProgress;
   }
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(key);
     if (!raw) {
       return defaultProgress;
     }
@@ -129,9 +129,9 @@ export function loadProgress(): AppProgress {
   }
 }
 
-export function saveProgress(progress: AppProgress) {
+export function saveProgress(progress: AppProgress, key = STORAGE_KEY) {
   if (typeof window !== "undefined") {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    window.localStorage.setItem(key, JSON.stringify(progress));
   }
 }
 
@@ -389,73 +389,67 @@ export function useProgressState() {
   const [ready, setReady] = useState(false);
   const [subscriptionStatus, setSubscriptionStatus] = useState<SubscriptionStatus>(null);
   const [trialEndsAt, setTrialEndsAt] = useState<string | null>(null);
+  const [scope,setScope] = useState<{ key:string; authenticated:boolean; purgedAt:string|null } | null>(null);
 
   useEffect(() => {
-    let active = true;
-    const localProgress = hydrateDailyState(loadProgress());
-
+    let active=true;
     async function hydrateAccountProgress() {
-      let selected = localProgress;
-      let accountSubscriptionStatus: SubscriptionStatus = null;
-      let accountTrialEndsAt: string | null = null;
+      let selected=defaultProgress;
+      let selectedScope: {key:string;authenticated:boolean;purgedAt:string|null} | null=null;
+      let accountSubscriptionStatus:SubscriptionStatus=null;
+      let accountTrialEndsAt:string|null=null;
       try {
-        const response = await fetch("/api/subscriber/progress", { cache: "no-store" });
-        if (response.ok) {
-          const remote = await response.json() as {
-            progress?: Partial<AppProgress> | null;
-            updated_at?: string | null;
-            subscription_status?: SubscriptionStatus;
-            trial_ends_at?: string | null;
-          };
-          accountSubscriptionStatus = remote.subscription_status ?? null;
-          accountTrialEndsAt = remote.trial_ends_at ?? null;
-          if (remote.progress && Object.keys(remote.progress).length > 0) {
-            const remoteProgress: AppProgress = { ...defaultProgress, ...remote.progress };
-            if (remoteProgress.curriculumVersion === defaultProgress.curriculumVersion) {
-              const localTime = Date.parse(localProgress.updatedAt ?? "") || 0;
-              const remoteTime = Date.parse(remote.updated_at ?? remoteProgress.updatedAt ?? "") || 0;
-              if (remoteTime > localTime) selected = remoteProgress;
-            }
-          }
+        const response=await fetch("/api/subscriber/progress",{cache:"no-store"});
+        if(response.ok){
+          const remote=await response.json() as {progress?:Partial<AppProgress>|null;updated_at?:string|null;subscription_status?:SubscriptionStatus;trial_ends_at?:string|null;account_id?:string;progress_purged_at?:string|null};
+          if(!remote.account_id)throw new Error("Missing account identity.");
+          const purgedAt=remote.progress_purged_at??null;
+          const key=STORAGE_KEY+":"+remote.account_id+":"+(purgedAt??"initial");
+          // Never import the old global browser cache into an account. It may belong to another learner.
+          accountSubscriptionStatus=remote.subscription_status??null;
+          accountTrialEndsAt=remote.trial_ends_at??null;
+          const remoteProgress:AppProgress={...defaultProgress,...(remote.progress??{})};
+          if(remoteProgress.curriculumVersion===defaultProgress.curriculumVersion)selected=remoteProgress;
+          const local=loadProgress(key);
+          const valid=accountSubscriptionStatus==="active" || (accountSubscriptionStatus==="trialing"&&Date.parse(accountTrialEndsAt??"")>Date.now());
+          if(valid && remote.progress && (Date.parse(local.updatedAt??"")||0)>(Date.parse(remote.updated_at??remoteProgress.updatedAt??"")||0))selected=local;
+          selectedScope={key,authenticated:true,purgedAt};
+        } else if(response.status===401) {
+          selectedScope={key:STORAGE_KEY+":guest",authenticated:false,purgedAt:null};
+          selected=loadProgress(selectedScope.key);
         }
       } catch {
-        // Anonymous and offline learners continue using local progress.
+        // Fail closed: no previously signed-in learner's data leaks to an unknown session.
       }
-
-      if (active) {
-        setProgressState(selected);
+      if(active){
+        setScope(selectedScope);
+        setProgressState(hydrateDailyState(selected));
         setSubscriptionStatus(accountSubscriptionStatus);
         setTrialEndsAt(accountTrialEndsAt);
-        saveProgress(selected);
         setReady(true);
       }
     }
-
     void hydrateAccountProgress();
-    return () => { active = false; };
-  }, []);
+    return ()=>{active=false};
+  },[]);
 
-  useEffect(() => {
-    if (ready) {
-      saveProgress(progress);
-      const timeout = window.setTimeout(() => {
-        const mastery = calculateCourseMastery(progress, lessons.map((lesson) => lesson.slug));
-        void fetch("/api/subscriber/progress", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ progress, masteryScore: mastery.score })
-        }).catch(() => undefined);
-      }, 800);
-      return () => window.clearTimeout(timeout);
-    }
-  }, [progress, ready]);
+  useEffect(()=>{
+    if(!ready||!scope)return;
+    const valid=subscriptionStatus==="active"||(subscriptionStatus==="trialing"&&Date.parse(trialEndsAt??"")>Date.now());
+    if(scope.authenticated&&!valid)return;
+    saveProgress(progress,scope.key);
+    if(!scope.authenticated)return;
+    // No initial empty PUT: a new account or reset must not overwrite server data during hydration.
+    if(!progress.updatedAt)return;
+    const timeout=window.setTimeout(()=>{
+      const mastery=calculateCourseMastery(progress,lessons.map(lesson=>lesson.slug));
+      void fetch("/api/subscriber/progress",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({progress,masteryScore:mastery.score,purgedAt:scope.purgedAt})}).catch(()=>undefined);
+    },800);
+    return ()=>window.clearTimeout(timeout);
+  },[progress,ready,scope,subscriptionStatus,trialEndsAt]);
 
-  const setProgress = useCallback<Dispatch<SetStateAction<AppProgress>>>((update) => {
-    setProgressState((current) => {
-      const next = typeof update === "function" ? update(current) : update;
-      return { ...next, updatedAt: new Date().toISOString() };
-    });
-  }, []);
-
-  return { progress, setProgress, ready, subscriptionStatus, trialEndsAt };
+  const setProgress=useCallback<Dispatch<SetStateAction<AppProgress>>>((update)=>{
+    setProgressState(current=>{const next=typeof update==="function"?update(current):update;return {...next,updatedAt:new Date().toISOString()}});
+  },[]);
+  return {progress,setProgress,ready,subscriptionStatus,trialEndsAt};
 }

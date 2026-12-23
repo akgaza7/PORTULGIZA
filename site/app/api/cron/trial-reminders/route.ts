@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendPortulgizaEmail } from "@/lib/trial-email";
+import { processProgressRetention } from "@/lib/progress-retention";
 
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
@@ -10,7 +11,7 @@ export async function GET(request: NextRequest) {
   const admin = createAdminClient();
   const now = new Date();
   await admin.from("subscribers").update({ subscription_status: "expired", updated_at: now.toISOString() })
-    .eq("subscription_status", "trialing").lte("trial_ends_at", now.toISOString());
+    .eq("subscription_status", "trialing").not("trial_activated_at", "is", null).lte("trial_ends_at", now.toISOString());
 
   const windowEnd = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000);
   const { data: subscribers, error } = await admin.from("subscribers")
@@ -42,5 +43,10 @@ export async function GET(request: NextRequest) {
       // Leave the timestamp empty so the next scheduled run can retry.
     }
   }
-  return NextResponse.json({ checked: subscribers?.length ?? 0, sent });
+  try {
+    const retention = await processProgressRetention(now);
+    return NextResponse.json({ checked: subscribers?.length ?? 0, sent, retention });
+  } catch {
+    return NextResponse.json({ error: "Progress retention could not run.", checked: subscribers?.length ?? 0, sent }, { status: 503 });
+  }
 }

@@ -11,7 +11,7 @@ function normaliseEmail(value: unknown) {
 
 export async function POST(request: NextRequest) {
   if (!isSupabaseConfigured() || !process.env.SUPABASE_SECRET_KEY) {
-    return NextResponse.json({ message: "START email registration is not configured yet." }, { status: 503 });
+    return NextResponse.json({ message: "Registration is temporarily unavailable. Please try again shortly." }, { status: 503 });
   }
   const body = await request.json().catch(() => null) as RequestBody | null;
   const email = normaliseEmail(body?.email);
@@ -22,13 +22,14 @@ export async function POST(request: NextRequest) {
   }
 
   const admin = createAdminClient();
-  const { data: subscriber } = await admin
+  const { data: subscriber, error: subscriberError } = await admin
     .from("subscribers")
     .select("user_id,full_name,subscription_status,trial_activated_at,trial_ends_at")
     .eq("email", email)
     .maybeSingle();
+  if (subscriberError) return NextResponse.json({ message: "Registration is temporarily unavailable. Please try again shortly." }, {status:503});
   const trialExpired = subscriber?.subscription_status === "expired" ||
-    (subscriber?.trial_ends_at && new Date(subscriber.trial_ends_at).getTime() <= Date.now());
+    (subscriber?.trial_activated_at && subscriber.trial_ends_at && new Date(subscriber.trial_ends_at).getTime() <= Date.now());
   if (trialExpired && subscriber?.subscription_status !== "active") {
     return NextResponse.json({
       code: "trial_expired",
@@ -36,7 +37,9 @@ export async function POST(request: NextRequest) {
     }, { status: 409 });
   }
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? request.nextUrl.origin).replace(/\/$/, "");
+  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const previewUrl = configuredUrl && new URL(configuredUrl).hostname.endsWith(".vercel.app") ? configuredUrl : request.nextUrl.origin;
+  const siteUrl = (process.env.VERCEL_ENV === "preview" ? previewUrl : (configuredUrl ?? request.nextUrl.origin)).replace(/\/$/, "");
   const next = subscriber?.subscription_status === "active" ? "/dashboard" : "/lesson/greetings";
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({
