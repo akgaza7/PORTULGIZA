@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type AuthFormProps = {
   mode: "sign-in" | "sign-up";
@@ -10,6 +10,12 @@ export function AuthForm({ mode }: AuthFormProps) {
   const isSignUp = mode === "sign-up";
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "expired" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [sentEmail, setSentEmail] = useState("");
+  const confirmationHeading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (status === "sent") confirmationHeading.current?.focus();
+  }, [status]);
 
   async function submitEmailLink(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,13 +39,32 @@ export function AuthForm({ mode }: AuthFormProps) {
         setMessage(body.message ?? "We could not send the email. Please try again.");
         return;
       }
+      setSentEmail(trimmedEmail);
       form.reset();
       setStatus("sent");
-      setMessage(body.message ?? "Check your email for your secure START link.");
+      setMessage("");
     } catch {
       setStatus("error");
       setMessage("We could not send the email. Please try again.");
     }
+  }
+
+  if (status === "sent") {
+    return (
+      <section className="card-surface mx-auto max-w-lg p-8 text-center sm:p-10" aria-labelledby="email-sent-heading">
+        <div aria-hidden="true" className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-portugalGreen/10 text-3xl font-bold text-portugalGreen">✓</div>
+        <h1 id="email-sent-heading" ref={confirmationHeading} tabIndex={-1} className="text-3xl font-bold tracking-tight text-portugalGreen outline-none sm:text-4xl">
+          Email sent — check and verify
+        </h1>
+        <p className="mt-4 text-base leading-7 text-ink">We have sent a secure {isSignUp ? "verification" : "sign-in"} link to:</p>
+        <p className="mt-2 break-all rounded-2xl bg-portugalGreen/10 px-4 py-3 font-semibold text-portugalGreen">{sentEmail}</p>
+        <p className="mt-5 text-base leading-7 text-ink">{isSignUp ? "Open the email and click the verification link to activate your 14-day free START trial. Your trial begins when you verify your email address." : "Open the email and click the secure link to sign in and continue learning."}</p>
+        <div className="mt-6 border-t border-ocean/15 pt-5 text-sm leading-6 text-ink/75">
+          <p>Can’t find your email? Check your spam or junk folder.</p>
+          <button type="button" className="mt-3 font-semibold text-ocean underline underline-offset-4 hover:text-ink" onClick={() => { setSentEmail(""); setStatus("idle"); setMessage(""); }}>Use a different email or try again</button>
+        </div>
+      </section>
+    );
   }
 
   if (!isSignUp) {
@@ -90,7 +115,6 @@ export function AuthForm({ mode }: AuthFormProps) {
             className="mt-2 w-full rounded-2xl border border-portugalGreen/25 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-portugalGreen focus:ring-2 focus:ring-portugalGreen/15"
           />
         </label>
-        {message ? <p role="status" className={`rounded-2xl p-4 text-sm font-semibold ${status === "expired" ? "bg-portugalYellow/35 text-ink" : status === "error" ? "bg-portugalRed/10 text-portugalRed" : "bg-portugalGreen/10 text-portugalGreen"}`}>{message}</p> : null}
         <label className="block text-left font-semibold text-ink">
           Email address
           <input
@@ -101,6 +125,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             className="mt-2 w-full rounded-2xl border border-portugalGreen/25 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-portugalGreen focus:ring-2 focus:ring-portugalGreen/15"
           />
         </label>
+        {message ? <p role="status" className={`rounded-2xl p-4 text-sm font-semibold ${status === "expired" ? "bg-portugalYellow/35 text-ink" : "bg-portugalRed/10 text-portugalRed"}`}>{message}</p> : null}
         <button
           type="submit"
           disabled={status === "sending"}

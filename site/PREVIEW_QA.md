@@ -12,7 +12,7 @@ Preview environment variables (scope to this preview branch; enter secrets using
 Configure the test Supabase Auth allowlist for the exact preview URL and /auth/confirm callback. Use test Stripe payments and test recipient addresses only. Never use production secret keys or production learner records in preview.
 
 ## Acceptance
-1. Validate sign-up and magic-link callback; verify trial starts only when link verified, lasts 14 days and does not restart.
+1. Validate sign-up: on a successful send, the name/email form and submit button are replaced by the Email sent — check and verify confirmation, showing the recipient and verification instructions. Error/expired states must keep the form usable. Validate magic-link callback; verify trial starts only when link verified, lasts 14 days and does not restart.
 2. Anonymous /arcade/start should deny access or redirect to signup; free trial should access START only; active subscriber without all START lessons cannot enter SMOOTH/STURDY directly; after START completion both higher levels open.
 3. For each of three levels play all seven games, including correct/wrong answers, keyboard/mobile controls and pause. Listen to recorded European Portuguese question and English browser speech (device voices vary). Check all audio files.
 4. Play on two devices with the same test account; progress combines without duplicates; another account cannot read it; retry after lost connection and reload.
