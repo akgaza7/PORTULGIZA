@@ -1,15 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type AuthFormProps = {
   mode: "sign-in" | "sign-up";
+  initialMessage?: string;
 };
 
-export function AuthForm({ mode }: AuthFormProps) {
+export function AuthForm({ mode, initialMessage = "" }: AuthFormProps) {
   const isSignUp = mode === "sign-up";
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "expired" | "error">("idle");
-  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "expired" | "error">(initialMessage ? "error" : "idle");
+  const [message, setMessage] = useState(initialMessage);
   const [sentEmail, setSentEmail] = useState("");
   const confirmationHeading = useRef<HTMLHeadingElement>(null);
 
@@ -36,7 +38,7 @@ export function AuthForm({ mode }: AuthFormProps) {
       const body = await response.json() as { message?: string; code?: string };
       if (!response.ok) {
         setStatus(body.code === "trial_expired" ? "expired" : "error");
-        setMessage(body.message ?? "We could not send the email. Please try again.");
+        setMessage(body.message ?? "We could not send the email. Please wait before trying again.");
         return;
       }
       setSentEmail(trimmedEmail);
@@ -51,17 +53,18 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   if (status === "sent") {
     return (
-      <section className="card-surface mx-auto max-w-lg p-8 text-center sm:p-10" aria-labelledby="email-sent-heading">
+      <section className="card-surface mx-auto max-w-lg p-5 text-center sm:p-10" aria-labelledby="email-sent-heading">
         <div aria-hidden="true" className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-portugalGreen/10 text-3xl font-bold text-portugalGreen">✓</div>
         <h1 id="email-sent-heading" ref={confirmationHeading} tabIndex={-1} className="text-3xl font-bold tracking-tight text-portugalGreen outline-none sm:text-4xl">
           Email sent — check and verify
         </h1>
-        <p className="mt-4 text-base leading-7 text-ink">We have sent a secure {isSignUp ? "verification" : "sign-in"} link to:</p>
+        <p className="mt-4 text-base leading-7 text-ink">We have sent a secure {isSignUp ? "verification" : "sign-in"} email to:</p>
         <p className="mt-2 break-all rounded-2xl bg-portugalGreen/10 px-4 py-3 font-semibold text-portugalGreen">{sentEmail}</p>
         <p className="mt-5 text-base leading-7 text-ink">{isSignUp ? "Open the email and click the verification link to activate your 14-day free START trial. Your trial begins when you verify your email address." : "Open the email and click the secure link to sign in and continue learning."}</p>
         <div className="mt-6 border-t border-ocean/15 pt-5 text-sm leading-6 text-ink/75">
-          <p>Can’t find your email? Check your spam or junk folder.</p>
+          <p>Can’t find your email? Check your spam or junk folder. Use the most recent email and avoid requesting multiple links.</p>
           <button type="button" className="mt-3 font-semibold text-ocean underline underline-offset-4 hover:text-ink" onClick={() => { setSentEmail(""); setStatus("idle"); setMessage(""); }}>Use a different email or try again</button>
+          <p className="mt-3"><Link href="/verify-email" className="font-semibold text-ocean underline underline-offset-4">Received a verification code instead?</Link></p>
         </div>
       </section>
     );
@@ -69,8 +72,8 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   if (!isSignUp) {
     return (
-      <section className="card-surface mx-auto max-w-lg p-8 sm:p-10">
-        <h1 className="text-center text-4xl font-bold tracking-tight text-ink">Lessons for subscribers</h1>
+      <section className="card-surface mx-auto max-w-lg p-5 sm:p-10">
+        <h1 className="text-center text-3xl font-bold tracking-tight text-ink sm:text-4xl">Log in to Portulgiza</h1>
         <form className="mt-8 space-y-5" onSubmit={submitEmailLink}>
           <label className="block text-left font-semibold text-ink">
             Email address
@@ -82,7 +85,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               className="mt-2 w-full rounded-2xl border border-ocean/20 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-ocean focus:ring-2 focus:ring-ocean/15"
             />
           </label>
-          <p className="text-sm leading-6 text-ink/65">We will email you a secure link. No password is needed.</p>
+          <p className="text-sm leading-6 text-ink/65">We will email you a secure link to sign in, including during your free trial. No password is needed.</p>
           {message ? <p role="status" className={`rounded-2xl p-4 text-sm font-semibold ${status === "expired" ? "bg-portugalYellow/35 text-ink" : status === "error" ? "bg-portugalRed/10 text-portugalRed" : "bg-portugalGreen/10 text-portugalGreen"}`}>{message}</p> : null}
           <button
             type="submit"
@@ -92,17 +95,19 @@ export function AuthForm({ mode }: AuthFormProps) {
             {status === "sending" ? "Sending…" : "Email my login link"}
           </button>
         </form>
+        <p className="mt-5 text-center text-sm text-ink/75">New learner? <Link href="/sign-up" className="font-semibold text-portugalGreen underline underline-offset-4">Start your 14-day free trial</Link></p>
+        <p className="mt-3 text-center text-sm"><Link href="/verify-email" className="font-semibold text-ocean underline underline-offset-4">Already have a verification code?</Link></p>
       </section>
     );
   }
 
   return (
-    <section className="card-surface mx-auto max-w-lg p-8 sm:p-10">
-      <h1 className="text-center text-4xl font-bold tracking-tight text-portugalGreen">
-        14 Day Free START Learning EU Portuguese
+    <section className="card-surface mx-auto max-w-lg p-5 sm:p-10">
+      <h1 className="text-center text-3xl font-bold tracking-tight text-portugalGreen sm:text-4xl">
+        Start your 14-day free trial
       </h1>
       <p className="mx-auto mt-4 max-w-md text-center text-lg font-bold leading-7 text-portugalGreen">
-        Add your name and email address. We will send a verification link that activates START.
+        Enter your name and email address. Verify your email to activate START. No card required.
       </p>
       <form className="mt-8 space-y-5" onSubmit={submitEmailLink}>
         <label className="block text-left font-semibold text-ink">
@@ -134,6 +139,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           {status === "sending" ? "Sending…" : "Start free trial"}
         </button>
       </form>
+      <p className="mt-5 text-center text-sm text-ink/75">Already registered? <Link href="/sign-in" className="font-semibold text-portugalGreen underline underline-offset-4">Log in to your account</Link></p>
     </section>
   );
 }

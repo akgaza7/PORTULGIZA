@@ -45,15 +45,19 @@ export function DashboardShell() {
 
   return (
     <main className="page-shell">
-      <div className="mb-6 flex items-center justify-end gap-3">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/sign-in"
-            className="hidden rounded-full border border-ocean/15 bg-white px-4 py-2.5 text-sm font-semibold text-ocean transition hover:border-ocean/35 hover:text-ink sm:inline-flex"
-          >
-            Subscriber&apos;s log in
+      <div className="mb-6 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end" aria-label="Trial and account access">
+        {access.canAccessStart ? (
+          <Link href="/dashboard" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-portugalGreen px-5 py-3 text-center text-base font-bold text-white transition hover:brightness-95 sm:w-auto">
+            My learning dashboard
           </Link>
-        </div>
+        ) : (
+          <Link href="/sign-up" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-portugalGreen px-5 py-3 text-center text-base font-bold text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen sm:w-auto">
+            Start 14-day free trial
+          </Link>
+        )}
+        <Link href="/sign-in" className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-ocean/25 bg-white px-5 py-3 text-center text-base font-semibold text-ocean transition hover:border-ocean/35 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean sm:w-auto">
+          Log in to your account
+        </Link>
       </div>
 
       <div className="mb-6 grid items-start gap-6 lg:grid-cols-2">

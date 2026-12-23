@@ -45,13 +45,21 @@ export async function POST(request: NextRequest) {
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: {
-      shouldCreateUser: intent === "start",
+      // An unconfirmed account can be treated as a signup by Supabase. Allow
+      // its existing subscriber to request a fresh verification email on login.
+      shouldCreateUser: intent === "start" || Boolean(subscriber),
       emailRedirectTo: `${siteUrl}/auth/confirm?next=${encodeURIComponent(next)}`,
       data: { full_name: name || subscriber?.full_name || "Learner" }
     }
   });
   if (error) {
-    return NextResponse.json({ message: "We could not send your email. Please try again." }, { status: 502 });
+    if (error.status === 429 || error.code === "over_email_send_rate_limit" || error.code === "over_request_rate_limit") {
+      return NextResponse.json({ message: "Too many email requests. Check your inbox and spam folder for your latest email, or wait up to an hour before requesting a new one. Your trial has not started unless your email is verified." }, { status: 429 });
+    }
+    if (intent === "login" && !subscriber && error.status === 422) {
+      return NextResponse.json({ message: "If you are new to Portulgiza, start your free trial first. Otherwise, check your email address and try again later." }, { status: 400 });
+    }
+    return NextResponse.json({ message: "We could not send your email just now. Please wait before trying again." }, { status: 502 });
   }
   return NextResponse.json({ message: "Check your email and click the secure link to activate START." });
 }
