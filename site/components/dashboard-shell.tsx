@@ -148,7 +148,7 @@ export function DashboardShell() {
             Your learning is tracked by your dashboard. Your progress will show what you know and highlight what needs a quick replay.
           </p>
           <p>
-            You will also receive daily learning prompts by email and can opt out if you wish.
+            Choose whether to receive daily learning prompts by email. You can change your preference from your START lessons.
           </p>
           <p>
             Once the trial ends, you can subscribe for £4.99 a month. The lessons will progress to higher, more dynamic levels that build your language skills. Cancel anytime.
