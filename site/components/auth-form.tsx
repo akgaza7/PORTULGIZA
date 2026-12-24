@@ -60,7 +60,7 @@ export function AuthForm({ mode, initialMessage = "" }: AuthFormProps) {
         </h1>
         <p className="mt-4 text-base leading-7 text-ink">We have sent a secure {isSignUp ? "verification" : "sign-in"} email to:</p>
         <p className="mt-2 break-all rounded-2xl bg-portugalGreen/10 px-4 py-3 font-semibold text-portugalGreen">{sentEmail}</p>
-        <p className="mt-5 text-base leading-7 text-ink">{isSignUp ? "Open the email and click the verification link to activate your 14-day free START trial. Your trial begins when you verify your email address." : "Open the email and click the secure link to sign in and continue learning."}</p>
+        <p className="mt-5 text-base leading-7 text-ink">{isSignUp ? "Open the email and click the verification link. If this is your first eligible trial, your 14 days begin when you verify. Returning learners keep their existing account and dates." : "Open the email and click the secure link to sign in and continue learning."}</p>
         <div className="mt-6 border-t border-ocean/15 pt-5 text-sm leading-6 text-ink/75">
           <p>Can’t find your email? Check your spam or junk folder. Use the most recent email and avoid requesting multiple links.</p>
           <button type="button" className="mt-3 font-semibold text-ocean underline underline-offset-4 hover:text-ink" onClick={() => { setSentEmail(""); setStatus("idle"); setMessage(""); }}>Use a different email or try again</button>
@@ -139,6 +139,7 @@ export function AuthForm({ mode, initialMessage = "" }: AuthFormProps) {
           {status === "sending" ? "Sending…" : "Start free trial"}
         </button>
       </form>
+      <p className="mt-4 text-xs leading-relaxed text-ink/65">One trial per learner. To protect free trials, we check verified email aliases and use a short-lived browser identifier and pseudonymised network indicators. Shared connections alone do not prevent registration.</p>
       <p className="mt-5 text-center text-sm text-ink/75">Already registered? <Link href="/sign-in" className="font-semibold text-portugalGreen underline underline-offset-4">Log in to your account</Link></p>
     </section>
   );

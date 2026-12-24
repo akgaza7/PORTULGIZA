@@ -28,14 +28,20 @@ async function finishVerification(request: NextRequest, user: User) {
   if (!subscriber.trial_activated_at && subscriber.subscription_status === "trialing") {
     const startedAt = new Date();
     const endsAt = new Date(startedAt.getTime() + 14 * 24 * 60 * 60 * 1000);
-    const { error: activationError } = await admin.from("subscribers").update({
+    const { data: activated, error: activationError } = await admin.from("subscribers").update({
       trial_activated_at: startedAt.toISOString(),
       trial_started_at: startedAt.toISOString(),
       trial_ends_at: endsAt.toISOString(),
       subscription_status: "trialing",
       updated_at: startedAt.toISOString()
-    }).eq("user_id", user.id).eq("subscription_status", "trialing").is("trial_activated_at", null);
+    }).eq("user_id", user.id).eq("subscription_status", "trialing").is("trial_activated_at", null).select("trial_activated_at,subscription_status,trial_ends_at").maybeSingle();
     if (activationError) return redirect(request, "/sign-in?error=account_unavailable");
+    // The database can deny a verified alias that already claimed START. A concurrent
+    // verification may also have activated the same account; re-read in that case.
+    const resolved = activated ?? (await admin.from("subscribers").select("trial_activated_at,subscription_status,trial_ends_at").eq("user_id",user.id).maybeSingle()).data;
+    if (!resolved) return redirect(request, "/sign-in?error=account_unavailable");
+    if (resolved.subscription_status === "active") return redirect(request, "/dashboard");
+    if (resolved.subscription_status !== "trialing" || !resolved.trial_activated_at || !resolved.trial_ends_at) return redirect(request, "/subscribe-required");
   } else if (subscriber.subscription_status !== "trialing" || !subscriber.trial_ends_at) {
     return redirect(request, "/subscribe-required");
   }
