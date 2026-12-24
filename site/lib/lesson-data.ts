@@ -17,6 +17,11 @@ export type QuizQuestion = {
   prompt: string;
   options: string[];
   answer: string;
+  reviewPair?: {
+    portuguese: string;
+    english: string;
+    answerLanguage: "pt-PT" | "en-GB";
+  };
   audioByOption?: Record<string, {
     text: string;
     voiceGender?: GenderCue["gender"];
@@ -47,6 +52,11 @@ function createPhraseQuiz(phrases: LessonPhrase[]): QuizQuestion[] {
       prompt: `How do you say ${phrase.english.toUpperCase()}?`,
       options: choices.map((choice) => choice.portuguese),
       answer: phrase.portuguese,
+      reviewPair: {
+        portuguese: phrase.portuguese,
+        english: phrase.english,
+        answerLanguage: "pt-PT" as const
+      },
       audioByOption: Object.fromEntries(
         choices.map((choice) => [
           choice.portuguese,
@@ -62,6 +72,11 @@ function createPhraseQuiz(phrases: LessonPhrase[]): QuizQuestion[] {
       prompt: `What does “${phrase.portuguese}” mean?`,
       options: choices.map((choice) => choice.english),
       answer: phrase.english,
+      reviewPair: {
+        portuguese: phrase.portuguese,
+        english: phrase.english,
+        answerLanguage: "en-GB" as const
+      },
       audioByOption: Object.fromEntries(
         choices.map((choice) => [
           choice.english,

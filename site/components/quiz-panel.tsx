@@ -52,6 +52,38 @@ export function QuizPanel({ questions, phraseBuilderComplete, onComplete, onList
     });
   };
 
+  const renderReviewPair = (question: QuizQuestion) => {
+    // Every generated lesson question carries its original, unmodified bilingual phrase.
+    const pair = question.reviewPair;
+    const portuguese = pair?.portuguese ?? question.audioByOption?.[question.answer]?.text ?? question.answer;
+    const english = pair?.english ?? (portuguese !== question.answer ? question.answer : undefined);
+
+    return (
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        <div className="min-w-0 rounded-xl bg-portugalGreen/5 p-3">
+          <p className="text-xs font-semibold text-ink/65">European Portuguese</p>
+          <button
+            type="button"
+            onClick={() => speakQuizOption(question, question.answer)}
+            aria-label={`Hear ${portuguese} in European Portuguese`}
+            title="Hear the correct pronunciation"
+            data-portuguese-voice-managed="true"
+            className="mt-1 flex min-h-11 w-full items-center justify-between gap-2 rounded-lg text-left text-lg font-bold text-portugalGreen transition hover:bg-portugalGreen/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
+          >
+            <span lang="pt-PT" className="break-words">{portuguese}</span>
+            <span aria-hidden="true" className="shrink-0">🔊</span>
+          </button>
+        </div>
+        {english ? (
+          <div className="min-w-0 rounded-xl bg-sand/60 p-3">
+            <p className="text-xs font-semibold text-ink/65">English</p>
+            <p lang="en-GB" className="mt-1 min-h-11 break-words text-lg font-semibold text-ink">{english}</p>
+          </div>
+        ) : null}
+      </div>
+    );
+  };
+
   const submitAnswer = () => {
     if (!selected) {
       return;
@@ -107,7 +139,7 @@ export function QuizPanel({ questions, phraseBuilderComplete, onComplete, onList
         </p>
         <h3 className="mt-2 text-3xl font-semibold">{passed ? "You passed this lesson" : "Quiz score summary"}</h3>
         <p className="mt-3 max-w-2xl text-ink/70">
-          You answered {score} out of {questions.length} correctly. All 10 assessment questions were checked.
+          You answered {score} out of {questions.length} correctly. All {questions.length} assessment questions were checked.
           Your exact results have also been added to the learning dashboard.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -134,7 +166,52 @@ export function QuizPanel({ questions, phraseBuilderComplete, onComplete, onList
             <p className="mt-2 text-sm font-semibold text-portugalGreen" aria-hidden="true">Go there ↑</p>
           </a>
         </div>
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <div className="mt-6 grid gap-4">
+          <section
+            aria-labelledby="quiz-practice-heading"
+            className="rounded-[1.75rem] border border-portugalRed/15 bg-portugalRed/5 p-4 sm:p-5"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-portugalRed">Needs practice</p>
+                <h4 id="quiz-practice-heading" className="mt-1 font-display text-2xl font-bold">
+                  {practiceItems.length === 0
+                    ? "No mistakes!"
+                    : practiceItems.length === 1
+                      ? "Review the one you missed"
+                      : "Review the answers you missed"}
+                </h4>
+              </div>
+              <span className="shrink-0 rounded-full bg-portugalRed px-3 py-1 text-xs font-bold text-white">{practiceItems.length}</span>
+            </div>
+            {practiceItems.length ? (
+              <ul className="mt-4 grid gap-3">
+                {practiceItems.map((item, index) => (
+                  <li key={item.prompt + index} className="rounded-2xl bg-white p-3 sm:p-4">
+                    <p className="text-sm font-medium text-ink/65">{item.prompt}</p>
+                    <p className="mt-2 text-xs font-bold uppercase tracking-wide text-portugalGreen">Correct answer</p>
+                    {renderReviewPair(item)}
+                    <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-portugalRed">
+                      <span className="font-semibold">Your answer:</span>
+                      <span lang={item.reviewPair?.answerLanguage ?? (item.audioByOption?.[item.learnerAnswer]?.text === item.learnerAnswer ? "pt-PT" : "en-GB")} className="min-w-0 break-words">{item.learnerAnswer}</span>
+                      {item.audioByOption?.[item.learnerAnswer] ? (
+                        <button
+                          type="button"
+                          onClick={() => speakQuizOption(item, item.learnerAnswer)}
+                          aria-label={`Hear your selected answer in European Portuguese: ${item.audioByOption?.[item.learnerAnswer]?.text}`}
+                          data-portuguese-voice-managed="true"
+                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-ink/65 transition hover:bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-portugalRed"
+                        >
+                          <span aria-hidden="true">🔊</span>
+                        </button>
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="mt-4 rounded-2xl bg-white p-3 text-sm font-semibold text-portugalGreen">Excellent — every answer was correct.</p>}
+          </section>
+
           <details className="group rounded-[1.75rem] border border-portugalGreen/15 bg-portugalGreen/5 p-4 sm:p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-portugalGreen [&::-webkit-details-marker]:hidden">
               <div>
@@ -148,69 +225,14 @@ export function QuizPanel({ questions, phraseBuilderComplete, onComplete, onList
             </summary>
             {correctItems.length ? (
               <ul className="mt-4 grid gap-2">
-                {correctItems.map((item) => (
-                  <li key={item.prompt} className="rounded-2xl bg-white p-3">
-                    <p className="text-sm text-ink/55">{item.prompt}</p>
-                    <button
-                      type="button"
-                      onClick={() => speakQuizOption(item, item.answer)}
-                      aria-label={`Hear ${item.answer} in European Portuguese`}
-                      title="Click to hear this in European Portuguese"
-                      data-portuguese-voice-managed="true"
-                      className="mt-1 inline-flex items-center gap-2 rounded-lg font-bold text-portugalGreen transition hover:bg-portugalGreen/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
-                    >
-                      <span lang="pt-PT">{item.answer}</span>
-                      <span aria-hidden="true">🔊</span>
-                    </button>
+                {correctItems.map((item, index) => (
+                  <li key={item.prompt + index} className="rounded-2xl bg-white p-3 sm:p-4">
+                    <p className="text-sm text-ink/65">{item.prompt}</p>
+                    {renderReviewPair(item)}
                   </li>
                 ))}
               </ul>
             ) : <p className="mt-4 rounded-2xl bg-white p-3 text-sm text-ink/55">No correct answers yet. Review the phrases and try again.</p>}
-          </details>
-
-          <details className="group rounded-[1.75rem] border border-portugalRed/15 bg-portugalRed/5 p-4 sm:p-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-portugalRed [&::-webkit-details-marker]:hidden">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-portugalRed">Needs practice</p>
-              </div>
-              <span className="flex items-center gap-2">
-                <span className="rounded-full bg-portugalRed px-3 py-1 text-xs font-bold text-white">{practiceItems.length}</span>
-                <span className="text-xl font-bold text-portugalRed transition group-open:rotate-180" aria-hidden="true">⌄</span>
-              </span>
-            </summary>
-            {practiceItems.length ? (
-              <ul className="mt-4 grid gap-2">
-                {practiceItems.map((item) => (
-                  <li key={item.prompt} className="rounded-2xl bg-white p-3">
-                    <p className="text-sm text-ink/55">{item.prompt}</p>
-                    <button
-                      type="button"
-                      onClick={() => speakQuizOption(item, item.answer)}
-                      aria-label={`Hear the correct answer ${item.answer} in European Portuguese`}
-                      title="Click to hear this in European Portuguese"
-                      data-portuguese-voice-managed="true"
-                      className="mt-1 inline-flex items-center gap-2 rounded-lg font-bold text-portugalRed transition hover:bg-portugalRed/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalRed"
-                    >
-                      <span>Correct:</span>
-                      <span lang="pt-PT">{item.answer}</span>
-                      <span aria-hidden="true">🔊</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => speakQuizOption(item, item.learnerAnswer)}
-                      aria-label={`Hear your answer ${item.learnerAnswer} in European Portuguese`}
-                      title="Click to hear this in European Portuguese"
-                      data-portuguese-voice-managed="true"
-                      className="mt-1 flex items-center gap-1 rounded-lg text-xs text-ink/45 transition hover:bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
-                    >
-                      <span>Your answer:</span>
-                      <span lang="pt-PT">{item.learnerAnswer}</span>
-                      <span aria-hidden="true">🔊</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="mt-4 rounded-2xl bg-white p-3 text-sm font-semibold text-portugalGreen">Excellent — every lesson phrase was correct.</p>}
           </details>
         </div>
         <Link href="/dashboard" className="mt-5 inline-flex rounded-full border border-ocean/20 px-5 py-3 text-sm font-bold text-ocean transition hover:bg-sky/20">
