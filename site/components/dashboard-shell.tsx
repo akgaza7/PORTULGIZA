@@ -88,6 +88,7 @@ export function DashboardShell() {
                 className="rounded-[1.5rem] border border-portugalGreen bg-portugalGreen p-4 text-white transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
               >
                 <span className="text-lg font-extrabold uppercase tracking-[0.14em] text-white">START</span>
+                <span className="mt-1 block text-sm font-semibold text-white/90">Beginner level</span>
               </Link>
             ) : (
               <Link
@@ -97,6 +98,7 @@ export function DashboardShell() {
                 <span className="flex items-center justify-between gap-2 text-lg font-extrabold uppercase tracking-[0.14em] text-white">
                   START <span aria-hidden="true">🔒</span>
                 </span>
+                <span className="mt-1 block text-sm font-semibold text-white/90">Beginner level</span>
               </Link>
             )}
             <p className="px-2 text-sm font-bold leading-relaxed text-ink/80">
@@ -110,12 +112,14 @@ export function DashboardShell() {
               className="rounded-[1.5rem] border border-portugalBlue bg-portugalBlue p-4 text-white transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalBlue"
             >
               <span className="text-lg font-extrabold uppercase tracking-[0.14em] text-white">SMOOTH</span>
+              <span className="mt-1 block text-sm font-semibold text-white/90">Intermediate level</span>
             </Link>
           ) : (
             <div aria-disabled="true" className="cursor-not-allowed rounded-[1.5rem] border border-portugalBlue bg-portugalBlue p-4 text-white">
               <span className="flex items-center justify-between gap-2 text-lg font-extrabold uppercase tracking-[0.14em] text-white">
                 SMOOTH <span aria-hidden="true">🔒</span>
               </span>
+              <span className="mt-1 block text-sm font-semibold text-white/90">Intermediate level</span>
             </div>
           )}
           {access.canAccessSturdy ? (
@@ -125,12 +129,14 @@ export function DashboardShell() {
               className="rounded-[1.5rem] border border-portugalGold bg-portugalGold p-4 text-black transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGold"
             >
               <span className="text-lg font-extrabold uppercase tracking-[0.14em] text-black">STURDY</span>
+              <span className="mt-1 block text-sm font-semibold text-black/90">Advanced level</span>
             </Link>
           ) : (
             <div aria-disabled="true" className="cursor-not-allowed rounded-[1.5rem] border border-portugalGold bg-portugalGold p-4 text-black opacity-60">
               <span className="flex items-center justify-between gap-2 text-lg font-extrabold uppercase tracking-[0.14em] text-black">
                 STURDY <span aria-hidden="true">🔒</span>
               </span>
+              <span className="mt-1 block text-sm font-semibold text-black/90">Advanced level</span>
             </div>
           )}
         </div>
@@ -160,7 +166,7 @@ export function DashboardShell() {
       <section id="learn" className="mt-6 scroll-mt-6 pb-6">
         <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <h2 className="mt-2 font-display text-4xl font-bold tracking-tight text-portugalGreen sm:text-5xl">START</h2>
+            <h2 className="mt-2 font-display text-4xl font-bold tracking-tight text-portugalGreen sm:text-5xl">START <span className="block text-xl font-semibold tracking-normal text-ink/70 sm:inline sm:text-2xl">· Beginner level</span></h2>
             <p className="mt-2 text-sm text-ink/65 sm:text-base">
               The lessons will involve you matching the correct words or numbers.
             </p>

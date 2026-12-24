@@ -137,6 +137,7 @@ export function StudentProgressDashboard({ progress, subscriptionStatus }: Stude
   const answers = getAnswerReview(progress);
   const startPassed = lessons.every((lesson) => progress.completedLessons[lesson.slug]?.completed === true);
   const learningLevel = subscriptionStatus === "active" && startPassed ? "STURDY" : "START";
+  const levelDescription: Record<string, string> = { START: "Beginner", SMOOTH: "Intermediate", STURDY: "Advanced" };
   const masteryScore = calculateCourseMastery(progress, lessons.map((lesson) => lesson.slug)).score;
   useEffect(() => {
     if (!openReview) return;
@@ -161,11 +162,11 @@ export function StudentProgressDashboard({ progress, subscriptionStatus }: Stude
         <h2 id="student-progress-heading" className="font-display text-2xl font-bold sm:text-3xl">
           DASHBOARD
         </h2>
-        <div
-          className="mt-3 inline-flex rounded-full bg-portugalGreen px-5 py-3 text-white"
-          aria-label={`Current learning level: ${learningLevel}`}
-        >
-          <p className="font-display text-lg font-bold leading-none sm:text-xl">{learningLevel}</p>
+        <div className="mt-3" aria-label={`Current learning level: ${learningLevel}, ${levelDescription[learningLevel]}`}>
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink/65">Current learning level</p>
+          <p className="mt-1 font-display text-xl font-bold leading-tight text-portugalGreen sm:text-2xl">
+            {learningLevel} <span className="font-semibold text-ink/70">· {levelDescription[learningLevel]}</span>
+          </p>
         </div>
       </div>
 
@@ -221,10 +222,11 @@ export function StudentProgressDashboard({ progress, subscriptionStatus }: Stude
                   type="button"
                   aria-expanded={openReview === "practice"}
                   aria-controls="needs-practice-list"
+                  aria-label="Do again — review words and sentences to practise"
                   onClick={() => setOpenReview((current) => current === "practice" ? null : "practice")}
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F8E7D4] px-5 py-2 font-display text-lg font-bold text-black shadow-sm transition hover:-translate-y-0.5 hover:bg-[#F1D7BB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                 >
-                  Try again
+                  Do again
                   <span aria-hidden="true">{openReview === "practice" ? "↑" : "↓"}</span>
                 </button>
               </h3>
