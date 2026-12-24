@@ -44,6 +44,15 @@ export function DashboardShell() {
   const [openLesson, setOpenLesson] = useState<CategoryLesson["slug"] | "greeting-responses" | "food-conversations" | "numbers-in-sentences" | null>(null);
   const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt);
 
+  const closeLesson = (panelId: string) => {
+    setOpenLesson(null);
+    requestAnimationFrame(() => {
+      const toggle = document.getElementById(`${panelId}-toggle`);
+      toggle?.scrollIntoView({ block: "start", behavior: "auto" });
+      toggle?.focus({ preventScroll: true });
+    });
+  };
+
   return (
     <main className="page-shell">
       <div className="mb-6 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end" aria-label="Trial and account access">
@@ -180,29 +189,30 @@ export function DashboardShell() {
             const panelId = `start-here-${lesson.slug}-lesson`;
             return (
               <Fragment key={lesson.slug}>
-              <div className={`overflow-hidden rounded-[1.75rem] border border-portugalGreen/20 bg-white/90 shadow-soft transition-[width] ${expanded ? "w-full" : "w-full sm:w-[42%]"}`}>
+              <div className="w-full overflow-hidden rounded-[1.75rem] border border-portugalGreen/20 bg-white/90 shadow-soft">
                 <button
                   type="button"
+                  id={`${panelId}-toggle`}
                   aria-expanded={expanded}
                   aria-controls={panelId}
                   onClick={() => setOpenLesson((current) => current === lesson.slug ? null : lesson.slug)}
-                  className="flex min-h-20 w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
+                  className="flex min-h-20 w-full scroll-mt-2 items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
                 >
                   <span>
                     <span className="block font-display text-2xl font-bold text-ink sm:text-3xl">
                       {lesson.title}
                     </span>
                   </span>
-                  <span
-                    className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold text-portugalGreen transition-transform ${expanded ? "rotate-180" : ""}`}
-                    aria-hidden="true"
-                  >
-                    ↓
+                  <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-portugalGreen">
+                    {expanded ? "Hide" : "Show"}
+                    <span
+                      className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold transition-transform ${expanded ? "rotate-180" : ""}`}
+                      aria-hidden="true"
+                    >↓</span>
                   </span>
                 </button>
 
-                {expanded ? (
-                  <div id={panelId} className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
+                  <div id={panelId} hidden={!expanded} className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
                     <CoreWordMatch
                       phrases={lesson.phrases}
                       lessonSlug={lesson.slug}
@@ -220,79 +230,79 @@ export function DashboardShell() {
                       }))}
                       onComplete={() => setProgress((current) => markPracticeActivity(current, lesson.slug, "flashcards"))}
                     />
+                    {lesson.slug === "greetings" ? <div className="mt-4"><GreetingVocabularyGuide /></div> : null}
+                    <div className="mt-4 flex justify-end">
+                      <button type="button" onClick={() => closeLesson(panelId)} className="min-h-11 rounded-full border border-portugalGreen/25 bg-white px-4 py-2 text-sm font-bold text-portugalGreen hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-portugalGreen">
+                        Hide {lesson.title} ↑
+                      </button>
+                    </div>
                   </div>
-                ) : null}
               </div>
               {lesson.slug === "greetings" ? (
-                <GreetingVocabularyGuide />
-              ) : null}
-              {lesson.slug === "greetings" ? (
-                <div className={`overflow-hidden rounded-[1.75rem] border border-portugalGreen/20 bg-white/90 shadow-soft transition-[width] ${openLesson === "greeting-responses" ? "w-full" : "w-full sm:w-[42%]"}`}>
+                <div className="w-full overflow-hidden rounded-[1.75rem] border border-portugalGreen/20 bg-white/90 shadow-soft">
                   <button
                     type="button"
+                    id="start-here-greeting-responses-toggle"
                     aria-expanded={openLesson === "greeting-responses"}
                     aria-controls="start-here-greeting-responses"
                     onClick={() => setOpenLesson((current) => current === "greeting-responses" ? null : "greeting-responses")}
-                    className="flex min-h-20 w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
+                    className="flex min-h-20 w-full scroll-mt-2 items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
                   >
                     <span className="font-display text-2xl font-bold text-portugalGreen sm:text-3xl">Reply to Greetings</span>
-                    <span
-                      className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold text-portugalGreen transition-transform ${openLesson === "greeting-responses" ? "rotate-180" : ""}`}
-                      aria-hidden="true"
-                    >
-                      ↓
+                    <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-portugalGreen">
+                      {openLesson === "greeting-responses" ? "Hide" : "Show"}
+                      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold transition-transform ${openLesson === "greeting-responses" ? "rotate-180" : ""}`} aria-hidden="true">↓</span>
                     </span>
                   </button>
-                  {openLesson === "greeting-responses" ? (
-                    <div id="start-here-greeting-responses" className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
+                    <div id="start-here-greeting-responses" hidden={openLesson !== "greeting-responses"} className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
                       <GreetingResponseGuide />
+                      <div className="mt-4 flex justify-end">
+                        <button type="button" onClick={() => closeLesson("start-here-greeting-responses")} className="min-h-11 rounded-full border border-portugalGreen/25 bg-white px-4 py-2 text-sm font-bold text-portugalGreen hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-portugalGreen">Hide Reply to Greetings ↑</button>
+                      </div>
                     </div>
-                  ) : null}
                 </div>
               ) : null}
               {lesson.slug === "food" ? (
-                <div className={`overflow-hidden rounded-[1.75rem] border border-portugalGreen/20 bg-white/90 shadow-soft transition-[width] ${openLesson === "food-conversations" ? "w-full" : "w-full sm:w-[42%]"}`}>
+                <div className="w-full overflow-hidden rounded-[1.75rem] border border-portugalGreen/20 bg-white/90 shadow-soft">
                   <button
                     type="button"
+                    id="start-here-food-conversations-toggle"
                     aria-expanded={openLesson === "food-conversations"}
                     aria-controls="start-here-food-conversations"
                     onClick={() => setOpenLesson((current) => current === "food-conversations" ? null : "food-conversations")}
-                    className="flex min-h-20 w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
+                    className="flex min-h-20 w-full scroll-mt-2 items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
                   >
                     <span className="font-display text-2xl font-bold text-portugalGreen sm:text-3xl">Food Conversations</span>
-                    <span
-                      className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold text-portugalGreen transition-transform ${openLesson === "food-conversations" ? "rotate-180" : ""}`}
-                      aria-hidden="true"
-                    >
-                      ↓
+                    <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-portugalGreen">
+                      {openLesson === "food-conversations" ? "Hide" : "Show"}
+                      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold transition-transform ${openLesson === "food-conversations" ? "rotate-180" : ""}`} aria-hidden="true">↓</span>
                     </span>
                   </button>
-                  {openLesson === "food-conversations" ? (
-                    <div id="start-here-food-conversations" className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
+                    <div id="start-here-food-conversations" hidden={openLesson !== "food-conversations"} className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
                       <FoodConversationGuide />
+                      <div className="mt-4 flex justify-end">
+                        <button type="button" onClick={() => closeLesson("start-here-food-conversations")} className="min-h-11 rounded-full border border-portugalGreen/25 bg-white px-4 py-2 text-sm font-bold text-portugalGreen hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-portugalGreen">Hide Food Conversations ↑</button>
+                      </div>
                     </div>
-                  ) : null}
                 </div>
               ) : null}
               {lesson.slug === "numbers" ? (
-                <div className={`overflow-hidden rounded-[1.75rem] border border-portugalGreen/20 bg-white/90 shadow-soft transition-[width] ${openLesson === "numbers-in-sentences" ? "w-full" : "w-full sm:w-[42%]"}`}>
+                <div className="w-full overflow-hidden rounded-[1.75rem] border border-portugalGreen/20 bg-white/90 shadow-soft">
                   <button
                     type="button"
+                    id="start-here-numbers-in-sentences-toggle"
                     aria-expanded={openLesson === "numbers-in-sentences"}
                     aria-controls="start-here-numbers-in-sentences"
                     onClick={() => setOpenLesson((current) => current === "numbers-in-sentences" ? null : "numbers-in-sentences")}
-                    className="flex min-h-20 w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
+                    className="flex min-h-20 w-full scroll-mt-2 items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
                   >
                     <span className="font-display text-2xl font-bold text-portugalGreen sm:text-3xl">Numbers in sentences</span>
-                    <span
-                      className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold text-portugalGreen transition-transform ${openLesson === "numbers-in-sentences" ? "rotate-180" : ""}`}
-                      aria-hidden="true"
-                    >
-                      ↓
+                    <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-portugalGreen">
+                      {openLesson === "numbers-in-sentences" ? "Hide" : "Show"}
+                      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold transition-transform ${openLesson === "numbers-in-sentences" ? "rotate-180" : ""}`} aria-hidden="true">↓</span>
                     </span>
                   </button>
-                  {openLesson === "numbers-in-sentences" ? (
-                    <div id="start-here-numbers-in-sentences" className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
+                    <div id="start-here-numbers-in-sentences" hidden={openLesson !== "numbers-in-sentences"} className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
                       <NumbersInSentences
                         onAttempt={(question, learnerAnswer, correct) => setProgress((current) => markAnswerAttempt(current, {
                           lessonSlug: "numbers",
@@ -304,8 +314,10 @@ export function DashboardShell() {
                         }))}
                         onComplete={() => setProgress((current) => markPracticeActivity(current, "numbers", "phraseBuilder"))}
                       />
+                      <div className="mt-4 flex justify-end">
+                        <button type="button" onClick={() => closeLesson("start-here-numbers-in-sentences")} className="min-h-11 rounded-full border border-portugalGreen/25 bg-white px-4 py-2 text-sm font-bold text-portugalGreen hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-portugalGreen">Hide Numbers in sentences ↑</button>
+                      </div>
                     </div>
-                  ) : null}
                 </div>
               ) : null}
               </Fragment>
