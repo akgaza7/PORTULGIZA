@@ -37,6 +37,11 @@ function Sample({ level }: { level: keyof typeof previews }) {
   </div>;
 }
 
+// Arcade routes serve standalone HTML games, so use full-document navigation.
+function ArcadePlayLink({ level, className, children }: { level: "start" | "smooth" | "sturdy"; className: string; children: string }) {
+  return <a href={`/arcade/${level}`} className={className}>{children}</a>;
+}
+
 export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smooth: boolean; sturdy: boolean }) {
   const [sample, setSample] = useState<keyof typeof previews | null>(null);
   return (
@@ -52,18 +57,18 @@ export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smoo
         <article className="rounded-2xl bg-[#09643b] p-4 sm:p-5">
           <p className="text-xl font-extrabold text-white">START · Beginner</p>
           <p className="mt-1 text-sm leading-6 text-white/90">All seven games in your 14-day free trial.</p>
-          {start ? <a href="/arcade/start" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-white px-4 py-2 text-center font-bold text-[#09643b]">Play START games</a> : <Link href="/sign-up" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-white px-4 py-2 text-center font-bold text-[#09643b]">Start 14-day free trial</Link>}
+          {start ? <ArcadePlayLink level="start" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-white px-4 py-2 text-center font-bold text-[#09643b]">Play START games</ArcadePlayLink> : <Link href="/sign-up" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-white px-4 py-2 text-center font-bold text-[#09643b]">Start 14-day free trial</Link>}
         </article>
         <article className="rounded-2xl bg-[#174782] p-4 sm:p-5">
           <p className="text-xl font-extrabold text-white">SMOOTH · Intermediate</p>
           <p className="mt-1 text-sm leading-6 text-white/90">{smooth ? "Build confidence with more challenging games." : "Try three everyday conversation questions."}</p>
-          {smooth ? <a href="/arcade/smooth" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-white px-4 py-2 text-center font-bold text-[#174782]">Play SMOOTH games</a> : <button type="button" aria-expanded={sample==="smooth"} aria-controls="smooth-preview" onClick={() => setSample(s => s==="smooth" ? null : "smooth")} className="mt-4 min-h-12 w-full rounded-full bg-white px-4 py-2 font-bold text-[#174782]">{sample==="smooth" ? "Close preview" : "Try SMOOTH preview"}</button>}
+          {smooth ? <ArcadePlayLink level="smooth" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-white px-4 py-2 text-center font-bold text-[#174782]">Play SMOOTH games</ArcadePlayLink> : <button type="button" aria-expanded={sample==="smooth"} aria-controls="smooth-preview" onClick={() => setSample(s => s==="smooth" ? null : "smooth")} className="mt-4 min-h-12 w-full rounded-full bg-white px-4 py-2 font-bold text-[#174782]">{sample==="smooth" ? "Close preview" : "Try SMOOTH preview"}</button>}
           <div id="smooth-preview">{!smooth && sample==="smooth" && <Sample key="smooth" level="smooth"/>}</div>
         </article>
         <article className="rounded-2xl bg-[#f6d55c] p-4 text-[#10253d] sm:p-5">
           <p className="text-xl font-extrabold">STURDY · Advanced</p>
           <p className="mt-1 text-sm leading-6">{sturdy ? "Put your advanced Portuguese to the test." : "Try three more advanced language questions."}</p>
-          {sturdy ? <a href="/arcade/sturdy" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-[#10253d] px-4 py-2 text-center font-bold text-white">Play STURDY games</a> : <button type="button" aria-expanded={sample==="sturdy"} aria-controls="sturdy-preview" onClick={() => setSample(s => s==="sturdy" ? null : "sturdy")} className="mt-4 min-h-12 w-full rounded-full bg-[#10253d] px-4 py-2 font-bold text-white">{sample==="sturdy" ? "Close preview" : "Try STURDY preview"}</button>}
+          {sturdy ? <ArcadePlayLink level="sturdy" className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-[#10253d] px-4 py-2 text-center font-bold text-white">Play STURDY games</ArcadePlayLink> : <button type="button" aria-expanded={sample==="sturdy"} aria-controls="sturdy-preview" onClick={() => setSample(s => s==="sturdy" ? null : "sturdy")} className="mt-4 min-h-12 w-full rounded-full bg-[#10253d] px-4 py-2 font-bold text-white">{sample==="sturdy" ? "Close preview" : "Try STURDY preview"}</button>}
           <div id="sturdy-preview">{!sturdy && sample==="sturdy" && <Sample key="sturdy" level="sturdy"/>}</div>
         </article>
       </div>
