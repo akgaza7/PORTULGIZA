@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HeaderActions } from "@/components/header-actions";
 import { PageFooterNavigation } from "@/components/page-footer-navigation";
 import { PortugueseVoiceLayer } from "@/components/portuguese-voice-layer";
+import { VoiceControls } from "@/components/voice-controls";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ export default function RootLayout({
             </p>
           </div>
         </header>
+        <VoiceControls />
         <div className="flex-1">{children}</div>
         <PageFooterNavigation />
       </body>

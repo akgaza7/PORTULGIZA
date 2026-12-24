@@ -1,6 +1,7 @@
 "use client";
 
 import { portugueseAudioManifest } from "@/lib/portuguese-audio-manifest";
+import { isVoiceEnabled, setVoiceNotice } from "@/lib/voice-preference";
 
 export type PortugueseVoiceGender = "masculine" | "feminine";
 
@@ -15,13 +16,16 @@ type SpeechHandlers = {
 const feminineVoiceNames = ["helia", "joana", "raquel", "fernanda", "ines", "inês", "maria", "catarina", "luciana", "francisca", "female", "mulher"];
 const masculineVoiceNames = ["duarte", "joaquim", "jorge", "joao", "joão", "tiago", "antonio", "antónio", "ricardo", "cristiano", "male", "homem"];
 let activeAudio: HTMLAudioElement | null = null;
+let playbackGeneration = 0;
+let pendingVoiceCleanup: (() => void) | null = null;
 let normalizedAudioManifest: Map<string, (typeof portugueseAudioManifest)[string]> | null = null;
 
 function normalizePortugueseText(text: string) {
   return text
     .trim()
+    .normalize("NFC")
     .toLocaleLowerCase("pt-PT")
-    .replace(/[.!?…]+$/u, "")
+    .replace(/[.!?…,;:]+$/u, "")
     .replace(/\s+/g, " ");
 }
 
@@ -63,73 +67,97 @@ function findEuropeanPortugueseVoice(voices: SpeechSynthesisVoice[], voiceGender
   return matchedGenderVoice ?? portugalVoices.find((voice) => voice.localService) ?? portugalVoices[0];
 }
 
-export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers = {}) {
-  if (typeof window === "undefined") {
-    return false;
-  }
-
+export function stopPortugueseVoice() {
+  playbackGeneration++;
+  pendingVoiceCleanup?.();
+  pendingVoiceCleanup = null;
   activeAudio?.pause();
   activeAudio = null;
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+}
 
+export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers = {}) {
+  if (typeof window === "undefined" || !text.trim()) return false;
+
+  stopPortugueseVoice();
+  if (!isVoiceEnabled()) return false;
+  setVoiceNotice("");
+  const token = playbackGeneration;
+  const current = () => token === playbackGeneration && isVoiceEnabled();
   const gender = resolvePortugueseVoiceGender(text, handlers.voiceGender);
-  const recordedAudio = portugueseAudioManifest[text]?.[gender] ?? findRecordedAudio(text, gender);
+  let started = false;
+  const start = () => {
+    if (!current() || started) return;
+    started = true;
+    handlers.onStart?.();
+  };
+  const end = () => { if (current()) handlers.onEnd?.(); };
+  const fail = () => {
+    if (!current()) return;
+    setVoiceNotice("European Portuguese audio is unavailable for this phrase on your device. You can continue learning from the text.");
+    handlers.onError?.();
+  };
 
+  // Use the existing European Portuguese system voice if a recording is unavailable or fails.
+  const native = () => {
+    if (!current()) return false;
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      fail();
+      return false;
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "pt-PT";
+    utterance.rate = handlers.rate ?? 0.9;
+    utterance.onstart = start;
+    utterance.onend = end;
+    utterance.onerror = fail;
+
+    const play = () => {
+      if (!current()) return true;
+      const portugalVoice = findEuropeanPortugueseVoice(window.speechSynthesis.getVoices(), gender);
+      if (!portugalVoice) return false;
+      utterance.voice = portugalVoice;
+      try { window.speechSynthesis.speak(utterance); return true; }
+      catch { fail(); return true; }
+    };
+
+    if (!play()) {
+      const cleanup = () => {
+        window.clearTimeout(timeout);
+        window.speechSynthesis.removeEventListener("voiceschanged", retry);
+        if (pendingVoiceCleanup === cleanup) pendingVoiceCleanup = null;
+      };
+      const retry = () => {
+        cleanup();
+        if (current() && !play()) fail();
+      };
+      const timeout = window.setTimeout(retry, 1200);
+      pendingVoiceCleanup = cleanup;
+      window.speechSynthesis.addEventListener("voiceschanged", retry, { once: true });
+    }
+    return true;
+  };
+
+  const recordedAudio = portugueseAudioManifest[text]?.[gender] ?? findRecordedAudio(text, gender);
   if (recordedAudio) {
     const audio = new Audio(recordedAudio);
     activeAudio = audio;
     audio.preload = "auto";
-    audio.onplay = () => handlers.onStart?.();
+    audio.onplay = start;
     audio.onended = () => {
-      if (activeAudio === audio) activeAudio = null;
-      handlers.onEnd?.();
+      if (activeAudio !== audio || !current()) return;
+      activeAudio = null;
+      end();
     };
-    audio.onerror = () => {
-      if (activeAudio === audio) activeAudio = null;
-      handlers.onError?.();
+    const fallback = () => {
+      if (activeAudio !== audio || !current()) return;
+      activeAudio = null;
+      audio.pause();
+      native();
     };
-    void audio.play().catch(() => {
-      if (activeAudio === audio) activeAudio = null;
-      handlers.onError?.();
-    });
+    audio.onerror = fallback;
+    try { void audio.play().catch(fallback); } catch { fallback(); }
     return true;
   }
-
-  if (!("speechSynthesis" in window)) {
-    handlers.onError?.();
-    return false;
-  }
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "pt-PT";
-  utterance.rate = handlers.rate ?? 0.9;
-  utterance.onstart = () => handlers.onStart?.();
-  utterance.onend = () => handlers.onEnd?.();
-  utterance.onerror = () => handlers.onError?.();
-
-  const play = (reportFailure = true) => {
-    const portugalVoice = findEuropeanPortugueseVoice(window.speechSynthesis.getVoices(), gender);
-    if (!portugalVoice) {
-      if (reportFailure) handlers.onError?.();
-      return false;
-    }
-
-    utterance.voice = portugalVoice;
-    window.speechSynthesis.speak(utterance);
-    return true;
-  };
-
-  if (!play(false)) {
-    let settled = false;
-    const retry = () => {
-      if (settled) return;
-      settled = true;
-      window.clearTimeout(timeout);
-      window.speechSynthesis.removeEventListener("voiceschanged", retry);
-      play();
-    };
-    const timeout = window.setTimeout(retry, 1200);
-    window.speechSynthesis.addEventListener("voiceschanged", retry, { once: true });
-  }
-  return true;
+  return native();
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { speakEuropeanPortuguese } from "@/components/speech-button";
 import type { CategoryLesson } from "@/lib/lesson-data";
 import { splitWordMeanings } from "@/lib/word-meanings";
 
@@ -91,6 +92,7 @@ export function PhraseBuilder({ lesson, onComplete, onAttempt }: PhraseBuilderPr
     const answer = selected.map((index) => challenge.words[index]).join(" ");
     const correct = answer === challenge.portuguese;
     setResult(correct ? "correct" : "incorrect");
+    speakEuropeanPortuguese(challenge.portuguese);
     onAttempt({
       prompt: challenge.english,
       correctAnswer: challenge.portuguese,

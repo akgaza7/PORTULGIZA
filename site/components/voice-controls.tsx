@@ -1,0 +1,54 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { stopPortugueseVoice } from "@/components/speech-button";
+import {
+  getVoiceNotice, isVoiceEnabled, setVoiceEnabled, setVoiceNotice,
+  subscribeVoicePreference, VOICE_NOTICE_EVENT
+} from "@/lib/voice-preference";
+
+export function VoiceControls() {
+  const [enabled, setEnabled] = useState(true);
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    const update = () => {
+      const next = isVoiceEnabled();
+      setEnabled(next);
+      if (!next) stopPortugueseVoice();
+    };
+    const updateNotice = () => setNotice(getVoiceNotice());
+    update();
+    updateNotice();
+    const unsubscribe = subscribeVoicePreference(update);
+    window.addEventListener(VOICE_NOTICE_EVENT, updateNotice);
+    return () => {
+      unsubscribe();
+      window.removeEventListener(VOICE_NOTICE_EVENT, updateNotice);
+      stopPortugueseVoice();
+    };
+  }, []);
+
+  return (
+    <div className="sticky top-0 z-40 mx-auto flex w-full max-w-[90rem] flex-wrap items-center justify-end gap-x-3 gap-y-1 px-4 py-1.5 sm:px-6 lg:px-8">
+      {notice ? (
+        <p role="status" className="max-w-md rounded-xl border border-portugalGold/40 bg-white px-3 py-2 text-xs font-semibold text-ink shadow-sm">
+          {notice}
+        </p>
+      ) : <span role="status" className="sr-only" />}
+      <button
+        type="button"
+        aria-pressed={enabled}
+        aria-label={enabled ? "Voice on — turn voice off" : "Voice off — turn voice on"}
+        onClick={() => {
+          setVoiceNotice("");
+          setVoiceEnabled(!isVoiceEnabled());
+        }}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold shadow-soft transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen ${enabled ? "border-portugalGreen bg-portugalGreen text-white" : "border-portugalGreen/30 bg-white text-portugalGreen"}`}
+      >
+        <span aria-hidden="true">{enabled ? "🔊" : "🔇"}</span>
+        Voice {enabled ? "on" : "off"}
+      </button>
+    </div>
+  );
+}

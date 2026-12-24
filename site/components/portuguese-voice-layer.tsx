@@ -38,6 +38,7 @@ export function PortugueseVoiceLayer() {
       if (event.key !== "Enter" && event.key !== " ") return;
       const target = event.target;
       if (!(target instanceof HTMLElement) || target.dataset.portugueseVoice !== "true") return;
+      if (target.closest("button, a, input, select, textarea")) return;
       event.preventDefault();
       speakFromTarget(target);
     };
