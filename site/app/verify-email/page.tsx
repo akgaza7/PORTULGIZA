@@ -3,7 +3,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Verify your email | Portulgiza",
-  referrer: "no-referrer",
+  // Keep tokens and query strings out of referrers, while allowing native
+  // same-origin form submissions to carry their real Origin.
+  referrer: "strict-origin",
   robots: { index: false, follow: false }
 };
 export const dynamic = "force-dynamic";

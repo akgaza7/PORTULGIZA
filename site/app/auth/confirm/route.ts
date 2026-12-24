@@ -70,7 +70,19 @@ export async function POST(request: NextRequest) {
   // Verification is explicit and same-origin. A mail scanner's GET cannot
   // consume the token or create a session. Never log the code or token hash.
   const origin = request.headers.get("origin");
-  if (origin && origin !== request.nextUrl.origin) return new NextResponse("Forbidden", { status: 403 });
+  const fetchSite = request.headers.get("sec-fetch-site");
+  // A browser may send Origin: null for a form using the previous no-referrer
+  // privacy policy. Only accept that (or a missing Origin) with browser-supplied
+  // same-origin fetch metadata. Explicitly reject cross-site and same-site
+  // requests, or any origin that does not match this exact host.
+  const sameOrigin = (!fetchSite || fetchSite === "same-origin") &&
+    (origin === request.nextUrl.origin ||
+      ((!origin || origin === "null") && fetchSite === "same-origin"));
+  if (!sameOrigin) {
+    return new NextResponse("Verification must be submitted from the Portulgiza verification page. Return to Portulgiza and try again.", {
+      status: 403, headers: { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" }
+    });
+  }
   if (!isSupabaseConfigured() || !process.env.SUPABASE_SECRET_KEY) {
     return redirect(request, "/sign-in?error=account_unavailable");
   }
