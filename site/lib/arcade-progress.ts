@@ -14,9 +14,10 @@ export type ArcadeSummary = {
   dates: string[]; review: Record<string, ReviewWord>; daily: string[];
   cafeCompleted: Partial<Record<ArcadeLevel, string[]>>;
   mazeCompleted: Partial<Record<ArcadeLevel, string[]>>;
+  hangmanCompleted: Partial<Record<ArcadeLevel, string[]>>;
 };
 export const emptyArcadeSummary = (): ArcadeSummary => ({
-  bests: {}, played: 0, correct: 0, total: 0, dates: [], review: {}, daily: [], cafeCompleted: {}, mazeCompleted: {}
+  bests: {}, played: 0, correct: 0, total: 0, dates: [], review: {}, daily: [], cafeCompleted: {}, mazeCompleted: {}, hangmanCompleted: {}
 });
 export function isArcadeLevel(value: unknown): value is ArcadeLevel {
   return value === "start" || value === "smooth" || value === "sturdy";
@@ -53,10 +54,11 @@ export function addArcadeRound(summary: ArcadeSummary, round: ArcadeRound): Arca
     const previous = summary.cafeCompleted[round.level] ?? [];
     summary.cafeCompleted[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));
   }
-  if (round.game === "maze") {
+  if (round.game === "maze" || round.game === "hangman") {
     const allowed = new Set(ARCADE_QUESTIONS[round.level].map(q => q.pt + "|" + q.prompt));
-    const previous = summary.mazeCompleted[round.level] ?? [];
-    summary.mazeCompleted[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));
+    const completed = round.game === "maze" ? summary.mazeCompleted : summary.hangmanCompleted;
+    const previous = completed[round.level] ?? [];
+    completed[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));
   }
   for (const k of round.mastered) delete summary.review[k];
   Object.assign(summary.review, round.missed);
