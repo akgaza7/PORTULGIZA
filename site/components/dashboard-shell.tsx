@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArcadeShowcase } from "@/components/arcade-showcase";
+import { SignOutButton } from "@/components/sign-out-button";
 import { getLearningAccess } from "@/lib/learning-access";
 import { useProgressState } from "@/lib/storage";
 
-export function DashboardShell() {
+export function DashboardShell({ signedIn }: { signedIn: boolean }) {
   const { progress, ready, subscriptionStatus, trialEndsAt } = useProgressState();
   const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt);
   const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null);
@@ -17,18 +18,17 @@ export function DashboardShell() {
   return (
     <main className="page-shell home-learning-page">
       {accountMenu ? createPortal(<div className="home-header-account-actions" aria-label="Trial and account access">
-        {access.canAccessStart ? (
-          <Link href="/dashboard" className="home-header-account-primary">
-            My learning dashboard
-          </Link>
+        {signedIn ? (
+          <>
+            <Link href="/dashboard" className="home-header-account-primary">My dashboard</Link>
+            <SignOutButton label="Log out" className="home-header-account-secondary" />
+          </>
         ) : (
-          <Link href="/sign-up" className="home-header-account-primary">
-            Start 14-day free trial
-          </Link>
+          <>
+            <Link href="/sign-in" className="home-header-account-primary">Log in to my dashboard</Link>
+            <Link href="/dashboard/preview" className="home-header-account-secondary">Preview dashboard</Link>
+          </>
         )}
-        <Link href="/sign-in" className="home-header-account-secondary">
-          Log in to your account
-        </Link>
       </div>, accountMenu) : null}
 
       <section className="hero-panel home-community-banner relative mx-auto aspect-[5/2] w-full overflow-hidden rounded-[1.5rem]">
@@ -76,7 +76,7 @@ export function DashboardShell() {
               )}
             </article>
           </div>
-          <p className="learning-choice-note">START study lessons are free for 14 days — no card required. Complete START and subscribe to unlock SMOOTH and STURDY.</p>
+          <p className="learning-choice-note">START study lessons are free for 14 days — no card required. Complete START and subscribe to unlock SMOOTH and STURDY.{!signedIn && <> <Link href="/sign-up" className="font-bold text-portugalGreen underline underline-offset-2">Start free trial</Link></>}</p>
         </section>
 
       <section className="home-study-info" aria-labelledby="start-trial-heading">

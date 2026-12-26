@@ -73,7 +73,7 @@ export function AuthForm({ mode, initialMessage = "" }: AuthFormProps) {
   if (!isSignUp) {
     return (
       <section className="card-surface mx-auto max-w-lg p-5 sm:p-10">
-        <h1 className="text-center text-3xl font-bold tracking-tight text-ink sm:text-4xl">Log in to Portulgiza</h1>
+        <h1 className="text-center text-3xl font-bold tracking-tight text-ink sm:text-4xl">Log in to your dashboard</h1>
         <form className="mt-8 space-y-5" onSubmit={submitEmailLink}>
           <label className="block text-left font-semibold text-ink">
             Email address
@@ -85,7 +85,7 @@ export function AuthForm({ mode, initialMessage = "" }: AuthFormProps) {
               className="mt-2 w-full rounded-2xl border border-ocean/20 bg-white px-4 py-3.5 font-normal outline-none transition focus:border-ocean focus:ring-2 focus:ring-ocean/15"
             />
           </label>
-          <p className="text-sm leading-6 text-ink/65">We will email you a secure link to sign in, including during your free trial. No password is needed.</p>
+          <p className="text-sm leading-6 text-ink/65">We will email you a secure link to your personal learning dashboard, including during your free trial. No password is needed.</p>
           {message ? <p role="status" className={`rounded-2xl p-4 text-sm font-semibold ${status === "expired" ? "bg-portugalYellow/35 text-ink" : status === "error" ? "bg-portugalRed/10 text-portugalRed" : "bg-portugalGreen/10 text-portugalGreen"}`}>{message}</p> : null}
           <button
             type="submit"
@@ -140,7 +140,7 @@ export function AuthForm({ mode, initialMessage = "" }: AuthFormProps) {
         </button>
       </form>
       <p className="mt-4 text-xs leading-relaxed text-ink/65">One trial per learner. To protect free trials, we check verified email aliases and use a short-lived browser identifier and pseudonymised network indicators. Shared connections alone do not prevent registration.</p>
-      <p className="mt-5 text-center text-sm text-ink/75">Already registered? <Link href="/sign-in" className="font-semibold text-portugalGreen underline underline-offset-4">Log in to your account</Link></p>
+      <p className="mt-5 text-center text-sm text-ink/75">Already registered? <Link href="/sign-in" className="font-semibold text-portugalGreen underline underline-offset-4">Log in to my dashboard</Link></p>
     </section>
   );
 }

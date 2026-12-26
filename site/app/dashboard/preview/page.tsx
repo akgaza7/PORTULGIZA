@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Example learning dashboard | Portulgiza", description: "See an example of how Portulgiza tracks game and Study progress. No account needed." };
+
+function DemoMeter({label,value}:{label:string;value:number}) {
+  return <div className="dashboard-meter" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}><span style={{width: value+"%"}}/></div>;
+}
+
+export default function DashboardPreviewPage() {
+  return (
+    <main className="page-shell py-4 sm:py-6">
+      <section className="dashboard-overview" aria-labelledby="example-dashboard-title">
+        <header className="dashboard-heading">
+          <div><h1 id="example-dashboard-title" className="text-3xl font-extrabold">Preview dashboard</h1><p>Example learning level: START · Beginner</p></div>
+          <div className="dashboard-preview-cta"><Link href="/dashboard">Log in to my dashboard</Link><Link href="/sign-up">Start free trial</Link></div>
+        </header>
+        <p className="dashboard-preview-notice"><strong>Example dashboard — sample results only.</strong> These fictional scores show how your learning will be tracked. Log in to see your own private results.</p>
+        <div className="dashboard-summary-grid">
+          <section className="dashboard-score-panel dashboard-arcade-panel" aria-labelledby="demo-games">
+            <h3 id="demo-games">Arcade games</h3>
+            <p>See your saved game results across unlocked levels.</p>
+            <div className="dashboard-metric-line"><span>Answer accuracy</span><strong>80%</strong></div>
+            <DemoMeter label="Example game accuracy" value={80}/>
+            <div className="dashboard-stats-grid"><div><span>Correct / attempted</span><strong>40/50</strong></div><div><span>Rounds played</span><strong>5</strong></div><div><span>Best-game points</span><strong>12,500</strong></div></div>
+            <p className="dashboard-help">Accuracy measures your correct answers. Game points are personal bests, not language mastery.</p>
+            <div className="dashboard-level-list"><div className="dashboard-level dashboard-level--start"><strong>START</strong><span>40/50 correct · 80%</span></div><div className="dashboard-level dashboard-level--smooth"><strong>SMOOTH</strong><span>Locked</span></div><div className="dashboard-level dashboard-level--sturdy"><strong>STURDY</strong><span>Locked</span></div></div>
+          </section>
+          <section className="dashboard-score-panel dashboard-study-panel" aria-labelledby="demo-study">
+            <h3 id="demo-study">Study</h3>
+            <p>Guided lessons, quizzes, vocabulary and sentence practice.</p>
+            <div className="dashboard-metric-line"><span>Study mastery</span><strong>64/100</strong></div>
+            <DemoMeter label="Example Study mastery" value={64}/>
+            <div className="dashboard-stats-grid"><div><span>Lessons completed</span><strong>8/20</strong></div><div><span>Correct items</span><strong>18</strong></div><div><span>Items to revise</span><strong>4</strong></div></div>
+            <p className="dashboard-help">Study mastery is a weighted score from the Study activities. Arcade points do not affect this score.</p>
+          </section>
+        </div>
+        <div className="dashboard-proficiency-grid">
+          <section className="dashboard-detail-panel"><h3>Building proficiency</h3><p>See how your knowledge develops with practice.</p><div className="dashboard-skill-list">{[{name:"Quiz accuracy",value:70},{name:"Vocabulary retention",value:65},{name:"Sentence practice",value:60}].map(skill=><div key={skill.name}><div className="dashboard-metric-line"><span>{skill.name}</span><strong>{skill.value}%</strong></div><DemoMeter label={"Example "+skill.name} value={skill.value}/></div>)}</div></section>
+          <section className="dashboard-detail-panel"><h3>Learning curve &amp; revision</h3><p>Compare attempts and review words you found difficult.</p><div className="dashboard-curve-list"><div><strong>Greetings</strong><p>First quiz: 50% · Latest quiz: 80%</p><DemoMeter label="Example latest greetings quiz" value={80}/></div><div><strong>Do again</strong><p><span lang="pt-PT">Por favor</span> — Please</p><p><span lang="pt-PT">Desculpe</span> — Excuse me / Sorry</p></div></div></section>
+        </div>
+        <div className="dashboard-preview-cta"><Link href="/dashboard">Log in to my dashboard</Link><Link href="/">Return home</Link></div>
+      </section>
+    </main>
+  );
+}

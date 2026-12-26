@@ -10,7 +10,7 @@ import {
 
 export function PageVoiceControls() {
   const pathname = usePathname();
-  return pathname === "/" || pathname === "/study/start" || pathname === "/dashboard" ? null : <VoiceControls />;
+  return pathname === "/" || pathname === "/study/start" || pathname === "/dashboard" || pathname === "/dashboard/preview" ? null : <VoiceControls />;
 }
 
 export function VoiceControls({ inline = false, compact = false }: { inline?: boolean; compact?: boolean } = {}) {

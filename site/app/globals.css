@@ -359,14 +359,14 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .portulgiza-header-centre { order:3; width:100%; text-align:center; padding:5px 10px 8px; }
 #home-account-menu:empty { display:none; }
 .home-header-account-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-top:10px; }
-.home-header-account-actions a { min-height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:8px 15px; font-size:14px; font-weight:800; text-align:center; transition:background .2s; }
+.home-header-account-actions :is(a, button) { min-height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:8px 15px; font-size:14px; font-weight:800; text-align:center; transition:background .2s; }
 .home-header-account-primary { background:#50edc0; color:#10352e; border:1px solid #50edc0; }
 .home-header-account-primary:hover { background:#9affdf; }
 .home-header-account-secondary { background:#f5f7ff; color:#172641; border:1px solid #b7c8e9; }
 .home-header-account-secondary:hover { background:#e0eaff; }
 .home-community-banner { max-width:600px; margin-block:4px 20px; }
 @media(min-width:1024px) { .portulgiza-header-centre { order:0; width:auto; flex:1 1 0; padding:6px 12px; } }
-@media(max-width:420px) { .home-header-account-actions a { flex:1 1 auto; min-height:44px; font-size:13px; padding:8px 10px; } .home-community-banner { margin-bottom:16px; } }
+@media(max-width:420px) { .home-header-account-actions :is(a, button) { flex:1 1 auto; min-height:44px; font-size:13px; padding:8px 10px; } .home-community-banner { margin-bottom:16px; } }
 
 /* The existing arcade banner and seven game links sit under the arcade choices. */
 .home-arcade-gallery { min-width:0; padding:16px; background:#141e38; color:#f4f8ff; border:1px solid #38486c; border-radius:24px; }
@@ -505,3 +505,10 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
   .home-learning-choices > .learning-choice-panel--study { order:2; }
   .home-learning-choices > .home-study-info { order:3; }
 }
+
+.dashboard-preview-notice{padding:1rem 1.25rem;border:1px solid #d5bf77;border-radius:1rem;background:#fff3c7;color:#554214;line-height:1.5}
+.dashboard-preview-notice strong{font-weight:800}
+.dashboard-preview-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.dashboard-preview-cta a{padding:.7rem 1rem;border-radius:.75rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.dashboard-preview-cta a:first-child{background:#046a38;color:white}
+.dashboard-preview-cta a:last-child{background:#fffdf8;color:#123f2f;border:1px solid #9fb6a9}

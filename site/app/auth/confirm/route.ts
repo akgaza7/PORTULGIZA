@@ -25,7 +25,8 @@ async function finishVerification(request: NextRequest, user: User) {
   if (expired) return redirect(request, "/subscribe-required");
 
   // Idempotent: a successful sign-in never resets or extends an existing trial.
-  if (!subscriber.trial_activated_at && subscriber.subscription_status === "trialing") {
+  const firstActivation = !subscriber.trial_activated_at && subscriber.subscription_status === "trialing";
+  if (firstActivation) {
     const startedAt = new Date();
     const endsAt = new Date(startedAt.getTime() + 14 * 24 * 60 * 60 * 1000);
     const { data: activated, error: activationError } = await admin.from("subscribers").update({
@@ -46,7 +47,7 @@ async function finishVerification(request: NextRequest, user: User) {
     return redirect(request, "/subscribe-required");
   }
 
-  return redirect(request, "/lesson/greetings");
+  return redirect(request, firstActivation ? "/lesson/greetings" : "/dashboard");
 }
 
 // Legacy Supabase PKCE link support. A token-hash link instead opens an
