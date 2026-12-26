@@ -475,3 +475,14 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .dashboard-overview a:focus-visible,.dashboard-overview button:focus-visible,.dashboard-admin-panel summary:focus-visible{outline:3px solid #449a91;outline-offset:3px}
 @media(max-width:880px){.dashboard-summary-grid,.dashboard-proficiency-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.dashboard-heading{padding:1.1rem}.dashboard-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-score-panel{padding:1rem}.dashboard-stats-grid>div:last-child{grid-column:1/-1}}
+
+
+.start-study-page{padding-top:clamp(1.5rem,3vw,3rem);padding-bottom:1.5rem}
+.start-study-header{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;padding:clamp(1.25rem,2.5vw,2rem);border-radius:1.5rem;background:linear-gradient(115deg,#141e38 0%,#14213d 46%,#181643 100%);color:#f5f7ff;border:1px solid #3a4968}
+.start-study-header h1{font-weight:850;font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.15;color:#50edc0}
+.start-study-header h1 span{font-size:clamp(1.1rem,2vw,1.55rem);color:#dbe8f5;font-weight:650}
+.start-study-header p{font-size:1rem;line-height:1.5;margin-top:.65rem;color:#d8e2ef}
+.start-study-header nav{display:flex;gap:.6rem;flex-wrap:wrap}
+.start-study-header nav a{padding:.8rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#ffdc78;color:#182235;font-weight:800}
+.start-study-header nav a:nth-child(2){background:#50edc0}.start-study-header nav a:nth-child(3){background:#c2b6ff}
+.start-study-header nav a:focus-visible{outline:3px solid white;outline-offset:3px}

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 export function HeaderActions() {
   const pathname = usePathname();
-  const showDashboard = pathname === "/dashboard" || pathname === "/account" || pathname.startsWith("/lesson/");
+  const showDashboard = pathname === "/dashboard" || pathname === "/account" || (pathname.startsWith("/lesson/") || pathname.startsWith("/study/"));
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">

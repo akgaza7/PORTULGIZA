@@ -16,7 +16,7 @@ export async function getArcadeAccess(level: ArcadeLevel) {
       const { data, error } = await supabase.from("learning_progress").select("progress").eq("user_id", access.user.id).maybeSingle();
       if (error) return { allowed: false as const, status: 503, redirect: null };
       const progress = data?.progress as { completedLessons?: Record<string, { completed?: boolean }> } | undefined;
-      if (!lessons.every(lesson => progress?.completedLessons?.[lesson.slug]?.completed === true)) return { allowed: false as const, status: 403, redirect: "/#learn" };
+      if (!lessons.every(lesson => progress?.completedLessons?.[lesson.slug]?.completed === true)) return { allowed: false as const, status: 403, redirect: "/study/start" };
     }
     return { allowed: true as const, userId: access.user.id };
   } catch {

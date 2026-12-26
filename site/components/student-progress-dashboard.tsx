@@ -199,7 +199,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           <p>{higherUnlocked?"Levels available: START, SMOOTH & STURDY":"Current learning level: START · Beginner"}</p>
         </div>
         <div className="dashboard-nav">
-          <Link href="/#learn">Study</Link>
+          <Link href="/study/start">Study</Link>
           <Link href="/arcade/start">Games</Link>
         </div>
       </header>
@@ -237,7 +237,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           </div>
           <p className="dashboard-help">A weighted score out of 100 from six Study activities, not the number of words answered. Arcade points do not affect this score.</p>
           {accountDashboard&&ready&&summary&&studyScore!==mastery.score&&<p className="dashboard-help">Your latest Study progress is updating. The score above is the last saved result; refresh to check again.</p>}
-          <Link className="dashboard-action" href="/#learn">Continue studying →</Link>
+          <Link className="dashboard-action" href="/study/start">Continue studying →</Link>
         </section>
       </div>
       <div className="dashboard-sync-row"><p role="status">{state==="loading"?"Loading saved account scores…":state==="error"?(summary?"Could not refresh saved scores. Previous results are shown.":"Saved account scores unavailable. Sign in or refresh to retry."):"Saved account scores · Free sample games are not counted."}</p><button type="button" onClick={()=>setRevision(value=>value+1)} disabled={state==="loading"}>Refresh scores</button></div>

@@ -76,8 +76,8 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
 
   return (
     <main className="page-shell learning-page">
-      <Link href="/" className="text-sm font-semibold text-portugalGreen transition hover:text-ink">
-        ← Back
+      <Link href="/study/start" className="text-sm font-semibold text-portugalGreen transition hover:text-ink">
+        ← START Study
       </Link>
 
       <div className="mt-4">

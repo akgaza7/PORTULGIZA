@@ -8,7 +8,7 @@ export function PageFooterNavigation() {
   const isHomePage = pathname === "/";
   const isTrialRegistrationPage = pathname === "/sign-up" || pathname.startsWith("/sign-up/");
   const showDashboard = !isTrialRegistrationPage && (
-    pathname === "/dashboard" || pathname === "/account" || pathname.startsWith("/lesson/")
+    pathname === "/dashboard" || pathname === "/account" || (pathname.startsWith("/lesson/") || pathname.startsWith("/study/"))
   );
 
   const backToTop = () => {

@@ -11,7 +11,7 @@ export const runtime = "nodejs";
 
 const noStore = { "Cache-Control": "private, no-store, max-age=0" };
 const backLinks: Record<ArcadeLevel, string> = {
-  start: "/#learn",
+  start: "/study/start",
   smooth: "/lesson/greetings?level=Intermediate#translate-crisis-game",
   sturdy: "/lesson/greetings?level=Advanced#translate-crisis-game"
 };
