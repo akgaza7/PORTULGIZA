@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { speakEuropeanPortuguese, stopPortugueseVoice } from "@/components/speech-button";
+import { HomeArcadeGallery } from "@/components/home-arcade-gallery";
 import { VoiceControls } from "@/components/voice-controls";
 import { isVoiceEnabled } from "@/lib/voice-preference";
 
@@ -304,6 +305,7 @@ function ArcadePlayLink({ level, className, children }: { level: "start" | "smoo
 export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smooth: boolean; sturdy: boolean }) {
   const [sample, setSample] = useState<keyof typeof previews | null>(null);
   return (
+    <>
     <section aria-labelledby="arcade-heading" className="learning-choice-panel learning-choice-panel--arcade">
       <div className="learning-choice-header">
         <h2 id="arcade-heading">EU Portuguese Arcade</h2>
@@ -327,5 +329,7 @@ export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smoo
       <div id="smooth-preview">{!smooth && sample==="smooth" && <Sample key="smooth" level="smooth"/>}</div>
       <div id="sturdy-preview">{!sturdy && sample==="sturdy" && <Sample key="sturdy" level="sturdy"/>}</div>
     </section>
+    <HomeArcadeGallery start={start} />
+    </>
   );
 }
