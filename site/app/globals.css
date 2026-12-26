@@ -257,3 +257,66 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
   .learning-choice-level { padding: 10px 12px; }
   .learning-choice-panel { border-radius: 20px; }
 }
+
+
+/* A real arcade taster, not a study quiz. All scores remain local to the preview. */
+.arcade-taster {
+  margin-top: 14px; padding: 14px;
+  border: 1px solid #4a6783; border-radius: 16px;
+  background: #11182c; color: #f4f8ff;
+}
+.arcade-taster-heading { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; }
+.arcade-taster-heading h3 { margin: 0; color: #96ffe0; font-weight: 850; font-size: 19px; }
+.arcade-taster-heading span { font-size: 11px; color: #c6d4e6; }
+.arcade-taster-description { margin: 9px 0; color: #d5dfed; font-size: 13px; line-height: 1.4; }
+.arcade-taster-label { margin: 12px 0 6px; font-weight: 800; font-size: 14px; }
+.arcade-taster-directions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.arcade-taster-directions button { min-height: 48px; padding: 8px; border: 1px solid #627ca4; background: #202e48; border-radius: 10px; color: #eef6ff; font-weight: 700; font-size: 12px; }
+.arcade-taster-directions button[aria-pressed="true"] { background: #16493d; border-color: #50edc0; color: #9dffe1; }
+.arcade-taster-primary, .arcade-taster-forfeit { min-height: 44px; padding: 9px 16px; margin-top: 10px; border-radius: 10px; font-size: 14px; font-weight: 800; }
+.arcade-taster-primary { background: #50edc0; color: #0c3029; }
+.arcade-taster-primary:disabled { opacity: .45; cursor: not-allowed; }
+.arcade-taster-forfeit { border: 1px solid #aa8096; background: #3b263b; color: #ffedfa; }
+.arcade-taster-hud { display: flex; justify-content: space-between; gap: 8px; padding: 9px 10px; margin-top: 10px; border-radius: 9px; background: #202d45; font-size: 12px; color: #c5d4e7; }
+.arcade-taster-hud strong { color: #91ffcf; font-size: 16px; }
+.arcade-taster-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.arcade-taster-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 5px; min-width: 0; min-height: 108px; padding: 8px 5px; text-align: center;
+  border-radius: 11px; border: 1px solid #678fba; background: linear-gradient(150deg,#273b60,#19253f); color: #f3faff;
+}
+.arcade-taster-card span, .arcade-taster-card small { color: #bdd2eb; font-size: 10px; line-height: 1.15; font-weight: 700; }
+.arcade-taster-card strong { font-size: 13px; line-height: 1.26; overflow-wrap: anywhere; }
+.arcade-taster-card[data-state="covered"] strong { font-size: 30px; color: #a1bcff; }
+.arcade-taster-card[data-state="flipped"] { background: #294a70; border-color: #a5d1ff; }
+.arcade-taster-card[data-state="matched"] { background: #125a47; border-color: #69f2bb; color: #eafff4; }
+.arcade-taster-card[data-state="matched"] small { color: #afffe1; }
+.arcade-taster-status { min-height: 2.6em; margin: 10px 0 0; font-size: 13px; color: #e3eeff; line-height: 1.4; }
+.arcade-taster button:focus-visible { outline: 3px solid #50edc0; outline-offset: 2px; }
+@media(max-width: 480px) { .arcade-taster-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* Use the exact Portulgiza Arcade lobby palette for the games panel only. */
+.portulgiza-header-nav, .learning-choice-panel--arcade {
+  background: linear-gradient(115deg,#141e38 0%,#14213d 46%,#181643 100%);
+  border-color: #38486c;
+}
+.learning-choice-panel--arcade .learning-choice-level {
+  background: #141c30;
+  border: 1px solid var(--arcade-level-accent);
+  color: #f5f7ff;
+}
+.learning-choice-panel--arcade .learning-choice-level--start { --arcade-level-accent:#50edc0; }
+.learning-choice-panel--arcade .learning-choice-level--smooth { --arcade-level-accent:#c2b6ff; }
+.learning-choice-panel--arcade .learning-choice-level--sturdy { --arcade-level-accent:#ffdc78; }
+.learning-choice-panel--arcade .learning-choice-level h3 { color:var(--arcade-level-accent); }
+.learning-choice-panel--arcade .learning-choice-level p { color:#c0cce6; }
+.learning-choice-panel--arcade .learning-choice-action {
+  background:var(--arcade-level-accent); color:#10182a; border-radius:10px; font-weight:800;
+}
+.learning-choice-panel--arcade .learning-choice-level--start .learning-choice-action {
+  background:linear-gradient(95deg,#55f7c1,#40d8b2); color:#051d22;
+}
+.learning-choice-panel--arcade .learning-choice-action:focus-visible { outline-color:white; }
+@media(min-width:768px) {
+  .home-learning-choices:has(.arcade-taster) .learning-choice-panel--study { align-self:start; }
+}

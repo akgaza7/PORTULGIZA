@@ -1,40 +1,144 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { speakEuropeanPortuguese, stopPortugueseVoice } from "@/components/speech-button";
+import { isVoiceEnabled } from "@/lib/voice-preference";
 
 const previews = {
   smooth: [
-    { question: "Já almoçaste?", answers: ["Are you hungry?", "Have you had lunch yet?", "What would you like to eat?"], correct: 1 },
-    { question: "Pode dizer-me onde fica a estação?", answers: ["Can you tell me where the station is?", "Can I buy a ticket here?", "When does the train leave?"], correct: 0 },
-    { question: "Costumo ir a pé para o trabalho.", answers: ["I am waiting for work.", "I drive home from work.", "I usually walk to work."], correct: 2 }
+    { pt: "Já almoçaste?", en: "Have you had lunch yet?" },
+    { pt: "Onde fica a estação?", en: "Where is the station?" },
+    { pt: "Costumo ir a pé.", en: "I usually walk." }
   ],
   sturdy: [
-    { question: "Se tivesse tempo, iria ao mercado.", answers: ["I went to the market earlier.", "If I had time, I would go to the market.", "I need more time at the market."], correct: 1 },
-    { question: "Embora esteja a chover, vamos sair.", answers: ["We will stay in until the rain stops.", "It will rain after we go out.", "Although it is raining, we are going out."], correct: 2 },
-    { question: "Não sabia que já tinhas chegado.", answers: ["I didn't know you had already arrived.", "I knew you were leaving.", "I didn't know when you would arrive."], correct: 0 }
+    { pt: "Se tivesse tempo", en: "If I had time" },
+    { pt: "Embora esteja a chover", en: "Although it is raining" },
+    { pt: "Não sabia que já tinhas chegado.", en: "I didn't know you had already arrived." }
   ]
 };
 
+type PreviewLanguage = "pt" | "en";
+type PreviewCard = { id: string; pair: number; lang: PreviewLanguage; text: string };
+
+function shufflePreviewCards(level: keyof typeof previews): PreviewCard[] {
+  const cards: PreviewCard[] = previews[level].flatMap((pair, i) => [
+    { id: i + "-pt", pair: i, lang: "pt" as const, text: pair.pt },
+    { id: i + "-en", pair: i, lang: "en" as const, text: pair.en }
+  ]);
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  return cards;
+}
+
+function speakPreviewCard(card: PreviewCard) {
+  if (!isVoiceEnabled()) return;
+  if (card.lang === "pt") { speakEuropeanPortuguese(card.text); return; }
+  stopPortugueseVoice();
+  if (typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
+    const utterance = new SpeechSynthesisUtterance(card.text);
+    utterance.lang = "en-GB";
+    utterance.rate = .9;
+    const britishVoice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase().replace("_","-") === "en-gb");
+    if (britishVoice) utterance.voice = britishVoice;
+    try { window.speechSynthesis.speak(utterance); } catch {}
+  }
+}
+
 function Sample({ level }: { level: keyof typeof previews }) {
-  const questions = previews[level];
-  const [index, setIndex] = useState(0);
-  const [answer, setAnswer] = useState<number | null>(null);
-  const [score, setScore] = useState(0);
-  const question = questions[index];
-  if (!question) return <div className="mt-3 rounded-2xl bg-white p-4 text-ink" aria-live="polite">
-    <h4 className="text-lg font-extrabold">Preview complete!</h4>
-    <p className="mt-2">{score} of {questions.length} correct. Subscribe and complete START to unlock the full arcade.</p>
-    <button type="button" onClick={() => { setIndex(0); setAnswer(null); setScore(0); }} className="mt-3 rounded-full bg-ocean px-4 py-2 font-bold text-white">Try again</button>
-  </div>;
-  return <div className="mt-3 rounded-2xl bg-white p-4 text-ink">
-    <p className="text-xs font-bold text-ocean">Question {index + 1} of {questions.length} · Choose the English meaning</p>
-    <p lang="pt-PT" className="mt-3 text-xl font-extrabold">{question.question}</p>
-    <div className="mt-3 grid gap-2">
-      {question.answers.map((option, i) => <button type="button" key={option} disabled={answer !== null} onClick={() => { setAnswer(i); if (i === question.correct) setScore(s => s+1); }} className={`min-h-12 rounded-xl border px-3 py-2 text-left text-sm font-semibold ${answer === null ? "border-ocean/25 hover:bg-sand/30" : i === question.correct ? "border-portugalGreen bg-portugalGreen/10 text-portugalGreen" : i===answer ? "border-portugalRed bg-portugalRed/10 text-portugalRed" : "border-ocean/15"}`}>{option}</button>)}
+  const [direction, setDirection] = useState<PreviewLanguage | null>(null);
+  const [phase, setPhase] = useState<"ready" | "playing" | "complete">("ready");
+  const [cards, setCards] = useState<PreviewCard[]>([]);
+  const [flipped, setFlipped] = useState<string[]>([]);
+  const [matched, setMatched] = useState<number[]>([]);
+  const [attempts, setAttempts] = useState(0);
+  const [message, setMessage] = useState("");
+  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const comparing = useRef(false);
+
+  useEffect(() => () => {
+    if (pending.current !== null) clearTimeout(pending.current);
+    stopPortugueseVoice();
+  }, []);
+
+  const reset = () => {
+    if (pending.current !== null) clearTimeout(pending.current);
+    pending.current = null;
+    comparing.current = false;
+    stopPortugueseVoice();
+    setDirection(null); setPhase("ready"); setCards([]); setFlipped([]); setMatched([]); setAttempts(0); setMessage("");
+  };
+  const startGame = () => {
+    if (!direction || phase !== "ready") return;
+    setCards(shufflePreviewCards(level)); setFlipped([]); setMatched([]); setAttempts(0); setPhase("playing");
+    setMessage(direction === "pt" ? "Flip an EU Portuguese card first, then find its English translation." : "Flip an English card first, then find its EU Portuguese translation.");
+  };
+  const flip = (card: PreviewCard) => {
+    if (phase !== "playing" || comparing.current || matched.includes(card.pair) || flipped.includes(card.id)) return;
+    if (!flipped.length) {
+      if (card.lang !== direction) { setMessage(direction === "pt" ? "Choose an EU Portuguese card first." : "Choose an English card first."); return; }
+      setFlipped([card.id]); speakPreviewCard(card);
+      setMessage("Now find the matching translation."); return;
+    }
+    const first = cards.find(item => item.id === flipped[0]);
+    if (!first || first.lang === card.lang) { setMessage("Choose a card in the other language."); return; }
+    speakPreviewCard(card); setAttempts(n => n + 1);
+    if (first.pair === card.pair) {
+      const next = [...matched, card.pair];
+      setMatched(next); setFlipped([]);
+      if (next.length === previews[level].length) {
+        setPhase("complete"); setMessage("Muito bem! You matched all three pairs.");
+      } else {
+        setMessage("Muito bem! Match found. Choose another pair.");
+      }
+    } else {
+      comparing.current = true; setFlipped([first.id, card.id]); setMessage("Not a match — remember the cards and try another pair.");
+      pending.current = setTimeout(() => { setFlipped([]); comparing.current = false; pending.current = null; }, 1200);
+    }
+  };
+
+  const title = level.toUpperCase() + " · Word Match";
+  return (
+    <div className="arcade-taster" aria-label={title + " game preview"} data-portuguese-voice-managed="true">
+      <div className="arcade-taster-heading"><h3>{title}</h3><span>Free game preview</span></div>
+      {phase === "ready" ? <>
+        <p className="arcade-taster-description">Flip six cards and find three matching EU Portuguese and English pairs.</p>
+        <p className="arcade-taster-label">Choose before you play</p>
+        <div className="arcade-taster-directions" role="group" aria-label="Language direction">
+          <button type="button" aria-pressed={direction==="pt"} onClick={() => setDirection("pt")}>EU Portuguese → English</button>
+          <button type="button" aria-pressed={direction==="en"} onClick={() => setDirection("en")}>English → EU Portuguese</button>
+        </div>
+        <button type="button" className="arcade-taster-primary" disabled={!direction} onClick={startGame}>Start Word Match</button>
+      </> : <>
+        <div className="arcade-taster-hud"><span>Pairs <strong>{matched.length}/3</strong></span><span>Attempts <strong>{attempts}</strong></span></div>
+        <p className="arcade-taster-description">{direction==="pt" ? "EU Portuguese → English" : "English → EU Portuguese"} · locked for this game</p>
+        <div className="arcade-taster-grid" role="group" aria-label="Six flip cards">
+          {cards.map(card => {
+            const solved = matched.includes(card.pair);
+            const open = solved || flipped.includes(card.id);
+            const language = card.lang==="pt" ? "EU Portuguese" : "English";
+            return (
+              <button type="button" key={card.id} className="arcade-taster-card" data-state={solved ? "matched" : open ? "flipped" : "covered"}
+                disabled={solved || open || phase!=="playing" || flipped.length===2}
+                aria-label={open ? language + ": " + card.text + (solved ? ", matched" : "") : language + " card, face down"}
+                onClick={() => flip(card)}>
+                <span>{language}</span>
+                <strong lang={card.lang==="pt" ? "pt-PT" : "en-GB"}>{open ? card.text : "?"}</strong>
+                {solved && <small>✓ Matched</small>}
+              </button>
+            );
+          })}
+        </div>
+        <p className="arcade-taster-status" role="status">{message}</p>
+        {phase === "complete" ? <>
+          <p className="arcade-taster-description">Preview complete. This practice score is not saved.</p>
+          <button type="button" className="arcade-taster-primary" onClick={reset}>Do again</button>
+        </> : <button type="button" className="arcade-taster-forfeit" onClick={reset}>Forfeit preview</button>}
+      </>}
     </div>
-    {answer !== null && <div className="mt-3" aria-live="polite"><p className="text-sm font-semibold">{answer === question.correct ? "Correct — muito bem!" : "Not quite. The correct answer is highlighted."}</p><button type="button" onClick={() => { setIndex(i => i+1); setAnswer(null); }} className="mt-2 rounded-full bg-ocean px-4 py-2 font-bold text-white">{index === questions.length-1 ? "See result" : "Next question"}</button></div>}
-  </div>;
+  );
 }
 
 // Arcade routes serve standalone HTML games, so use full-document navigation.
@@ -47,8 +151,8 @@ export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smoo
   return (
     <section aria-labelledby="arcade-heading" className="learning-choice-panel learning-choice-panel--arcade">
       <div className="learning-choice-header">
-        <h2 id="arcade-heading">Portuguese Arcade</h2>
-        <p>Seven interactive games. Choose Portuguese or English as your question language.</p>
+        <h2 id="arcade-heading">EU Portuguese Arcade</h2>
+        <p>Seven interactive games. Choose EU Portuguese or English as your question language.</p>
       </div>
       <div className="learning-choice-levels" aria-label="Arcade levels">
         <article className="learning-choice-level learning-choice-level--start">
@@ -64,7 +168,7 @@ export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smoo
           {sturdy ? <ArcadePlayLink level="sturdy" className="learning-choice-action">Play games</ArcadePlayLink> : <button type="button" aria-expanded={sample==="sturdy"} aria-controls="sturdy-preview" aria-label={sample==="sturdy" ? "Close STURDY preview" : "Try STURDY preview"} onClick={() => setSample(s => s==="sturdy" ? null : "sturdy")} className="learning-choice-action">{sample==="sturdy" ? "Close preview" : "Try preview"}</button>}
         </article>
       </div>
-      <p className="learning-choice-note">START is free for 14 days. Try free SMOOTH and STURDY tasters. Full games unlock after START and subscribing; preview scores don’t count.</p>
+      <p className="learning-choice-note">START is free for 14 days. Try free SMOOTH and STURDY Word Match games. Full games unlock after START and subscribing; preview scores don’t count.</p>
       <div id="smooth-preview">{!smooth && sample==="smooth" && <Sample key="smooth" level="smooth"/>}</div>
       <div id="sturdy-preview">{!sturdy && sample==="sturdy" && <Sample key="sturdy" level="sturdy"/>}</div>
     </section>
