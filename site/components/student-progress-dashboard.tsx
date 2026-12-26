@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { LearningSummary } from "@/lib/dashboard-summary";
 import { speakEuropeanPortuguese } from "@/components/speech-button";
+import { VoiceControls } from "@/components/voice-controls";
 import { sentenceBanks } from "@/components/translate-crisis-game";
 import { useAvatarPreference } from "@/lib/avatar-preference";
 import { lessons } from "@/lib/lesson-data";
@@ -201,6 +202,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         <div className="dashboard-nav">
           <Link href="/study/start">Study</Link>
           <Link href="/arcade/start">Games</Link>
+          <VoiceControls compact />
         </div>
       </header>
       <div className="dashboard-summary-grid">
