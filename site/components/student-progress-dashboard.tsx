@@ -176,7 +176,7 @@ export function StudentProgressDashboard({ progress, subscriptionStatus }: Stude
           <span>{masteryScore}/100</span>
         </div>
         <div
-          className="h-3 overflow-hidden rounded-full bg-white/80"
+          className="h-6 overflow-hidden rounded-full bg-white/80"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={100}
