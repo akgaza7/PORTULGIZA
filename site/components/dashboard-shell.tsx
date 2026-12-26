@@ -54,25 +54,25 @@ export function DashboardShell() {
             <article className="learning-choice-level learning-choice-level--start">
               <div><h3>START</h3><p>Beginner</p></div>
               {access.canAccessStart ? (
-                <Link href="/study/start" aria-label="Open the START study lessons" className="learning-choice-action">Study now</Link>
+                <Link href="/study/start" aria-label="Open START Study lessons" className="learning-choice-action">START Study</Link>
               ) : (
-                <Link href="/sign-up" aria-label="Start the 14-day free START trial" className="learning-choice-action">Start free trial</Link>
+                <Link href="/sign-up" aria-label="Start the 14-day free START trial" className="learning-choice-action">START Study</Link>
               )}
             </article>
             <article className="learning-choice-level learning-choice-level--smooth">
               <div><h3>SMOOTH</h3><p>Intermediate</p></div>
               {access.canAccessSmooth ? (
-                <Link href="/lesson/greetings?level=Intermediate#translate-crisis-game" aria-label="Open the SMOOTH study lessons" className="learning-choice-action">Study now</Link>
+                <Link href="/lesson/greetings?level=Intermediate#translate-crisis-game" aria-label="Open SMOOTH Study lessons" className="learning-choice-action">SMOOTH Study</Link>
               ) : (
-                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true">🔒 Locked</span>
+                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="SMOOTH Study — locked" title="Complete START and subscribe to unlock">🔒 SMOOTH Study</span>
               )}
             </article>
             <article className="learning-choice-level learning-choice-level--sturdy">
               <div><h3>STURDY</h3><p>Advanced</p></div>
               {access.canAccessSturdy ? (
-                <Link href="/lesson/greetings?level=Advanced#translate-crisis-game" aria-label="Open the STURDY study lessons" className="learning-choice-action">Study now</Link>
+                <Link href="/lesson/greetings?level=Advanced#translate-crisis-game" aria-label="Open STURDY Study lessons" className="learning-choice-action">STURDY Study</Link>
               ) : (
-                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true">🔒 Locked</span>
+                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="STURDY Study — locked" title="Complete START and subscribe to unlock">🔒 STURDY Study</span>
               )}
             </article>
           </div>

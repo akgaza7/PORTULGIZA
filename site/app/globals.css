@@ -486,3 +486,19 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .start-study-header nav a{padding:.8rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#ffdc78;color:#182235;font-weight:800}
 .start-study-header nav a:nth-child(2){background:#50edc0}.start-study-header nav a:nth-child(3){background:#c2b6ff}
 .start-study-header nav a:focus-visible{outline:3px solid white;outline-offset:3px}
+
+
+/* Keep each learning path's supporting content in its own column or mobile group. */
+.learning-choice-action { min-height:46px; white-space:normal; overflow-wrap:normal; font-size:clamp(12px,1.05vw,15px); }
+@media(min-width:768px) {
+  .home-learning-choices > .learning-choice-panel--arcade { grid-column:1; grid-row:1; }
+  .home-learning-choices > .learning-choice-panel--study { grid-column:2; grid-row:1; }
+  .home-learning-choices > .home-arcade-gallery { grid-column:1; grid-row:2; }
+  .home-learning-choices > .home-study-info { grid-column:2; grid-row:2; }
+}
+@media(max-width:767px) {
+  .home-learning-choices > .learning-choice-panel--arcade { order:0; }
+  .home-learning-choices > .home-arcade-gallery { order:1; }
+  .home-learning-choices > .learning-choice-panel--study { order:2; }
+  .home-learning-choices > .home-study-info { order:3; }
+}
