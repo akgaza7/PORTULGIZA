@@ -10,8 +10,8 @@ import { getLearningAccess } from "@/lib/learning-access";
 import { useProgressState } from "@/lib/storage";
 
 export function DashboardShell({ signedIn }: { signedIn: boolean }) {
-  const { progress, ready, subscriptionStatus, trialEndsAt } = useProgressState();
-  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt);
+  const { progress, ready, subscriptionStatus, trialEndsAt, higherAccess } = useProgressState();
+  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess);
   const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null);
   useEffect(() => { setAccountMenu(document.getElementById("home-account-menu")); }, []);
 
@@ -64,7 +64,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
               {access.canAccessSmooth ? (
                 <Link href="/lesson/greetings?level=Intermediate#translate-crisis-game" aria-label="Open SMOOTH Study lessons" className="learning-choice-action">SMOOTH Study</Link>
               ) : (
-                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="SMOOTH Study — locked" title="Complete START and subscribe to unlock">🔒 SMOOTH Study</span>
+                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="SMOOTH Study — locked" title="Pass both START Games and START Study and subscribe to unlock">🔒 SMOOTH Study</span>
               )}
             </article>
             <article className="learning-choice-level learning-choice-level--sturdy">
@@ -72,11 +72,11 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
               {access.canAccessSturdy ? (
                 <Link href="/lesson/greetings?level=Advanced#translate-crisis-game" aria-label="Open STURDY Study lessons" className="learning-choice-action">STURDY Study</Link>
               ) : (
-                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="STURDY Study — locked" title="Complete START and subscribe to unlock">🔒 STURDY Study</span>
+                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="STURDY Study — locked" title="Pass both SMOOTH Games and SMOOTH Study and subscribe to unlock">🔒 STURDY Study</span>
               )}
             </article>
           </div>
-          <p className="learning-choice-note">START study lessons are free for 14 days — no card required. Complete START and subscribe to unlock SMOOTH and STURDY.{!signedIn && <> <Link href="/sign-up" className="font-bold text-portugalGreen underline underline-offset-2">Start free trial</Link></>}</p>
+          <p className="learning-choice-note">START study lessons are free for 14 days — no card required. Pass both START Games and START Study and subscribe to unlock SMOOTH; pass both SMOOTH paths to unlock STURDY.{!signedIn && <> <Link href="/sign-up" className="font-bold text-portugalGreen underline underline-offset-2">Start free trial</Link></>}</p>
         </section>
 
       <section className="home-study-info" aria-labelledby="start-trial-heading">

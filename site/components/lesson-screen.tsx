@@ -17,6 +17,7 @@ import {
   markAnswerAttempt,
   markLessonActivity,
   markPracticeActivity,
+  markScenarioLevelComplete,
   type PracticeActivity,
   useProgressState
 } from "@/lib/storage";
@@ -26,8 +27,8 @@ type LessonScreenProps = {
 };
 
 export function LessonScreen({ lesson }: LessonScreenProps) {
-  const { progress, setProgress, ready, subscriptionStatus, trialEndsAt } = useProgressState();
-  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt);
+  const { progress, setProgress, ready, subscriptionStatus, trialEndsAt, higherAccess } = useProgressState();
+  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess);
 
   const handleQuizComplete = (score: number) => {
     const percentage = Math.round((score / lesson.quiz.length) * 100);
@@ -164,6 +165,7 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
           canAccessSmooth={access.canAccessSmooth}
           canAccessSturdy={access.canAccessSturdy}
           onAnswer={(answer) => handleAnswer("crisisGame", answer)}
+          onLevelComplete={(level,correct,total)=>setProgress(current=>markScenarioLevelComplete(current,level,correct,total))}
         />
         <QuizPanel
           questions={lesson.quiz}

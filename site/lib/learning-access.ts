@@ -1,5 +1,6 @@
 import { lessons } from "@/lib/lesson-data";
 import type { AppProgress, SubscriptionStatus } from "@/lib/storage";
+import type { HigherAccess } from "@/lib/progression-rules";
 
 export type LearningAccess = {
   isPaidSubscriber: boolean;
@@ -14,7 +15,8 @@ export function getLearningAccess(
   progress: AppProgress,
   subscriptionStatus: SubscriptionStatus,
   trialEndsAt: string | null,
-  now = new Date()
+  now = new Date(),
+  higherAccess: HigherAccess = {smooth:false,sturdy:false}
 ): LearningAccess {
   const isPaidSubscriber = subscriptionStatus === "active";
   const isTrialActive = subscriptionStatus === "trialing"
@@ -22,14 +24,14 @@ export function getLearningAccess(
     && Date.parse(trialEndsAt ?? "") > now.getTime();
   const startPassed = lessons.every((lesson) => progress.completedLessons[lesson.slug]?.completed === true);
   const canAccessStart = isPaidSubscriber || isTrialActive;
-  const canAccessHigherLevels = isPaidSubscriber && startPassed;
+
 
   return {
     isPaidSubscriber,
     isTrialActive,
     startPassed,
     canAccessStart,
-    canAccessSmooth: canAccessHigherLevels,
-    canAccessSturdy: canAccessHigherLevels
+    canAccessSmooth: isPaidSubscriber && higherAccess.smooth,
+    canAccessSturdy: isPaidSubscriber && higherAccess.sturdy
   };
 }

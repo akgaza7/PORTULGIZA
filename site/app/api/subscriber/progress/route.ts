@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { readSavedProgression } from "@/lib/saved-learning-progress";
+import type { AppProgress } from "@/lib/storage";
 
 const headers = { "Cache-Control": "private, no-store, max-age=0" };
 function json(value: unknown, status=200) { return NextResponse.json(value, {status,headers}); }
@@ -21,7 +23,12 @@ export async function GET() {
     ]);
     if (progressResult.error || subscriberResult.error || retentionResult.error)
       return json({error:"Progress could not be loaded."},503);
+    let higher_access={smooth:false,sturdy:false};
+    if(subscriberResult.data?.subscription_status==="active"){
+      try{higher_access=(await readSavedProgression(supabase,user.id,true,(progressResult.data?.progress??null) as Partial<AppProgress>|null)).unlocked;}catch{ /* Keep saved Study progress available while Games results are temporarily unavailable. */ }
+    }
     return json({
+      higher_access,
       ...(progressResult.data ?? {progress:null,mastery_score:0,updated_at:null}),
       account_id:user.id,
       progress_purged_at:retentionResult.data?.last_purged_at ?? null,
@@ -49,6 +56,11 @@ export async function PUT(request: NextRequest) {
     });
     if(error)return json({error:"Progress could not be saved."},503);
     if(saved!==true)return json({error:"Learning access has expired or your progress has been reset. Reload to continue."},409);
-    return json({saved:true});
+    let higher_access={smooth:false,sturdy:false};
+    const {data:subscriber}=await supabase.from("subscribers").select("subscription_status").eq("user_id",user.id).maybeSingle();
+    if(subscriber?.subscription_status==="active"){
+      try{higher_access=(await readSavedProgression(supabase,user.id,true)).unlocked;}catch{return json({saved:true});}
+    }
+    return json({saved:true,higher_access});
   } catch(error) { return json({error:error instanceof SyntaxError?"Invalid progress data.":"Progress could not be saved."},error instanceof SyntaxError?400:503); }
 }

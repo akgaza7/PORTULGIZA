@@ -512,3 +512,40 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .dashboard-preview-cta a{padding:.7rem 1rem;border-radius:.75rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
 .dashboard-preview-cta a:first-child{background:#046a38;color:white}
 .dashboard-preview-cta a:last-child{background:#fffdf8;color:#123f2f;border:1px solid #9fb6a9}
+
+/* All progress and revision information belongs to the learner's one dashboard. */
+.dashboard-achievements h4,.dashboard-game-level-title h4,.dashboard-study-row h4{font-size:1.12rem;font-weight:800}
+.dashboard-milestone{display:grid;gap:.65rem;padding:1.1rem;border-radius:1rem;border:1px solid #d6e3db;background:#f3f7f3}
+.dashboard-milestone--games{background:#eef2fa;border-color:#cbd6ed}
+.dashboard-milestone--games .dashboard-meter span{background:linear-gradient(90deg,#0e9b80,#35c8b6)}
+.dashboard-unlock-status{display:grid;gap:.4rem;padding:1rem;border:1px solid #e4ce84;border-radius:1rem;background:#fff4cf;color:#4d4120}
+.dashboard-unlock-status[data-passed=true]{background:#e0f3e9;border-color:#82bfa1;color:#075b3b}
+.dashboard-unlock-status>strong{font-size:1.1rem;font-weight:800}
+.dashboard-unlock-links{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.dashboard-unlock-links a{padding:.7rem 1rem;border-radius:.7rem;background:#075f3c;color:#fff;font-weight:800}
+.dashboard-game-level{display:grid;gap:.75rem;margin-top:.25rem}
+.dashboard-game-level-title{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center}
+.dashboard-game-level-title span{font-size:.85rem;color:#52645b}
+.dashboard-game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.75rem}
+.dashboard-game-result{display:grid;align-content:start;gap:.7rem;padding:1rem;border:1px solid #38486c;border-radius:1rem;background:#18243b;color:#f6f8ff}
+.dashboard-game-result-title{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:space-between}
+.dashboard-game-result h5{font-size:1rem;font-weight:800}
+.dashboard-game-result-title span{font-size:.76rem;font-weight:800;color:#ffdf80}
+.dashboard-game-result-title span[data-passed=true]{color:#50edc0}
+.dashboard-game-result dl,.dashboard-study-row dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .7rem}
+.dashboard-game-result dt,.dashboard-study-row dt{font-size:.76rem;line-height:1.3}
+.dashboard-game-result dt{color:#bfcee4}.dashboard-game-result dd{font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.dashboard-game-result a{font-weight:800;color:#82f8d5;margin-top:.25rem}
+.dashboard-study-rows{display:grid;gap:.7rem}
+.dashboard-study-row{padding:1rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr);gap:1rem;align-items:center;background:#f6f8f3;border:1px solid #dbe5d8;border-radius:1rem}
+.dashboard-study-row span{font-weight:800;color:#695119;font-size:.85rem}
+.dashboard-study-row span[data-passed=true]{color:#07683e}
+.dashboard-study-row dl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dashboard-study-row dd{font-weight:800;color:#173b2b}
+.dashboard-study-row a{font-weight:800;color:#046a38}
+.dashboard-game-revision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.65rem;margin-top:.6rem}
+.dashboard-game-revision{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:#fff6ed;border:1px solid #e7d6c5;border-radius:.8rem;padding:.8rem}
+.dashboard-game-revision div{min-width:0}
+.dashboard-game-revision span{font-size:.75rem;color:#626760}.dashboard-game-revision strong{display:block;font-size:1rem;color:#184232}
+.dashboard-game-revision button{background:#15243a;color:#fff;font-weight:700;border-radius:.6rem;padding:.6rem .75rem;min-height:44px;white-space:nowrap}
+@media(max-width:850px){.dashboard-study-row{grid-template-columns:minmax(0,1fr)}.dashboard-study-row dl{grid-template-columns:repeat(2,minmax(0,1fr))}}

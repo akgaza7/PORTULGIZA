@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { lessons } from "@/lib/lesson-data";
+import type { HigherAccess, ScenarioLevel, ScenarioResult } from "@/lib/progression-rules";
 
 export type LessonRecord = {
   completed: boolean;
@@ -57,6 +58,7 @@ export type AppProgress = {
   completedLessons: Record<string, LessonRecord>;
   practiceByLesson: Record<string, LessonPracticeRecord>;
   answerHistory: LearningAnswer[];
+  levelStudyResults?: Partial<Record<ScenarioLevel,ScenarioResult>>;
 };
 
 export type SubscriptionStatus = "trialing" | "active" | "past_due" | "canceled" | "expired" | null;
@@ -70,7 +72,8 @@ export const defaultProgress: AppProgress = {
   lessonsToday: 0,
   completedLessons: {},
   practiceByLesson: {},
-  answerHistory: []
+  answerHistory: [],
+  levelStudyResults: {}
 };
 
 const STORAGE_KEY = "portuguese-path-progress";
@@ -251,6 +254,12 @@ export function markAnswerAttempt(progress: AppProgress, answer: Omit<LearningAn
   };
 }
 
+export function markScenarioLevelComplete(progress:AppProgress,level:ScenarioLevel,correct:number,total:number):AppProgress{
+  if(total!==10||!Number.isInteger(correct)||correct<0||correct>total)return progress;
+  const latestScore=Math.round(100*correct/total);
+  return {...progress,levelStudyResults:{...(progress.levelStudyResults??{}),[level]:{bestScore:Math.max(progress.levelStudyResults?.[level]?.bestScore??0,latestScore),latestScore,completedAt:new Date().toISOString()}}};
+}
+
 export function getAnswerReview(progress: AppProgress) {
   const latestByItem = new Map<string, LearningAnswer>();
 
@@ -389,6 +398,7 @@ export function useProgressState() {
   const [ready, setReady] = useState(false);
   const [subscriptionStatus, setSubscriptionStatus] = useState<SubscriptionStatus>(null);
   const [trialEndsAt, setTrialEndsAt] = useState<string | null>(null);
+  const [higherAccess,setHigherAccess]=useState<HigherAccess>({smooth:false,sturdy:false});
   const [scope,setScope] = useState<{ key:string; authenticated:boolean; purgedAt:string|null } | null>(null);
 
   useEffect(() => {
@@ -398,16 +408,18 @@ export function useProgressState() {
       let selectedScope: {key:string;authenticated:boolean;purgedAt:string|null} | null=null;
       let accountSubscriptionStatus:SubscriptionStatus=null;
       let accountTrialEndsAt:string|null=null;
+      let accountHigher:HigherAccess={smooth:false,sturdy:false};
       try {
         const response=await fetch("/api/subscriber/progress",{cache:"no-store"});
         if(response.ok){
-          const remote=await response.json() as {progress?:Partial<AppProgress>|null;updated_at?:string|null;subscription_status?:SubscriptionStatus;trial_ends_at?:string|null;account_id?:string;progress_purged_at?:string|null};
+          const remote=await response.json() as {progress?:Partial<AppProgress>|null;updated_at?:string|null;subscription_status?:SubscriptionStatus;trial_ends_at?:string|null;account_id?:string;progress_purged_at?:string|null;higher_access?:HigherAccess};
           if(!remote.account_id)throw new Error("Missing account identity.");
           const purgedAt=remote.progress_purged_at??null;
           const key=STORAGE_KEY+":"+remote.account_id+":"+(purgedAt??"initial");
           // Never import the old global browser cache into an account. It may belong to another learner.
           accountSubscriptionStatus=remote.subscription_status??null;
           accountTrialEndsAt=remote.trial_ends_at??null;
+          accountHigher=remote.higher_access??{smooth:false,sturdy:false};
           const remoteProgress:AppProgress={...defaultProgress,...(remote.progress??{})};
           if(remoteProgress.curriculumVersion===defaultProgress.curriculumVersion)selected=remoteProgress;
           const local=loadProgress(key);
@@ -426,6 +438,7 @@ export function useProgressState() {
         setProgressState(hydrateDailyState(selected));
         setSubscriptionStatus(accountSubscriptionStatus);
         setTrialEndsAt(accountTrialEndsAt);
+        setHigherAccess(accountHigher);
         setReady(true);
       }
     }
@@ -443,7 +456,7 @@ export function useProgressState() {
     if(!progress.updatedAt)return;
     const timeout=window.setTimeout(()=>{
       const mastery=calculateCourseMastery(progress,lessons.map(lesson=>lesson.slug));
-      void fetch("/api/subscriber/progress",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({progress,masteryScore:mastery.score,purgedAt:scope.purgedAt})}).catch(()=>undefined);
+      void fetch("/api/subscriber/progress",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({progress,masteryScore:mastery.score,purgedAt:scope.purgedAt})}).then(async response=>{if(response.ok&&subscriptionStatus==="active"){const result=await response.json();if(result.higher_access)setHigherAccess(previous=>previous.smooth===result.higher_access.smooth&&previous.sturdy===result.higher_access.sturdy?previous:result.higher_access);}}).catch(()=>undefined);
     },800);
     return ()=>window.clearTimeout(timeout);
   },[progress,ready,scope,subscriptionStatus,trialEndsAt]);
@@ -451,5 +464,5 @@ export function useProgressState() {
   const setProgress=useCallback<Dispatch<SetStateAction<AppProgress>>>((update)=>{
     setProgressState(current=>{const next=typeof update==="function"?update(current):update;return {...next,updatedAt:new Date().toISOString()}});
   },[]);
-  return {progress,setProgress,ready,subscriptionStatus,trialEndsAt};
+  return {progress,setProgress,ready,subscriptionStatus,trialEndsAt,higherAccess};
 }

@@ -325,7 +325,7 @@ export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smoo
           {sturdy ? <ArcadePlayLink level="sturdy" className="learning-choice-action">STURDY Games</ArcadePlayLink> : <button type="button" aria-expanded={sample==="sturdy"} aria-controls="sturdy-preview" aria-label={sample==="sturdy" ? "Close STURDY games" : "Play free STURDY games"} onClick={() => setSample(s => s==="sturdy" ? null : "sturdy")} className="learning-choice-action">{sample==="sturdy" ? "Close STURDY Games" : "STURDY Games"}</button>}
         </article>
       </div>
-      <p className="learning-choice-note">Play all seven START games free for 14 days. Try three short games for free at each of SMOOTH and STURDY. Complete START and subscribe for full access; sample scores aren’t saved.</p>
+      <p className="learning-choice-note">Play all seven START games free for 14 days. Try three short games for free at each of SMOOTH and STURDY. Pass START Games and Study and subscribe to unlock SMOOTH. Pass both SMOOTH paths to unlock STURDY. Sample scores aren’t saved.</p>
       <div id="smooth-preview">{!smooth && sample==="smooth" && <Sample key="smooth" level="smooth"/>}</div>
       <div id="sturdy-preview">{!sturdy && sample==="sturdy" && <Sample key="sturdy" level="sturdy"/>}</div>
     </section>

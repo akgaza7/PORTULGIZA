@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { speakEuropeanPortuguese } from "@/components/speech-button";
 
 type ScenarioAnswer = {
@@ -12,6 +12,7 @@ type ScenarioAnswer = {
 
 type TouristScenarioGameProps = {
   onAnswer: (answer: ScenarioAnswer) => void;
+  onLevelComplete?: (level:"smooth"|"sturdy",correct:number,total:number)=>void;
   canAccessSmooth: boolean;
   canAccessSturdy: boolean;
 };
@@ -151,7 +152,8 @@ const levelLabels: Record<Level, string> = {
   Advanced: "STURDY"
 };
 
-export function TranslateCrisisGame({ onAnswer, canAccessSmooth, canAccessSturdy }: TouristScenarioGameProps) {
+export function TranslateCrisisGame({ onAnswer, onLevelComplete, canAccessSmooth, canAccessSturdy }: TouristScenarioGameProps) {
+  const requestedApplied = useRef<string|null>(null);
   const [level, setLevel] = useState<Level>("Beginner");
   const [scenarioIndex, setScenarioIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -167,6 +169,8 @@ export function TranslateCrisisGame({ onAnswer, canAccessSmooth, canAccessSturdy
     if (requestedLevel === "Intermediate" && !canAccessSmooth) return;
     if (requestedLevel === "Advanced" && !canAccessSturdy) return;
 
+    if(requestedApplied.current===requestedLevel)return;
+    requestedApplied.current=requestedLevel;
     setLevel(requestedLevel);
     setScenarioIndex(0);
     setSelected(null);
@@ -194,6 +198,7 @@ export function TranslateCrisisGame({ onAnswer, canAccessSmooth, canAccessSturdy
       learnerAnswer: curriculum[sentenceIndex].portuguese,
       correct
     });
+    if(level!=="Beginner"&&scenarioIndex===scenarioSets[level].length-1)onLevelComplete?.(level==="Intermediate"?"smooth":"sturdy",correctCount+(correct?1:0),scenarioSets[level].length);
   };
 
   const nextScenario = () => {
@@ -234,7 +239,7 @@ export function TranslateCrisisGame({ onAnswer, canAccessSmooth, canAccessSturdy
                 onClick={() => chooseLevel(levelOption)}
                 disabled={locked}
                 aria-pressed={level === levelOption}
-                aria-label={`${levelLabels[levelOption]}${locked ? " locked — pass START and subscribe to unlock" : ""}`}
+                aria-label={`${levelLabels[levelOption]}${locked ? " locked — pass the preceding Games and Study levels and subscribe to unlock" : ""}`}
                 className={`rounded-2xl border border-[#d8c6ae] bg-[#f3e4cf] px-4 py-3 text-left uppercase text-ink transition ${locked
                   ? "cursor-not-allowed opacity-55"
                   : level === levelOption
@@ -246,7 +251,7 @@ export function TranslateCrisisGame({ onAnswer, canAccessSmooth, canAccessSturdy
                   {locked ? <span aria-hidden="true">🔒</span> : null}
                 </span>
                 <span className="mt-1 block text-xs text-ink/65">
-                  {locked ? "Pass START and subscribe to unlock" : `${learnedCounts[levelOption]} sentences learned`}
+                  {locked ? "Pass the preceding Games and Study levels and subscribe to unlock" : `${learnedCounts[levelOption]} sentences learned`}
                 </span>
               </button>
             );
@@ -298,13 +303,19 @@ export function TranslateCrisisGame({ onAnswer, canAccessSmooth, canAccessSturdy
           </div>
         ) : null}
 
+        {selected !== null && scenarioIndex === 9 && level !== "Beginner" ? (
+          <div className="mt-5 rounded-2xl border border-ink/10 p-4" role="status">
+            <p className="font-display text-xl font-bold">{correctCount >= 8 ? "Muito bem! Study challenge passed!" : "Keep going — aim for 8 out of 10."}</p>
+            <p className="mt-1">Your score: {correctCount}/10. See your learning dashboard for your next steps.</p>
+          </div>
+        ) : null}
         <button
           type="button"
           disabled={selected === null}
           onClick={nextScenario}
           className="mt-5 rounded-full border border-[#d8c6ae] bg-[#f3e4cf] px-5 py-3 text-sm font-bold text-ink transition hover:border-[#b99d79] hover:bg-[#ead8bf] disabled:cursor-not-allowed disabled:border-ink/10 disabled:bg-[#f3e4cf]/60 disabled:text-ink/40"
         >
-          {scenarioIndex === 9 ? "Play this level again" : "Next tourist situation"}
+          {scenarioIndex === 9 ? "Do again" : "Next tourist situation"}
         </button>
       </div>
     </section>

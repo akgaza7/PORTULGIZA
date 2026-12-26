@@ -1,6 +1,6 @@
 import { getTrialAccess } from "@/lib/trial-access";
 import { createClient } from "@/lib/supabase/server";
-import { lessons } from "@/lib/lesson-data";
+import { readSavedProgression } from "@/lib/saved-learning-progress";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type { ArcadeLevel } from "@/lib/arcade-content";
 
@@ -13,10 +13,8 @@ export async function getArcadeAccess(level: ArcadeLevel) {
     if (level !== "start") {
       if (access.state !== "active") return { allowed: false as const, status: 403, redirect: "/subscribe-required" };
       const supabase = await createClient();
-      const { data, error } = await supabase.from("learning_progress").select("progress").eq("user_id", access.user.id).maybeSingle();
-      if (error) return { allowed: false as const, status: 503, redirect: null };
-      const progress = data?.progress as { completedLessons?: Record<string, { completed?: boolean }> } | undefined;
-      if (!lessons.every(lesson => progress?.completedLessons?.[lesson.slug]?.completed === true)) return { allowed: false as const, status: 403, redirect: "/study/start" };
+      const progression=await readSavedProgression(supabase,access.user.id,true);
+      if(!progression.unlocked[level])return {allowed:false as const,status:403,redirect:"/dashboard"};
     }
     return { allowed: true as const, userId: access.user.id };
   } catch {
