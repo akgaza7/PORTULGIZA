@@ -121,14 +121,13 @@ export function DashboardShell() {
           </div>
           <p className="learning-choice-note">START study lessons are free for 14 days — no card required. Complete START and subscribe to unlock SMOOTH and STURDY.</p>
         </section>
-      </div>
 
-      <section className="mb-6 rounded-[2.25rem] border border-portugalGold/35 bg-[#F8E7D4] p-6 shadow-soft sm:p-8 lg:p-10" aria-labelledby="start-trial-heading">
-        <h1 id="start-trial-heading" className="max-w-5xl text-3xl font-extrabold leading-tight text-ink sm:text-4xl lg:text-5xl">
+      <section className="home-study-info" aria-labelledby="start-trial-heading">
+        <h1 id="start-trial-heading" className="home-study-info-title">
           Lessons begin with <span className="text-portugalGreen">START</span>—your free 14-day European Portuguese learning time, with no credit card required. Learn essential words for daily life.
         </h1>
 
-        <div className="mt-7 grid gap-5 text-lg font-bold leading-relaxed text-ink/85 sm:text-xl lg:grid-cols-3">
+        <div className="home-study-info-details">
           <p>
             Your learning is tracked by your dashboard. Your progress will show what you know and highlight what needs a quick replay.
           </p>
@@ -140,6 +139,7 @@ export function DashboardShell() {
           </p>
         </div>
       </section>
+      </div>
 
       {ready && access.canAccessStart ? (
       <section id="learn" className="mt-6 scroll-mt-6 pb-6">

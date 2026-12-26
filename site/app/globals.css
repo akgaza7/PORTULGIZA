@@ -403,3 +403,14 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
   .home-arcade-art-copy { padding-left:10px; }
   .home-arcade-game-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* Trial and study information now belongs directly beneath Study. */
+.home-study-info { min-width:0; order:3; padding:clamp(18px,2.1vw,28px); background:#f8e7d4; border:1px solid #e7cfab; border-radius:24px; box-shadow:0 16px 36px #18312612; }
+.home-study-info-title { font-size:clamp(21px,1.85vw,27px); line-height:1.25; font-weight:800; color:#12211a; letter-spacing:-.02em; margin:0; }
+.home-study-info-details { display:grid; gap:12px; margin-top:18px; font-size:clamp(14px,1.2vw,17px); font-weight:500; line-height:1.55; color:#293b31; }
+.home-study-info-details p + p { border-top:1px solid #e0cbae; padding-top:12px; }
+@media(min-width:768px) {
+  .home-learning-choices > .home-study-info { grid-column:2; grid-row:2; }
+  .home-learning-choices > .home-arcade-gallery { grid-column:1; grid-row:2; }
+}
+@media(max-width:767px) { .home-learning-choices > .home-study-info { order:3; } }
