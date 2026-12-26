@@ -1,4 +1,5 @@
 import { ARCADE_QUESTIONS, type ArcadeLevel } from "./arcade-content";
+import { CAFE_QUESTIONS } from "./cafe-content";
 
 const games = ["hangman", "match", "neon", "piglet", "bubble", "cafe", "maze"] as const;
 type GameId = typeof games[number];
@@ -10,9 +11,10 @@ export type ArcadeRound = {
 export type ArcadeSummary = {
   bests: Record<string, number>; played: number; correct: number; total: number;
   dates: string[]; review: Record<string, ReviewWord>; daily: string[];
+  cafeCompleted: Partial<Record<ArcadeLevel, string[]>>;
 };
 export const emptyArcadeSummary = (): ArcadeSummary => ({
-  bests: {}, played: 0, correct: 0, total: 0, dates: [], review: {}, daily: []
+  bests: {}, played: 0, correct: 0, total: 0, dates: [], review: {}, daily: [], cafeCompleted: {}
 });
 export function isArcadeLevel(value: unknown): value is ArcadeLevel {
   return value === "start" || value === "smooth" || value === "sturdy";
@@ -27,14 +29,16 @@ export function validateArcadeRound(raw: unknown, expectedLevel: ArcadeLevel, no
       || typeof r.playedAt !== "string") return null;
   const played = Date.parse(r.playedAt);
   if (!Number.isFinite(played) || played > now + 300000 || played < now - 90 * 86400000) return null;
-  const questions = new Map(ARCADE_QUESTIONS[expectedLevel].map(q => [q.pt + "|" + q.prompt, q]));
+  // Retain support for pending rounds from the previous question bank, while validating new café words.
+  const pool = r.game === "cafe" ? [...ARCADE_QUESTIONS[expectedLevel], ...CAFE_QUESTIONS[expectedLevel]] : ARCADE_QUESTIONS[expectedLevel];
+  const questions = new Map(pool.map(q => [q.pt + "|" + q.prompt, q]));
   const missed: Record<string, ReviewWord> = {};
   const input = r.missed && typeof r.missed === "object" && !Array.isArray(r.missed) ? Object.keys(r.missed) : [];
   for (const key of input.slice(0, 120)) {
     const q = questions.get(key);
     if (q) missed[key] = { pt: q.pt, prompt: q.prompt, answer: q.answer, audio: q.audio };
   }
-  const mastered = Array.isArray(r.mastered) ? [...new Set(r.mastered.filter(k => typeof k === "string" && questions.has(k)))].slice(0, 120) : [];
+  const mastered = Array.isArray(r.mastered) ? [...new Set(r.mastered.filter(k => typeof k === "string" && questions.has(k)))].slice(0, Math.min(120, r.correct!)) : [];
   return { id: r.id, level: expectedLevel, game: r.game as GameId, score: r.score!, correct: r.correct!, total: r.total!,
     playedAt: new Date(played).toISOString(), daily: r.daily === true, missed, mastered };
 }
@@ -42,6 +46,11 @@ export function addArcadeRound(summary: ArcadeSummary, round: ArcadeRound): Arca
   const key = round.game + "-" + round.level;
   summary.bests[key] = Math.max(summary.bests[key] ?? 0, round.score);
   summary.played += 1; summary.correct += round.correct; summary.total += round.total;
+  if (round.game === "cafe") {
+    const allowed = new Set(CAFE_QUESTIONS[round.level].map(q => q.pt + "|" + q.prompt));
+    const previous = summary.cafeCompleted[round.level] ?? [];
+    summary.cafeCompleted[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));
+  }
   for (const k of round.mastered) delete summary.review[k];
   Object.assign(summary.review, round.missed);
   const date = round.playedAt.slice(0, 10);
