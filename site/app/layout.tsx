@@ -24,21 +24,21 @@ export default function RootLayout({
         <header className="mx-auto w-full max-w-[90rem] px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
           <nav
             aria-label="Main navigation"
-            className="flex w-full flex-wrap items-center justify-between gap-3 rounded-[1.5rem] border border-[#F8E7D4] bg-[#F8E7D4] p-2 shadow-soft backdrop-blur-xl"
+            className="portulgiza-header-nav flex w-full flex-wrap items-center justify-between gap-3 rounded-[1.5rem] p-2 shadow-soft"
           >
-            <Link href="/" aria-label="Portulgiza home" className="shrink-0 rounded-xl px-2 py-1 transition hover:opacity-90">
+            <Link href="/" aria-label="Portulgiza home" className="portulgiza-brand-plate shrink-0 rounded-xl px-2 py-1 transition hover:opacity-90">
               <Image
                 src="/portulgiza-logo-v2.png"
                 alt="Portulgiza — European Portuguese Language Learning App"
                 width={1946}
                 height={808}
                 priority
-                sizes="(max-width: 640px) 179px, 224px"
-                className="h-auto w-[12.86rem] sm:w-[16.08rem]"
+                sizes="(max-width: 640px) 160px, 216px"
+                className="h-auto w-[10rem] sm:w-[13.5rem]"
               />
             </Link>
 
-            <p className="order-3 w-full px-2 text-center font-display text-lg font-bold leading-tight text-ink sm:text-xl lg:order-none lg:w-auto lg:flex-1 lg:px-5">
+            <p className="order-3 w-full px-2 text-center font-display text-lg font-bold leading-tight text-white sm:text-xl lg:order-none lg:w-auto lg:flex-1 lg:px-5">
               European Portuguese Language for daily use
             </p>
 

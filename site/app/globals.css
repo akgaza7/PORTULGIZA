@@ -160,3 +160,100 @@ textarea {
   background: rgba(244, 185, 66, 0.5);
   color: #12211a;
 }
+
+
+/* One Portulgiza identity, with equally sized Study and Arcade choices. */
+.portulgiza-header-nav {
+  background: linear-gradient(115deg, #10253d, #20294b);
+  border: 1px solid #405371;
+  box-shadow: 0 16px 40px rgba(16,37,61,.17);
+}
+.portulgiza-brand-plate { background: #f8e7d4; }
+.portulgiza-header-nav a:focus-visible, .portulgiza-header-nav button:focus-visible {
+  outline: 3px solid #50edc0; outline-offset: 3px;
+}
+.home-learning-page { padding-top: .75rem; }
+.home-learning-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(12px, 1.6vw, 22px);
+  margin-bottom: 24px;
+}
+.learning-choice-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(15px, 1.65vw, 24px);
+  border-radius: 26px;
+  border: 1px solid transparent;
+  box-shadow: 0 14px 36px rgba(18, 37, 49, .12);
+}
+.learning-choice-panel--arcade {
+  background: linear-gradient(120deg, #10253d, #192944);
+  border-color: #344766;
+  color: white;
+}
+.learning-choice-panel--study {
+  background: #fffdf8;
+  border-color: #dbe3db;
+  color: #10253d;
+}
+.learning-choice-header { margin-bottom: 14px; }
+.learning-choice-header h2 {
+  margin: 0; font-size: clamp(22px, 2.15vw, 32px); font-weight: 850; line-height: 1.15; letter-spacing: -.025em;
+}
+.learning-choice-header p {
+  margin: 7px 0 0; font-size: clamp(13px, 1.05vw, 16px); line-height: 1.4; opacity: .92;
+}
+.learning-choice-levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.learning-choice-level {
+  --level-foreground: #09643b;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 16px;
+  color: white;
+}
+.learning-choice-level--start { background: #09643b; }
+.learning-choice-level--smooth { background: #174782; --level-foreground: #174782; }
+.learning-choice-level--sturdy { background: #f6d55c; color: #10253d; --level-foreground: #10253d; }
+.learning-choice-level h3 { margin: 0; font-size: clamp(14px, 1.35vw, 19px); line-height: 1.25; font-weight: 900; letter-spacing: .035em; }
+.learning-choice-level p { margin: 4px 0 0; font-size: 12px; line-height: 1.25; font-weight: 600; }
+.learning-choice-action {
+  display: flex; justify-content: center; align-items: center;
+  min-width: 0; min-height: 44px; padding: 8px 8px;
+  background: #fff; color: var(--level-foreground);
+  border: 1px solid transparent; border-radius: 999px;
+  font-size: 13px; font-weight: 750; line-height: 1.2;
+  text-align: center; overflow-wrap: anywhere;
+  transition: background .15s, box-shadow .15s;
+}
+.learning-choice-level--sturdy .learning-choice-action { background: #10253d; color: white; }
+a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow: inset 0 0 0 2px #50edc0; }
+.learning-choice-action:focus-visible { outline: 3px solid #50edc0; outline-offset: 3px; }
+.learning-choice-action--locked { cursor: default; background: #e4e9e6; color: #34404a; }
+.learning-choice-level--sturdy .learning-choice-action--locked { background: #fff1bf; color: #514718; }
+.learning-choice-note { margin: 13px 0 0; font-size: 13px; line-height: 1.4; }
+.learning-choice-panel--arcade .learning-choice-note { color: #e0e9f2; }
+.learning-choice-panel--study .learning-choice-note { color: #526058; }
+@media (min-width: 768px) {
+  .home-learning-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .learning-choice-header { min-height: 73px; }
+  .learning-choice-note { margin-top: auto; padding-top: 13px; }
+}
+@media (min-width: 1120px) {
+  .learning-choice-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .learning-choice-level {
+    display: flex; flex-direction: column; align-items: stretch; justify-content: space-between;
+    min-height: 118px; gap: 12px; padding: 12px;
+  }
+  .learning-choice-action { width: 100%; }
+}
+@media (max-width: 767px) {
+  .learning-choice-level { padding: 10px 12px; }
+  .learning-choice-panel { border-radius: 20px; }
+}

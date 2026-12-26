@@ -54,8 +54,8 @@ export function DashboardShell() {
   };
 
   return (
-    <main className="page-shell">
-      <div className="mb-6 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end" aria-label="Trial and account access">
+    <main className="page-shell home-learning-page">
+      <div className="mb-4 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end" aria-label="Trial and account access">
         {access.canAccessStart ? (
           <Link href="/dashboard" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-portugalGreen px-5 py-3 text-center text-base font-bold text-white transition hover:brightness-95 sm:w-auto">
             My learning dashboard
@@ -70,88 +70,54 @@ export function DashboardShell() {
         </Link>
       </div>
 
-      <ArcadeShowcase start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
+      <div className="home-learning-choices" aria-label="Choose how to learn">
+        <ArcadeShowcase start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
 
-      <div className="mb-6 grid items-start gap-6 lg:grid-cols-2">
-        <section className="hero-panel relative aspect-[5/2] w-full overflow-hidden rounded-[2.25rem]">
-          <Image
-            src="/portulgiza-community-banner-v2.png"
-            alt="Inês and Tiago learning with older and younger people from diverse backgrounds in Portugal"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover object-center"
-          />
-        </section>
-
-        <section className="card-surface p-5 sm:p-6" aria-label="Lessons">
-        <div className="mb-5">
-          <p className="eyebrow text-[1.18rem] font-extrabold">Lessons</p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-3" aria-label="Course levels">
-          <div className="flex flex-col gap-1">
-            {access.canAccessStart ? (
-              <Link
-                href="/#learn"
-                aria-label="Open the START lesson plan"
-                className="rounded-[1.5rem] border border-portugalGreen bg-portugalGreen p-4 text-white transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
-              >
-                <span className="text-lg font-extrabold uppercase tracking-[0.14em] text-white">START</span>
-                <span className="mt-1 block text-sm font-semibold text-white/90">Beginner level</span>
-              </Link>
-            ) : (
-              <Link
-                href="/sign-up"
-                className="rounded-[1.5rem] border border-portugalGreen bg-portugalGreen p-4 text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
-              >
-                <span className="flex items-center justify-between gap-2 text-lg font-extrabold uppercase tracking-[0.14em] text-white">
-                  START <span aria-hidden="true">🔒</span>
-                </span>
-                <span className="mt-1 block text-sm font-semibold text-white/90">Beginner level</span>
-              </Link>
-            )}
-            <p className="px-2 text-sm font-bold leading-relaxed text-ink/80">
-              START is free for 14 days — no card required.
-            </p>
+        <section className="learning-choice-panel learning-choice-panel--study" aria-labelledby="study-heading">
+          <div className="learning-choice-header">
+            <h2 id="study-heading">Study</h2>
+            <p>Learn through guided vocabulary, listening, matching and quizzes.</p>
           </div>
-          {access.canAccessSmooth ? (
-            <Link
-              href="/lesson/greetings?level=Intermediate#translate-crisis-game"
-              aria-label="Open the SMOOTH lesson plan"
-              className="rounded-[1.5rem] border border-portugalBlue bg-portugalBlue p-4 text-white transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalBlue"
-            >
-              <span className="text-lg font-extrabold uppercase tracking-[0.14em] text-white">SMOOTH</span>
-              <span className="mt-1 block text-sm font-semibold text-white/90">Intermediate level</span>
-            </Link>
-          ) : (
-            <div aria-disabled="true" className="cursor-not-allowed rounded-[1.5rem] border border-portugalBlue bg-portugalBlue p-4 text-white">
-              <span className="flex items-center justify-between gap-2 text-lg font-extrabold uppercase tracking-[0.14em] text-white">
-                SMOOTH <span aria-hidden="true">🔒</span>
-              </span>
-              <span className="mt-1 block text-sm font-semibold text-white/90">Intermediate level</span>
-            </div>
-          )}
-          {access.canAccessSturdy ? (
-            <Link
-              href="/lesson/greetings?level=Advanced#translate-crisis-game"
-              aria-label="Open the STURDY lesson plan"
-              className="rounded-[1.5rem] border border-portugalGold bg-portugalGold p-4 text-black transition hover:-translate-y-0.5 hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGold"
-            >
-              <span className="text-lg font-extrabold uppercase tracking-[0.14em] text-black">STURDY</span>
-              <span className="mt-1 block text-sm font-semibold text-black/90">Advanced level</span>
-            </Link>
-          ) : (
-            <div aria-disabled="true" className="cursor-not-allowed rounded-[1.5rem] border border-portugalGold bg-portugalGold p-4 text-black opacity-60">
-              <span className="flex items-center justify-between gap-2 text-lg font-extrabold uppercase tracking-[0.14em] text-black">
-                STURDY <span aria-hidden="true">🔒</span>
-              </span>
-              <span className="mt-1 block text-sm font-semibold text-black/90">Advanced level</span>
-            </div>
-          )}
-        </div>
-        <p className="mt-3 text-sm text-ink/70">When you subscribe all lessons will be available.</p>
+          <div className="learning-choice-levels" aria-label="Study levels">
+            <article className="learning-choice-level learning-choice-level--start">
+              <div><h3>START</h3><p>Beginner</p></div>
+              {access.canAccessStart ? (
+                <Link href="/#learn" aria-label="Open the START study lessons" className="learning-choice-action">Study now</Link>
+              ) : (
+                <Link href="/sign-up" aria-label="Start the 14-day free START trial" className="learning-choice-action">Start free trial</Link>
+              )}
+            </article>
+            <article className="learning-choice-level learning-choice-level--smooth">
+              <div><h3>SMOOTH</h3><p>Intermediate</p></div>
+              {access.canAccessSmooth ? (
+                <Link href="/lesson/greetings?level=Intermediate#translate-crisis-game" aria-label="Open the SMOOTH study lessons" className="learning-choice-action">Study now</Link>
+              ) : (
+                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true">🔒 Locked</span>
+              )}
+            </article>
+            <article className="learning-choice-level learning-choice-level--sturdy">
+              <div><h3>STURDY</h3><p>Advanced</p></div>
+              {access.canAccessSturdy ? (
+                <Link href="/lesson/greetings?level=Advanced#translate-crisis-game" aria-label="Open the STURDY study lessons" className="learning-choice-action">Study now</Link>
+              ) : (
+                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true">🔒 Locked</span>
+              )}
+            </article>
+          </div>
+          <p className="learning-choice-note">START is free for 14 days — no card required. Complete START and subscribe to unlock SMOOTH and STURDY.</p>
         </section>
       </div>
+
+      <section className="hero-panel relative mx-auto mb-6 aspect-[5/2] w-full max-w-4xl overflow-hidden rounded-[2.25rem]">
+        <Image
+          src="/portulgiza-community-banner-v2.png"
+          alt="Inês and Tiago learning with older and younger people from diverse backgrounds in Portugal"
+          fill
+          priority
+          sizes="(max-width: 960px) 100vw, 896px"
+          className="object-cover object-center"
+        />
+      </section>
 
       <section className="mb-6 rounded-[2.25rem] border border-portugalGold/35 bg-[#F8E7D4] p-6 shadow-soft sm:p-8 lg:p-10" aria-labelledby="start-trial-heading">
         <h1 id="start-trial-heading" className="max-w-5xl text-3xl font-extrabold leading-tight text-ink sm:text-4xl lg:text-5xl">
