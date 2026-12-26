@@ -414,3 +414,64 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
   .home-learning-choices > .home-arcade-gallery { grid-column:1; grid-row:2; }
 }
 @media(max-width:767px) { .home-learning-choices > .home-study-info { order:3; } }
+
+
+/* Shared Study and Arcade learning dashboard */
+.dashboard-overview{max-width:1420px;margin:0 auto;width:100%;display:grid;gap:1.25rem}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.4rem 1.7rem;border-radius:1.5rem;color:#f6f8ff;background:linear-gradient(115deg,#141e38 0%,#14213d 46%,#181643 100%)}
+.dashboard-heading h2{font-size:clamp(1.45rem,2.4vw,2rem);font-weight:800;line-height:1.2}
+.dashboard-heading p{margin-top:.35rem;color:#d0e0ee;font-weight:600}
+.dashboard-nav{display:flex;gap:.6rem;flex-wrap:wrap}
+.dashboard-nav a,.dashboard-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;font-weight:800;border-radius:.8rem;color:#111b28;background:#50edc0;text-decoration:none}
+.dashboard-nav a:first-child{background:#ffdc78}
+.dashboard-summary-grid,.dashboard-proficiency-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+.dashboard-score-panel,.dashboard-detail-panel,.dashboard-admin-panel{min-width:0;border:1px solid #d8ded8;border-radius:1.5rem;padding:clamp(1rem,2vw,1.65rem);box-shadow:0 8px 24px #14213d0b}
+.dashboard-score-panel{display:flex;flex-direction:column;gap:.75rem}
+.dashboard-score-panel h3,.dashboard-detail-panel h3{font-size:clamp(1.35rem,2.1vw,1.8rem);font-weight:800;line-height:1.2}
+.dashboard-score-panel p,.dashboard-detail-panel p{font-size:.95rem;line-height:1.55}
+.dashboard-arcade-panel{background:linear-gradient(115deg,#141e38 0%,#14213d 46%,#181643 100%);color:#f5f7ff;border-color:#374665}
+.dashboard-arcade-panel p{color:#d0d9ed}
+.dashboard-study-panel{background:#fcfaf4;color:#14231e;border-color:#decdb7}
+.dashboard-study-panel h3,.dashboard-proficiency-stage{color:#07683e}
+.dashboard-metric-line{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;font-weight:700;margin-top:.45rem}
+.dashboard-metric-line strong{font-size:clamp(1.45rem,2.8vw,2.1rem);font-weight:850;white-space:nowrap;color:#07683e;font-variant-numeric:tabular-nums}
+.dashboard-arcade-panel .dashboard-metric-line strong{color:#50edc0}
+.dashboard-meter{height:1.4rem;border-radius:999px;overflow:hidden;background:#e4e9e3}
+.dashboard-meter span{display:block;height:100%;background:#07683e;border-radius:999px;transition:width .35s ease}
+.dashboard-arcade-panel .dashboard-meter{background:#34405d}
+.dashboard-arcade-panel .dashboard-meter span{background:linear-gradient(90deg,#50edc0,#36c9b4)}
+.dashboard-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.dashboard-stats-grid>div{background:#07683e0a;border:1px solid #07683e1a;min-width:0;border-radius:.85rem;padding:.75rem}
+.dashboard-stats-grid span{display:block;font-size:.75rem;line-height:1.4;font-weight:650;overflow-wrap:anywhere}
+.dashboard-stats-grid strong{display:block;color:#07683e;font-size:clamp(1.05rem,1.65vw,1.5rem);line-height:1.25;margin-top:.35rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.dashboard-arcade-panel .dashboard-stats-grid>div{background:#202d46;border-color:#405071}
+.dashboard-arcade-panel .dashboard-stats-grid strong{color:#50edc0}
+.dashboard-help{font-size:.82rem!important;color:#536259;line-height:1.5}
+.dashboard-proficiency-stage{font-weight:800}
+.dashboard-level-list{display:grid;gap:.45rem}
+.dashboard-level{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;padding:.6rem .75rem;background:#111a2d;border:1px solid #39526a;border-radius:.7rem;font-size:.85rem}
+.dashboard-level--start strong{color:#50edc0}.dashboard-level--smooth strong{color:#c2b6ff}.dashboard-level--sturdy strong{color:#ffdc78}
+.dashboard-level a,.dashboard-game-focus a{color:#e3fff8;text-decoration:underline;text-underline-offset:3px}
+.dashboard-level span{color:#b8c3db}
+.dashboard-action{margin-top:auto;align-self:flex-start}
+.dashboard-study-panel .dashboard-action{color:#fff;background:#07683e}
+.dashboard-game-focus h4{font-weight:750;margin-bottom:.35rem}
+.dashboard-game-focus a{display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;font-size:.84rem}
+.dashboard-sync-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;color:#4b5b58;font-size:.83rem}
+.dashboard-sync-row button{padding:.65rem 1rem;border:1px solid #9caca5;border-radius:.75rem;background:#fff;color:#174953;font-weight:700}
+.dashboard-sync-row button:disabled{opacity:.6}
+.dashboard-detail-panel{background:#fffdf9;color:#172c24;display:grid;gap:.9rem;align-content:start}
+.dashboard-skill-list,.dashboard-curve-list,.dashboard-topic-list{display:grid;gap:.8rem}
+.dashboard-skill-label{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;font-size:.9rem;font-weight:650;margin-bottom:.35rem}
+.dashboard-skill-label strong{color:#07683e}
+.dashboard-skill-list .dashboard-meter,.dashboard-curve-list .dashboard-meter{height:.8rem}
+.dashboard-curve-list>div,.dashboard-topic-list>a{padding:.75rem;border-radius:.8rem;background:#f2f6f2;border:1px solid #dbe8df}
+.dashboard-curve-list a,.dashboard-topic-list a{color:#075b3b;font-weight:750}
+.dashboard-curve-scores{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.82rem;margin:.35rem 0 .5rem;color:#42534a}
+.dashboard-curve-scores strong{color:#07683e}.dashboard-curve-scores .curve-decrease{color:#a73138}
+.dashboard-topic-list>a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.65rem}
+.dashboard-revision-panel{border-color:#d8e4db}
+.dashboard-admin-panel{max-width:1420px;margin:2rem auto 0;background:#f7f0e3;border-color:#d6c49e}
+.dashboard-overview a:focus-visible,.dashboard-overview button:focus-visible,.dashboard-admin-panel summary:focus-visible{outline:3px solid #449a91;outline-offset:3px}
+@media(max-width:880px){.dashboard-summary-grid,.dashboard-proficiency-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.dashboard-heading{padding:1.1rem}.dashboard-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-score-panel{padding:1rem}.dashboard-stats-grid>div:last-child{grid-column:1/-1}}
