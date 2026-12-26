@@ -1,5 +1,6 @@
 import { ARCADE_QUESTIONS, type ArcadeLevel } from "./arcade-content";
 import { CAFE_QUESTIONS } from "./cafe-content";
+import { MEMORY_QUESTIONS } from "./memory-content";
 
 const games = ["hangman", "match", "neon", "piglet", "bubble", "cafe", "maze"] as const;
 type GameId = typeof games[number];
@@ -12,9 +13,10 @@ export type ArcadeSummary = {
   bests: Record<string, number>; played: number; correct: number; total: number;
   dates: string[]; review: Record<string, ReviewWord>; daily: string[];
   cafeCompleted: Partial<Record<ArcadeLevel, string[]>>;
+  mazeCompleted: Partial<Record<ArcadeLevel, string[]>>;
 };
 export const emptyArcadeSummary = (): ArcadeSummary => ({
-  bests: {}, played: 0, correct: 0, total: 0, dates: [], review: {}, daily: [], cafeCompleted: {}
+  bests: {}, played: 0, correct: 0, total: 0, dates: [], review: {}, daily: [], cafeCompleted: {}, mazeCompleted: {}
 });
 export function isArcadeLevel(value: unknown): value is ArcadeLevel {
   return value === "start" || value === "smooth" || value === "sturdy";
@@ -30,7 +32,7 @@ export function validateArcadeRound(raw: unknown, expectedLevel: ArcadeLevel, no
   const played = Date.parse(r.playedAt);
   if (!Number.isFinite(played) || played > now + 300000 || played < now - 90 * 86400000) return null;
   // Retain support for pending rounds from the previous question bank, while validating new café words.
-  const pool = r.game === "cafe" ? [...ARCADE_QUESTIONS[expectedLevel], ...CAFE_QUESTIONS[expectedLevel]] : ARCADE_QUESTIONS[expectedLevel];
+  const pool = r.game === "cafe" ? [...ARCADE_QUESTIONS[expectedLevel], ...CAFE_QUESTIONS[expectedLevel]] : r.game === "match" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel]] : ARCADE_QUESTIONS[expectedLevel];
   const questions = new Map(pool.map(q => [q.pt + "|" + q.prompt, q]));
   const missed: Record<string, ReviewWord> = {};
   const input = r.missed && typeof r.missed === "object" && !Array.isArray(r.missed) ? Object.keys(r.missed) : [];
@@ -50,6 +52,11 @@ export function addArcadeRound(summary: ArcadeSummary, round: ArcadeRound): Arca
     const allowed = new Set(CAFE_QUESTIONS[round.level].map(q => q.pt + "|" + q.prompt));
     const previous = summary.cafeCompleted[round.level] ?? [];
     summary.cafeCompleted[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));
+  }
+  if (round.game === "maze") {
+    const allowed = new Set(ARCADE_QUESTIONS[round.level].map(q => q.pt + "|" + q.prompt));
+    const previous = summary.mazeCompleted[round.level] ?? [];
+    summary.mazeCompleted[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));
   }
   for (const k of round.mastered) delete summary.review[k];
   Object.assign(summary.review, round.missed);
