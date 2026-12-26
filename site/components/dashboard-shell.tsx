@@ -52,7 +52,7 @@ export function DashboardShell() {
           </div>
           <div className="learning-choice-levels" aria-label="Study levels">
             <article className="learning-choice-level learning-choice-level--start">
-              <div><h3>START</h3><p>Beginner</p></div>
+              <p>Beginner</p>
               {access.canAccessStart ? (
                 <Link href="/study/start" aria-label="Open START Study lessons" className="learning-choice-action">START Study</Link>
               ) : (
@@ -60,7 +60,7 @@ export function DashboardShell() {
               )}
             </article>
             <article className="learning-choice-level learning-choice-level--smooth">
-              <div><h3>SMOOTH</h3><p>Intermediate</p></div>
+              <p>Intermediate</p>
               {access.canAccessSmooth ? (
                 <Link href="/lesson/greetings?level=Intermediate#translate-crisis-game" aria-label="Open SMOOTH Study lessons" className="learning-choice-action">SMOOTH Study</Link>
               ) : (
@@ -68,7 +68,7 @@ export function DashboardShell() {
               )}
             </article>
             <article className="learning-choice-level learning-choice-level--sturdy">
-              <div><h3>STURDY</h3><p>Advanced</p></div>
+              <p>Advanced</p>
               {access.canAccessSturdy ? (
                 <Link href="/lesson/greetings?level=Advanced#translate-crisis-game" aria-label="Open STURDY Study lessons" className="learning-choice-action">STURDY Study</Link>
               ) : (

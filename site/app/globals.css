@@ -221,14 +221,13 @@ textarea {
 .learning-choice-level--start { background: #09643b; }
 .learning-choice-level--smooth { background: #174782; --level-foreground: #174782; }
 .learning-choice-level--sturdy { background: #f6d55c; color: #10253d; --level-foreground: #10253d; }
-.learning-choice-level h3 { margin: 0; font-size: clamp(14px, 1.35vw, 19px); line-height: 1.25; font-weight: 900; letter-spacing: .035em; }
-.learning-choice-level p { margin: 4px 0 0; font-size: 12px; line-height: 1.25; font-weight: 600; }
+.learning-choice-level p { margin: 0; font-size: 12px; line-height: 1.25; font-weight: 600; }
 .learning-choice-action {
   display: flex; justify-content: center; align-items: center;
   min-width: 0; min-height: 44px; padding: 8px 8px;
   background: #fff; color: var(--level-foreground);
   border: 1px solid transparent; border-radius: 999px;
-  font-size: 13px; font-weight: 750; line-height: 1.2;
+  font-family: Arial, sans-serif; font-size: 13px; font-weight: 800; line-height: 1.2;
   text-align: center; overflow-wrap: anywhere;
   transition: background .15s, box-shadow .15s;
 }
@@ -249,7 +248,7 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
   .learning-choice-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .learning-choice-level {
     display: flex; flex-direction: column; align-items: stretch; justify-content: space-between;
-    min-height: 118px; gap: 12px; padding: 12px;
+    min-height: 94px; gap: 12px; padding: 12px;
   }
   .learning-choice-action { width: 100%; }
 }
@@ -308,10 +307,9 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .learning-choice-panel--arcade .learning-choice-level--start { --arcade-level-accent:#50edc0; }
 .learning-choice-panel--arcade .learning-choice-level--smooth { --arcade-level-accent:#c2b6ff; }
 .learning-choice-panel--arcade .learning-choice-level--sturdy { --arcade-level-accent:#ffdc78; }
-.learning-choice-panel--arcade .learning-choice-level h3 { color:var(--arcade-level-accent); }
 .learning-choice-panel--arcade .learning-choice-level p { color:#c0cce6; }
 .learning-choice-panel--arcade .learning-choice-action {
-  background:var(--arcade-level-accent); color:#10182a; border-radius:10px; font-weight:800;
+  background:var(--arcade-level-accent); color:#10182a; border-radius:10px;
 }
 .learning-choice-panel--arcade .learning-choice-level--start .learning-choice-action {
   background:linear-gradient(95deg,#55f7c1,#40d8b2); color:#051d22;
