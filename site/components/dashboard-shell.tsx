@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { VoiceControls } from "@/components/voice-controls";
 import { ArcadeShowcase } from "@/components/arcade-showcase";
 import { CoreWordMatch } from "@/components/greeting-word-match";
 import { FoodConversationGuide } from "@/components/food-conversation-guide";
@@ -43,6 +45,8 @@ export function DashboardShell() {
   const { progress, setProgress, ready, subscriptionStatus, trialEndsAt } = useProgressState();
   const [openLesson, setOpenLesson] = useState<CategoryLesson["slug"] | "greeting-responses" | "food-conversations" | "numbers-in-sentences" | null>(null);
   const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt);
+  const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null);
+  useEffect(() => { setAccountMenu(document.getElementById("home-account-menu")); }, []);
 
   const closeLesson = (panelId: string) => {
     setOpenLesson(null);
@@ -55,20 +59,31 @@ export function DashboardShell() {
 
   return (
     <main className="page-shell home-learning-page">
-      <div className="mb-4 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end" aria-label="Trial and account access">
+      {accountMenu ? createPortal(<div className="home-header-account-actions" aria-label="Trial and account access">
         {access.canAccessStart ? (
-          <Link href="/dashboard" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-portugalGreen px-5 py-3 text-center text-base font-bold text-white transition hover:brightness-95 sm:w-auto">
+          <Link href="/dashboard" className="home-header-account-primary">
             My learning dashboard
           </Link>
         ) : (
-          <Link href="/sign-up" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-portugalGreen px-5 py-3 text-center text-base font-bold text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen sm:w-auto">
+          <Link href="/sign-up" className="home-header-account-primary">
             Start 14-day free trial
           </Link>
         )}
-        <Link href="/sign-in" className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-ocean/25 bg-white px-5 py-3 text-center text-base font-semibold text-ocean transition hover:border-ocean/35 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean sm:w-auto">
+        <Link href="/sign-in" className="home-header-account-secondary">
           Log in to your account
         </Link>
-      </div>
+      </div>, accountMenu) : null}
+
+      <section className="hero-panel home-community-banner relative mx-auto aspect-[5/2] w-full overflow-hidden rounded-[1.5rem]">
+        <Image
+          src="/portulgiza-community-banner-v2.png"
+          alt="Inês and Tiago learning with older and younger people from diverse backgrounds in Portugal"
+          fill
+          priority
+          sizes="(max-width: 640px) 100vw, 600px"
+          className="object-cover object-center"
+        />
+      </section>
 
       <div className="home-learning-choices" aria-label="Choose how to learn">
         <ArcadeShowcase start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
@@ -76,7 +91,7 @@ export function DashboardShell() {
         <section className="learning-choice-panel learning-choice-panel--study" aria-labelledby="study-heading">
           <div className="learning-choice-header">
             <h2 id="study-heading">Study</h2>
-            <p>Learn through guided vocabulary, listening, matching and quizzes.</p>
+            <p>Build your EU Portuguese with guided vocabulary, listening, matching and quizzes.</p>
           </div>
           <div className="learning-choice-levels" aria-label="Study levels">
             <article className="learning-choice-level learning-choice-level--start">
@@ -104,20 +119,9 @@ export function DashboardShell() {
               )}
             </article>
           </div>
-          <p className="learning-choice-note">START is free for 14 days — no card required. Complete START and subscribe to unlock SMOOTH and STURDY.</p>
+          <p className="learning-choice-note">START study lessons are free for 14 days — no card required. Complete START and subscribe to unlock SMOOTH and STURDY.</p>
         </section>
       </div>
-
-      <section className="hero-panel relative mx-auto mb-6 aspect-[5/2] w-full max-w-4xl overflow-hidden rounded-[2.25rem]">
-        <Image
-          src="/portulgiza-community-banner-v2.png"
-          alt="Inês and Tiago learning with older and younger people from diverse backgrounds in Portugal"
-          fill
-          priority
-          sizes="(max-width: 960px) 100vw, 896px"
-          className="object-cover object-center"
-        />
-      </section>
 
       <section className="mb-6 rounded-[2.25rem] border border-portugalGold/35 bg-[#F8E7D4] p-6 shadow-soft sm:p-8 lg:p-10" aria-labelledby="start-trial-heading">
         <h1 id="start-trial-heading" className="max-w-5xl text-3xl font-extrabold leading-tight text-ink sm:text-4xl lg:text-5xl">
@@ -148,6 +152,7 @@ export function DashboardShell() {
           </div>
         </div>
 
+        <VoiceControls inline />
         <div className="grid gap-3">
           {lessons.map((lesson) => {
             const labels = coreMatchLabels[lesson.slug];

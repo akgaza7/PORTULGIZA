@@ -19,10 +19,10 @@ export function HeaderActions() {
       ) : null}
       <Link
         href="/sign-up"
-        className="inline-flex flex-col items-center rounded-full border border-portugalGold/60 bg-portugalGold/35 px-4 py-2 text-xs font-bold uppercase leading-tight tracking-[0.1em] text-black transition hover:bg-portugalGold/55 sm:px-5 sm:text-sm"
+        className="inline-flex flex-col items-center rounded-full border border-[#ffdc78] bg-[#ffdc78] px-4 py-2 text-xs font-bold uppercase leading-tight tracking-[0.1em] text-black transition hover:bg-[#ffe5a0] sm:px-5 sm:text-sm"
       >
         <span>Subscribe £4.99</span>
-        <span className="mt-0.5 text-[0.6rem] tracking-[0.14em] text-black/65 sm:text-[0.65rem]">Monthly</span>
+        <span className="mt-0.5 text-[0.6rem] tracking-[0.14em] text-[#514718] sm:text-[0.65rem]">Monthly</span>
       </Link>
     </div>
   );

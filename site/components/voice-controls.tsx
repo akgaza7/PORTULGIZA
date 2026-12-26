@@ -1,13 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { stopPortugueseVoice } from "@/components/speech-button";
 import {
   getVoiceNotice, isVoiceEnabled, setVoiceEnabled, setVoiceNotice,
   subscribeVoicePreference, VOICE_NOTICE_EVENT
 } from "@/lib/voice-preference";
 
-export function VoiceControls() {
+export function PageVoiceControls() {
+  const pathname = usePathname();
+  return pathname === "/" ? null : <VoiceControls />;
+}
+
+export function VoiceControls({ inline = false }: { inline?: boolean } = {}) {
   const [enabled, setEnabled] = useState(true);
   const [notice, setNotice] = useState("");
 
@@ -30,7 +36,7 @@ export function VoiceControls() {
   }, []);
 
   return (
-    <div className="pointer-events-none sticky top-0 z-40 mx-auto flex w-full max-w-[90rem] flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-1.5 sm:px-6 lg:px-8">
+    <div className={inline ? "flex w-full flex-wrap items-center justify-center gap-2 py-2" : "pointer-events-none sticky top-0 z-40 mx-auto flex w-full max-w-[90rem] flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-1.5 sm:px-6 lg:px-8"}>
       {notice ? (
         <p role="status" className="max-w-md rounded-xl border border-portugalGold/40 bg-white px-3 py-2 text-xs font-semibold text-ink shadow-sm">
           {notice}

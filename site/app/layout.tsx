@@ -4,7 +4,7 @@ import Link from "next/link";
 import { HeaderActions } from "@/components/header-actions";
 import { PageFooterNavigation } from "@/components/page-footer-navigation";
 import { PortugueseVoiceLayer } from "@/components/portuguese-voice-layer";
-import { VoiceControls } from "@/components/voice-controls";
+import { PageVoiceControls } from "@/components/voice-controls";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,9 +38,10 @@ export default function RootLayout({
               />
             </Link>
 
-            <p className="order-3 w-full px-2 text-center font-display text-lg font-bold leading-tight text-white sm:text-xl lg:order-none lg:w-auto lg:flex-1 lg:px-5">
-              European Portuguese Language for daily use
-            </p>
+            <div className="portulgiza-header-centre">
+              <p className="font-display text-lg font-bold leading-tight text-white sm:text-xl">European Portuguese Language for daily use</p>
+              <div id="home-account-menu" />
+            </div>
 
             <HeaderActions />
           </nav>
@@ -50,7 +51,7 @@ export default function RootLayout({
             </p>
           </div>
         </header>
-        <VoiceControls />
+        <PageVoiceControls />
         <div className="flex-1">{children}</div>
         <PageFooterNavigation />
       </body>

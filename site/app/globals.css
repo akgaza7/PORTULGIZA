@@ -318,5 +318,54 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 }
 .learning-choice-panel--arcade .learning-choice-action:focus-visible { outline-color:white; }
 @media(min-width:768px) {
-  .home-learning-choices:has(.arcade-taster) .learning-choice-panel--study { align-self:start; }
+  .home-learning-choices:has(.arcade-free-games) .learning-choice-panel--study { align-self:start; }
 }
+
+.arcade-free-games { margin-top: 15px; }
+.arcade-taster-games { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:7px; }
+.arcade-taster-games button { min-height:44px; padding:7px; background:#25334f; color:#eef6ff; border:1px solid #6a82a9; border-radius:9px; font-weight:800; font-size:12px; }
+.arcade-taster-games button[aria-pressed="true"] { background:#16493d; border-color:#50edc0; color:#9dffe1; }
+.arcade-spelling-prompt { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.arcade-spelling-prompt strong { font-size:17px; line-height:1.25; }
+.arcade-spelling-prompt button { margin:0; flex:none; padding:6px 9px; min-height:36px; font-size:12px; }
+.arcade-spelling-word { padding:9px; background:#243550; border-radius:9px; color:#a5ffdd; text-align:center; font-size:clamp(16px,2vw,22px); font-weight:900; overflow-wrap:anywhere; }
+.arcade-preview-stick { min-height:98px; display:flex; justify-content:center; align-items:center; gap:12px; margin:8px 0; }
+.arcade-preview-gallows { position:relative; width:80px; height:85px; border-left:3px solid #e8d095; border-top:3px solid #e8d095; margin-left:20px; }
+.arcade-preview-base { position:absolute; bottom:0; left:-13px; width:54px; height:3px; background:#e8d095; }
+.arcade-preview-gallows:after { content:""; position:absolute; top:0; right:0; width:2px; height:10px; background:#e8d095; }
+.arcade-preview-part { position:absolute; background:#ffdf95; }
+.arcade-preview-part-0 { left:66px; top:9px; width:20px; height:20px; border:2px solid #ffdf95; background:transparent; border-radius:50%; }
+.arcade-preview-part-1 { left:75px; top:28px; width:3px; height:25px; }
+.arcade-preview-part-2,.arcade-preview-part-3,.arcade-preview-part-4,.arcade-preview-part-5 { width:3px; height:20px; transform-origin:top center; }
+.arcade-preview-part-2 { top:31px;left:75px;transform:rotate(45deg); }
+.arcade-preview-part-3 { top:31px;left:75px;transform:rotate(-45deg); }
+.arcade-preview-part-4 { top:51px;left:75px;transform:rotate(30deg); }
+.arcade-preview-part-5 { top:51px;left:75px;transform:rotate(-30deg); }
+.arcade-preview-celebration { font-size:28px; }
+.arcade-preview-keyboard { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px; }
+.arcade-preview-keyboard button,.arcade-preview-maze button { min-height:36px;border-radius:7px;background:#283c58;border:1px solid #5e779c;color:#f1f7ff;font-weight:800;font-size:14px; }
+.arcade-preview-keyboard button:disabled { opacity:.4; }
+.arcade-preview-spellings { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 0; }
+.arcade-preview-spellings span { padding:8px;border:1px solid #647c9c;border-radius:7px;background:#20314a;color:#e3eeff;font-size:12px;font-weight:700;text-align:center;overflow-wrap:anywhere; }
+.arcade-preview-maze { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:10px; }
+.arcade-preview-maze button:disabled { color:#d0daeb; opacity:.55; }
+.arcade-preview-maze button[data-state="start"],.arcade-preview-maze button[data-state="selected"],.arcade-preview-maze button[data-state="solution"] { background:#175c48;border-color:#50edc0;color:#c1ffe8;opacity:1; }
+.arcade-preview-maze button[data-state="hint"] { background:#ffdc78;color:#21183f;opacity:1; }
+.arcade-preview-maze-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px; }
+.arcade-preview-maze-actions button { min-height:40px;background:#25334f;color:#dce9ff;border:1px solid #647d9c;border-radius:7px;font-weight:800;font-size:12px; }
+.arcade-preview-maze-actions button:last-child { background:#50edc0;color:#051d22; }
+.arcade-preview-maze-actions button:disabled { opacity:.4; }
+@media(max-width:380px){.arcade-taster-games button{font-size:11px}.arcade-preview-keyboard{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Keep the home account navigation inside the navy menu, with a compact community banner. */
+.portulgiza-header-centre { order:3; width:100%; text-align:center; padding:5px 10px 8px; }
+#home-account-menu:empty { display:none; }
+.home-header-account-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-top:10px; }
+.home-header-account-actions a { min-height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:8px 15px; font-size:14px; font-weight:800; text-align:center; transition:background .2s; }
+.home-header-account-primary { background:#50edc0; color:#10352e; border:1px solid #50edc0; }
+.home-header-account-primary:hover { background:#9affdf; }
+.home-header-account-secondary { background:#f5f7ff; color:#172641; border:1px solid #b7c8e9; }
+.home-header-account-secondary:hover { background:#e0eaff; }
+.home-community-banner { max-width:600px; margin-block:4px 20px; }
+@media(min-width:1024px) { .portulgiza-header-centre { order:0; width:auto; flex:1 1 0; padding:6px 12px; } }
+@media(max-width:420px) { .home-header-account-actions a { flex:1 1 auto; min-height:44px; font-size:13px; padding:8px 10px; } .home-community-banner { margin-bottom:16px; } }
