@@ -416,14 +416,14 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 
 /* Shared Study and Arcade learning dashboard */
 .dashboard-overview{max-width:1420px;margin:0 auto;width:100%;display:grid;gap:1.25rem}
-.dashboard-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.4rem 1.7rem;border-radius:1.5rem;color:#f6f8ff;background:linear-gradient(115deg,#141e38 0%,#14213d 46%,#181643 100%)}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:.8rem 0;color:#12211a;background:transparent}
 .dashboard-heading h2{font-size:clamp(1.45rem,2.4vw,2rem);font-weight:800;line-height:1.2}
-.dashboard-heading p{margin-top:.35rem;color:#d0e0ee;font-weight:600}
+.dashboard-heading p{margin-top:.35rem;color:#40564b;font-weight:600}
 .dashboard-nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .dashboard-voice{display:inline-flex;align-items:center;position:relative}
 .dashboard-voice button{min-height:44px;padding:.65rem 1rem;border:1px solid #50edc0;border-radius:.8rem;background:#1c2941;color:#9ffce3;font-size:inherit;font-weight:800;white-space:nowrap;box-shadow:none}
 .dashboard-voice button[aria-pressed="false"]{border-color:#aab8cf;color:#e0e9f2;background:#202c40}
-.dashboard-voice button:focus-visible{outline:3px solid white;outline-offset:2px}
+.dashboard-voice button:focus-visible{outline:3px solid #046a38;outline-offset:2px}
 .dashboard-heading .dashboard-voice p{position:absolute;top:100%;right:0;z-index:10;width: min(18rem, 75vw);color:#12211a;white-space:normal}
 .dashboard-nav a,.dashboard-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;font-weight:800;border-radius:.8rem;color:#111b28;background:#50edc0;text-decoration:none}
 .dashboard-nav a:first-child{background:#ffdc78}
@@ -477,7 +477,7 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .dashboard-admin-panel{max-width:1420px;margin:2rem auto 0;background:#f7f0e3;border-color:#d6c49e}
 .dashboard-overview a:focus-visible,.dashboard-overview button:focus-visible,.dashboard-admin-panel summary:focus-visible{outline:3px solid #449a91;outline-offset:3px}
 @media(max-width:880px){.dashboard-summary-grid,.dashboard-proficiency-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.dashboard-heading{padding:1.1rem}.dashboard-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-score-panel{padding:1rem}.dashboard-stats-grid>div:last-child{grid-column:1/-1}}
+@media(max-width:420px){.dashboard-heading{padding:.65rem 0}.dashboard-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-score-panel{padding:1rem}.dashboard-stats-grid>div:last-child{grid-column:1/-1}}
 
 
 .start-study-page{padding-top:clamp(1.5rem,3vw,3rem);padding-bottom:1.5rem}
