@@ -28,15 +28,21 @@ export default function RootLayout({
           >
             <div className="portulgiza-brand-group">
             <Link href="/" aria-label="Portulgiza home" className="portulgiza-brand-plate shrink-0 rounded-xl px-2 py-1 transition hover:opacity-90">
+              <span className="portulgiza-brand-wordmark">
               <Image
                 src="/portulgiza-logo-v2.png"
-                alt="Portulgiza — European Portuguese Language Learning App"
+                alt="Portulgiza"
                 width={1946}
                 height={808}
                 priority
                 sizes="(max-width: 760px) 45vw, 368px"
                 className="h-auto w-[10rem] sm:w-[13.5rem]"
               />
+              </span>
+              <span className="home-brand-copy">
+                <strong>A little learning everyday</strong>
+                <span>Learn European Portuguese through games, vocabulary, listening, matching and quizzes.</span>
+              </span>
             </Link>
             </div>
 
