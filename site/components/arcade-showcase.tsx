@@ -277,7 +277,7 @@ const games = [
   {id:"hangman",name:"Hangman"},{id:"match",name:"Match the Item"},{id:"neon",name:"Neon Surge"},
   {id:"piglet",name:"Piglet Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Maze"}
 ] as const;
-const levels = [{id:"start",difficulty:"Beginner"},{id:"smooth",difficulty:"Intermediate"},{id:"sturdy",difficulty:"Advanced"}] as const;
+const levels = [{id:"start",difficulty:"Beginner"},{id:"smooth",difficulty:"Intermediate"},{id:"sturdy",difficulty:"Advance"}] as const;
 type GameLevel = typeof levels[number]["id"];
 type Game = typeof games[number];
 function isTaster(id: Game["id"]): id is TasterGame { return id==="match"||id==="hangman"||id==="maze"; }
@@ -299,7 +299,7 @@ function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:Tast
       <h3 id="preview-leave-title" style={{margin:"0 0 10px"}}>LEAVE THIS ROUND?</h3><p>You're free to keep learning. Your unfinished preview will not be recorded.</p>
       <div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:10}}><button type="button" autoFocus style={{background:"var(--pg-decision,#88ccee)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={()=>setConfirmClose(false)}>KEEP LEARNING</button><button type="button" style={{background:"var(--pg-home,#ddd)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={close}>LEAVE ROUND</button></div>
     </div>}
-    <div inert={confirmClose?true:undefined}><div className="pg-preview-toolbar"><p className="pg-preview-level">LEVEL: <span className="pg-level-badge">{level.toUpperCase()}</span></p><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
+    <div ref={node=>{if(node)node.inert=confirmClose;}}><div className="pg-preview-toolbar"><p className="pg-preview-level">LEVEL: <span className="pg-level-badge">{level.toUpperCase()}</span></p><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
     {game==="match"?<MatchItemSample level={level} onPlaying={setPlaying}/>:<SpellingSample level={level} game={game} onPlaying={setPlaying}/>}
   </div></dialog>;
 }

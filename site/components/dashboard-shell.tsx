@@ -60,7 +60,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
                 <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="STURDY Study — locked" title="Pass both SMOOTH Games and SMOOTH Study and subscribe to unlock">🔒 STURDY</span>
               )}
               </div>
-              <p className="learning-choice-difficulty">Advanced</p>
+              <p className="learning-choice-difficulty">Advance</p>
             </article>
           </div>
         </section>
@@ -68,8 +68,9 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
         {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All Games and Study levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
         <h2>Play games and study free for 14 days.</h2>
         <p>No credit card required.</p>
-        <p>All seven START games and START Study lessons are included in the trial.</p>
-        <p>SMOOTH and STURDY: three free game previews each. Pass both Games and Study and subscribe to unlock the full next level.</p>
+        <p><strong>START:</strong> All 7 games and study lessons.</p>
+        <p><strong>SMOOTH &amp; STURDY:</strong> 3 free game previews per level.</p>
+        <p>Pass Games and Study, then subscribe to unlock the next level.</p>
         {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
       </aside>
       </div>
