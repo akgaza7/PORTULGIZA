@@ -33,8 +33,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
 
         <section className="learning-choice-panel learning-choice-panel--study" aria-labelledby="study-heading">
           <div className="learning-choice-header">
-            <h2 id="study-heading">Study</h2>
-            <p>Build your EU Portuguese with guided vocabulary, listening, matching and quizzes.</p>
+            <h2 id="study-heading">STUDY with no games</h2>
           </div>
           <div className="learning-choice-levels" aria-label="Study levels">
             <article className="learning-choice-level learning-choice-level--start">

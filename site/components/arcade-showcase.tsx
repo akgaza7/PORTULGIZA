@@ -307,8 +307,7 @@ export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smoo
     <>
     <section aria-labelledby="arcade-heading" className="learning-choice-panel learning-choice-panel--arcade">
       <div className="learning-choice-header">
-        <h2 id="arcade-heading">EU Portuguese Arcade</h2>
-        <p>Seven interactive games. Choose EU Portuguese or English as your question language.</p>
+        <h2 id="arcade-heading">GAMES</h2>
       </div>
       <div className="learning-choice-levels" aria-label="Arcade levels">
         <article className="learning-choice-level learning-choice-level--start">
