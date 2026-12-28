@@ -134,7 +134,11 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
           onClick={handleReview}
           className="pg-study-control min-h-11 rounded-full bg-[#F8E7D4] px-5 py-2 text-sm font-bold text-black transition hover:bg-[#F1D7BB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
-          {groups.some(({ group }) => group !== "other") && (
+          {showReview ? (complete ? "Start again" : "Continue matching") : "Words Translated"}
+        </button>
+      </div>
+
+      {groups.some(({ group }) => group !== "other") && (
         <p className="pg-vocab-help">The characters show grammatical forms, not who is allowed to use a word. {lessonSlug === "greetings" ? "Anyone can say bom dia, boa tarde or boa noite. Obrigado or obrigada changes with the speaker." : "A noun has its own grammatical gender."}</p>
       )}
       {showReview ? (
