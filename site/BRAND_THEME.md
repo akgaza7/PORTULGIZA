@@ -55,3 +55,6 @@ Show all seven original game illustrations directly below the Games level select
 Centre LEVEL: START, LEVEL: SMOOTH or LEVEL: STURDY beneath the shared header (or at the centre of the active game heading). Maintain the designated level colour. Owner testing requires a verified signed-in account on the existing server-side administrator allowlist; all levels are accessible without modifying the subscriber's billing or earned passes. When the owner has no active trial or subscription, test results are not persisted to the learner record. Regular learner access and scoring rules are unchanged.
 
 The game gallery itself uses the centred heading LEVEL: START / LEVEL: SMOOTH / LEVEL: STURDY, not START GAMES. Game names are uppercase. Free game previews display the initial game board and language choices within one dialog.
+
+### Paused games
+Every game has RESUME, HOME and GAMES on the paused game's overlay. HOME uses neutral grey and GAMES uses pale teal. Both offer a clear confirmation before forfeiting an unfinished round, and completed rounds are not removed.
