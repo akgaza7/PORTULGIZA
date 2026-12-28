@@ -85,24 +85,6 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
             </article>
           </div>
         </section>
-
-      <section className="home-study-info" aria-labelledby="start-trial-heading">
-        <h1 id="start-trial-heading" className="home-study-info-title">
-          Lessons begin with <span className="text-portugalGreen">START</span>—your free 14-day European Portuguese learning time, with no credit card required. Learn essential words for daily life.
-        </h1>
-
-        <div className="home-study-info-details">
-          <p>
-            Your learning is tracked by your dashboard. Your progress will show what you know and highlight what needs a quick replay.
-          </p>
-          <p>
-            Choose whether to receive daily learning prompts by email. You can change your preference from your START lessons.
-          </p>
-          <p>
-            Once the trial ends, you can subscribe for £4.99 a month. The lessons will progress to higher, more dynamic levels that build your language skills. Cancel anytime.
-          </p>
-        </div>
-      </section>
       </div>
 
 

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { speakEuropeanPortuguese, stopPortugueseVoice } from "@/components/speech-button";
-import { HomeArcadeGallery } from "@/components/home-arcade-gallery";
 import { VoiceControls } from "@/components/voice-controls";
 import { isVoiceEnabled } from "@/lib/voice-preference";
 
@@ -328,7 +327,6 @@ export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smoo
       <div id="smooth-preview">{!smooth && sample==="smooth" && <Sample key="smooth" level="smooth"/>}</div>
       <div id="sturdy-preview">{!sturdy && sample==="sturdy" && <Sample key="sturdy" level="sturdy"/>}</div>
     </section>
-    <HomeArcadeGallery start={start} />
     </>
   );
 }
