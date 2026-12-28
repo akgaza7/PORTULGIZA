@@ -102,16 +102,16 @@ function WordMatchSample({ level, onPlaying }: { level: keyof typeof previews; o
     }
   };
 
-  const title = level.toUpperCase() + " · Word Match";
+  const title = "WORD MATCH";
   return (
     <div className="arcade-taster" aria-label={title + " game preview"} data-portuguese-voice-managed="true">
       <div className="arcade-taster-heading"><h3>{title}</h3><span>Free game preview</span></div>
       {phase === "ready" ? <>
-        <p className="arcade-taster-description">Flip six cards and find three matching EU Portuguese and English pairs.</p>
+        <div className="arcade-taster-grid pg-preview-ready-board" aria-hidden="true">{Array.from({length:6},(_,i)=><div className="arcade-taster-card" key={i} data-state="covered"><strong>?</strong></div>)}</div><p className="arcade-taster-description">Flip six cards and find three matching EU Portuguese and English pairs.</p>
         <p className="arcade-taster-label">Choose a language to play</p>
-        <div className="arcade-taster-directions" role="group" aria-label="Language direction">
-          <button type="button" className="pg-decision" onClick={() => startGame("pt")}>PLAY · EU Portuguese → English</button>
-          <button type="button" className="pg-decision" onClick={() => startGame("en")}>PLAY · English → EU Portuguese</button>
+        <div className="arcade-taster-directions pg-preview-language-picker" role="group" aria-label="Language direction">
+          <button type="button" className="pg-decision" data-source-language="pt" onClick={() => startGame("pt")}>PLAY · EU Portuguese → English</button>
+          <button type="button" className="pg-decision" data-source-language="en" onClick={() => startGame("en")}>PLAY · English → EU Portuguese</button>
         </div>
       </> : <>
         <div className="arcade-taster-hud"><span>Pairs <strong>{matched.length}/3</strong></span><span>Attempts <strong>{attempts}</strong></span></div>
@@ -235,13 +235,13 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
   };
 
   return <div className="arcade-taster" aria-label={level.toUpperCase()+" "+name+" game preview"} data-portuguese-voice-managed="true">
-    <div className="arcade-taster-heading"><h3>{level.toUpperCase()} · {name}</h3><span>Free game preview</span></div>
+    <div className="arcade-taster-heading"><h3>{name}</h3><span>Free game preview</span></div>
     {phase==="ready"?<>
-      <p className="arcade-taster-description">{game==="hangman"?"Spell the missing translation with the letter keyboard. Two spellings help you.":"Follow a letter trail to spell the missing translation."}</p>
+      <div className="pg-preview-ready-board" aria-hidden="true">{game==="hangman"?<div className="arcade-preview-stick"><div className="arcade-preview-gallows"><span className="arcade-preview-base"/></div></div>:<div className="arcade-preview-maze">{Array.from({length:24},(_,i)=><span className="pg-preview-maze-placeholder" key={i}>?</span>)}</div>}</div><p className="arcade-taster-description">{game==="hangman"?"Spell the missing translation with the letter keyboard. Two spellings help you.":"Follow a letter trail to spell the missing translation."}</p>
       <p className="arcade-taster-label">Choose a language to play</p>
-      <div className="arcade-taster-directions" role="group" aria-label="Language direction">
-        <button type="button" className="pg-decision" onClick={()=>{setDirection("pt");setScore(0);prepare(0,"pt");}}>PLAY · EU Portuguese → English</button>
-        <button type="button" className="pg-decision" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en");}}>PLAY · English → EU Portuguese</button>
+      <div className="arcade-taster-directions pg-preview-language-picker" role="group" aria-label="Language direction">
+        <button type="button" className="pg-decision" data-source-language="pt" onClick={()=>{setDirection("pt");setScore(0);prepare(0,"pt");}}>PLAY · EU Portuguese → English</button>
+        <button type="button" className="pg-decision" data-source-language="en" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en");}}>PLAY · English → EU Portuguese</button>
       </div>
     </>:phase==="complete"?<>
       <p className="arcade-taster-status" role="status">Muito bem! {score}/{total} words correct. This practice score is not saved.</p>
@@ -303,7 +303,7 @@ function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:Tast
   return <dialog ref={ref} className="pg-preview-dialog" data-learning-level={level}
     aria-label={level.toUpperCase()+" "+games.find(g=>g.id===game)?.name+" free preview"}
     onCancel={e=>{e.preventDefault();requestClose();}}>
-    <div className="pg-preview-toolbar"><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
+    <div className="pg-preview-toolbar"><p className="pg-preview-level">LEVEL: <span className="pg-level-badge">{level.toUpperCase()}</span></p><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
     {game==="match"?<WordMatchSample level={level} onPlaying={setPlaying}/>:<SpellingSample level={level} game={game} onPlaying={setPlaying}/>}
   </dialog>;
 }
@@ -334,7 +334,7 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAcc
     </section>
     <section id="game-library" ref={gallery} className="home-arcade-gallery pg-game-library" data-learning-level={level} aria-labelledby="game-library-heading">
       <div className="pg-game-library-heading">
-        <h3 id="game-library-heading"><span>{level.toUpperCase()}</span> GAMES</h3>
+        <h3 id="game-library-heading">LEVEL: <span>{level.toUpperCase()}</span></h3>
         <p role="status">{full?(testOnly?"7 games · owner test (scores not saved)":ownerAccess?"7 games · owner test access":"7 games available · scores saved"):level!=="start"?"3 free previews · 4 locked":!signedIn?"7 games included in your free trial":!ready?"Checking access…":"Trial ended · subscribe to play"}</p>
       </div>
       {level!=="start"&&!full&&<p className="pg-game-library-note">Preview scores are not saved. Pass {previous} Games and Study and subscribe to unlock all seven.</p>}

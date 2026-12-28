@@ -125,4 +125,12 @@ export const PORTULGIZA_THEME_CSS = `
   box-shadow:inset 0 0 0 2px var(--pg-ink);
 }
 .pg-arcade.playing .headstatus{padding:.24rem .2rem}
+/* Direction buttons use the source language, not the generic choice colour. */
+.pg-decision[data-source-language="pt"]:not(:disabled),.pg-arcade #gameDirectionPicker button.pg-decision[data-source-language="pt"]:not(:disabled),.arcade-taster .pg-decision[data-source-language="pt"]:not(:disabled){
+ background:var(--pg-language-pt)!important;color:var(--pg-ink)!important;border-color:var(--pg-ink)!important;
+}
+.pg-decision[data-source-language="en"]:not(:disabled),.pg-arcade #gameDirectionPicker button.pg-decision[data-source-language="en"]:not(:disabled),.arcade-taster .pg-decision[data-source-language="en"]:not(:disabled){
+ background:var(--pg-language-en)!important;color:var(--pg-ink)!important;border-color:var(--pg-ink)!important;
+}
+.pg-decision[data-source-language] small{text-transform:uppercase;color:inherit!important}
 `;

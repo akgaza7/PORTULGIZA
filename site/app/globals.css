@@ -897,3 +897,19 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 .pg-owner-links a:nth-child(-n+3){background:var(--pg-games-surface,#cbe6de)}
 .pg-owner-links a:nth-child(n+4){background:var(--pg-study,#f3e8d6)}
 .pg-owner-links a:focus-visible{outline:3px solid var(--pg-dashboard);outline-offset:2px}
+
+/* Learning screen casing and centred level labels. Preserve stored spelling and speech. */
+.pg-game-library,.pg-preview-dialog,.home-learning-choices,.start-study-workspace,.learning-page{ text-transform:uppercase }
+.pg-game-library-heading{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center}
+.pg-game-library-heading h3{font-weight:900}
+.pg-game-library-heading p{font-size:13px}
+.pg-preview-toolbar{display:grid;grid-template-columns:1fr auto auto}
+.pg-preview-level{grid-column:1/-1;text-align:center;margin:0;font-size:20px;font-weight:850}
+.pg-preview-toolbar .dashboard-voice{justify-self:start}
+.pg-preview-close{grid-column:3}
+.pg-preview-ready-board{max-width:100%;opacity:.9}
+.pg-preview-ready-board .arcade-taster-card{min-height:58px;display:grid;place-items:center;font-size:20px}
+.pg-preview-maze-placeholder{display:grid;place-items:center;border:1px solid #536b8b;background:#25334e;border-radius:4px;min-height:27px;font-size:13px}
+.pg-preview-dialog .arcade-taster-directions .pg-decision{min-height:48px}
+.start-study-workspace .pg-owner-notice{color:var(--pg-ink)}
+@media(max-width:550px){.pg-preview-toolbar{grid-template-columns:1fr auto}.pg-preview-close{grid-column:2}}

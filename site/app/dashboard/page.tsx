@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Owner links open standalone Arcade HTML documents and lesson anchors with a full navigation. */
 import { ConnectedStudentProgressDashboard } from "@/components/student-progress-dashboard";
 import { TrialMonitoringPanel } from "@/components/trial-monitoring-panel";
 import { redirect } from "next/navigation";
