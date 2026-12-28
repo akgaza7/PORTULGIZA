@@ -948,3 +948,10 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 
 .pg-item-preview-card[data-state=wrong] .pg-item-picture{opacity:.18;transition:opacity .3s ease}
 @media(prefers-reduced-motion:reduce){.pg-item-preview-card[data-state=wrong] .pg-item-picture{transition:none}}
+
+/* Match the full Hangman layout in the free preview. */
+.arcade-taster[data-preview-game=hangman] .arcade-spelling-prompt{justify-content:center;flex-wrap:wrap;text-align:center}
+.arcade-taster[data-preview-game=hangman] .arcade-spelling-prompt strong{width:100%;background:var(--pg-language-en,#999933);color:#10182a;border-radius:9px;padding:8px;text-align:center}
+.arcade-taster[data-preview-game=hangman] .arcade-taster-description,.arcade-taster[data-preview-game=hangman] .arcade-spelling-word{text-align:center}
+.arcade-taster[data-preview-game=hangman] .pg-preview-type-label,.arcade-taster[data-preview-game=hangman] .arcade-preview-spellings{width:min(100%,420px);margin-inline:auto;text-align:center}
+.arcade-taster[data-preview-game=hangman] .pg-preview-type-input{text-align:center}

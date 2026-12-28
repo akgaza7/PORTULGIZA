@@ -222,7 +222,7 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
     else prepare(index+1,direction);
   };
 
-  return <div className="arcade-taster" aria-label={level.toUpperCase()+" "+name+" game preview"} data-portuguese-voice-managed="true">
+  return <div className="arcade-taster" data-preview-game={game} aria-label={level.toUpperCase()+" "+name+" game preview"} data-portuguese-voice-managed="true">
     <div className="arcade-taster-heading"><h3>{name}</h3><span>Free game preview</span></div>
     {phase==="ready"?<>
       {game==="hangman"?<button type="button" className="arcade-taster-primary pg-start-action" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en")}}>START GAME</button>:<>
@@ -246,15 +246,15 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
       <p className="arcade-taster-description">{phase==="feedback"?question.answer:question.context}</p>
       <div className="arcade-spelling-word" aria-label="Current spelling" aria-live="polite">{phase==="feedback"?question.word:game==="hangman"?[...question.word].map(c=>guessed.includes(baseLetter(c))?c:"_").join(" "):[...selected.map(tile=>maze?.tiles[tile]??""),...Array(question.word.length-selected.length).fill("_")].join(" ")}</div>
       {game==="hangman"?<>
-        <div className="arcade-preview-stick" aria-label={misses+" incorrect letters"}>
-          <div className="arcade-preview-gallows" aria-hidden="true"><span className="arcade-preview-base"/>{Array.from({length:misses},(_,part)=><span key={part} className={"arcade-preview-part arcade-preview-part-"+part}/>)}</div>
-          {won===true?<span className="arcade-preview-celebration" aria-label="Well done">🐷 ✨</span>:null}
-        </div>
         <label className="pg-preview-type-label">TYPE YOUR ANSWER
           <input ref={inputRef} className="pg-preview-type-input" type="text" lang="pt-PT" autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="TYPE LETTERS HERE" disabled={phase!=="playing"} onChange={e=>{guess(e.currentTarget.value);e.currentTarget.value=""}}/>
         </label>
         <p className="arcade-taster-status">{guessed.filter(g=>![...question.word].map(baseLetter).includes(g)).join(" · ")}</p>
         <div className="arcade-preview-spellings" aria-label="Possible spellings"><span>{optionOrder?question.word:question.decoy}</span><span>{optionOrder?question.decoy:question.word}</span></div>
+        <div className="arcade-preview-stick" aria-label={misses+" incorrect letters"}>
+          <div className="arcade-preview-gallows" aria-hidden="true"><span className="arcade-preview-base"/>{Array.from({length:misses},(_,part)=><span key={part} className={"arcade-preview-part arcade-preview-part-"+part}/>)}</div>
+          {won===true?<span className="arcade-preview-celebration" aria-label="Well done">🐷 ✨</span>:null}
+        </div>
       </>:maze&&<>
         <div className="arcade-preview-maze" role="group" aria-label="Letter maze">
           {maze.tiles.map((letter,tile)=><button type="button" key={tile} disabled={!canSelect(tile)} data-state={phase==="feedback"&&maze.solution.includes(tile)?"solution":selected.includes(tile)?"selected":hint===tile?"hint":tile===maze.solution[0]?"start":"letter"} aria-label={(tile===maze.solution[0]?"Start tile, ":"")+letter} onClick={()=>{if(canSelect(tile)){setSelected([...selected,tile]);setHint(null);}}}>{letter}</button>)}
