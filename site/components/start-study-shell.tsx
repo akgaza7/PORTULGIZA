@@ -57,7 +57,7 @@ export function StartStudyShell() {
 
   return <main className="page-shell start-study-page">
     <h1 className="pg-study-page-title" data-learning-level="start">STUDY <span className="pg-centered-learning-level">LEVEL: <strong className="pg-level-badge">START</strong></span></h1>
-    <section className="start-study-workspace" data-learning-level="start" data-expanded={openLesson!==null} aria-label="START Study learning area">
+    <section className="start-study-workspace" data-pg-lesson={openLesson??undefined} data-pg-level="start" data-learning-level="start" data-expanded={openLesson!==null} aria-label="START Study learning area">
     <header className="start-study-header">
       {ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive&&<p className="pg-owner-notice">Owner test · scores not saved</p>}
       <VoiceControls compact />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import Image from "next/image";
 import Link from "next/link";
 import { HeaderActions, LearningNavigation } from "@/components/header-actions";
@@ -36,6 +37,7 @@ export default function RootLayout({children}: Readonly<{children: React.ReactNo
         <PageVoiceControls />
         <div className="flex-1">{children}</div>
         <PageFooterNavigation />
+        <Script src="/pg-analytics.js" strategy="afterInteractive" />
       </body>
     </html>
   );

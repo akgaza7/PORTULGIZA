@@ -29,5 +29,5 @@ export default async function LessonPage({
     notFound();
   }
 
-  return <LessonScreen lesson={lesson} requestedLevel={requested==="Intermediate"?"smooth":requested==="Advanced"?"sturdy":"start"} />;
+  return <><span hidden data-pg-lesson={slug} data-pg-level={requested==="Intermediate"?"smooth":requested==="Advanced"?"sturdy":"start"}/><LessonScreen lesson={lesson} requestedLevel={requested==="Intermediate"?"smooth":requested==="Advanced"?"sturdy":"start"} /></>;
 }

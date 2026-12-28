@@ -285,6 +285,8 @@ function isTaster(id: Game["id"]): id is TasterGame { return id==="match"||id===
 function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:TasterGame;close:()=>void}) {
   const ref=useRef<HTMLDialogElement>(null);
   const [playing,setPlaying]=useState(false);
+  const previewRecorded=useRef(false);
+  const onPreviewPlaying=(active:boolean)=>{setPlaying(active);if(active&&!previewRecorded.current){previewRecorded.current=true;(window as Window & {pgAnalytics?:{record:(kind:string,level:string,item:string)=>void}}).pgAnalytics?.record("preview",level,game)}};
   const [confirmClose,setConfirmClose]=useState(false);
   const requestClose=()=>{ if(!playing)close();else setConfirmClose(true); };
   useEffect(()=>{
@@ -300,7 +302,7 @@ function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:Tast
       <div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:10}}><button type="button" autoFocus style={{background:"var(--pg-decision,#88ccee)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={()=>setConfirmClose(false)}>KEEP LEARNING</button><button type="button" style={{background:"var(--pg-home,#ddd)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={close}>LEAVE ROUND</button></div>
     </div>}
     <div ref={node=>{if(node)node.inert=confirmClose;}}><div className="pg-preview-toolbar"><p className="pg-preview-level">LEVEL: <span className="pg-level-badge">{level.toUpperCase()}</span></p><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
-    {game==="match"?<MatchItemSample level={level} onPlaying={setPlaying}/>:<SpellingSample level={level} game={game} onPlaying={setPlaying}/>}
+    {game==="match"?<MatchItemSample level={level} onPlaying={onPreviewPlaying}/>:<SpellingSample level={level} game={game} onPlaying={onPreviewPlaying}/>}
   </div></dialog>;
 }
 
