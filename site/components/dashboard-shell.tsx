@@ -27,13 +27,13 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       {trialSlot ? createPortal(<aside className="home-trial-message" aria-label="Free trial and level access">
         <h2>Play games and study free for 14 days.</h2>
         <p>No credit card required.</p>
-        <p>Pass both Games and Study at each level and subscribe to unlock the next.</p>
-        <p>Try three free games at SMOOTH and STURDY. Sample scores aren’t saved.</p>
+        <p>All seven START games and START Study lessons are included in the trial.</p>
+        <p>SMOOTH and STURDY: three free game previews each. Pass both Games and Study and subscribe to unlock the full next level.</p>
         {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
       </aside>, trialSlot) : null}
 
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
-        <ArcadeShowcase start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
+        <ArcadeShowcase ready={ready} signedIn={signedIn} paid={access.isPaidSubscriber} start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
 
         <section className="learning-choice-panel learning-choice-panel--study" aria-labelledby="study-heading">
           <div className="learning-choice-header">

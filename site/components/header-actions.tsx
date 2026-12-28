@@ -9,12 +9,10 @@ export function LearningNavigation() {
   const studying=pathname.startsWith("/study/")||pathname.startsWith("/lesson/");
   const dashboard=pathname.startsWith("/dashboard")||pathname==="/account";
   const home=pathname==="/";
-  // Arcade serves standalone HTML rather than a React page; navigate the full document.
-  const arcadeHref="/arcade/start";
   return <nav className="pg-nav" aria-label="Main navigation">
     {!home && <Link href="/" className="pg-nav-item pg-nav-home">Home</Link>}
     <Link href="/study/start" className="pg-nav-item pg-nav-study" aria-current={studying?"page":undefined}>Study</Link>
-    <a href={arcadeHref} className="pg-nav-item pg-nav-games" aria-current={pathname.startsWith("/arcade/")?"page":undefined}>Games</a>
+    <Link href="/#arcade-heading" className="pg-nav-item pg-nav-games">Games</Link>
     <Link href="/dashboard" className="pg-nav-item pg-nav-dashboard" aria-current={dashboard?"page":undefined}>Dashboard</Link>
     <Link href="/sign-up" className="pg-nav-item pg-nav-subscribe" aria-current={pathname==="/sign-up"?"page":undefined}><span>Subscribe £4.99</span><small>Monthly</small></Link>
   </nav>;

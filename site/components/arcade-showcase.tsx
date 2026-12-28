@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import Script from "next/script";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { speakEuropeanPortuguese, stopPortugueseVoice } from "@/components/speech-button";
 import { VoiceControls } from "@/components/voice-controls";
 import { isVoiceEnabled } from "@/lib/voice-preference";
@@ -71,10 +72,11 @@ function WordMatchSample({ level, onPlaying }: { level: keyof typeof previews; o
     stopPortugueseVoice();
     onPlaying(false); setDirection(null); setPhase("ready"); setCards([]); setFlipped([]); setMatched([]); setAttempts(0); setMessage("");
   };
-  const startGame = () => {
-    if (!direction || phase !== "ready") return;
+  const startGame = (chosen: PreviewLanguage) => {
+    if (phase !== "ready") return;
+    setDirection(chosen);
     setCards(shufflePreviewCards(level)); setFlipped([]); setMatched([]); setAttempts(0); setPhase("playing"); onPlaying(true);
-    setMessage(direction === "pt" ? "Flip an EU Portuguese card first, then find its English translation." : "Flip an English card first, then find its EU Portuguese translation.");
+    setMessage(chosen === "pt" ? "Flip an EU Portuguese card first, then find its English translation." : "Flip an English card first, then find its EU Portuguese translation.");
   };
   const flip = (card: PreviewCard) => {
     if (phase !== "playing" || comparing.current || matched.includes(card.pair) || flipped.includes(card.id)) return;
@@ -106,12 +108,11 @@ function WordMatchSample({ level, onPlaying }: { level: keyof typeof previews; o
       <div className="arcade-taster-heading"><h3>{title}</h3><span>Free game preview</span></div>
       {phase === "ready" ? <>
         <p className="arcade-taster-description">Flip six cards and find three matching EU Portuguese and English pairs.</p>
-        <p className="arcade-taster-label">Choose before you play</p>
+        <p className="arcade-taster-label">Choose a language to play</p>
         <div className="arcade-taster-directions" role="group" aria-label="Language direction">
-          <button type="button" className="pg-decision" aria-pressed={direction==="pt"} onClick={() => setDirection("pt")}>EU Portuguese → English</button>
-          <button type="button" className="pg-decision" aria-pressed={direction==="en"} onClick={() => setDirection("en")}>English → EU Portuguese</button>
+          <button type="button" className="pg-decision" onClick={() => startGame("pt")}>PLAY · EU Portuguese → English</button>
+          <button type="button" className="pg-decision" onClick={() => startGame("en")}>PLAY · English → EU Portuguese</button>
         </div>
-        <button type="button" className="arcade-taster-primary pg-start-action" disabled={!direction} onClick={startGame}>Start Word Match</button>
       </> : <>
         <div className="arcade-taster-hud"><span>Pairs <strong>{matched.length}/3</strong></span><span>Attempts <strong>{attempts}</strong></span></div>
         <p className="arcade-taster-description">{direction==="pt" ? "EU Portuguese → English" : "English → EU Portuguese"} · locked for this game</p>
@@ -237,12 +238,11 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
     <div className="arcade-taster-heading"><h3>{level.toUpperCase()} · {name}</h3><span>Free game preview</span></div>
     {phase==="ready"?<>
       <p className="arcade-taster-description">{game==="hangman"?"Spell the missing translation with the letter keyboard. Two spellings help you.":"Follow a letter trail to spell the missing translation."}</p>
-      <p className="arcade-taster-label">Choose before you play</p>
+      <p className="arcade-taster-label">Choose a language to play</p>
       <div className="arcade-taster-directions" role="group" aria-label="Language direction">
-        <button type="button" className="pg-decision" aria-pressed={direction==="pt"} onClick={()=>setDirection("pt")}>EU Portuguese → English</button>
-        <button type="button" className="pg-decision" aria-pressed={direction==="en"} onClick={()=>setDirection("en")}>English → EU Portuguese</button>
+        <button type="button" className="pg-decision" onClick={()=>{setDirection("pt");setScore(0);prepare(0,"pt");}}>PLAY · EU Portuguese → English</button>
+        <button type="button" className="pg-decision" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en");}}>PLAY · English → EU Portuguese</button>
       </div>
-      <button type="button" className="arcade-taster-primary pg-start-action" disabled={!direction} onClick={()=>{if(direction){setScore(0);prepare(0,direction);}}}>Start {name}</button>
     </>:phase==="complete"?<>
       <p className="arcade-taster-status" role="status">Muito bem! {score}/{total} words correct. This practice score is not saved.</p>
       <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>Do again</button>
@@ -282,56 +282,77 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
   </div>;
 }
 
-function Sample({ level }: { level: keyof typeof previews }) {
-  const [game,setGame]=useState<TasterGame|null>(null);
+const games = [
+  {id:"hangman",name:"Hangman"},{id:"match",name:"Word Match"},{id:"neon",name:"Neon Surge"},
+  {id:"piglet",name:"Piglet Dash"},{id:"bubble",name:"Bubble Speak"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Maze"}
+] as const;
+const levels = [{id:"start",difficulty:"Beginner"},{id:"smooth",difficulty:"Intermediate"},{id:"sturdy",difficulty:"Advanced"}] as const;
+type GameLevel = typeof levels[number]["id"];
+type Game = typeof games[number];
+function isTaster(id: Game["id"]): id is TasterGame { return id==="match"||id==="hangman"||id==="maze"; }
+
+function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:TasterGame;close:()=>void}) {
+  const ref=useRef<HTMLDialogElement>(null);
   const [playing,setPlaying]=useState(false);
-  const options: {id:TasterGame; name:string}[]=[{id:"match",name:"Word Match"},{id:"hangman",name:"Hangman"},{id:"maze",name:"Word Maze"}];
-  return <div className="arcade-free-games" data-learning-level={level}>
-    <VoiceControls inline />
-    <p className="arcade-taster-label">{level.toUpperCase()} · Choose a free game</p>
-    <div className="arcade-taster-games" role="group" aria-label="Free arcade games">
-      {options.map(item=><button type="button" className="pg-decision" key={item.id} aria-pressed={game===item.id} onClick={()=>{if(game===item.id)return;if(playing&&!window.confirm("Forfeit this round and choose another free game?"))return;setPlaying(false);setGame(item.id);}}>{item.name}</button>)}
-    </div>
-    {game==="match"?<WordMatchSample key={game} level={level} onPlaying={setPlaying}/>:game?<SpellingSample key={game} level={level} game={game} onPlaying={setPlaying}/>:null}
-  </div>;
+  const requestClose=()=>{ if(!playing||window.confirm("Leave this free preview? Your preview score is not saved.")) close(); };
+  useEffect(()=>{
+    const dialog=ref.current;
+    if(dialog&&!dialog.open)dialog.showModal();
+    return()=>{if(dialog?.open)dialog.close();};
+  },[]);
+  return <dialog ref={ref} className="pg-preview-dialog" data-learning-level={level}
+    aria-label={level.toUpperCase()+" "+games.find(g=>g.id===game)?.name+" free preview"}
+    onCancel={e=>{e.preventDefault();requestClose();}}>
+    <div className="pg-preview-toolbar"><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
+    {game==="match"?<WordMatchSample level={level} onPlaying={setPlaying}/>:<SpellingSample level={level} game={game} onPlaying={setPlaying}/>}
+  </dialog>;
 }
 
-// Arcade routes serve standalone HTML games, so use full-document navigation.
-function ArcadePlayLink({ level, className, children }: { level: "start" | "smooth" | "sturdy"; className: string; children: string }) {
-  return <a href={`/arcade/${level}`} aria-label={`Play ${level.toUpperCase()} games`} className={className}>{children}</a>;
-}
-
-export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smooth: boolean; sturdy: boolean }) {
-  const [sample, setSample] = useState<keyof typeof previews | null>(null);
-  return (
-    <>
+export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid}:{
+  start:boolean;smooth:boolean;sturdy:boolean;ready:boolean;signedIn:boolean;paid:boolean
+}) {
+  const [level,setLevel]=useState<GameLevel>("start");
+  const [preview,setPreview]=useState<{level:keyof typeof previews;game:TasterGame}|null>(null);
+  const gallery=useRef<HTMLElement>(null);
+  const draw=useCallback(()=>{
+    const art=(window as Window & {PortulgizaHomeArt?:(root:HTMLElement)=>void}).PortulgizaHomeArt;
+    if(gallery.current&&art)art(gallery.current);
+  },[]);
+  useEffect(draw,[draw,level,start,smooth,sturdy,ready,signedIn]);
+  const full={start,smooth,sturdy}[level];
+  const previous=level==="smooth"?"START":"SMOOTH";
+  return <>
     <section aria-labelledby="arcade-heading" className="learning-choice-panel learning-choice-panel--arcade">
-      <div className="learning-choice-header">
-        <h2 id="arcade-heading">GAMES</h2>
+      <div className="learning-choice-header"><h2 id="arcade-heading">GAMES</h2></div>
+      <div className="learning-choice-levels" role="group" aria-label="Game level">
+        {levels.map(item=><article key={item.id} className={"learning-choice-level learning-choice-level--"+item.id}>
+          <div className="learning-choice-frame">
+            <button type="button" aria-pressed={level===item.id} aria-controls="game-library" onClick={()=>setLevel(item.id)} className="learning-choice-action">{item.id.toUpperCase()}</button>
+          </div><p className="learning-choice-difficulty">{item.difficulty}</p>
+        </article>)}
       </div>
-      <div className="learning-choice-levels" aria-label="Arcade levels">
-        <article className="learning-choice-level learning-choice-level--start">
-              <div className="learning-choice-frame">
-          {start ? <ArcadePlayLink level="start" className="learning-choice-action">START</ArcadePlayLink> : <Link href="/sign-up" aria-label="Start the 14-day free START games trial" className="learning-choice-action">START</Link>}
-              </div>
-              <p className="learning-choice-difficulty">Beginner</p>
-        </article>
-        <article className="learning-choice-level learning-choice-level--smooth">
-              <div className="learning-choice-frame">
-          {smooth ? <ArcadePlayLink level="smooth" className="learning-choice-action">SMOOTH</ArcadePlayLink> : <button type="button" aria-expanded={sample==="smooth"} aria-controls="smooth-preview" aria-label={sample==="smooth" ? "Close SMOOTH games" : "Play free SMOOTH games"} onClick={() => setSample(s => s==="smooth" ? null : "smooth")} className="learning-choice-action">{sample==="smooth" ? "Close SMOOTH" : "SMOOTH"}</button>}
-              </div>
-              <p className="learning-choice-difficulty">Intermediate</p>
-        </article>
-        <article className="learning-choice-level learning-choice-level--sturdy">
-              <div className="learning-choice-frame">
-          {sturdy ? <ArcadePlayLink level="sturdy" className="learning-choice-action">STURDY</ArcadePlayLink> : <button type="button" aria-expanded={sample==="sturdy"} aria-controls="sturdy-preview" aria-label={sample==="sturdy" ? "Close STURDY games" : "Play free STURDY games"} onClick={() => setSample(s => s==="sturdy" ? null : "sturdy")} className="learning-choice-action">{sample==="sturdy" ? "Close STURDY" : "STURDY"}</button>}
-              </div>
-              <p className="learning-choice-difficulty">Advanced</p>
-        </article>
-      </div>
-      <div id="smooth-preview">{!smooth && sample==="smooth" && <Sample key="smooth" level="smooth"/>}</div>
-      <div id="sturdy-preview">{!sturdy && sample==="sturdy" && <Sample key="sturdy" level="sturdy"/>}</div>
     </section>
-    </>
-  );
+    <section id="game-library" ref={gallery} className="home-arcade-gallery pg-game-library" data-learning-level={level} aria-labelledby="game-library-heading">
+      <div className="pg-game-library-heading">
+        <h3 id="game-library-heading"><span>{level.toUpperCase()}</span> GAMES</h3>
+        <p role="status">{full?"7 games available · scores saved":level!=="start"?"3 free previews · 4 locked":!signedIn?"7 games included in your free trial":!ready?"Checking access…":"Trial ended · subscribe to play"}</p>
+      </div>
+      {level!=="start"&&!full&&<p className="pg-game-library-note">Preview scores are not saved. Pass {previous} Games and Study and subscribe to unlock all seven.</p>}
+      <div className="home-arcade-game-tiles">
+      {games.map(game=>{
+        const demo=level!=="start"&&!full&&isTaster(game.id);
+        const locked=level!=="start"&&!full&&!demo;
+        const status=full?(paid?"PLAY":"TRIAL · PLAY"):demo?"FREE PREVIEW":locked?"🔒 LOCKED":!signedIn?"FREE WITH TRIAL":!ready?"CHECKING ACCESS":"🔒 SUBSCRIBE";
+        const card=<><canvas width={450} height={260} data-arcade-art={game.id} aria-hidden="true"/><strong>{game.name}</strong><span className="pg-game-tile-status">{status}</span></>;
+        const cls="home-arcade-game-tile";
+        if(full)return <a key={game.id} href={"/arcade/"+level+"?game="+game.id} className={cls} data-status="play" aria-label={game.name+" — "+status}>{card}</a>;
+        if(demo&&level!=="start"&&isTaster(game.id))return <button type="button" key={game.id} className={cls} data-status="preview" onClick={()=>setPreview({level,game:game.id as TasterGame})} aria-label={game.name+" — free preview"}>{card}</button>;
+        if(!locked&&level==="start"&&(!signedIn||ready))return <Link key={game.id} className={cls} data-status={signedIn?"locked":"trial"} href={signedIn?"/subscribe-required":"/sign-up"} aria-label={game.name+" — "+status}>{card}</Link>;
+        return <article key={game.id} className={cls} data-status="locked" aria-label={game.name+" — "+status}>{card}</article>;
+      })}
+      </div>
+      <Script src="/arcade-home-art.js" strategy="afterInteractive" onReady={draw}/>
+    </section>
+    {preview&&<PreviewDialog level={preview.level} game={preview.game} close={()=>setPreview(null)}/>}
+  </>;
 }
