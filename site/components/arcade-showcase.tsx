@@ -311,16 +311,22 @@ export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smoo
       </div>
       <div className="learning-choice-levels" aria-label="Arcade levels">
         <article className="learning-choice-level learning-choice-level--start">
-          <p>Beginner</p>
+              <div className="learning-choice-frame">
           {start ? <ArcadePlayLink level="start" className="learning-choice-action">START</ArcadePlayLink> : <Link href="/sign-up" aria-label="Start the 14-day free START games trial" className="learning-choice-action">START</Link>}
+              </div>
+              <p className="learning-choice-difficulty">Beginner</p>
         </article>
         <article className="learning-choice-level learning-choice-level--smooth">
-          <p>Intermediate</p>
+              <div className="learning-choice-frame">
           {smooth ? <ArcadePlayLink level="smooth" className="learning-choice-action">SMOOTH</ArcadePlayLink> : <button type="button" aria-expanded={sample==="smooth"} aria-controls="smooth-preview" aria-label={sample==="smooth" ? "Close SMOOTH games" : "Play free SMOOTH games"} onClick={() => setSample(s => s==="smooth" ? null : "smooth")} className="learning-choice-action">{sample==="smooth" ? "Close SMOOTH" : "SMOOTH"}</button>}
+              </div>
+              <p className="learning-choice-difficulty">Intermediate</p>
         </article>
         <article className="learning-choice-level learning-choice-level--sturdy">
-          <p>Advanced</p>
+              <div className="learning-choice-frame">
           {sturdy ? <ArcadePlayLink level="sturdy" className="learning-choice-action">STURDY</ArcadePlayLink> : <button type="button" aria-expanded={sample==="sturdy"} aria-controls="sturdy-preview" aria-label={sample==="sturdy" ? "Close STURDY games" : "Play free STURDY games"} onClick={() => setSample(s => s==="sturdy" ? null : "sturdy")} className="learning-choice-action">{sample==="sturdy" ? "Close STURDY" : "STURDY"}</button>}
+              </div>
+              <p className="learning-choice-difficulty">Advanced</p>
         </article>
       </div>
       <div id="smooth-preview">{!smooth && sample==="smooth" && <Sample key="smooth" level="smooth"/>}</div>

@@ -41,28 +41,34 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
           </div>
           <div className="learning-choice-levels" aria-label="Study levels">
             <article className="learning-choice-level learning-choice-level--start">
-              <p>Beginner</p>
+              <div className="learning-choice-frame">
               {access.canAccessStart ? (
                 <Link href="/study/start" aria-label="Open START Study lessons" className="learning-choice-action">START</Link>
               ) : (
                 <Link href="/sign-up" aria-label="Start the 14-day free START trial" className="learning-choice-action">START</Link>
               )}
+              </div>
+              <p className="learning-choice-difficulty">Beginner</p>
             </article>
             <article className="learning-choice-level learning-choice-level--smooth">
-              <p>Intermediate</p>
+              <div className="learning-choice-frame">
               {access.canAccessSmooth ? (
                 <Link href="/lesson/greetings?level=Intermediate#translate-crisis-game" aria-label="Open SMOOTH Study lessons" className="learning-choice-action">SMOOTH</Link>
               ) : (
                 <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="SMOOTH Study — locked" title="Pass both START Games and START Study and subscribe to unlock">🔒 SMOOTH</span>
               )}
+              </div>
+              <p className="learning-choice-difficulty">Intermediate</p>
             </article>
             <article className="learning-choice-level learning-choice-level--sturdy">
-              <p>Advanced</p>
+              <div className="learning-choice-frame">
               {access.canAccessSturdy ? (
                 <Link href="/lesson/greetings?level=Advanced#translate-crisis-game" aria-label="Open STURDY Study lessons" className="learning-choice-action">STURDY</Link>
               ) : (
                 <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="STURDY Study — locked" title="Pass both SMOOTH Games and SMOOTH Study and subscribe to unlock">🔒 STURDY</span>
               )}
+              </div>
+              <p className="learning-choice-difficulty">Advanced</p>
             </article>
           </div>
         </section>
