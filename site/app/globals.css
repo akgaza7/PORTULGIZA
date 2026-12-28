@@ -604,3 +604,14 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .home-trial-link{font-weight:800;display:inline-flex;justify-content:center;align-items:center;min-height:44px;background:#076b46;color:#fff;border-radius:.75rem;padding:.5rem .8rem}
 @media(min-width:700px){.home-community-row{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.home-trial-message{justify-self:start}}
 @media(min-width:1120px){.home-community-row{grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:clamp(.8rem,1.5vw,1.5rem)}.home-community-row .home-community-banner{grid-column:2}.home-trial-message{grid-column:3}}
+
+/* Move the homepage community illustration into the top-right of the menu. */
+.home-header-visual{position:relative;isolation:isolate;overflow:hidden;flex:0 0 auto;width:clamp(13rem,24vw,23rem);min-height:clamp(6.7rem,10.5vw,10.5rem);border-radius:1rem;align-self:center;background:#253651;border:1px solid #56627d}
+.home-header-community-image{object-fit:cover;object-position:center;z-index:-1}
+.home-header-visual .home-header-subscribe{position:absolute;top:.45rem;right:.45rem;z-index:1;box-shadow:0 2px 9px #10152b55;padding:.48rem .75rem;font-size:clamp(.65rem,1.05vw,.82rem);line-height:1.15}
+.home-learning-page>.home-trial-message{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;max-width:none;width:100%;margin:0 0 1rem;padding:.8rem 1rem;border-radius:1rem}
+.home-learning-page>.home-trial-message h2{flex:1 1 16rem;font-size:clamp(1.1rem,1.65vw,1.4rem)}
+.home-learning-page>.home-trial-message p{flex:1 1 12rem;max-width:24rem}
+.home-learning-page>.home-trial-message .home-trial-link{flex:0 0 auto}
+@media(max-width:1023px){.home-header-visual{width:clamp(12rem,39vw,21rem);min-height:clamp(6.5rem,15vw,9rem)}}
+@media(max-width:480px){.home-header-visual{width:44%;min-width:0;min-height:6.1rem;border-radius:.75rem}.home-header-visual .home-header-subscribe{font-size:.55rem;padding:.35rem .5rem;top:.25rem;right:.25rem;text-align:center}.home-header-visual .home-header-subscribe span+span{font-size:.47rem}.home-learning-page>.home-trial-message{display:grid;gap:.45rem}.home-learning-page>.home-trial-message p{max-width:none}}

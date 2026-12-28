@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 export function LearningNavigation() {
@@ -24,11 +25,13 @@ export function StudyPageSubtitle() {
 }
 
 export function HeaderActions() {
+  const home=usePathname()==="/";
   return (
-    <div className="portulgiza-header-actions flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+    <div className={"portulgiza-header-actions flex flex-wrap items-center justify-end gap-2 sm:gap-3"+(home?" home-header-visual":"")}>
+      {home && <Image src="/portulgiza-community-banner-v2.png" alt="Learners enjoying European Portuguese in Portugal" fill priority sizes="(max-width: 640px) 160px, 360px" className="home-header-community-image" />}
       <Link
         href="/sign-up"
-        className="inline-flex flex-col items-center rounded-full border border-[#ffdc78] bg-[#ffdc78] px-4 py-2 text-xs font-bold uppercase leading-tight tracking-[0.1em] text-black transition hover:bg-[#ffe5a0] sm:px-5 sm:text-sm"
+        className="home-header-subscribe inline-flex flex-col items-center rounded-full border border-[#ffdc78] bg-[#ffdc78] px-4 py-2 text-xs font-bold uppercase leading-tight tracking-[0.1em] text-black transition hover:bg-[#ffe5a0] sm:px-5 sm:text-sm"
       >
         <span>Subscribe £4.99</span>
         <span className="mt-0.5 text-[0.6rem] tracking-[0.14em] text-[#514718] sm:text-[0.65rem]">Monthly</span>

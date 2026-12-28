@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArcadeShowcase } from "@/components/arcade-showcase";
-import { SignOutButton } from "@/components/sign-out-button";
 import { getLearningAccess } from "@/lib/learning-access";
 import { useProgressState } from "@/lib/storage";
 
@@ -17,30 +15,11 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
 
   return (
     <main className="page-shell home-learning-page">
-      {accountMenu ? createPortal(<div className="home-header-account-actions" aria-label="Trial and account access">
-        {signedIn ? (
-          <>
-            <SignOutButton label="Log out" className="home-header-account-secondary" />
-          </>
-        ) : (
-          <>
-            <Link href="/sign-in" className="home-header-account-primary">Log in to my dashboard</Link>
-            <Link href="/dashboard/preview" className="home-header-account-secondary">Preview dashboard</Link>
-          </>
-        )}
+      {accountMenu && !signedIn ? createPortal(<div className="home-header-account-actions" aria-label="Trial and account access">
+        <Link href="/sign-in" className="home-header-account-primary">Log in to my dashboard</Link>
+        <Link href="/dashboard/preview" className="home-header-account-secondary">Preview dashboard</Link>
       </div>, accountMenu) : null}
-
-      <div className="home-community-row">
-      <section className="hero-panel home-community-banner relative mx-auto aspect-[5/2] w-full overflow-hidden rounded-[1.5rem]">
-        <Image
-          src="/portulgiza-community-banner-v2.png"
-          alt="Inês and Tiago learning with older and younger people from diverse backgrounds in Portugal"
-          fill
-          priority
-          sizes="(max-width: 640px) 100vw, 600px"
-          className="object-cover object-center"
-        />
-      </section>
+      
       <aside className="home-trial-message" aria-label="Free trial and level access">
         <h2>Play games and study free for 14 days.</h2>
         <p>No credit card required.</p>
@@ -48,7 +27,6 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
         <p>Try three free games at SMOOTH and STURDY. Sample scores aren’t saved.</p>
         {!signedIn && <Link href="/sign-up" className="home-trial-link">Start free trial</Link>}
       </aside>
-      </div>
 
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
         <ArcadeShowcase start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
