@@ -584,8 +584,8 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .start-study-lesson-grid>div{min-width:0;border-radius:.85rem!important;background:#fffdf9;color:#14241e;box-shadow:none}
 .start-study-lesson-grid>div>button{min-height:46px!important;gap:.6rem;padding:.5rem .75rem!important}
 .start-study-lesson-grid>div>button>span:first-child,.start-study-lesson-grid>div>button>span:first-child>span{font-size:clamp(.93rem,1.5vw,1.15rem)!important;line-height:1.25;font-weight:800;min-width:0}
-.start-study-lesson-grid>div>button>span:last-child{font-size:.75rem;gap:.35rem}
-.start-study-lesson-grid>div>button>span:last-child>span{width:1.8rem;height:1.8rem;font-size:1rem}
+
+
 .start-study-lesson-grid>div:has(>button[aria-expanded=true]){grid-column:1/-1}
 @media(min-width:1050px){.start-study-workspace[data-expanded=false]{grid-template-columns:minmax(0,.9fr) minmax(0,2.1fr);gap:1.3rem;align-items:center}.start-study-workspace[data-expanded=true] .start-study-header{flex-direction:row;justify-content:space-between;align-items:center}}
 @media(max-width:680px){.start-study-lesson-grid{grid-template-columns:minmax(0,1fr)}.start-study-workspace{padding:1rem}}
@@ -721,7 +721,7 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 .start-study-lesson-grid>div>button{background:var(--pg-level-accent);color:var(--pg-level-ink)}
 .start-study-lesson-grid>div>button:hover{box-shadow:inset 0 0 0 2px var(--pg-level-ink)}
 .start-study-lesson-grid>div>button span{color:var(--pg-level-ink)}
-.start-study-lesson-grid>div>button>span:last-child>span{background:#ffffff60;border-color:#10182a25}
+
 .start-study-workspace a.bg-portugalGreen,.learning-page a.bg-portugalGreen,
 .start-study-workspace button.bg-portugalGreen:not(:disabled),.learning-page button.bg-portugalGreen:not(:disabled){
   background:var(--pg-level-accent);color:var(--pg-level-ink);border-color:var(--pg-level-accent);
