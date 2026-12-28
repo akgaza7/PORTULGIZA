@@ -945,3 +945,6 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 /* Standard language-choice controls, common to all games and free previews. */
 .pg-preview-dialog .pg-preview-language-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),200px));justify-content:start;gap:8px;max-width:408px;width:100%}
 .pg-preview-dialog .pg-preview-language-picker button{width:100%;max-width:200px;height:76px;min-height:76px;padding:7px;font:850 14px/1.15 Arial,Helvetica,sans-serif;white-space:normal;overflow-wrap:anywhere;border-radius:9px;text-transform:uppercase}
+
+.pg-item-preview-card[data-state=wrong] .pg-item-picture{opacity:.18;transition:opacity .3s ease}
+@media(prefers-reduced-motion:reduce){.pg-item-preview-card[data-state=wrong] .pg-item-picture{transition:none}}

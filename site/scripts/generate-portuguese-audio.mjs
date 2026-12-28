@@ -22,7 +22,9 @@ const phrases = curriculumSources.flatMap((source) =>
   [...source.matchAll(/portuguese:\s*"((?:\\.|[^"\\])*)"/g)]
     .map((match) => JSON.parse(`"${match[1]}"`))
 );
-const interfacePhrases = ["O meu progresso", "Continue a aprender português"];
+const itemSource = await readFile(path.join(root, "lib", "item-match-content.ts"), "utf8");
+const itemPhrases = [...itemSource.matchAll(/"pt":\s*"((?:\\.|[^"\\])*)"/g)].map((match) => JSON.parse(`"${match[1]}"`));
+const interfacePhrases = ["O meu progresso", "Continue a aprender português", "Tente outra vez."];
 const individualWords = phrases.flatMap((phrase) =>
   phrase
     .replace(/[.,!?;:()[\]“”"]/g, " ")
@@ -30,7 +32,7 @@ const individualWords = phrases.flatMap((phrase) =>
     .map((word) => word.trim())
     .filter(Boolean)
 );
-const uniquePhrases = [...new Set([...phrases, ...individualWords, ...interfacePhrases])];
+const uniquePhrases = [...new Set([...phrases, ...individualWords, ...interfacePhrases, ...itemPhrases])];
 
 await mkdir(outputDirectory, { recursive: true });
 

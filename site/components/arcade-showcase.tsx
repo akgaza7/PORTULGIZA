@@ -5,7 +5,7 @@ import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { speakEuropeanPortuguese, stopPortugueseVoice } from "@/components/speech-button";
 import { VoiceControls } from "@/components/voice-controls";
-import { isVoiceEnabled } from "@/lib/voice-preference";
+import { isVoiceEnabled, subscribeVoicePreference } from "@/lib/voice-preference";
 import { ITEM_MATCH_QUESTIONS, itemOptions, shuffleItems, type ItemQuestion, type ItemScene } from "@/lib/item-match-content";
 
 const previews = {
@@ -47,7 +47,6 @@ function ItemPicture({scene,level}:{scene:ItemScene;level:keyof typeof ITEM_MATC
 
 function MatchItemSample({level,onPlaying}:{level:keyof typeof previews;onPlaying:(playing:boolean)=>void}){
   const total=3; // Existing unauthenticated/locked-level sample; full game has 25.
-  const [direction,setDirection]=useState<PreviewLanguage|null>(null);
   const [phase,setPhase]=useState<"ready"|"playing"|"complete">("ready");
   const [deck,setDeck]=useState<ItemQuestion[]>([]);
   const [index,setIndex]=useState(0);
@@ -57,24 +56,51 @@ function MatchItemSample({level,onPlaying}:{level:keyof typeof previews;onPlayin
   const [correct,setCorrect]=useState<string|null>(null);
   const [message,setMessage]=useState("");
   const pending=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const audioTimeout=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const audioDone=useRef<(()=>void)|null>(null);
+  const generation=useRef(0);
   const locked=useRef(false);
-  useEffect(()=>()=>{if(pending.current!==null)clearTimeout(pending.current);stopPortugueseVoice()},[]);
-  const say=(q:ItemQuestion,lang:PreviewLanguage)=>speakPreviewCard({id:"spoken",pair:0,lang,text:lang==="pt"?q.pt:q.answer});
-  const prepare=(q:ItemQuestion,lang:PreviewLanguage)=>{
-    locked.current=false;setOptions(itemOptions(level,q));setWrong([]);setCorrect(null);setMessage("CHOOSE THE MATCHING PICTURE.");say(q,lang);
+  const speaking=useRef(false);
+  const cancel=()=>{
+    generation.current++;
+    if(pending.current!==null)clearTimeout(pending.current);
+    if(audioTimeout.current!==null)clearTimeout(audioTimeout.current);
+    pending.current=null;audioTimeout.current=null;audioDone.current=null;speaking.current=false;stopPortugueseVoice();
   };
-  const start=(lang:PreviewLanguage)=>{
+  useEffect(()=>{
+    const unsubscribe=subscribeVoicePreference(()=>{if(!isVoiceEnabled())audioDone.current?.()});
+    return ()=>{unsubscribe();cancel()};
+  },[]);
+  const say=(text:string,then?:()=>void)=>{
+    const token=++generation.current;
+    if(audioTimeout.current!==null)clearTimeout(audioTimeout.current);
+    speaking.current=true;
+    const finish=()=>{
+      if(generation.current!==token)return;
+      generation.current++;speaking.current=false;audioDone.current=null;
+      if(audioTimeout.current!==null)clearTimeout(audioTimeout.current);
+      audioTimeout.current=null;then?.();
+    };
+    audioDone.current=finish;
+    audioTimeout.current=setTimeout(()=>{stopPortugueseVoice();finish()},Math.min(20000,Math.max(6500,text.length*115+2200)));
+    if(!speakEuropeanPortuguese(text,{onEnd:finish,onError:finish}))finish();
+  };
+  const prepare=(q:ItemQuestion)=>{
+    locked.current=false;setOptions(itemOptions(level,q));setWrong([]);setCorrect(null);setMessage("CHOOSE THE MATCHING PICTURE.");say(q.pt);
+  };
+  const start=()=>{
+    cancel();
     const items=shuffleItems(ITEM_MATCH_QUESTIONS[level]).slice(0,total);
-    setDeck(items);setIndex(0);setScore(0);setDirection(lang);setPhase("playing");onPlaying(true);prepare(items[0],lang);
+    setDeck(items);setIndex(0);setScore(0);setPhase("playing");onPlaying(true);prepare(items[0]);
   };
   const choose=(scene:ItemScene)=>{
-    if(phase!=="playing"||locked.current||!direction||wrong.includes(scene.id))return;
+    if(phase!=="playing"||locked.current||speaking.current||wrong.includes(scene.id))return;
     const q=deck[index];
-    if(q.scene.id!==scene.id){setWrong(old=>[...old,scene.id]);setMessage("✕ NOT QUITE — TRY ANOTHER PICTURE.");return}
-    locked.current=true;setCorrect(scene.id);setScore(n=>n+1);setMessage("✓ CORRECT!");say(q,direction==="pt"?"en":"pt");
-    pending.current=setTimeout(()=>{pending.current=null;if(index+1===total){setPhase("complete");onPlaying(false);setMessage("MUITO BEM! PREVIEW COMPLETE.");}else{setIndex(index+1);prepare(deck[index+1],direction)}},1800);
+    if(q.scene.id!==scene.id){setWrong(old=>[...old,scene.id]);setMessage("TENTE OUTRA VEZ — TRY ANOTHER PICTURE.");say("Tente outra vez.");return}
+    locked.current=true;setCorrect(scene.id);setScore(n=>n+1);setMessage("✓ MUITO BEM!");
+    say(q.pt,()=>{pending.current=setTimeout(()=>{pending.current=null;if(index+1===total){setPhase("complete");onPlaying(false);setMessage("MUITO BEM! PREVIEW COMPLETE.");}else{setIndex(index+1);prepare(deck[index+1])}},1400)});
   };
-  const reset=()=>{if(pending.current!==null)clearTimeout(pending.current);pending.current=null;locked.current=false;stopPortugueseVoice();setPhase("ready");setScore(0);setDirection(null);onPlaying(false)};
+  const reset=()=>{cancel();locked.current=false;setPhase("ready");setScore(0);onPlaying(false)};
   const ready=[...new Map(ITEM_MATCH_QUESTIONS[level].map(q=>[q.scene.id,q.scene])).values()].slice(0,6);
   const q=deck[index];
   return <div className="arcade-taster pg-item-preview" aria-label="Match the Item free preview" data-portuguese-voice-managed="true">
@@ -82,18 +108,14 @@ function MatchItemSample({level,onPlaying}:{level:keyof typeof previews;onPlayin
     <div className="arcade-taster-hud"><span>SCORE <strong>{score}/{total}</strong></span></div>
     {phase==="ready"?<>
       <p className="pg-item-preview-prompt">READY TO LEARN?</p>
-      <p className="arcade-taster-label">CHOOSE AN OPTION BEFORE PLAYING:</p>
-      <div className="arcade-taster-directions pg-preview-language-picker" role="group" aria-label="Language">
-        <button type="button" className="pg-decision" data-source-language="pt" onClick={()=>start("pt")}>PLAY · PORTUGUESE → IMAGE</button>
-        <button type="button" className="pg-decision" data-source-language="en" onClick={()=>start("en")}>PLAY · ENGLISH → IMAGE</button>
-      </div>
+      <button type="button" className="arcade-taster-primary pg-start-action" onClick={start}>START GAME</button>
       <div className="arcade-taster-grid pg-item-preview-grid" aria-hidden="true">{ready.map(scene=><div key={scene.id} className="pg-item-preview-card"><ItemPicture scene={scene} level={level}/></div>)}</div>
     </>:phase==="complete"?<>
       <p className="arcade-taster-status" role="status">{message} THIS PRACTICE SCORE IS NOT SAVED.</p>
       <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>PLAY AGAIN</button>
     </>:q&&<>
-      <p className="pg-item-preview-prompt" data-source-language={direction} lang={direction==="pt"?"pt-PT":"en-GB"}>{direction==="pt"?q.pt:q.answer}</p>
-      <button type="button" className="arcade-taster-forfeit" onClick={()=>direction&&say(q,direction)}>🔊 REPLAY</button>
+      <p className="pg-item-preview-prompt" data-source-language="pt" lang="pt-PT">{q.pt}</p>
+      <button type="button" className="arcade-taster-forfeit" disabled={!!correct} onClick={()=>say(q.pt)}>🔊 REPLAY</button>
       <div className="arcade-taster-grid pg-item-preview-grid" role="group" aria-label="Six pictures">{options.map((scene,i)=><button key={scene.id} type="button" className="pg-item-preview-card" data-state={correct===scene.id?"correct":wrong.includes(scene.id)?"wrong":"available"} disabled={!!correct||wrong.includes(scene.id)} aria-label={"Picture "+(i+1)+": "+scene.description} onClick={()=>choose(scene)}><ItemPicture scene={scene} level={level}/><span className="pg-item-index" aria-hidden="true">{i+1}</span>{(correct===scene.id||wrong.includes(scene.id))&&<span className="pg-item-mark" aria-hidden="true">{correct===scene.id?"✓":"✕"}</span>}</button>)}</div>
       <p className="arcade-taster-status" role="status">{message}</p>
       <button type="button" className="arcade-taster-forfeit" onClick={reset}>FORFEIT PREVIEW</button>
@@ -146,6 +168,8 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
   const [won,setWon]=useState<boolean|null>(null);
   const [message,setMessage]=useState("");
   const [optionOrder,setOptionOrder]=useState(false);
+  const inputRef=useRef<HTMLInputElement>(null);
+  useEffect(()=>{if(game==="hangman"&&phase==="playing")inputRef.current?.focus({preventScroll:true})},[game,phase,index]);
 
   useEffect(()=>()=>stopPortugueseVoice(),[]);
   const name=game==="hangman"?"Hangman":"Word Maze";
@@ -156,7 +180,7 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
     const q=makeSpellingPrompt(level,nextIndex,chosen);
     setIndex(nextIndex);setQuestion(q);setGuessed([]);setMaze(game==="maze"?makeTasterMaze(q.word):null);setSelected([]);setHint(null);setWon(null);setOptionOrder(Math.random()<.5);setPhase("playing");onPlaying(true);
     setMessage(game==="hangman"?"Type the missing word using your keyboard.":"Tap the glowing start tile, then touching letters to spell the word.");
-    playVoice(q.prompt,chosen);
+    playVoice(game==="hangman"?q.answer:q.prompt,game==="hangman"?"pt":chosen);
   };
   const reset=()=>{
     stopPortugueseVoice();onPlaying(false);setPhase("ready");setDirection(null);setIndex(0);setScore(0);setQuestion(null);setGuessed([]);setMaze(null);setSelected([]);setHint(null);setWon(null);setMessage("");
@@ -201,22 +225,23 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
   return <div className="arcade-taster" aria-label={level.toUpperCase()+" "+name+" game preview"} data-portuguese-voice-managed="true">
     <div className="arcade-taster-heading"><h3>{name}</h3><span>Free game preview</span></div>
     {phase==="ready"?<>
+      {game==="hangman"?<button type="button" className="arcade-taster-primary pg-start-action" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en")}}>START GAME</button>:<>
       <p className="arcade-taster-label">Choose an option before playing:</p>
       <div className="arcade-taster-directions pg-preview-language-picker" role="group" aria-label="Language direction">
         <button type="button" className="pg-decision" data-source-language="pt" onClick={()=>{setDirection("pt");setScore(0);prepare(0,"pt");}}>PLAY · EU Portuguese → English</button>
         <button type="button" className="pg-decision" data-source-language="en" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en");}}>PLAY · English → EU Portuguese</button>
-      </div>
-        <div className="pg-preview-ready-board" aria-hidden="true">{game==="hangman"?<div className="arcade-preview-stick"><div className="arcade-preview-gallows"><span className="arcade-preview-base"/></div></div>:<div className="arcade-preview-maze">{Array.from({length:24},(_,i)=><span className="pg-preview-maze-placeholder" key={i}>?</span>)}</div>}</div><p className="arcade-taster-description">{game==="hangman"?"Type the missing translation using your keyboard. Two spellings help you.":"Follow a letter trail to spell the missing translation."}</p>
+      </div></>}
+        <div className="pg-preview-ready-board" aria-hidden="true">{game==="hangman"?<div className="arcade-preview-stick"><div className="arcade-preview-gallows"><span className="arcade-preview-base"/></div></div>:<div className="arcade-preview-maze">{Array.from({length:24},(_,i)=><span className="pg-preview-maze-placeholder" key={i}>?</span>)}</div>}</div><p className="arcade-taster-description">{game==="hangman"?"Listen in European Portuguese, read the English clue and type the missing Portuguese word.":"Follow a letter trail to spell the missing translation."}</p>
       
     </>:phase==="complete"?<>
       <p className="arcade-taster-status" role="status">Muito bem! {score}/{total} words correct. This practice score is not saved.</p>
       <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>Do again</button>
     </>:question&&<>
       <div className="arcade-taster-hud"><span>Score <strong>{score}/{total}</strong></span><span>Word {index+1}/{total}</span></div>
-      <p className="arcade-taster-description">{direction==="pt"?"EU Portuguese → English":"English → EU Portuguese"} · locked for this game</p>
+      <p className="arcade-taster-description">{game==="hangman"?"EUROPEAN PORTUGUESE SPELLING":(direction==="pt"?"EU Portuguese → English":"English → EU Portuguese")+" · locked for this game"}</p>
       <div className="arcade-spelling-prompt">
         <strong lang={direction==="pt"?"pt-PT":"en-GB"}>{question.prompt}</strong>
-        <button type="button" className="arcade-taster-forfeit" onClick={()=>{if(direction)playVoice(question.prompt,direction);}}>🔊 Replay</button>
+        <button type="button" className="arcade-taster-forfeit" onClick={()=>{if(direction)playVoice(game==="hangman"?question.answer:question.prompt,game==="hangman"?"pt":direction);if(game==="hangman"&&phase==="playing")inputRef.current?.focus({preventScroll:true});}}>🔊 Replay</button>
       </div>
       <p className="arcade-taster-description">{phase==="feedback"?question.answer:question.context}</p>
       <div className="arcade-spelling-word" aria-label="Current spelling" aria-live="polite">{phase==="feedback"?question.word:game==="hangman"?[...question.word].map(c=>guessed.includes(baseLetter(c))?c:"_").join(" "):[...selected.map(tile=>maze?.tiles[tile]??""),...Array(question.word.length-selected.length).fill("_")].join(" ")}</div>
@@ -226,7 +251,7 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
           {won===true?<span className="arcade-preview-celebration" aria-label="Well done">🐷 ✨</span>:null}
         </div>
         <label className="pg-preview-type-label">TYPE YOUR ANSWER
-          <input className="pg-preview-type-input" type="text" autoComplete="off" spellCheck={false} placeholder="TYPE LETTERS HERE" disabled={phase!=="playing"} onChange={e=>{guess(e.currentTarget.value);e.currentTarget.value=""}}/>
+          <input ref={inputRef} className="pg-preview-type-input" type="text" lang="pt-PT" autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="TYPE LETTERS HERE" disabled={phase!=="playing"} onChange={e=>{guess(e.currentTarget.value);e.currentTarget.value=""}}/>
         </label>
         <p className="arcade-taster-status">{guessed.filter(g=>![...question.word].map(baseLetter).includes(g)).join(" · ")}</p>
         <div className="arcade-preview-spellings" aria-label="Possible spellings"><span>{optionOrder?question.word:question.decoy}</span><span>{optionOrder?question.decoy:question.word}</span></div>

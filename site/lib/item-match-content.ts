@@ -1,6 +1,10 @@
 // MATCH THE ITEM: each prompt is an exact taught Study word, phrase or sentence.
 // Scenes may be reused for a phrase and its source sentence, but never duplicated within a question.
 import type { ArcadeLevel } from "./arcade-content";
+import { portugueseAudioManifest } from "./portuguese-audio-manifest";
+const normalize = (text:string) => text.trim().normalize("NFC").toLocaleLowerCase("pt-PT").replace(/[.!?…,;:]+$/u, "").replace(/\s+/g, " ");
+const recordings = new Map(Object.entries(portugueseAudioManifest).map(([text,sources])=>[normalize(text),sources.feminine]));
+export const ITEM_MATCH_RETRY_AUDIO = recordings.get(normalize("Tente outra vez.")) ?? "";
 export type ItemScene = {id:string; kind:"photo"|"count"|"direction"; description:string; group:string; tile?:number; count?:number; direction?:string};
 export type ItemQuestion = {pt:string; prompt:string; answer:string; audio:string; scene:ItemScene};
 export const ITEM_MATCH_QUESTIONS: Record<ArcadeLevel, ItemQuestion[]> = {
@@ -986,6 +990,7 @@ export const ITEM_MATCH_QUESTIONS: Record<ArcadeLevel, ItemQuestion[]> = {
     }
   ]
 };
+for (const questions of Object.values(ITEM_MATCH_QUESTIONS)) for (const question of questions) question.audio=recordings.get(normalize(question.pt))??"";
 export function shuffleItems<T>(items: readonly T[]): T[] {
   const result = [...items];
   for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
