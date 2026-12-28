@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { GenderVocabularyGroups, vocabularyGroup } from "@/components/gender-vocabulary-groups";
 import { avatarDetails } from "@/lib/avatar-preference";
 import { speakEuropeanPortuguese, type PortugueseVoiceGender } from "@/components/speech-button";
 
@@ -106,15 +106,10 @@ function PhraseButton({ option }: { option: SpokenOption }) {
       type="button"
       onClick={() => speakEuropeanPortuguese(option.text, { voiceGender: option.gender, rate: 0.9 })}
       data-portuguese-voice-managed="true"
-      className="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-portugalGreen/20 bg-white px-3 py-2 text-left text-sm font-bold text-portugalGreen shadow-sm transition hover:border-portugalGreen/40 hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen sm:text-base"
+      className="pg-vocab-audio inline-flex min-h-12 items-center gap-2 rounded-2xl border border-portugalGreen/20 bg-white px-3 py-2 text-left text-sm font-bold text-portugalGreen shadow-sm transition hover:border-portugalGreen/40 hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen sm:text-base"
       lang="pt-PT"
       aria-label={`${option.text}. Hear ${avatar ? avatar.name : "this phrase"} in European Portuguese.`}
     >
-      {avatar ? (
-        <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-portugalGreen/15 bg-sand">
-          <Image src={avatar.image} alt="" fill sizes="36px" className={`object-cover ${avatar.imagePosition}`} />
-        </span>
-      ) : null}
       <span>
         <span className="block">{option.text}</span>
         {option.translation ? <span className="mt-0.5 block text-xs font-normal text-ink/65">{option.translation}</span> : null}
@@ -139,7 +134,11 @@ export function GreetingResponseGuide() {
           <div className="border-t border-portugalGreen/10 bg-sand/20 p-4 sm:p-5">
             <p className="text-sm text-ink/70 sm:text-base">{group.introduction}</p>
             <div className="mt-4 space-y-3">
-              {group.rows.map((row, index) => (
+              {group.title.includes("How Are You") ? <>
+                <p className="pg-vocab-help">When you hear:</p>
+                <div className="flex flex-wrap gap-2">{group.rows.flatMap(row => row.prompts ?? []).map(option => <PhraseButton key={option.text} option={option} />)}</div>
+                <GenderVocabularyGroups items={group.rows.flatMap(row => row.replies.map(option => ({ option, label: row.label })))} getGroup={({ option }) => vocabularyGroup(option.gender)} renderItem={({ option, label }) => <div key={option.text}><p className="pg-vocab-help">{label}</p><PhraseButton option={option} /></div>} />
+              </> : group.rows.map((row, index) => (
                 <div
                   key={`${group.title}-${index}`}
                   className="grid gap-3 rounded-2xl border border-ink/10 bg-white p-3 md:grid-cols-2 md:items-start sm:p-4"

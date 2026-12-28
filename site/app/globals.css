@@ -765,3 +765,63 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 
 .pg-footer-home:hover{background:var(--pg-home);filter:brightness(.96)}
 .pg-footer-dashboard:hover{background:var(--pg-dashboard);filter:brightness(.96)}
+
+
+/* Accessible learning surfaces: one image per grammatical group, real labels, calm backgrounds. */
+.start-study-workspace,.pg-word-match,.dashboard-overview {font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+.start-study-workspace .font-display,.dashboard-overview .font-display {font-family:Arial,Helvetica,sans-serif}
+.start-study-lesson-grid>div>button,.start-study-header h1,.start-study-header button,.start-study-workspace summary,.pg-study-control,.pg-vocab-group-header h3,.pg-vocab-match-columns h4{text-transform:uppercase}
+.pg-vocab-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;align-items:start}
+.pg-vocab-groups[data-group-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-vocab-groups[data-group-count="1"]{grid-template-columns:minmax(0,1fr)}
+.pg-vocab-group{min-width:0;background:#fff8ec;border:1px solid #6b7686;border-radius:14px;padding:12px;color:#10182a}
+.pg-vocab-group-header{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:5px;margin-bottom:12px;text-align:center;min-height:106px}
+.pg-vocab-avatar{width:76px;height:76px;object-fit:contain;border-radius:12px}
+.pg-vocab-group-header h3{font-size:17px;font-weight:800;line-height:1.3;margin:0}
+.pg-vocab-match-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pg-vocab-match-columns>div{min-width:0}
+.pg-vocab-match-columns h4{font-size:14px;font-weight:700;margin:0 0 8px}
+.pg-vocab-word-list{display:flex;flex-direction:column;gap:8px}
+.pg-vocab-choice,.pg-vocab-review,.pg-vocab-audio{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.4}
+.pg-vocab-choice{display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:left;min-height:46px;padding:9px 8px;border:1.5px solid #415f78;border-radius:9px;width:100%;background:#fff;color:#10182a;font-weight:700;text-transform:uppercase;overflow-wrap:anywhere}
+.pg-vocab-choice.pg-decision:not(:disabled){border-color:#415f78!important;background:#eaf5ff!important;color:#10182a!important}
+.pg-vocab-choice.pg-decision[aria-pressed="true"]:not(:disabled){background:#78c7ff!important;box-shadow:inset 0 0 0 2px #10182a}
+.pg-vocab-choice:focus-visible,.pg-vocab-audio:focus-visible,.pg-study-control:focus-visible{outline:3px solid #141e38!important;outline-offset:2px}
+.pg-vocab-choice.pg-vocab-wrong{background:#fbe1df!important;color:#8c1526!important;border:2px solid #8c1526!important}
+.pg-vocab-review{display:grid;gap:4px;border-bottom:1px solid #b7b9ba;padding:8px 4px}
+.pg-vocab-review strong{text-transform:uppercase}
+.pg-vocab-audio{width:100%;border-color:#415f78!important;color:#10182a!important}
+.pg-vocab-help,.pg-vocab-feedback,.pg-vocab-done{font-size:16px;line-height:1.5;margin:10px 0;color:#10182a}
+.pg-vocab-feedback{background:#e9eef9;border:1px solid #6b7686;padding:8px 12px;border-radius:8px}
+.pg-vocab-done{font-weight:700;text-align:center}
+@media(max-width:1050px){.pg-vocab-groups,.pg-vocab-groups[data-group-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-vocab-groups[data-group-count="1"]{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.pg-vocab-groups,.pg-vocab-groups[data-group-count="2"]{grid-template-columns:minmax(0,1fr)}.pg-vocab-match-columns h4{font-size:13px}.pg-vocab-choice{padding:8px 5px}}
+
+/* Dashboard: immediately visible journey, direct labels, no colour-only signal. */
+.pg-dashboard-glance{color:#10182a;background:#fff8ec;border:1px solid #b2aaa1;border-radius:18px;padding:clamp(12px,2vw,22px);display:grid;gap:12px}
+.pg-dashboard-glance h3{font:bold clamp(19px,1.8vw,26px)/1.25 Arial,Helvetica,sans-serif;margin:0;color:#10182a}
+.pg-journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.pg-journey li{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:#fff;border:2px solid #526477;border-radius:10px;padding:8px 6px;font-size:15px;line-height:1.35}
+.pg-journey li>strong{font-size:clamp(16px,1.4vw,20px);color:#10182a}
+.pg-journey li[data-status="Current level"]{background:var(--pg-level-accent);border-color:#141e38}
+.pg-journey li[data-status="Passed"]{background:#c5e7de}
+.pg-journey-status{font-weight:700}
+.pg-glance-goal{padding:8px 10px;border-left:4px solid #141e38;background:#e9eef9;font-size:16px;line-height:1.45;margin:0}
+.pg-glance-metrics,.pg-glance-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pg-glance-metric,.pg-glance-task{padding:12px;border-radius:12px;border:1px solid #526477;color:#10182a;min-width:0}
+.pg-glance-metric--games,.pg-glance-task--games{background:#c5e7de;border-top:4px solid var(--pg-games)}
+.pg-glance-metric--study,.pg-glance-task--study{background:#f3e8d6;border-top:4px solid var(--pg-study)}
+.pg-glance-metric-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.pg-glance-metric h4,.pg-glance-task h4{font-size:16px;font-weight:800;margin:0}
+.pg-glance-metric-label strong{font-size:clamp(22px,2.5vw,32px);font-weight:800;line-height:1.2}
+.pg-glance-bar{height:14px;background:#fff;border:1px solid #526477;border-radius:5px;overflow:hidden}
+.pg-glance-bar span{height:100%;display:block;background:#141e38;border-radius:3px}
+.pg-glance-metric p,.pg-glance-task p{font-size:16px;line-height:1.4;margin:6px 0 0;color:#10182a}
+.pg-glance-note{font-size:15px;color:#39445c;margin:0;line-height:1.4}
+.pg-glance-task>strong{display:block;font-size:19px;margin:3px 0}
+.pg-glance-task a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:7px 10px;margin-top:8px;background:#141e38;color:#fff;font-weight:700;font-size:14px;border-radius:8px;text-decoration:none}
+.pg-glance-task a:focus-visible{outline:3px solid #141e38;outline-offset:3px}
+.dashboard-overview .dashboard-help{font-size:15px;line-height:1.5}
+.dashboard-overview .dashboard-skill-label,.dashboard-overview .dashboard-curve-scores{font-size:16px}
+.dashboard-overview .dashboard-detail-panel p{line-height:1.5}
+@media(max-width:620px){.pg-glance-metrics,.pg-glance-tasks{grid-template-columns:minmax(0,1fr)}.pg-journey{gap:4px}.pg-journey li{padding:7px 3px;font-size:12px}.pg-journey li>strong{font-size:14px}.pg-dashboard-glance{padding:12px}}

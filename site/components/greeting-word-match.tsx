@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { GenderVocabularyHeader, vocabularyGroups, vocabularyGroup } from "@/components/gender-vocabulary-groups";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { speakEuropeanPortuguese } from "@/components/speech-button";
@@ -33,6 +33,8 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
   const [incorrectPair, setIncorrectPair] = useState<{ portugueseIndex: number; englishIndex: number } | null>(null);
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const complete = matched.length === corePhrases.length;
+  const groups = vocabularyGroups.map(group => ({ group, indices: corePhrases.map((_, index) => index).filter(index => vocabularyGroup(corePhrases[index].genderCue?.gender) === group) })).filter(x => x.indices.length);
+  const order = [...englishOrder.filter(index => index < corePhrases.length), ...corePhrases.map((_, index) => index).filter(index => !englishOrder.includes(index))];
   useEffect(() => () => {
     if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
   }, []);
@@ -112,7 +114,7 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
   };
 
   return (
-    <article className="rounded-[2rem] border border-portugalGreen/20 bg-white/90 p-4 shadow-soft sm:p-5 md:col-span-2 xl:col-span-4">
+    <article className="pg-word-match rounded-[2rem] border border-portugalGreen/20 bg-white/90 p-4 shadow-soft sm:p-5 md:col-span-2 xl:col-span-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           {showLessonHeading ? (
@@ -130,111 +132,65 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
         <button
           type="button"
           onClick={handleReview}
-          className="min-h-11 rounded-full bg-[#F8E7D4] px-5 py-2 text-sm font-bold text-black transition hover:bg-[#F1D7BB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className="pg-study-control min-h-11 rounded-full bg-[#F8E7D4] px-5 py-2 text-sm font-bold text-black transition hover:bg-[#F1D7BB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
-          {showReview ? (complete ? "Start again" : "Continue matching") : "Words Translated"}
-        </button>
-      </div>
-
+          {groups.some(({ group }) => group !== "other") && (
+        <p className="pg-vocab-help">The characters show grammatical forms, not who is allowed to use a word. {lessonSlug === "greetings" ? "Anyone can say bom dia, boa tarde or boa noite. Obrigado or obrigada changes with the speaker." : "A noun has its own grammatical gender."}</p>
+      )}
       {showReview ? (
-        <div className="mt-4 grid gap-2 sm:grid-cols-2" aria-label={`Ten Portuguese ${itemLabel} with their English meanings`}>
-          {corePhrases.map((phrase) => (
-            <div key={phrase.portuguese} className="grid grid-cols-2 gap-3 rounded-2xl bg-sand/75 p-3">
-              <span className="font-bold text-portugalGreen" lang="pt-PT">{phrase.portuguese}</span>
-              <span className="text-ink/70">{phrase.english}</span>
-            </div>
-          ))}
+        <div className="pg-vocab-groups" data-group-count={groups.length}>
+          {groups.map(({ group, indices }) => <section key={group} className="pg-vocab-group">
+            <GenderVocabularyHeader group={group} />
+            <div className="pg-vocab-word-list">{indices.map(index => <div key={index} className="pg-vocab-review">
+              <strong lang="pt-PT">{corePhrases[index].portuguese}</strong>
+              <span>{corePhrases[index].english}</span>
+            </div>)}</div>
+          </section>)}
         </div>
       ) : complete ? (
         <div className="mt-4 rounded-2xl bg-portugalGreen/10 p-5 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-portugalGreen">First-attempt result</p>
+          <p className="text-base font-bold text-portugalGreen">✓ All matched</p>
           <p className="mt-2 font-display text-4xl font-bold text-portugalGreen">{firstTryCorrect.length}/{corePhrases.length}</p>
-          <p className="mt-2 text-sm text-ink/65">
-            You completed all 10 matches. Words missed on the first attempt remain in your dashboard practice list.
-          </p>
+          <p className="pg-vocab-help">First-attempt score. Words missed on the first attempt remain in your dashboard practice list.</p>
         </div>
       ) : (
         <>
-          <p className="mt-4 rounded-xl bg-sand/70 px-3 py-2 text-sm text-ink/65" aria-live="polite">{feedback}</p>
-          <p className="mt-4 text-sm font-semibold text-ink/70">Select a European Portuguese word, then choose its English meaning on the right.</p>
-          <div className="mt-3 grid items-start gap-4 lg:grid-cols-2">
-            <section className="rounded-[1.5rem] border-2 border-portugalGreen/35 bg-[#F7FBF8] p-4 shadow-sm" aria-label="European Portuguese words">
-              <h3 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-portugalGreen">European Portuguese words</h3>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {corePhrases.map((phrase, index) => {
-                  if (matched.includes(index)) return null;
-
-                  const genderAvatar = phrase.genderCue?.gender === "masculine"
-                    ? avatarDetails.male
-                    : phrase.genderCue?.gender === "feminine"
-                      ? avatarDetails.female
-                      : null;
-
-                  return (
-                    <button
-                      key={phrase.portuguese}
-                      type="button"
-                      onClick={() => choosePortuguese(index)}
-                      disabled={incorrectPair !== null}
-                      aria-pressed={selectedPortuguese === index}
-                      aria-label={`${phrase.portuguese}. Hear ${genderAvatar?.name ?? selectedAvatar.name} say it and select this Portuguese word.`}
-                      data-portuguese-voice-managed="true"
-                      className={`${incorrectPair === null ? "pg-decision" : ""} flex min-h-12 w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-bold transition ${selectedPortuguese === index ? "border-portugalGreen bg-portugalGreen text-white" : "border-portugalGreen/20 bg-white text-portugalGreen hover:bg-portugalGreen/10"} ${incorrectPair?.portugueseIndex === index ? "match-error-shake border-portugalRed bg-portugalRed text-white" : ""}`}
-                      lang="pt-PT"
-                    >
-                      {genderAvatar ? (
-                        <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/80 bg-white">
-                          <Image src={genderAvatar.image} alt="" fill sizes="32px" className={`object-cover ${genderAvatar.imagePosition}`} />
-                        </span>
-                      ) : null}
-                      <span>{phrase.portuguese}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section className="rounded-[1.5rem] border-2 border-ocean/30 bg-[#F5F8FB] p-4 shadow-sm" aria-label="English words">
-              <h3 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-ocean">English words</h3>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {englishOrder.map((index) => {
-                  if (matched.includes(index)) return null;
-
-                  const phrase = corePhrases[index];
-                  const genderAvatar = phrase.genderCue?.gender === "masculine"
-                    ? avatarDetails.male
-                    : phrase.genderCue?.gender === "feminine"
-                      ? avatarDetails.female
-                      : null;
-                  const englishLabel = phrase.english.replace(/\s*\((?:female|male) speaker\)\s*$/i, "");
-
-                  return (
-                    <button
-                      key={phrase.english}
-                      type="button"
-                      onClick={() => chooseEnglish(index)}
-                      disabled={incorrectPair !== null}
-                      aria-pressed={selectedEnglish === index}
-                      aria-label={genderAvatar ? `${englishLabel}. ${genderAvatar.name} indicates ${phrase.genderCue?.gender} grammar.` : englishLabel}
-                      className={`${incorrectPair === null ? "pg-decision" : ""} flex min-h-12 w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-bold transition ${selectedEnglish === index ? "border-ocean bg-ocean text-white" : "border-ocean/20 bg-white text-ocean hover:bg-ocean/10"} ${incorrectPair?.englishIndex === index ? "match-error-shake border-portugalRed bg-portugalRed text-white" : ""}`}
-                    >
-                      {genderAvatar ? (
-                        <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/80 bg-white">
-                          <Image
-                            src={genderAvatar.image}
-                            alt=""
-                            fill
-                            sizes="32px"
-                            className={`object-cover ${genderAvatar.imagePosition}`}
-                          />
-                        </span>
-                      ) : null}
-                      <span>{englishLabel}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
+          <p className="pg-vocab-feedback" aria-live="polite">{feedback}</p>
+          <p className="pg-vocab-help">Choose a Portuguese phrase, then its English meaning.</p>
+          <div className="pg-vocab-groups" data-group-count={groups.length}>
+            {groups.map(({ group, indices }) => {
+              const remaining = indices.filter(index => !matched.includes(index));
+              return <section key={group} className="pg-vocab-group">
+                <GenderVocabularyHeader group={group} />
+                {remaining.length === 0 ? <p className="pg-vocab-done">✓ ALL MATCHED</p> : <div className="pg-vocab-match-columns">
+                  <div><h4>Portuguese</h4><div className="pg-vocab-word-list">
+                    {remaining.map(index => {
+                      const phrase = corePhrases[index];
+                      const selected = selectedPortuguese === index;
+                      const wrong = incorrectPair?.portugueseIndex === index;
+                      const genderAvatar = group === "masculine" ? avatarDetails.male : group === "feminine" ? avatarDetails.female : null;
+                      return <button key={index} type="button" onClick={() => choosePortuguese(index)} disabled={incorrectPair !== null}
+                        aria-pressed={selected} lang="pt-PT" aria-label={`${phrase.portuguese}. Hear ${genderAvatar?.name ?? selectedAvatar.name} say it and select this Portuguese word.`}
+                        data-portuguese-voice-managed="true" className={`pg-vocab-choice ${incorrectPair === null ? "pg-decision" : ""} ${wrong ? "pg-vocab-wrong" : ""}`}>
+                        <span>{phrase.portuguese}</span>{wrong ? <span aria-hidden="true">×</span> : selected ? <span aria-hidden="true">✓</span> : null}
+                      </button>;
+                    })}
+                  </div></div>
+                  <div><h4>English</h4><div className="pg-vocab-word-list">
+                    {order.filter(index => remaining.includes(index)).map(index => {
+                      const phrase = corePhrases[index];
+                      const selected = selectedEnglish === index;
+                      const wrong = incorrectPair?.englishIndex === index;
+                      const label = phrase.english.replace(/\s*\((?:female|male) speaker\)\s*$/i, "");
+                      return <button key={index} type="button" onClick={() => chooseEnglish(index)} disabled={incorrectPair !== null}
+                        aria-pressed={selected} className={`pg-vocab-choice ${incorrectPair === null ? "pg-decision" : ""} ${wrong ? "pg-vocab-wrong" : ""}`}>
+                        <span>{label}</span>{wrong ? <span aria-hidden="true">×</span> : selected ? <span aria-hidden="true">✓</span> : null}
+                      </button>;
+                    })}
+                  </div></div>
+                </div>}
+              </section>;
+            })}
           </div>
         </>
       )}

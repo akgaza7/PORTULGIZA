@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DashboardAtAGlance } from "@/components/dashboard-at-a-glance";
 import { PassChecklist } from "@/components/pass-checklist";
 import { gameChecklistItem, studyChecklistItem } from "@/lib/pass-checklist";
 
@@ -34,6 +35,7 @@ export default function DashboardPreviewPage() {
           <div className="dashboard-preview-cta"><Link href="/dashboard">Log in to my dashboard</Link><Link href="/sign-up">Start free trial</Link></div>
         </header>
         <p className="dashboard-preview-notice"><strong>Example dashboard — sample results only.</strong> These fictional scores show how your learning will be tracked. Log in to see your own private results.</p>
+        <DashboardAtAGlance example steps={[{name:"START",subtitle:"Beginner",status:"Current level"},{name:"SMOOTH",subtitle:"Intermediate",status:"Locked"},{name:"STURDY",subtitle:"Advanced",status:"Locked"}]} accuracy={88} mastery={64} nextGoal="4 more games and 2 Study lessons to pass for SMOOTH. Subscription also required." games={{title:"Café Rush",detail:"Best qualifying score: 60%. Aim for 80% or more."}} study={{title:"Numbers",detail:"Best quiz: 60%. Aim for 80% or more."}} />
         <section className="dashboard-detail-panel dashboard-achievements">
           <h3>Unlock SMOOTH — START pass checklist</h3>
           <p>Example only: see the scores and activities this learner still needs to improve.</p>

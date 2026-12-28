@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { GenderVocabularyGroups, vocabularyGroup } from "@/components/gender-vocabulary-groups";
 import { avatarDetails } from "@/lib/avatar-preference";
 import { speakEuropeanPortuguese, type PortugueseVoiceGender } from "@/components/speech-button";
 
@@ -83,15 +83,10 @@ function AudioPhrase({ phrase }: { phrase: SpokenPhrase }) {
       type="button"
       onClick={() => speakEuropeanPortuguese(phrase.portuguese, { voiceGender: phrase.gender, rate: 0.9 })}
       data-portuguese-voice-managed="true"
-      className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-portugalGreen/15 bg-white p-3 text-left transition hover:border-portugalGreen/40 hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
+      className="pg-vocab-audio flex min-h-16 w-full items-center gap-3 rounded-2xl border border-portugalGreen/15 bg-white p-3 text-left transition hover:border-portugalGreen/40 hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
       lang="pt-PT"
       aria-label={`${phrase.portuguese}. Hear ${avatar ? avatar.name : "this phrase"} in European Portuguese.`}
     >
-      {avatar ? (
-        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-portugalGreen/15 bg-sand">
-          <Image src={avatar.image} alt="" fill sizes="40px" className={`object-cover ${avatar.imagePosition}`} />
-        </span>
-      ) : null}
       <span className="min-w-0">
         <span className="block font-bold text-portugalGreen">{phrase.portuguese}</span>
         <span className="mt-0.5 block text-sm text-ink/60">{phrase.english}</span>
@@ -141,9 +136,7 @@ export function NumbersInSentences({ onAttempt, onComplete }: NumbersInSentences
         </summary>
         <div className="border-t border-portugalGreen/10 bg-sand/20 p-4 sm:p-5">
           <p className="text-sm leading-6 text-ink/70 sm:text-base">Learn these words before they appear in a sentence. Click every Portuguese word to hear it.</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {sentenceWords.map((phrase) => <AudioPhrase key={phrase.portuguese} phrase={phrase} />)}
-          </div>
+          <GenderVocabularyGroups items={sentenceWords} getGroup={phrase => vocabularyGroup(phrase.gender)} renderItem={phrase => <AudioPhrase key={phrase.portuguese} phrase={phrase} />} />
           <button type="button" onClick={() => setUnlockedStage((current) => Math.max(current, 2))} className="mt-4 rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">
             Continue to number changes
           </button>
@@ -160,9 +153,7 @@ export function NumbersInSentences({ onAttempt, onComplete }: NumbersInSentences
           <p className="text-sm leading-6 text-ink/70 sm:text-base">
             <strong>Um</strong> and <strong>dois</strong> are used with masculine words. They change to <strong>uma</strong> and <strong>duas</strong> with feminine words.
           </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {quantityExamples.map((phrase) => <AudioPhrase key={phrase.portuguese} phrase={phrase} />)}
-          </div>
+          <GenderVocabularyGroups items={quantityExamples} getGroup={phrase => vocabularyGroup(phrase.gender)} renderItem={phrase => <AudioPhrase key={phrase.portuguese} phrase={phrase} />} />
           <button type="button" onClick={() => setUnlockedStage((current) => Math.max(current, 3))} className="mt-4 rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">
             Continue to sentences
           </button>
@@ -178,9 +169,7 @@ export function NumbersInSentences({ onAttempt, onComplete }: NumbersInSentences
         </summary>
         <div className="border-t border-portugalGreen/10 bg-sand/20 p-4 sm:p-5">
           <p className="mb-4 text-sm text-ink/70 sm:text-base">Now hear the words combined into complete sentences.</p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {sentenceExamples.map((phrase) => <AudioPhrase key={phrase.portuguese} phrase={phrase} />)}
-          </div>
+          <GenderVocabularyGroups items={sentenceExamples} getGroup={phrase => vocabularyGroup(phrase.gender)} renderItem={phrase => <AudioPhrase key={phrase.portuguese} phrase={phrase} />} />
           <button type="button" onClick={() => setUnlockedStage((current) => Math.max(current, 4))} className="pg-start-action mt-4 rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">
             Start the sentence check
           </button>

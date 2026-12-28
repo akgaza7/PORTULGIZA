@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { LearningSummary } from "@/lib/dashboard-summary";
 import { studyLessonPassed } from "@/lib/progression-rules";
 import { GAME_TITLES, gameChecklistItem, studyChecklistItem } from "@/lib/pass-checklist";
+import { DashboardAtAGlance } from "@/components/dashboard-at-a-glance";
 import { PassChecklist } from "@/components/pass-checklist";
 import { speakEuropeanPortuguese } from "@/components/speech-button";
 import { VoiceControls } from "@/components/voice-controls";
@@ -188,6 +189,34 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
   const startStudyChecklist=summary?.study.lessons?.map(studyChecklistItem)??null;
   const totalRevisions = summary?.levels.reduce((sum,level)=>sum+level.review.length,0) ?? 0;
   const qualifyingTarget = 80;
+  const activeLevel = progression?.unlocked.sturdy ? "sturdy" : progression?.unlocked.smooth ? "smooth" : "start";
+  const currentGames = summary?.levels.find(level => level.level === activeLevel);
+  const pendingGames = currentGames ? Object.entries(currentGames.games).filter(([, game]) => !game.passed) : [];
+  // Prioritise a previously attempted game that still needs improvement, then a new game.
+  pendingGames.sort((a,b) => Number(b[1].rounds > 0) - Number(a[1].rounds > 0) || (a[1].bestQualifyingAccuracy ?? -1) - (b[1].bestQualifyingAccuracy ?? -1));
+  const pendingGame = pendingGames[0];
+  const nextGame = !summary ? {title:"Saved scores unavailable",detail:state === "error" ? "Refresh scores to see your next game." : "Loading your next game…"} : pendingGame ? {
+    title:gameNames[pendingGame[0]],
+    detail:pendingGame[1].bestQualifyingAccuracy !== null ? "Best qualifying score: " + pendingGame[1].bestQualifyingAccuracy + "%. Aim for 80% or more." : "Complete a saved round with at least 5 answers and 80% accuracy.",
+    href:"/arcade/" + activeLevel + "?game=" + pendingGame[0]
+  } : {title:"✓ All " + activeLevel.toUpperCase() + " games passed",detail:"Great work! Practise any game again to build confidence.",href:"/arcade/" + activeLevel};
+  const pendingStudy = summary?.study.lessons.filter(item => !item.passed).sort((a,b) => Number(b.bestQuiz !== null) - Number(a.bestQuiz !== null) || (a.bestQuiz ?? -1) - (b.bestQuiz ?? -1))[0];
+  const scenario = activeLevel === "smooth" ? progression?.smoothStudy : progression?.sturdyStudy;
+  const nextStudy = !summary ? {title:"Saved scores unavailable",detail:state === "error" ? "Refresh scores to see your next lesson." : "Loading your next lesson…"} : activeLevel !== "start" ? {
+    title:(scenario?.bestScore ?? 0) >= 80 ? "✓ Sentence challenge passed" : activeLevel.toUpperCase() + " sentence challenge",
+    detail:scenario ? "Best score: " + scenario.bestScore + "%. Aim for 80% or more." : "Complete the sentence challenge with 80% or more.",
+    href:"/lesson/greetings?level=" + (activeLevel === "smooth" ? "Intermediate" : "Advanced") + "#translate-crisis-game"
+  } : pendingStudy ? {
+    title:pendingStudy.title,
+    detail:pendingStudy.bestQuiz === null ? "Complete the quiz and Phrase Builder." : pendingStudy.bestQuiz < 80 ? "Best quiz: " + pendingStudy.bestQuiz + "%. Aim for 80% or more." + (!pendingStudy.phraseDone ? " Complete Phrase Builder too." : "") : "Complete Phrase Builder to pass this lesson.",
+    href:"/lesson/" + pendingStudy.slug
+  } : {title:"✓ All START Study lessons passed",detail:topics.length ? "Revise " + topics[0].title + " to strengthen your knowledge." : "Excellent work! Revisit lessons to keep your skills fresh.",href:topics.length ? "/lesson/" + topics[0].slug : "/study/start"};
+  const nextGoal = !progression ? "Your saved progress will determine your next milestone." :
+    progression.sturdyPassed ? "Congratulations! You passed all three levels." :
+    progression.smoothPassed ? (progression.unlocked.sturdy ? "Pass STURDY Games and Study." : "Subscribe to unlock STURDY.") :
+    progression.startPassed ? (progression.unlocked.smooth ? "Pass " + (7-progression.smoothGamesPassed) + " more SMOOTH games" + ((progression.smoothStudy?.bestScore??0)>=80 ? "." : " and the Study sentence challenge.") : "Subscribe to unlock SMOOTH.") :
+    (7-progression.startGamesPassed) + " more games and " + (progression.startStudyTotal-progression.startStudyPassed) + " more Study lessons to pass for SMOOTH. Subscription also required.";
+
 
   return (
     <section id="learning-dashboard" className="dashboard-overview scroll-mt-6" aria-labelledby="student-progress-heading">
@@ -201,6 +230,19 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         </div>
       </header>
       <div className="dashboard-sync-row"><p role="status">{state==="loading"?"Loading saved account scores…":state==="error"?(summary?"Could not refresh saved scores. Previous results are shown.":"Saved account scores unavailable. Sign in or refresh to retry."):"Saved account scores · Free sample games are not counted."}</p><button type="button" onClick={()=>setRevision(value=>value+1)} disabled={state==="loading"}>Refresh scores</button></div>
+
+      <DashboardAtAGlance
+        steps={[
+          {name:"START",subtitle:"Beginner",status:!progression?"Loading":progression.startPassed?"Passed":"Current level"},
+          {name:"SMOOTH",subtitle:"Intermediate",status:!progression?"Loading":progression.smoothPassed?"Passed":progression.unlocked.smooth?"Current level":"Locked"},
+          {name:"STURDY",subtitle:"Advanced",status:!progression?"Loading":progression.sturdyPassed?"Passed":progression.unlocked.sturdy?"Current level":"Locked"}
+        ]}
+        accuracy={summary?.arcade.accuracy??null}
+        mastery={studyScore}
+        nextGoal={nextGoal}
+        games={nextGame}
+        study={nextStudy}
+      />
 
       <section className="dashboard-detail-panel dashboard-achievements" aria-labelledby="milestone-heading">
         <h3 id="milestone-heading">Unlock SMOOTH — START pass checklist</h3>
@@ -272,6 +314,23 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
 
         </section>
       </div>
+      <div className="dashboard-proficiency-grid">
+        <section className="dashboard-detail-panel" aria-labelledby="proficiency-heading">
+          <h3 id="proficiency-heading">Building proficiency</h3>
+          <p>See how each part of Study contributes to your mastery score.</p>
+          {ready?<div className="dashboard-skill-list">{Object.entries(breakdownLabels).map(([key,label])=>{
+            const value=mastery.breakdown[key as keyof typeof mastery.breakdown];
+            return <div key={key}><div className="dashboard-skill-label"><span>{label}</span><strong>{value}/100</strong></div><ScoreBar label={label} value={value}/></div>;
+          })}</div>:<p>Loading your Study activity…</p>}
+          <p className="dashboard-help">These are activity-based learning indicators, not a formal language proficiency qualification.</p>
+        </section>
+        <section className="dashboard-detail-panel" aria-labelledby="learning-curve-heading">
+          <h3 id="learning-curve-heading">Your learning curve</h3>
+          <p>Compare your first and latest recorded quiz scores on the same lesson.</p>
+          {!ready?<p>Loading quiz history…</p>:quizHistory.length?<div className="dashboard-curve-list">{quizHistory.map(item=><div key={item.slug}><Link href={`/lesson/${item.slug}`}>{item.title}</Link><div className="dashboard-curve-scores"><span>First: {item.first}%</span><span>{item.total>1?`Latest: ${item.latest}%`:"One attempt"}</span>{item.total>1&&<strong className={item.latest<item.first?"curve-decrease":""}>{item.latest-item.first>0?"+":""}{item.latest-item.first} pts</strong>}</div><ScoreBar label={`${item.title} latest quiz score`} value={item.latest}/></div>)}</div>:<p>Complete a quiz to see your first result here. Repeat it to track improvement.</p>}
+          <p className="dashboard-help">Recorded lesson quizzes only; comparisons are not a combined Study and Games percentage.</p>
+        </section>
+      </div>
       <section className="dashboard-detail-panel" aria-labelledby="game-results-heading">
         <h3 id="game-results-heading">Arcade game results</h3>
         <p>See your best points, answer accuracy, vocabulary learned and next practice target for each game.</p>
@@ -300,23 +359,6 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         <p>Words and phrases missed during saved games, with the EU Portuguese and English together. Correct them in a later game to remove them from this list.</p>
         {!summary?<p>Loading game revision…</p>:totalRevisions===0?<p className="dashboard-help">No missed game words waiting to be practised.</p>:summary.levels.filter(level=>level.review.length>0).map(level=><div key={level.level}><h4 className="font-bold">{level.level.toUpperCase()} Games</h4><div className="dashboard-game-revision-grid">{level.review.slice().reverse().map(item=><article key={item.key} className="dashboard-game-revision"><div><span>{item.topic}</span><strong lang="pt-PT">{item.portuguese}</strong><p>{item.english}</p></div><button type="button" data-portuguese-voice-managed="true" aria-label={"Hear "+item.portuguese} onClick={()=>speakEuropeanPortuguese(item.portuguese,{rate:.9})}>🔊 Listen</button></article>)}</div></div>)}
       </section>
-      <div className="dashboard-proficiency-grid">
-        <section className="dashboard-detail-panel" aria-labelledby="proficiency-heading">
-          <h3 id="proficiency-heading">Building proficiency</h3>
-          <p>See how each part of Study contributes to your mastery score.</p>
-          {ready?<div className="dashboard-skill-list">{Object.entries(breakdownLabels).map(([key,label])=>{
-            const value=mastery.breakdown[key as keyof typeof mastery.breakdown];
-            return <div key={key}><div className="dashboard-skill-label"><span>{label}</span><strong>{value}/100</strong></div><ScoreBar label={label} value={value}/></div>;
-          })}</div>:<p>Loading your Study activity…</p>}
-          <p className="dashboard-help">These are activity-based learning indicators, not a formal language proficiency qualification.</p>
-        </section>
-        <section className="dashboard-detail-panel" aria-labelledby="learning-curve-heading">
-          <h3 id="learning-curve-heading">Your learning curve</h3>
-          <p>Compare your first and latest recorded quiz scores on the same lesson.</p>
-          {!ready?<p>Loading quiz history…</p>:quizHistory.length?<div className="dashboard-curve-list">{quizHistory.map(item=><div key={item.slug}><Link href={`/lesson/${item.slug}`}>{item.title}</Link><div className="dashboard-curve-scores"><span>First: {item.first}%</span><span>{item.total>1?`Latest: ${item.latest}%`:"One attempt"}</span>{item.total>1&&<strong className={item.latest<item.first?"curve-decrease":""}>{item.latest-item.first>0?"+":""}{item.latest-item.first} pts</strong>}</div><ScoreBar label={`${item.title} latest quiz score`} value={item.latest}/></div>)}</div>:<p>Complete a quiz to see your first result here. Repeat it to track improvement.</p>}
-          <p className="dashboard-help">Recorded lesson quizzes only; comparisons are not a combined Study and Games percentage.</p>
-        </section>
-      </div>
       <section className="dashboard-detail-panel dashboard-revision-panel" aria-labelledby="revision-heading">
         <h3 id="revision-heading">What to practise next</h3>
         <p>Study topics based on your latest recorded answers. Correcting a mistake moves it out of the practice list.</p>
