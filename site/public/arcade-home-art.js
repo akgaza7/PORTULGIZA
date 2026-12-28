@@ -133,15 +133,10 @@ function hangScene(c,m,thumb){
  }
 }
 function matchScene(c,m,thumb){
- gradient(c,"#081c35","#23386a");label(c,"WORD MATCH",450,45,"900 36px system-ui","#9acbff");
- for(let i=0;i<6;i++){
-  const x=140+(i%3)*214,y=93+Math.floor(i/3)*171,matched=i===0||i===4;
-  c.shadowColor=matched?"#6cf0c6":"#90caff";c.shadowBlur=12;
-  round(c,x,y,194,151,17,matched?"#205647":"#243960",matched?"#71f5ca":"#9acbff",3);c.shadowBlur=0;
-  label(c,matched?"Olá":"?",x+97,y+62,matched?"900 33px system-ui":"900 52px system-ui",matched?"#d6ffed":"#cce6ff");
-  if(matched)label(c,"Hello",x+97,y+106,"700 23px system-ui","#bbf8df");
- }
- label(c,"FLIP • MATCH • LEARN",450,478,"800 24px system-ui","#cee8ff")
+ gradient(c,"#081c35","#23386a");label(c,"MATCH THE ITEM",450,42,"900 34px system-ui","#9acbff");
+ label(c,"CAFÉ",450,82,"900 29px system-ui","#f3e7a8");
+ const symbols=["☕","🍞","🧀","🥛","🐟","🍚"];
+ for(let i=0;i<6;i++){const x=160+(i%3)*195,y=105+Math.floor(i/3)*177;round(c,x,y,170,157,14,"#f4eee2","#9acbff",3);label(c,symbols[i],x+85,y+104,"80px Arial","#142139")}
 }
 function renderScene(c,id,m,thumbnail=false){c.save();c.clearRect(0,0,W,H);if(id==="neon")neonScene(c,m,thumbnail);if(id==="piglet")village(c,m,thumbnail);if(id==="bubble")bubbleScene(c,m,thumbnail);if(id==="cafe")cafeScene(c,m,thumbnail);if(id==="maze")mazeScene(c,m,thumbnail);if(id==="hangman")hangScene(c,m,thumbnail);if(id==="match")matchScene(c,m,thumbnail);if(m&&!thumbnail){for(let p of m.particles){c.globalAlpha=clamp(p.life/.6,0,1);rect(c,p.x,p.y,p.size,p.size,p.color)}c.globalAlpha=1;if(m.pressure>75){c.strokeStyle="#ff618373";c.lineWidth=9;c.strokeRect(4,4,W-8,H-8)}if(m.flash){rect(c,0,0,W,H,"rgba(255,85,133,"+(m.flash*.26)+")")}}c.restore()}
 function drawThumbnail(cv,id){const c=cv.getContext("2d");c.save();c.setTransform(cv.width/W,0,0,cv.height/H,0,0);renderScene(c,id,null,true);c.restore()}
@@ -153,3 +148,4 @@ function hero(cv){let c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);
 
 window.PortulgizaHomeArt=(root)=>{const banner=root.querySelector("[data-arcade-art='hero']");if(banner)hero(banner);for(const cv of root.querySelectorAll("canvas[data-arcade-art]:not([data-arcade-art='hero'])"))drawThumbnail(cv,cv.dataset.arcadeArt);};
 })();
+

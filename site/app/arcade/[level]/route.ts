@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getArcadeAccess } from "@/lib/arcade-access";
 import { ARCADE_QUESTIONS, type ArcadeLevel } from "@/lib/arcade-content";
 import { CAFE_QUESTIONS } from "@/lib/cafe-content";
+import { ITEM_MATCH_QUESTIONS } from "@/lib/item-match-content";
 import { MEMORY_QUESTIONS } from "@/lib/memory-content";
 import { ARCADE_HTML } from "@/lib/arcade-html";
 import { PORTULGIZA_THEME_CSS } from "@/lib/brand-theme";
@@ -41,8 +42,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if(request.nextUrl.searchParams.get("view")==="progress") return NextResponse.redirect(new URL("/dashboard",request.url),{headers:noStore});
   const accountKey = createHash("sha256").update("portulgiza-arcade-v2:" + access.userId + (access.testOnly?":owner-test":"")).digest("hex").slice(0, 24);
   // Only the authenticated learner's permitted question bank is included in this response.
-  const data = JSON.stringify({ config: { level, accountKey, backHref: backLinks[level], accessHref: "/arcade/" + level + "?access=1", ownerAccess:access.ownerAccess, testOnly:access.testOnly, ...(!access.testOnly?{progressHref:"/api/arcade/progress?level="+level}:{}) }, questions: { [level]: ARCADE_QUESTIONS[level] }, cafeQuestions: { [level]: CAFE_QUESTIONS[level] }, memoryQuestions: { [level]: MEMORY_QUESTIONS[level] } }).replace(/</g, "\\u003c");
-  const configScript = "const arcadeData=" + data + ";window.PORTULGIZA_ARCADE_CONFIG=arcadeData.config;window.ARCADE_QUESTIONS=arcadeData.questions;window.CAFE_QUESTIONS=arcadeData.cafeQuestions;window.MEMORY_QUESTIONS=arcadeData.memoryQuestions;";
+  const data = JSON.stringify({ config: { level, accountKey, backHref: backLinks[level], accessHref: "/arcade/" + level + "?access=1", ownerAccess:access.ownerAccess, testOnly:access.testOnly, ...(!access.testOnly?{progressHref:"/api/arcade/progress?level="+level}:{}) }, questions: { [level]: ARCADE_QUESTIONS[level] }, cafeQuestions: { [level]: CAFE_QUESTIONS[level] }, memoryQuestions: { [level]: MEMORY_QUESTIONS[level] }, itemQuestions: { [level]: ITEM_MATCH_QUESTIONS[level] } }).replace(/</g, "\\u003c");
+  const configScript = "const arcadeData=" + data + ";window.PORTULGIZA_ARCADE_CONFIG=arcadeData.config;window.ARCADE_QUESTIONS=arcadeData.questions;window.CAFE_QUESTIONS=arcadeData.cafeQuestions;window.MEMORY_QUESTIONS=arcadeData.memoryQuestions;window.ITEM_MATCH_QUESTIONS=arcadeData.itemQuestions;";
   return new NextResponse(ARCADE_HTML.replace("</style>", () => "</style><style>" + PORTULGIZA_THEME_CSS + "</style>").replace("/* PORTULGIZA_ARCADE_CONFIG */", () => configScript), {
     headers: {
       ...noStore,
@@ -53,3 +54,4 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     }
   });
 }
+

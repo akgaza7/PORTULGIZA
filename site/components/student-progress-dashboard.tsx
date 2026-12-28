@@ -141,7 +141,7 @@ function AnswerList({ answers, emptyMessage, needsPractice = false }: {
   );
 }
 
-const gameNames: Record<string,string> = {hangman:"Hangman",match:"Word Match",neon:"Neon Surge",piglet:"Piglet Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Maze"};
+const gameNames: Record<string,string> = {hangman:"Hangman",match:"Match the Item",neon:"Neon Surge",piglet:"Piglet Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Maze"};
 const count = (value: number) => value.toLocaleString("en-GB");
 const breakdownLabels = {quiz:"Quiz knowledge",catchUp:"Vocabulary retention",practice:"Listening & guided practice",sentenceBuilding:"Sentence building",completion:"Lesson completion",consistency:"Learning consistency"} as const;
 
@@ -503,3 +503,4 @@ export function ConnectedStudentProgressDashboard() {
   const { progress, subscriptionStatus, ready } = useProgressState();
   return <StudentProgressDashboard progress={progress} subscriptionStatus={subscriptionStatus} ready={ready} accountDashboard />;
 }
+

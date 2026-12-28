@@ -921,3 +921,27 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 @media(min-width:768px){.home-learning-choices > .pg-home-trial-information{grid-column:2;grid-row:2}}
 /* A heading is not an interactive level button. */
 .pg-game-library-heading h3 span{background:transparent;color:inherit;padding:0;border-radius:0}
+
+
+/* Match the Item photo previews and gallery visual. */
+.pg-item-preview-prompt{margin:0;padding:12px;border-radius:9px;text-align:center;color:#fff;background:#192c48;font-weight:850;font-size:clamp(18px,2.5vw,26px);text-transform:uppercase}
+.pg-item-preview-prompt[data-source-language=pt]{background:var(--pg-language-pt,#88ccee);color:#10182a}
+.pg-item-preview-prompt[data-source-language=en]{background:var(--pg-language-en,#999933);color:#10182a}
+.pg-item-preview-card{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1.2;padding:0;border:3px solid #657c9a;background:#f7f1e6;border-radius:10px;overflow:hidden}
+.pg-item-preview-card:focus-visible{outline:3px solid #88ccee;outline-offset:2px}
+.pg-item-preview-card[data-state=correct]{border-color:#7ce6ba}
+.pg-item-preview-card[data-state=wrong]{border-color:#eab2bf}
+.pg-item-picture{display:block;aspect-ratio:1;height:100%;max-width:100%;width:auto;background-repeat:no-repeat}
+.pg-item-count{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;padding:15%;gap:7%;box-sizing:border-box}
+.pg-item-count i{flex:0 0 18%;aspect-ratio:1;border-radius:50%;background:#16689c}
+.pg-item-arrow{display:grid;place-items:center;font-size:clamp(48px,7vw,92px);font-weight:900;color:#10213a}
+.pg-item-index,.pg-item-mark{position:absolute;top:4px;left:4px;padding:3px 8px;background:#10182a;color:#fff;font-weight:900;border-radius:5px;font-size:15px}
+.pg-item-mark{left:auto;right:4px;font-size:22px}
+.pg-item-cover{width:100%;aspect-ratio:450/260;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;padding:4px;background:#14213a;border-radius:9px;overflow:hidden}
+.pg-item-cover .pg-item-picture{width:100%;height:100%;aspect-ratio:1;object-fit:contain}
+.pg-preview-type-label{display:grid;gap:6px;font-weight:850;text-transform:uppercase}
+.pg-preview-type-input{width:100%;min-height:44px;border:2px solid #88ccee;border-radius:9px;padding:9px 12px;background:#f1f5fa;color:#10182a;font:800 16px Arial,Helvetica,sans-serif;text-transform:uppercase}
+
+/* Standard language-choice controls, common to all games and free previews. */
+.pg-preview-dialog .pg-preview-language-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),200px));justify-content:start;gap:8px;max-width:408px;width:100%}
+.pg-preview-dialog .pg-preview-language-picker button{width:100%;max-width:200px;height:76px;min-height:76px;padding:7px;font:850 14px/1.15 Arial,Helvetica,sans-serif;white-space:normal;overflow-wrap:anywhere;border-radius:9px;text-transform:uppercase}

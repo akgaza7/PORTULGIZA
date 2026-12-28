@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { speakEuropeanPortuguese, stopPortugueseVoice } from "@/components/speech-button";
 import { VoiceControls } from "@/components/voice-controls";
 import { isVoiceEnabled } from "@/lib/voice-preference";
+import { ITEM_MATCH_QUESTIONS, itemOptions, shuffleItems, type ItemQuestion, type ItemScene } from "@/lib/item-match-content";
 
 const previews = {
   smooth: [
@@ -23,18 +24,6 @@ const previews = {
 type PreviewLanguage = "pt" | "en";
 type PreviewCard = { id: string; pair: number; lang: PreviewLanguage; text: string };
 
-function shufflePreviewCards(level: keyof typeof previews): PreviewCard[] {
-  const cards: PreviewCard[] = previews[level].flatMap((pair, i) => [
-    { id: i + "-pt", pair: i, lang: "pt" as const, text: pair.pt },
-    { id: i + "-en", pair: i, lang: "en" as const, text: pair.en }
-  ]);
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
-  return cards;
-}
-
 function speakPreviewCard(card: PreviewCard) {
   if (!isVoiceEnabled()) return;
   if (card.lang === "pt") { speakEuropeanPortuguese(card.text); return; }
@@ -49,99 +38,67 @@ function speakPreviewCard(card: PreviewCard) {
   }
 }
 
-function WordMatchSample({ level, onPlaying }: { level: keyof typeof previews; onPlaying: (playing: boolean) => void }) {
-  const [direction, setDirection] = useState<PreviewLanguage | null>(null);
-  const [phase, setPhase] = useState<"ready" | "playing" | "complete">("ready");
-  const [cards, setCards] = useState<PreviewCard[]>([]);
-  const [flipped, setFlipped] = useState<string[]>([]);
-  const [matched, setMatched] = useState<number[]>([]);
-  const [attempts, setAttempts] = useState(0);
-  const [message, setMessage] = useState("");
-  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const comparing = useRef(false);
+function ItemPicture({scene,level}:{scene:ItemScene;level:keyof typeof ITEM_MATCH_QUESTIONS}) {
+  if(scene.kind==="count")return <span className="pg-item-picture pg-item-count" aria-hidden="true">{Array.from({length:scene.count??0},(_,i)=><i key={i}/>)}</span>;
+  if(scene.kind==="direction")return <span className="pg-item-picture pg-item-arrow" aria-hidden="true">{scene.direction}</span>;
+  const tile=scene.tile??0;
+  return <span aria-hidden="true" className="pg-item-picture" style={{backgroundImage:'url("/item-match-'+level+'.webp")',backgroundSize:"400% 400%",backgroundPosition:((tile%4)/3*100)+"% "+(Math.floor(tile/4)/3*100)+"%"}}/>;
+}
 
-  useEffect(() => () => {
-    if (pending.current !== null) clearTimeout(pending.current);
-    stopPortugueseVoice();
-  }, []);
-
-  const reset = () => {
-    if (pending.current !== null) clearTimeout(pending.current);
-    pending.current = null;
-    comparing.current = false;
-    stopPortugueseVoice();
-    onPlaying(false); setDirection(null); setPhase("ready"); setCards([]); setFlipped([]); setMatched([]); setAttempts(0); setMessage("");
+function MatchItemSample({level,onPlaying}:{level:keyof typeof previews;onPlaying:(playing:boolean)=>void}){
+  const total=3; // Existing unauthenticated/locked-level sample; full game has 25.
+  const [direction,setDirection]=useState<PreviewLanguage|null>(null);
+  const [phase,setPhase]=useState<"ready"|"playing"|"complete">("ready");
+  const [deck,setDeck]=useState<ItemQuestion[]>([]);
+  const [index,setIndex]=useState(0);
+  const [score,setScore]=useState(0);
+  const [options,setOptions]=useState<ItemScene[]>([]);
+  const [wrong,setWrong]=useState<string[]>([]);
+  const [correct,setCorrect]=useState<string|null>(null);
+  const [message,setMessage]=useState("");
+  const pending=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const locked=useRef(false);
+  useEffect(()=>()=>{if(pending.current!==null)clearTimeout(pending.current);stopPortugueseVoice()},[]);
+  const say=(q:ItemQuestion,lang:PreviewLanguage)=>speakPreviewCard({id:"spoken",pair:0,lang,text:lang==="pt"?q.pt:q.answer});
+  const prepare=(q:ItemQuestion,lang:PreviewLanguage)=>{
+    locked.current=false;setOptions(itemOptions(level,q));setWrong([]);setCorrect(null);setMessage("CHOOSE THE MATCHING PICTURE.");say(q,lang);
   };
-  const startGame = (chosen: PreviewLanguage) => {
-    if (phase !== "ready") return;
-    setDirection(chosen);
-    setCards(shufflePreviewCards(level)); setFlipped([]); setMatched([]); setAttempts(0); setPhase("playing"); onPlaying(true);
-    setMessage(chosen === "pt" ? "Flip an EU Portuguese card first, then find its English translation." : "Flip an English card first, then find its EU Portuguese translation.");
+  const start=(lang:PreviewLanguage)=>{
+    const items=shuffleItems(ITEM_MATCH_QUESTIONS[level]).slice(0,total);
+    setDeck(items);setIndex(0);setScore(0);setDirection(lang);setPhase("playing");onPlaying(true);prepare(items[0],lang);
   };
-  const flip = (card: PreviewCard) => {
-    if (phase !== "playing" || comparing.current || matched.includes(card.pair) || flipped.includes(card.id)) return;
-    if (!flipped.length) {
-      if (card.lang !== direction) { setMessage(direction === "pt" ? "Choose an EU Portuguese card first." : "Choose an English card first."); return; }
-      setFlipped([card.id]); speakPreviewCard(card);
-      setMessage("Now find the matching translation."); return;
-    }
-    const first = cards.find(item => item.id === flipped[0]);
-    if (!first || first.lang === card.lang) { setMessage("Choose a card in the other language."); return; }
-    speakPreviewCard(card); setAttempts(n => n + 1);
-    if (first.pair === card.pair) {
-      const next = [...matched, card.pair];
-      setMatched(next); setFlipped([]);
-      if (next.length === previews[level].length) {
-        setPhase("complete"); onPlaying(false); setMessage("Muito bem! You matched all three pairs.");
-      } else {
-        setMessage("Muito bem! Match found. Choose another pair.");
-      }
-    } else {
-      comparing.current = true; setFlipped([first.id, card.id]); setMessage("Not a match — remember the cards and try another pair.");
-      pending.current = setTimeout(() => { setFlipped([]); comparing.current = false; pending.current = null; }, 1200);
-    }
+  const choose=(scene:ItemScene)=>{
+    if(phase!=="playing"||locked.current||!direction||wrong.includes(scene.id))return;
+    const q=deck[index];
+    if(q.scene.id!==scene.id){setWrong(old=>[...old,scene.id]);setMessage("✕ NOT QUITE — TRY ANOTHER PICTURE.");return}
+    locked.current=true;setCorrect(scene.id);setScore(n=>n+1);setMessage("✓ CORRECT!");say(q,direction==="pt"?"en":"pt");
+    pending.current=setTimeout(()=>{pending.current=null;if(index+1===total){setPhase("complete");onPlaying(false);setMessage("MUITO BEM! PREVIEW COMPLETE.");}else{setIndex(index+1);prepare(deck[index+1],direction)}},1800);
   };
-
-  const title = "WORD MATCH";
-  return (
-    <div className="arcade-taster" aria-label={title + " game preview"} data-portuguese-voice-managed="true">
-      <div className="arcade-taster-heading"><h3>{title}</h3><span>Free game preview</span></div>
-      {phase === "ready" ? <>
-        <p className="arcade-taster-label">Choose an option before playing:</p>
-        <div className="arcade-taster-directions pg-preview-language-picker" role="group" aria-label="Language direction">
-          <button type="button" className="pg-decision" data-source-language="pt" onClick={() => startGame("pt")}>PLAY · EU Portuguese → English</button>
-          <button type="button" className="pg-decision" data-source-language="en" onClick={() => startGame("en")}>PLAY · English → EU Portuguese</button>
-        </div>
-        <div className="arcade-taster-grid pg-preview-ready-board" aria-hidden="true">{Array.from({length:6},(_,i)=><div className="arcade-taster-card" key={i} data-state="covered"><strong>?</strong></div>)}</div><p className="arcade-taster-description">Flip six cards and find three matching EU Portuguese and English pairs.</p>
-        
-      </> : <>
-        <div className="arcade-taster-hud"><span>Pairs <strong>{matched.length}/3</strong></span><span>Attempts <strong>{attempts}</strong></span></div>
-        <p className="arcade-taster-description">{direction==="pt" ? "EU Portuguese → English" : "English → EU Portuguese"} · locked for this game</p>
-        <div className="arcade-taster-grid" role="group" aria-label="Six flip cards">
-          {cards.map(card => {
-            const solved = matched.includes(card.pair);
-            const open = solved || flipped.includes(card.id);
-            const language = card.lang==="pt" ? "EU Portuguese" : "English";
-            return (
-              <button type="button" key={card.id} className="arcade-taster-card" data-state={solved ? "matched" : open ? "flipped" : "covered"}
-                disabled={solved || open || phase!=="playing" || flipped.length===2}
-                aria-label={open ? language + ": " + card.text + (solved ? ", matched" : "") : language + " card, face down"}
-                onClick={() => flip(card)}>
-                <span>{language}</span>
-                <strong lang={card.lang==="pt" ? "pt-PT" : "en-GB"}>{open ? card.text : "?"}</strong>
-                {solved && <small>✓ Matched</small>}
-              </button>
-            );
-          })}
-        </div>
-        <p className="arcade-taster-status" role="status">{message}</p>
-        {phase === "complete" ? <>
-          <p className="arcade-taster-description">Preview complete. This practice score is not saved.</p>
-          <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>Do again</button>
-        </> : <button type="button" className="arcade-taster-forfeit" onClick={reset}>Forfeit preview</button>}
-      </>}
-    </div>
-  );
+  const reset=()=>{if(pending.current!==null)clearTimeout(pending.current);pending.current=null;locked.current=false;stopPortugueseVoice();setPhase("ready");setScore(0);setDirection(null);onPlaying(false)};
+  const ready=[...new Map(ITEM_MATCH_QUESTIONS[level].map(q=>[q.scene.id,q.scene])).values()].slice(0,6);
+  const q=deck[index];
+  return <div className="arcade-taster pg-item-preview" aria-label="Match the Item free preview" data-portuguese-voice-managed="true">
+    <div className="arcade-taster-heading"><h3>MATCH THE ITEM</h3><span>FREE PREVIEW</span></div>
+    <div className="arcade-taster-hud"><span>SCORE <strong>{score}/{total}</strong></span></div>
+    {phase==="ready"?<>
+      <p className="pg-item-preview-prompt">READY TO LEARN?</p>
+      <p className="arcade-taster-label">CHOOSE AN OPTION BEFORE PLAYING:</p>
+      <div className="arcade-taster-directions pg-preview-language-picker" role="group" aria-label="Language">
+        <button type="button" className="pg-decision" data-source-language="pt" onClick={()=>start("pt")}>PLAY · PORTUGUESE → IMAGE</button>
+        <button type="button" className="pg-decision" data-source-language="en" onClick={()=>start("en")}>PLAY · ENGLISH → IMAGE</button>
+      </div>
+      <div className="arcade-taster-grid pg-item-preview-grid" aria-hidden="true">{ready.map(scene=><div key={scene.id} className="pg-item-preview-card"><ItemPicture scene={scene} level={level}/></div>)}</div>
+    </>:phase==="complete"?<>
+      <p className="arcade-taster-status" role="status">{message} THIS PRACTICE SCORE IS NOT SAVED.</p>
+      <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>PLAY AGAIN</button>
+    </>:q&&<>
+      <p className="pg-item-preview-prompt" data-source-language={direction} lang={direction==="pt"?"pt-PT":"en-GB"}>{direction==="pt"?q.pt:q.answer}</p>
+      <button type="button" className="arcade-taster-forfeit" onClick={()=>direction&&say(q,direction)}>🔊 REPLAY</button>
+      <div className="arcade-taster-grid pg-item-preview-grid" role="group" aria-label="Six pictures">{options.map((scene,i)=><button key={scene.id} type="button" className="pg-item-preview-card" data-state={correct===scene.id?"correct":wrong.includes(scene.id)?"wrong":"available"} disabled={!!correct||wrong.includes(scene.id)} aria-label={"Picture "+(i+1)+": "+scene.description} onClick={()=>choose(scene)}><ItemPicture scene={scene} level={level}/><span className="pg-item-index" aria-hidden="true">{i+1}</span>{(correct===scene.id||wrong.includes(scene.id))&&<span className="pg-item-mark" aria-hidden="true">{correct===scene.id?"✓":"✕"}</span>}</button>)}</div>
+      <p className="arcade-taster-status" role="status">{message}</p>
+      <button type="button" className="arcade-taster-forfeit" onClick={reset}>FORFEIT PREVIEW</button>
+    </>}
+  </div>;
 }
 
 type TasterGame = "match" | "hangman" | "maze";
@@ -198,7 +155,7 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
   const prepare=(nextIndex:number,chosen:PreviewLanguage)=>{
     const q=makeSpellingPrompt(level,nextIndex,chosen);
     setIndex(nextIndex);setQuestion(q);setGuessed([]);setMaze(game==="maze"?makeTasterMaze(q.word):null);setSelected([]);setHint(null);setWon(null);setOptionOrder(Math.random()<.5);setPhase("playing");onPlaying(true);
-    setMessage(game==="hangman"?"Use the letter keyboard and the two spellings for help.":"Tap the glowing start tile, then touching letters to spell the word.");
+    setMessage(game==="hangman"?"Type the missing word using your keyboard.":"Tap the glowing start tile, then touching letters to spell the word.");
     playVoice(q.prompt,chosen);
   };
   const reset=()=>{
@@ -210,13 +167,19 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
     setMessage((correct?"Muito bem! ":"Correct spelling: ")+question.word+". "+question.answer);
     playVoice(question.answer,direction==="pt"?"en":"pt");
   };
-  const guess=(letter:string)=>{
-    if(!question||phase!=="playing"||guessed.includes(letter))return;
-    const next=[...guessed,letter];setGuessed(next);
-    const needed=[...question.word].map(baseLetter);
+  const guess=(letters:string)=>{
+    if(!question||phase!=="playing")return;
+    const next=[...guessed],needed=[...question.word].map(baseLetter);
+    for(const char of letters){
+      const letter=baseLetter(char);
+      if(!/^[A-Z]$/.test(letter)||next.includes(letter))continue;
+      next.push(letter);
+      if(needed.every(c=>next.includes(c))||next.filter(c=>!needed.includes(c)).length>=6)break;
+    }
+    setGuessed(next);
     if(needed.every(char=>next.includes(char)))resolve(true);
     else if(next.filter(char=>!needed.includes(char)).length>=6)resolve(false);
-    else setMessage(needed.includes(letter)?"Great — keep spelling!":"Choose another letter.");
+    else setMessage("KEEP TYPING THE MISSING WORD.");
   };
   const canSelect=(tile:number)=>{
     if(!maze||!question||phase!=="playing"||selected.includes(tile)||selected.length>=question.word.length)return false;
@@ -243,7 +206,7 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
         <button type="button" className="pg-decision" data-source-language="pt" onClick={()=>{setDirection("pt");setScore(0);prepare(0,"pt");}}>PLAY · EU Portuguese → English</button>
         <button type="button" className="pg-decision" data-source-language="en" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en");}}>PLAY · English → EU Portuguese</button>
       </div>
-        <div className="pg-preview-ready-board" aria-hidden="true">{game==="hangman"?<div className="arcade-preview-stick"><div className="arcade-preview-gallows"><span className="arcade-preview-base"/></div></div>:<div className="arcade-preview-maze">{Array.from({length:24},(_,i)=><span className="pg-preview-maze-placeholder" key={i}>?</span>)}</div>}</div><p className="arcade-taster-description">{game==="hangman"?"Spell the missing translation with the letter keyboard. Two spellings help you.":"Follow a letter trail to spell the missing translation."}</p>
+        <div className="pg-preview-ready-board" aria-hidden="true">{game==="hangman"?<div className="arcade-preview-stick"><div className="arcade-preview-gallows"><span className="arcade-preview-base"/></div></div>:<div className="arcade-preview-maze">{Array.from({length:24},(_,i)=><span className="pg-preview-maze-placeholder" key={i}>?</span>)}</div>}</div><p className="arcade-taster-description">{game==="hangman"?"Type the missing translation using your keyboard. Two spellings help you.":"Follow a letter trail to spell the missing translation."}</p>
       
     </>:phase==="complete"?<>
       <p className="arcade-taster-status" role="status">Muito bem! {score}/{total} words correct. This practice score is not saved.</p>
@@ -262,9 +225,10 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
           <div className="arcade-preview-gallows" aria-hidden="true"><span className="arcade-preview-base"/>{Array.from({length:misses},(_,part)=><span key={part} className={"arcade-preview-part arcade-preview-part-"+part}/>)}</div>
           {won===true?<span className="arcade-preview-celebration" aria-label="Well done">🐷 ✨</span>:null}
         </div>
-        <div className="arcade-preview-keyboard" role="group" aria-label="Letter keyboard">
-          {[...alphabet].map(letter=><button type="button" key={letter} disabled={phase!=="playing"||guessed.includes(letter)} onClick={()=>guess(letter)}>{letter}</button>)}
-        </div>
+        <label className="pg-preview-type-label">TYPE YOUR ANSWER
+          <input className="pg-preview-type-input" type="text" autoComplete="off" spellCheck={false} placeholder="TYPE LETTERS HERE" disabled={phase!=="playing"} onChange={e=>{guess(e.currentTarget.value);e.currentTarget.value=""}}/>
+        </label>
+        <p className="arcade-taster-status">{guessed.filter(g=>![...question.word].map(baseLetter).includes(g)).join(" · ")}</p>
         <div className="arcade-preview-spellings" aria-label="Possible spellings"><span>{optionOrder?question.word:question.decoy}</span><span>{optionOrder?question.decoy:question.word}</span></div>
       </>:maze&&<>
         <div className="arcade-preview-maze" role="group" aria-label="Letter maze">
@@ -285,7 +249,7 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
 }
 
 const games = [
-  {id:"hangman",name:"Hangman"},{id:"match",name:"Word Match"},{id:"neon",name:"Neon Surge"},
+  {id:"hangman",name:"Hangman"},{id:"match",name:"Match the Item"},{id:"neon",name:"Neon Surge"},
   {id:"piglet",name:"Piglet Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Maze"}
 ] as const;
 const levels = [{id:"start",difficulty:"Beginner"},{id:"smooth",difficulty:"Intermediate"},{id:"sturdy",difficulty:"Advanced"}] as const;
@@ -306,7 +270,7 @@ function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:Tast
     aria-label={level.toUpperCase()+" "+games.find(g=>g.id===game)?.name+" free preview"}
     onCancel={e=>{e.preventDefault();requestClose();}}>
     <div className="pg-preview-toolbar"><p className="pg-preview-level">LEVEL: <span className="pg-level-badge">{level.toUpperCase()}</span></p><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
-    {game==="match"?<WordMatchSample level={level} onPlaying={setPlaying}/>:<SpellingSample level={level} game={game} onPlaying={setPlaying}/>}
+    {game==="match"?<MatchItemSample level={level} onPlaying={setPlaying}/>:<SpellingSample level={level} game={game} onPlaying={setPlaying}/>}
   </dialog>;
 }
 
@@ -345,7 +309,7 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAcc
         const demo=level!=="start"&&!full&&isTaster(game.id);
         const locked=level!=="start"&&!full&&!demo;
         const status=full?(paid?"PLAY":"TRIAL · PLAY"):demo?"FREE PREVIEW":locked?"🔒 LOCKED":!signedIn?"FREE WITH TRIAL":!ready?"CHECKING ACCESS":"🔒 SUBSCRIBE";
-        const card=<><canvas width={450} height={260} data-arcade-art={game.id} aria-hidden="true"/><strong>{game.name}</strong><span className="pg-game-tile-status">{status}</span></>;
+        const card=<>{game.id==="match"?<div className="pg-item-cover" aria-hidden="true">{[...new Map(ITEM_MATCH_QUESTIONS[level].map(q=>[q.scene.id,q.scene])).values()].slice(0,6).map(scene=><ItemPicture key={scene.id} scene={scene} level={level}/>)}</div>:<canvas width={450} height={260} data-arcade-art={game.id} aria-hidden="true"/>}<strong>{game.name}</strong><span className="pg-game-tile-status">{status}</span></>;
         const cls="home-arcade-game-tile";
         if(full)return <a key={game.id} href={"/arcade/"+level+"?game="+game.id} className={cls} data-status="play" aria-label={game.name+" — "+status}>{card}</a>;
         if(demo&&isTaster(game.id))return <button type="button" key={game.id} className={cls} data-status="preview" onClick={()=>setPreview({level,game:game.id as TasterGame})} aria-label={game.name+" — free preview"}>{card}</button>;
@@ -358,3 +322,4 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAcc
     {preview&&<PreviewDialog level={preview.level} game={preview.game} close={()=>setPreview(null)}/>}
   </>;
 }
+
