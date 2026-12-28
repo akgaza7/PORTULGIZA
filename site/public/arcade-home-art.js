@@ -45,7 +45,7 @@ function drawBubbleLauncher(c,aim){
 function bubbleScene(c,m,thumbnail=false){
  gradient(c,"#191738","#242044");for(let i=0;i<28;i++)circle(c,(i*137)%W,(i*87)%H,1.5,"#c593ff44");
  const board=thumbnail||!m?bubbleBoardLayout():m.bubbleRows,fall=m?.bubbleFall||0;
- for(const b of board)bubble(c,b.x,b.y+fall,BUBBLE_RADIUS,BUBBLE_COLORS[b.index],b.index+1,false);
+ for(const b of board)bubble(c,b.x,b.y+fall,BUBBLE_RADIUS,BUBBLE_COLORS[b.index],null,false);
  const aim=m?.bubbleAim||{x:W/2,y:200},shot=m?.bubbleShot;
  c.save();if(!shot){c.strokeStyle="#d9edf8a0";c.lineWidth=2;c.setLineDash([5,10]);c.beginPath();const tip=bubbleTip(aim);c.moveTo(tip.x,tip.y);c.lineTo(aim.x,aim.y);c.stroke();c.setLineDash([]);circle(c,aim.x,aim.y,9,"#0000","#d9edf8",2)}c.restore();
  if(shot){c.save();c.shadowColor="#f7fdff";c.shadowBlur=12;circle(c,shot.x,shot.y,9,"#f7fdff","#bad8ed",2);c.restore()}
