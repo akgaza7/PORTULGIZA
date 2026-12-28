@@ -56,20 +56,15 @@ export function StartStudyShell() {
   if (!access.canAccessStart) return <main className="page-shell py-6"><section className="card-surface p-6"><h1 className="font-display text-3xl font-bold">STUDY level START</h1><p className="mt-3">Your learning access could not be confirmed. Sign in to continue your trial or subscription.</p><Link href="/sign-in" className="mt-4 inline-flex rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">Log in</Link></section></main>;
 
   return <main className="page-shell start-study-page">
+    <section className="start-study-workspace" data-expanded={openLesson!==null} aria-label="START Study learning area">
     <header className="start-study-header">
       <div>
         <h1>STUDY <span>level</span> START</h1>
-        <p>Study European Portuguese through vocabulary, listening, matching and quizzes.</p>
       </div>
-      <nav aria-label="Learning navigation">
-        <Link href="/">Home</Link>
-        <Link href="/arcade/start">Games</Link>
-        <Link href="/dashboard">My progress</Link>
-      </nav>
+      <VoiceControls compact />
     </header>
-      <section id="learn" className="mt-5 scroll-mt-6 pb-6" aria-label="START Study lessons">
-        <VoiceControls inline />
-        <div className="grid gap-3">
+      <section id="learn" className="start-study-lessons scroll-mt-6" aria-label="START Study lessons">
+        <div className="start-study-lesson-grid">
           {lessons.map((lesson) => {
             const labels = coreMatchLabels[lesson.slug];
             const expanded = openLesson === lesson.slug;
@@ -213,6 +208,6 @@ export function StartStudyShell() {
           })}
         </div>
       </section>
-
+    </section>
   </main>;
 }

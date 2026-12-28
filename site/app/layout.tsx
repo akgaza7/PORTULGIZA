@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { HeaderActions } from "@/components/header-actions";
+import { HeaderActions, LearningNavigation, StudyPageSubtitle } from "@/components/header-actions";
 import { PageFooterNavigation } from "@/components/page-footer-navigation";
 import { PortugueseVoiceLayer } from "@/components/portuguese-voice-layer";
 import { PageVoiceControls } from "@/components/voice-controls";
@@ -26,6 +26,7 @@ export default function RootLayout({
             aria-label="Main navigation"
             className="portulgiza-header-nav flex w-full flex-wrap items-center justify-between gap-3 rounded-[1.5rem] p-2 shadow-soft"
           >
+            <div className="portulgiza-brand-group">
             <Link href="/" aria-label="Portulgiza home" className="portulgiza-brand-plate shrink-0 rounded-xl px-2 py-1 transition hover:opacity-90">
               <Image
                 src="/portulgiza-logo-v2.png"
@@ -37,9 +38,10 @@ export default function RootLayout({
                 className="h-auto w-[10rem] sm:w-[13.5rem]"
               />
             </Link>
+            </div>
 
             <div className="portulgiza-header-centre">
-              <p className="font-display text-lg font-bold leading-tight text-white sm:text-xl">European Portuguese Language for daily use</p>
+              <LearningNavigation />
               <div id="home-account-menu" />
             </div>
 
@@ -49,6 +51,7 @@ export default function RootLayout({
             <p className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               A little learning everyday
             </p>
+            <StudyPageSubtitle />
           </div>
         </header>
         <PageVoiceControls />

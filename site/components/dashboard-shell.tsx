@@ -20,7 +20,6 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       {accountMenu ? createPortal(<div className="home-header-account-actions" aria-label="Trial and account access">
         {signedIn ? (
           <>
-            <Link href="/dashboard" className="home-header-account-primary">My dashboard</Link>
             <SignOutButton label="Log out" className="home-header-account-secondary" />
           </>
         ) : (

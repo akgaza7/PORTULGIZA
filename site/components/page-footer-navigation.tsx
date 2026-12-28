@@ -43,7 +43,7 @@ export function PageFooterNavigation() {
             href="/dashboard"
             className="rounded-full bg-portugalGreen px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
           >
-            My Dashboard
+            Dashboard
           </Link>
         ) : null}
       </nav>

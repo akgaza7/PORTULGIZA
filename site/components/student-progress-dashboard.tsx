@@ -197,8 +197,6 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           <p>Current learning level: {currentLevel}</p>
         </div>
         <div className="dashboard-nav">
-          <Link href="/study/start">Study</Link>
-          <Link href="/arcade/start">Games</Link>
           <VoiceControls compact />
         </div>
       </header>
@@ -396,7 +394,7 @@ function CompactStudyProgress({ progress }: StudentProgressDashboardProps) {
         </div>
       </div>
 
-      <p className="mt-3 text-sm text-ink/70">Study mastery measures guided learning, not Arcade scores. <Link href="/dashboard" className="font-bold text-ocean underline">View Study and Arcade progress</Link></p>
+      <p className="mt-3 text-sm text-ink/70">Study mastery measures guided learning, not Arcade scores. <Link href="/dashboard" className="font-bold text-ocean underline">View Dashboard</Link></p>
       <div ref={reviewPanelsRef} className="mt-4 grid items-start gap-3 md:grid-cols-2">
         <div className="rounded-[1.5rem] border border-portugalGreen/15 bg-portugalGreen/5 p-3 sm:p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
