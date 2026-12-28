@@ -55,7 +55,7 @@ export const PORTULGIZA_THEME_CSS = `
   border-radius:.72rem;color:var(--pg-ink);font:800 clamp(.9rem,1.5vw,1.12rem)/1.2 Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer;text-transform:uppercase}
 .pg-nav .pg-nav-home{background:var(--pg-home)}
 .pg-nav .pg-nav-study{background:var(--pg-study)}
-.pg-nav .pg-nav-games{background:var(--pg-games)}
+.pg-nav .pg-nav-games{background:var(--pg-games-surface)}
 .pg-nav .pg-nav-dashboard{background:var(--pg-dashboard);color:var(--pg-dashboard-ink);border:1px solid #c5b9e5}
 .pg-nav .pg-nav-subscribe{background:var(--pg-subscribe);flex-direction:column;gap:.1rem;font-size:.86rem;padding:.48rem .7rem}
 .pg-nav-subscribe small{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}

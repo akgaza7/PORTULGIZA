@@ -484,7 +484,7 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .start-study-header p{font-size:1rem;line-height:1.5;margin-top:.65rem;color:#d8e2ef}
 .start-study-header nav{display:flex;gap:.6rem;flex-wrap:wrap}
 .start-study-header nav a{padding:.8rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#ffdc78;color:#182235;font-weight:800}
-.start-study-header nav a:nth-child(2){background:var(--pg-games)}.start-study-header nav a:nth-child(3){background:var(--pg-dashboard);color:var(--pg-dashboard-ink)}
+.start-study-header nav a:nth-child(2){background:var(--pg-games-surface)}.start-study-header nav a:nth-child(3){background:var(--pg-dashboard);color:var(--pg-dashboard-ink)}
 .start-study-header nav a:focus-visible{outline:3px solid white;outline-offset:3px}
 
 
@@ -569,7 +569,7 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .learning-main-navigation{display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap;align-items:center}
 .learning-main-navigation a{font-weight:800;font-size:clamp(.9rem,1.5vw,1.12rem);border-radius:.72rem;padding:.7rem .9rem;min-height:44px;display:inline-flex;justify-content:center;align-items:center;text-decoration:none;color:#15223a;white-space:nowrap;transition:filter .15s}
 .learning-main-navigation a:hover{filter:brightness(1.08)}
-.learning-nav-home{background:var(--pg-home)}.learning-nav-study{background:var(--pg-study)}.learning-nav-games{background:var(--pg-games)}.learning-nav-dashboard{background:var(--pg-dashboard);color:var(--pg-dashboard-ink)}
+.learning-nav-home{background:var(--pg-home)}.learning-nav-study{background:var(--pg-study)}.learning-nav-games{background:var(--pg-games-surface)}.learning-nav-dashboard{background:var(--pg-dashboard);color:var(--pg-dashboard-ink)}
 .learning-main-navigation a[aria-current=page]{box-shadow:0 0 0 2px #fff, inset 0 0 0 2px #142238}
 @media(max-width:1023px){.portulgiza-header-centre:has(.learning-main-navigation){padding:.45rem .3rem}.learning-main-navigation a{flex:1 1 auto;max-width:12rem}}
 @media(max-width:480px){.portulgiza-brand-group{max-width:min(54%,12rem)}.portulgiza-header-actions{max-width:44%}.learning-main-navigation{gap:.35rem}.learning-main-navigation a{font-size:.83rem;padding:.55rem .5rem}}

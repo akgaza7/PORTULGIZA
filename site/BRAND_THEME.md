@@ -5,7 +5,8 @@ Approved 28 December 2026. Based on the Tol Muted colour-blind-friendly palette 
 | Role | Colour | Background | Foreground | Text contrast | CSS token |
 |---|---|---|---|---|---|
 | HOME / neutral | Grey | #DDDDDD | #10182A | 13.04:1 | --pg-home |
-| GAMES / START level | Muted teal | #44AA99 | #10182A | 6.29:1 | --pg-games / --pg-start |
+| GAMES (menu and section panels) | Pale teal | #CBE6DE | #10182A | 13.42:1 | --pg-games-surface |
+| START level / Games accent borders | Muted teal | #44AA99 | #10182A | 6.29:1 | --pg-start / --pg-games |
 | STUDY | Warm beige | #F3E8D6 | #10182A | 14.61:1 | --pg-study |
 | DASHBOARD | Indigo | #332288 | #FFFFFF | 12.17:1 | --pg-dashboard |
 | SMOOTH level | Muted purple | #AA4499 | #FFFFFF | 5.26:1 | --pg-smooth |
@@ -14,7 +15,7 @@ Approved 28 December 2026. Based on the Tol Muted colour-blind-friendly palette 
 | START GAME / START LESSON / RESTART | Muted rose | #CC6677 | #10182A | 4.83:1 | --pg-action-start |
 | Reading surface | Warm cream | #FFF8EC | #10182A | 16.77:1 | --pg-reading |
 
-All listed default text pairs meet WCAG AA 4.5:1 for normal text. White lettering is required on indigo and muted purple. Never darken the rose or lighten the purple for hover; use a visible outline rather than reduce text contrast. The navy header (#141E38) and original cream logo plate (#F8E7D4) remain. Games reading-heavy dashboard tiles use a softened teal #CBE6DE with navy chart bars; Study uses beige. Use pale purple #E3B8DB for SMOOTH lettering on dark game surfaces, not as the level button fill.
+All listed default text pairs meet WCAG AA 4.5:1 for normal text. White lettering is required on indigo and muted purple. Never darken the rose or lighten the purple for hover; use a visible outline rather than reduce text contrast. The navy header (#141E38) and original cream logo plate (#F8E7D4) remain. Games navigation, home panel and dashboard tiles share the same pale teal #CBE6DE. The darker teal #44AA99 remains the START level and Games accent border colour. Dashboard chart bars are navy; Study uses beige. Use pale purple #E3B8DB for SMOOTH lettering on dark game surfaces, not as the level button fill.
 
 ## Rules
 - Section identity colours match navigation and home panels; START/SMOOTH/STURDY colours apply to level badges, lesson titles, cards and controls in both Games and Study. Use `data-learning-level="start|smooth|sturdy"` with `--pg-level-accent`, `--pg-level-ink` and `--pg-level-on-dark`.
