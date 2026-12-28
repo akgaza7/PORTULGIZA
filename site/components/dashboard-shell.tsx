@@ -30,6 +30,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
         )}
       </div>, accountMenu) : null}
 
+      <div className="home-community-row">
       <section className="hero-panel home-community-banner relative mx-auto aspect-[5/2] w-full overflow-hidden rounded-[1.5rem]">
         <Image
           src="/portulgiza-community-banner-v2.png"
@@ -40,6 +41,14 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
           className="object-cover object-center"
         />
       </section>
+      <aside className="home-trial-message" aria-label="Free trial and level access">
+        <h2>Play games and study free for 14 days.</h2>
+        <p>No credit card required.</p>
+        <p>Complete both Games and Study at each level and subscribe to unlock the next level.</p>
+        <p>Try three free games at SMOOTH and STURDY. Sample scores aren’t saved.</p>
+        {!signedIn && <Link href="/sign-up" className="home-trial-link">Start free trial</Link>}
+      </aside>
+      </div>
 
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
         <ArcadeShowcase start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
@@ -75,7 +84,6 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
               )}
             </article>
           </div>
-          <p className="learning-choice-note">START study lessons are free for 14 days — no card required. Pass both START Games and START Study and subscribe to unlock SMOOTH; pass both SMOOTH paths to unlock STURDY.{!signedIn && <> <Link href="/sign-up" className="font-bold text-portugalGreen underline underline-offset-2">Start free trial</Link></>}</p>
         </section>
 
       <section className="home-study-info" aria-labelledby="start-trial-heading">

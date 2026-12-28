@@ -594,3 +594,13 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 @media(max-width:680px){.start-study-lesson-grid{grid-template-columns:minmax(0,1fr)}.start-study-workspace{padding:1rem}}
 
 .study-page-subtitle{margin-top:.5rem;font-size:clamp(.94rem,1.4vw,1.08rem);line-height:1.55;color:#324a40;font-weight:500}
+
+/* Shared trial and unlock information belongs beside the community image. */
+.home-community-row{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:center;margin-block:4px 20px}
+.home-community-row .home-community-banner{margin:0 auto;width:100%}
+.home-trial-message{max-width:25rem;padding:clamp(.9rem,1.8vw,1.6rem);display:grid;gap:.6rem;border-radius:1.25rem;background:#f8fbf8;border:1px solid #d8e3df;justify-self:center;color:#21372f;line-height:1.42}
+.home-trial-message h2{font-size:clamp(1.28rem,2vw,1.85rem);font-weight:800;line-height:1.18;color:#0b6746}
+.home-trial-message p{font-size:clamp(.82rem,1.1vw,.98rem)}
+.home-trial-link{font-weight:800;display:inline-flex;justify-content:center;align-items:center;min-height:44px;background:#076b46;color:#fff;border-radius:.75rem;padding:.5rem .8rem}
+@media(min-width:700px){.home-community-row{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.home-trial-message{justify-self:start}}
+@media(min-width:1120px){.home-community-row{grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:clamp(.8rem,1.5vw,1.5rem)}.home-community-row .home-community-banner{grid-column:2}.home-trial-message{grid-column:3}}
