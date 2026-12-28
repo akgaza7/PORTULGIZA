@@ -831,3 +831,10 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 .dashboard-game-result-title span[data-passed=true]{color:var(--pg-start)}
 .pg-glance-task a{text-transform:uppercase}
 .home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action:focus-visible{outline:3px solid var(--pg-ink);outline-offset:3px;box-shadow:0 0 0 3px white}
+
+/* Official language backgrounds for paired vocabulary: written column labels,
+   selected checkmarks and wrong-answer feedback remain visible without hue. */
+.pg-vocab-match-columns [data-vocab-language="pt"]{--pg-vocab-language-fill:var(--pg-language-pt)}
+.pg-vocab-match-columns [data-vocab-language="en"]{--pg-vocab-language-fill:var(--pg-language-en)}
+.pg-vocab-match-columns [data-vocab-language] .pg-vocab-choice:not(.pg-vocab-wrong){background:var(--pg-vocab-language-fill)!important;color:var(--pg-ink)!important;border-color:var(--pg-ink)!important}
+.pg-vocab-match-columns [data-vocab-language] .pg-vocab-choice[aria-pressed="true"]:not(.pg-vocab-wrong){box-shadow:inset 0 0 0 3px var(--pg-ink)}

@@ -18,6 +18,8 @@ export const PORTULGIZA_THEME_CSS = `
   --pg-success:#046a38;
   --pg-error:#c8102e;
   --pg-decision:#88ccee;
+  --pg-language-pt:var(--pg-decision);
+  --pg-language-en:#999933;
   --pg-action-start:#cc6677;
   --pg-level-accent:var(--pg-start);
   --pg-level-ink:var(--pg-ink);

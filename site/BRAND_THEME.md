@@ -11,7 +11,9 @@ Approved 28 December 2026. Based on the Tol Muted colour-blind-friendly palette 
 | DASHBOARD | Indigo | #332288 | #FFFFFF | 12.17:1 | --pg-dashboard |
 | SMOOTH level | Muted purple | #AA4499 | #FFFFFF | 5.26:1 | --pg-smooth |
 | SUBSCRIBE / STURDY level | Muted gold | #DDCC77 | #10182A | 10.94:1 | --pg-subscribe / --pg-sturdy |
-| CHOOSE / language / answer selections | Sky blue | #88CCEE | #10182A | 10.05:1 | --pg-decision |
+| CHOOSE / language direction / general answer selections | Sky blue | #88CCEE | #10182A | 10.05:1 | --pg-decision |
+| PORTUGUESE vocabulary background | Sky blue | #88CCEE | #10182A | 10.05:1 | --pg-language-pt |
+| ENGLISH vocabulary background | Muted olive | #999933 | #10182A | 5.87:1 | --pg-language-en |
 | START GAME / START LESSON / RESTART | Muted rose | #CC6677 | #10182A | 4.83:1 | --pg-action-start |
 | Reading surface | Warm cream | #FFF8EC | #10182A | 16.77:1 | --pg-reading |
 
@@ -20,6 +22,7 @@ All listed default text pairs meet WCAG AA 4.5:1 for normal text. White letterin
 ## Rules
 - Section identity colours match navigation and home panels; START/SMOOTH/STURDY colours apply to level badges, lesson titles, cards and controls in both Games and Study. Use `data-learning-level="start|smooth|sturdy"` with `--pg-level-accent`, `--pg-level-ink` and `--pg-level-on-dark`.
 - Use `pg-decision` on choice controls, including both language directions. Use `pg-start-action` only on beginning/restarting activities, never level navigation. Indicate the selected option using a visible outline and pressed state. Retain explicit disabled/locked labels and symbols; do not rely on colour alone.
+- In paired vocabulary matching, use sky blue for Portuguese words and muted olive for English words, with navy text, explicit language headers, checkmarks and visible selection borders. Use the same language tokens in future bilingual vocabulary components; language-direction choices remain sky blue. Error feedback temporarily takes precedence over language colour.
 - Audio preferences use neutral grey with written on/off labels. Correct/incorrect feedback retains separate success #046A38 and error #C8102E, with text and symbols. Preserve gameplay artwork, meaningful game-state colours, scoring, access and subscription rules.
 - Use neutral surfaces and dark text for longer reading; use role colours on controls and section/level accents. All primary text combinations, borders, focus and interactive states should be checked in context; palette compliance alone isn't a full accessibility audit.
 

@@ -167,7 +167,7 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
               return <section key={group} className="pg-vocab-group">
                 <GenderVocabularyHeader group={group} />
                 {remaining.length === 0 ? <p className="pg-vocab-done">✓ ALL MATCHED</p> : <div className="pg-vocab-match-columns">
-                  <div><h4>Portuguese</h4><div className="pg-vocab-word-list">
+                  <div data-vocab-language="pt"><h4>Portuguese</h4><div className="pg-vocab-word-list">
                     {remaining.map(index => {
                       const phrase = corePhrases[index];
                       const selected = selectedPortuguese === index;
@@ -180,7 +180,7 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
                       </button>;
                     })}
                   </div></div>
-                  <div><h4>English</h4><div className="pg-vocab-word-list">
+                  <div data-vocab-language="en"><h4>English</h4><div className="pg-vocab-word-list">
                     {order.filter(index => remaining.includes(index)).map(index => {
                       const phrase = corePhrases[index];
                       const selected = selectedEnglish === index;
