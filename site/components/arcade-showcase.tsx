@@ -346,7 +346,7 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid}:{
         const card=<><canvas width={450} height={260} data-arcade-art={game.id} aria-hidden="true"/><strong>{game.name}</strong><span className="pg-game-tile-status">{status}</span></>;
         const cls="home-arcade-game-tile";
         if(full)return <a key={game.id} href={"/arcade/"+level+"?game="+game.id} className={cls} data-status="play" aria-label={game.name+" — "+status}>{card}</a>;
-        if(demo&&level!=="start"&&isTaster(game.id))return <button type="button" key={game.id} className={cls} data-status="preview" onClick={()=>setPreview({level,game:game.id as TasterGame})} aria-label={game.name+" — free preview"}>{card}</button>;
+        if(demo&&isTaster(game.id))return <button type="button" key={game.id} className={cls} data-status="preview" onClick={()=>setPreview({level,game:game.id as TasterGame})} aria-label={game.name+" — free preview"}>{card}</button>;
         if(!locked&&level==="start"&&(!signedIn||ready))return <Link key={game.id} className={cls} data-status={signedIn?"locked":"trial"} href={signedIn?"/subscribe-required":"/sign-up"} aria-label={game.name+" — "+status}>{card}</Link>;
         return <article key={game.id} className={cls} data-status="locked" aria-label={game.name+" — "+status}>{card}</article>;
       })}

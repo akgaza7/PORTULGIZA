@@ -56,10 +56,11 @@ export function StartStudyShell() {
   if (!access.canAccessStart) return <main className="page-shell py-6"><section className="card-surface p-6"><h1 className="font-display text-3xl font-bold">STUDY level START</h1><p className="mt-3">Your learning access could not be confirmed. Sign in to continue your trial or subscription.</p><Link href="/sign-in" className="mt-4 inline-flex rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">Log in</Link></section></main>;
 
   return <main className="page-shell start-study-page">
+    <h1 className="pg-study-page-title">STUDY</h1>
     <section className="start-study-workspace" data-learning-level="start" data-expanded={openLesson!==null} aria-label="START Study learning area">
     <header className="start-study-header">
       <div>
-        <h1>STUDY <span>level</span> <strong className="pg-level-badge">START</strong></h1>
+        <h2 className="pg-study-level-title"><span>LEVEL:</span> <strong className="pg-level-badge">START</strong></h2>
       </div>
       <VoiceControls compact />
     </header>
@@ -85,13 +86,7 @@ export function StartStudyShell() {
                       {lesson.title}
                     </span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-portugalGreen">
-                    {expanded ? "Hide" : "Show"}
-                    <span
-                      className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold transition-transform ${expanded ? "rotate-180" : ""}`}
-                      aria-hidden="true"
-                    >↓</span>
-                  </span>
+                  
                 </button>
 
                   <div id={panelId} hidden={!expanded} className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
@@ -132,10 +127,7 @@ export function StartStudyShell() {
                     className="flex min-h-20 w-full scroll-mt-2 items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
                   >
                     <span className="font-display text-2xl font-bold text-portugalGreen sm:text-3xl">Reply to Greetings</span>
-                    <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-portugalGreen">
-                      {openLesson === "greeting-responses" ? "Hide" : "Show"}
-                      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold transition-transform ${openLesson === "greeting-responses" ? "rotate-180" : ""}`} aria-hidden="true">↓</span>
-                    </span>
+                    
                   </button>
                     <div id="start-here-greeting-responses" hidden={openLesson !== "greeting-responses"} className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
                       <GreetingResponseGuide />
@@ -156,10 +148,7 @@ export function StartStudyShell() {
                     className="flex min-h-20 w-full scroll-mt-2 items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
                   >
                     <span className="font-display text-2xl font-bold text-portugalGreen sm:text-3xl">Food Conversations</span>
-                    <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-portugalGreen">
-                      {openLesson === "food-conversations" ? "Hide" : "Show"}
-                      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold transition-transform ${openLesson === "food-conversations" ? "rotate-180" : ""}`} aria-hidden="true">↓</span>
-                    </span>
+                    
                   </button>
                     <div id="start-here-food-conversations" hidden={openLesson !== "food-conversations"} className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
                       <FoodConversationGuide />
@@ -180,10 +169,7 @@ export function StartStudyShell() {
                     className="flex min-h-20 w-full scroll-mt-2 items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-portugalGreen sm:px-6"
                   >
                     <span className="font-display text-2xl font-bold text-portugalGreen sm:text-3xl">Numbers in sentences</span>
-                    <span className="flex shrink-0 items-center gap-2 text-sm font-bold text-portugalGreen">
-                      {openLesson === "numbers-in-sentences" ? "Hide" : "Show"}
-                      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-portugalGreen/20 bg-portugalGreen/10 text-xl font-bold transition-transform ${openLesson === "numbers-in-sentences" ? "rotate-180" : ""}`} aria-hidden="true">↓</span>
-                    </span>
+                    
                   </button>
                     <div id="start-here-numbers-in-sentences" hidden={openLesson !== "numbers-in-sentences"} className="border-t border-portugalGreen/15 bg-sand/20 p-2 sm:p-3">
                       <NumbersInSentences
