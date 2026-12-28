@@ -676,7 +676,7 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 }
 .home-brand-copy strong{font-size:clamp(.84rem,1.3vw,1.14rem);font-weight:800;line-height:1.2}
 .home-brand-copy>span{font-size:clamp(.67rem,.94vw,.85rem);font-weight:500;line-height:1.42;max-width:30ch}
-.portulgiza-header-nav:has(.home-header-visual) .home-header-visual{align-self:stretch;aspect-ratio:auto;min-height:0}
+.portulgiza-header-nav:has(.home-header-visual) .home-header-visual{align-self:center;aspect-ratio:2.3;min-height:0}
 @media(max-width:759px){
   .portulgiza-header-nav:has(.home-header-visual) .portulgiza-brand-plate{padding:0 .45rem .6rem;gap:.35rem}
   .home-brand-copy strong{font-size:clamp(.75rem,2.2vw,.96rem)}

@@ -27,7 +27,7 @@ export default function RootLayout({
             className="portulgiza-header-nav flex w-full flex-wrap items-center justify-between gap-3 rounded-[1.5rem] p-2 shadow-soft"
           >
             <div className="portulgiza-brand-group">
-            <Link href="/" aria-label="Portulgiza home" className="portulgiza-brand-plate shrink-0 rounded-xl px-2 py-1 transition hover:opacity-90">
+            <Link href="/" className="portulgiza-brand-plate shrink-0 rounded-xl px-2 py-1 transition hover:opacity-90">
               <span className="portulgiza-brand-wordmark">
               <Image
                 src="/portulgiza-logo-v2.png"
