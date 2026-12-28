@@ -114,7 +114,7 @@ function MatchItemSample({level,onPlaying}:{level:keyof typeof previews;onPlayin
       <p className="arcade-taster-status" role="status">{message} THIS PRACTICE SCORE IS NOT SAVED.</p>
       <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>PLAY AGAIN</button>
     </>:q&&<>
-      <p className="pg-item-preview-prompt" data-source-language="pt" lang="pt-PT">{q.pt}</p>
+      <button type="button" className="pg-item-preview-prompt" data-source-language="pt" lang="pt-PT" title="Hear the Portuguese word again" style={{width:"100%",cursor:"pointer",border:"1px solid transparent"}} disabled={!!correct} onClick={()=>say(q.pt)}>{q.pt} <span aria-hidden="true" style={{fontSize:".7em"}}>🔊</span></button>
       <button type="button" className="arcade-taster-forfeit" disabled={!!correct} onClick={()=>say(q.pt)}>🔊 REPLAY</button>
       <div className="arcade-taster-grid pg-item-preview-grid" role="group" aria-label="Six pictures">{options.map((scene,i)=><button key={scene.id} type="button" className="pg-item-preview-card" data-state={correct===scene.id?"correct":wrong.includes(scene.id)?"wrong":"available"} disabled={!!correct||wrong.includes(scene.id)} aria-label={"Picture "+(i+1)+": "+scene.description} onClick={()=>choose(scene)}><ItemPicture scene={scene} level={level}/><span className="pg-item-index" aria-hidden="true">{i+1}</span>{(correct===scene.id||wrong.includes(scene.id))&&<span className="pg-item-mark" aria-hidden="true">{correct===scene.id?"✓":"✕"}</span>}</button>)}</div>
       <p className="arcade-taster-status" role="status">{message}</p>
@@ -285,7 +285,8 @@ function isTaster(id: Game["id"]): id is TasterGame { return id==="match"||id===
 function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:TasterGame;close:()=>void}) {
   const ref=useRef<HTMLDialogElement>(null);
   const [playing,setPlaying]=useState(false);
-  const requestClose=()=>{ if(!playing||window.confirm("Leave this free preview? Your preview score is not saved.")) close(); };
+  const [confirmClose,setConfirmClose]=useState(false);
+  const requestClose=()=>{ if(!playing)close();else setConfirmClose(true); };
   useEffect(()=>{
     const dialog=ref.current;
     if(dialog&&!dialog.open)dialog.showModal();
@@ -293,10 +294,14 @@ function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:Tast
   },[]);
   return <dialog ref={ref} className="pg-preview-dialog" data-learning-level={level}
     aria-label={level.toUpperCase()+" "+games.find(g=>g.id===game)?.name+" free preview"}
-    onCancel={e=>{e.preventDefault();requestClose();}}>
-    <div className="pg-preview-toolbar"><p className="pg-preview-level">LEVEL: <span className="pg-level-badge">{level.toUpperCase()}</span></p><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
+    onCancel={e=>{e.preventDefault();if(confirmClose)setConfirmClose(false);else requestClose();}}>
+    {confirmClose&&<div role="alertdialog" aria-modal="true" aria-labelledby="preview-leave-title" style={{position:"sticky",top:8,zIndex:10,padding:"20px",border:"2px solid #cbe6de",borderRadius:16,background:"var(--pg-study,#f3e8d6)",color:"#10182a",textAlign:"center",boxShadow:"0 10px 30px #0005"}}>
+      <h3 id="preview-leave-title" style={{margin:"0 0 10px"}}>LEAVE THIS ROUND?</h3><p>You're free to keep learning. Your unfinished preview will not be recorded.</p>
+      <div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:10}}><button type="button" autoFocus style={{background:"var(--pg-decision,#88ccee)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={()=>setConfirmClose(false)}>KEEP LEARNING</button><button type="button" style={{background:"var(--pg-home,#ddd)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={close}>LEAVE ROUND</button></div>
+    </div>}
+    <div inert={confirmClose?true:undefined}><div className="pg-preview-toolbar"><p className="pg-preview-level">LEVEL: <span className="pg-level-badge">{level.toUpperCase()}</span></p><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
     {game==="match"?<MatchItemSample level={level} onPlaying={setPlaying}/>:<SpellingSample level={level} game={game} onPlaying={setPlaying}/>}
-  </dialog>;
+  </div></dialog>;
 }
 
 export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAccess,testOnly}:{
