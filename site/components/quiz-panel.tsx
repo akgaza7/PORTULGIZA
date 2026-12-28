@@ -272,7 +272,8 @@ export function QuizPanel({ questions, phraseBuilderComplete, onComplete, onList
               key={option}
               type="button"
               onClick={() => selectOption(option)}
-              className={`rounded-2xl border px-4 py-4 text-left transition ${
+              aria-pressed={isSelected}
+              className={`pg-decision rounded-2xl border px-4 py-4 text-left transition ${
                 isSelected
                   ? "border-portugalGreen bg-portugalGreen text-white"
                   : "border-portugalGreen/10 bg-white text-ink hover:border-portugalGreen/40"

@@ -29,7 +29,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
         <p>No credit card required.</p>
         <p>Pass both Games and Study at each level and subscribe to unlock the next.</p>
         <p>Try three free games at SMOOTH and STURDY. Sample scores aren’t saved.</p>
-        {!signedIn && <Link href="/sign-up" className="home-trial-link">Start free trial</Link>}
+        {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
       </aside>, trialSlot) : null}
 
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">

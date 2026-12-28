@@ -181,7 +181,7 @@ export function NumbersInSentences({ onAttempt, onComplete }: NumbersInSentences
           <div className="grid gap-3 sm:grid-cols-2">
             {sentenceExamples.map((phrase) => <AudioPhrase key={phrase.portuguese} phrase={phrase} />)}
           </div>
-          <button type="button" onClick={() => setUnlockedStage((current) => Math.max(current, 4))} className="mt-4 rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">
+          <button type="button" onClick={() => setUnlockedStage((current) => Math.max(current, 4))} className="pg-start-action mt-4 rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">
             Start the sentence check
           </button>
         </div>
@@ -214,11 +214,12 @@ export function NumbersInSentences({ onAttempt, onComplete }: NumbersInSentences
                       key={option}
                       type="button"
                       disabled={checked}
+                      aria-pressed={selected}
                       onClick={() => {
                         setSelectedAnswer(option);
                         speakEuropeanPortuguese(option, { rate: 0.9 });
                       }}
-                      className={`min-h-14 rounded-2xl border px-4 py-3 text-left font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen ${selected ? "border-portugalGreen bg-portugalGreen/10 text-portugalGreen" : "border-ink/10 bg-white text-ink hover:border-portugalGreen/30"}`}
+                      className={`${!checked ? "pg-decision" : ""} min-h-14 rounded-2xl border px-4 py-3 text-left font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen ${selected ? "border-portugalGreen bg-portugalGreen/10 text-portugalGreen" : "border-ink/10 bg-white text-ink hover:border-portugalGreen/30"}`}
                       lang="pt-PT"
                     >
                       {option}

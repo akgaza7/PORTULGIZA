@@ -271,7 +271,8 @@ export function TranslateCrisisGame({ onAnswer, onLevelComplete, canAccessSmooth
                 disabled={selected !== null}
                 onClick={() => chooseAnswer(sentenceIndex)}
                 aria-label={`Hear and choose ${option.portuguese}`}
-                className={`pg-scenario-answer flex gap-4 rounded-2xl border p-4 text-left transition ${
+                aria-pressed={chosen}
+                className={`${selected === null ? "pg-decision" : ""} pg-scenario-answer flex gap-4 rounded-2xl border p-4 text-left transition ${
                   correctOption
                     ? "border-portugalGreen bg-[#f3e4cf] text-portugalGreen"
                     : chosen

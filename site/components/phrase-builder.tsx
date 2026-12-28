@@ -136,7 +136,7 @@ export function PhraseBuilder({ lesson, onComplete, onAttempt }: PhraseBuilderPr
             You rebuilt {challenges.length} useful Portuguese phrases in the correct order.
           </p>
         </div>
-        <button type="button" onClick={restartGame} className="mt-6 w-fit rounded-full bg-portugalGreen px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink">
+        <button type="button" onClick={restartGame} className="pg-start-action mt-6 w-fit rounded-full bg-portugalGreen px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink">
           Play again
         </button>
       </section>
@@ -223,7 +223,7 @@ export function PhraseBuilder({ lesson, onComplete, onAttempt }: PhraseBuilderPr
             lang="pt-PT"
             disabled={selected.includes(wordIndex)}
             onClick={() => chooseWord(wordIndex)}
-            className="rounded-full border border-portugalGreen/15 bg-white px-4 py-2 text-sm font-semibold text-portugalGreen transition hover:border-portugalGreen/40 disabled:opacity-30"
+            className="pg-decision rounded-full border border-portugalGreen/15 bg-white px-4 py-2 text-sm font-semibold text-portugalGreen transition hover:border-portugalGreen/40 disabled:opacity-30"
           >
             {challenge.words[wordIndex]}
           </button>

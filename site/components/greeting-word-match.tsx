@@ -179,7 +179,7 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
                       aria-pressed={selectedPortuguese === index}
                       aria-label={`${phrase.portuguese}. Hear ${genderAvatar?.name ?? selectedAvatar.name} say it and select this Portuguese word.`}
                       data-portuguese-voice-managed="true"
-                      className={`flex min-h-12 w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-bold transition ${selectedPortuguese === index ? "border-portugalGreen bg-portugalGreen text-white" : "border-portugalGreen/20 bg-white text-portugalGreen hover:bg-portugalGreen/10"} ${incorrectPair?.portugueseIndex === index ? "match-error-shake border-portugalRed bg-portugalRed text-white" : ""}`}
+                      className={`${incorrectPair === null ? "pg-decision" : ""} flex min-h-12 w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-bold transition ${selectedPortuguese === index ? "border-portugalGreen bg-portugalGreen text-white" : "border-portugalGreen/20 bg-white text-portugalGreen hover:bg-portugalGreen/10"} ${incorrectPair?.portugueseIndex === index ? "match-error-shake border-portugalRed bg-portugalRed text-white" : ""}`}
                       lang="pt-PT"
                     >
                       {genderAvatar ? (
@@ -216,7 +216,7 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
                       disabled={incorrectPair !== null}
                       aria-pressed={selectedEnglish === index}
                       aria-label={genderAvatar ? `${englishLabel}. ${genderAvatar.name} indicates ${phrase.genderCue?.gender} grammar.` : englishLabel}
-                      className={`flex min-h-12 w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-bold transition ${selectedEnglish === index ? "border-ocean bg-ocean text-white" : "border-ocean/20 bg-white text-ocean hover:bg-ocean/10"} ${incorrectPair?.englishIndex === index ? "match-error-shake border-portugalRed bg-portugalRed text-white" : ""}`}
+                      className={`${incorrectPair === null ? "pg-decision" : ""} flex min-h-12 w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-bold transition ${selectedEnglish === index ? "border-ocean bg-ocean text-white" : "border-ocean/20 bg-white text-ocean hover:bg-ocean/10"} ${incorrectPair?.englishIndex === index ? "match-error-shake border-portugalRed bg-portugalRed text-white" : ""}`}
                     >
                       {genderAvatar ? (
                         <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/80 bg-white">

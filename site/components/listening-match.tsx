@@ -129,7 +129,7 @@ export function ListeningMatch({ lesson, onComplete, onListen, onAnswer }: Liste
             You matched {correctCount} of {challenges.length} phrases correctly on the first attempt.
           </p>
         </div>
-        <button type="button" onClick={restartGame} className="mt-6 w-fit rounded-full bg-ocean px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink">
+        <button type="button" onClick={restartGame} className="pg-start-action mt-6 w-fit rounded-full bg-ocean px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink">
           Try again
         </button>
       </section>
@@ -177,7 +177,8 @@ export function ListeningMatch({ lesson, onComplete, onListen, onAnswer }: Liste
               type="button"
               disabled={Boolean(selected)}
               onClick={() => chooseAnswer(option)}
-              className={`rounded-2xl border px-4 py-4 text-left text-sm font-semibold transition ${
+              aria-pressed={chosen}
+              className={`${!selected ? "pg-decision" : ""} rounded-2xl border px-4 py-4 text-left text-sm font-semibold transition ${
                 correct
                   ? "border-pine bg-moss text-pine"
                   : chosen

@@ -67,7 +67,7 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
           <p className="mt-3 max-w-2xl leading-7 text-ink/65">
             START lessons are available during your 14-day free trial and remain available with an active subscription.
           </p>
-          <Link href="/sign-up" className="mt-5 inline-flex rounded-full bg-portugalGreen px-5 py-3 font-bold text-white transition hover:bg-ink">
+          <Link href="/sign-up" className="pg-start-action mt-5 inline-flex rounded-full bg-portugalGreen px-5 py-3 font-bold text-white transition hover:bg-ink">
             Start 14-day trial
           </Link>
         </section>

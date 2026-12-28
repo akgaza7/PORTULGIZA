@@ -108,10 +108,10 @@ function WordMatchSample({ level, onPlaying }: { level: keyof typeof previews; o
         <p className="arcade-taster-description">Flip six cards and find three matching EU Portuguese and English pairs.</p>
         <p className="arcade-taster-label">Choose before you play</p>
         <div className="arcade-taster-directions" role="group" aria-label="Language direction">
-          <button type="button" aria-pressed={direction==="pt"} onClick={() => setDirection("pt")}>EU Portuguese → English</button>
-          <button type="button" aria-pressed={direction==="en"} onClick={() => setDirection("en")}>English → EU Portuguese</button>
+          <button type="button" className="pg-decision" aria-pressed={direction==="pt"} onClick={() => setDirection("pt")}>EU Portuguese → English</button>
+          <button type="button" className="pg-decision" aria-pressed={direction==="en"} onClick={() => setDirection("en")}>English → EU Portuguese</button>
         </div>
-        <button type="button" className="arcade-taster-primary" disabled={!direction} onClick={startGame}>Start Word Match</button>
+        <button type="button" className="arcade-taster-primary pg-start-action" disabled={!direction} onClick={startGame}>Start Word Match</button>
       </> : <>
         <div className="arcade-taster-hud"><span>Pairs <strong>{matched.length}/3</strong></span><span>Attempts <strong>{attempts}</strong></span></div>
         <p className="arcade-taster-description">{direction==="pt" ? "EU Portuguese → English" : "English → EU Portuguese"} · locked for this game</p>
@@ -135,7 +135,7 @@ function WordMatchSample({ level, onPlaying }: { level: keyof typeof previews; o
         <p className="arcade-taster-status" role="status">{message}</p>
         {phase === "complete" ? <>
           <p className="arcade-taster-description">Preview complete. This practice score is not saved.</p>
-          <button type="button" className="arcade-taster-primary" onClick={reset}>Do again</button>
+          <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>Do again</button>
         </> : <button type="button" className="arcade-taster-forfeit" onClick={reset}>Forfeit preview</button>}
       </>}
     </div>
@@ -239,13 +239,13 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
       <p className="arcade-taster-description">{game==="hangman"?"Spell the missing translation with the letter keyboard. Two spellings help you.":"Follow a letter trail to spell the missing translation."}</p>
       <p className="arcade-taster-label">Choose before you play</p>
       <div className="arcade-taster-directions" role="group" aria-label="Language direction">
-        <button type="button" aria-pressed={direction==="pt"} onClick={()=>setDirection("pt")}>EU Portuguese → English</button>
-        <button type="button" aria-pressed={direction==="en"} onClick={()=>setDirection("en")}>English → EU Portuguese</button>
+        <button type="button" className="pg-decision" aria-pressed={direction==="pt"} onClick={()=>setDirection("pt")}>EU Portuguese → English</button>
+        <button type="button" className="pg-decision" aria-pressed={direction==="en"} onClick={()=>setDirection("en")}>English → EU Portuguese</button>
       </div>
-      <button type="button" className="arcade-taster-primary" disabled={!direction} onClick={()=>{if(direction){setScore(0);prepare(0,direction);}}}>Start {name}</button>
+      <button type="button" className="arcade-taster-primary pg-start-action" disabled={!direction} onClick={()=>{if(direction){setScore(0);prepare(0,direction);}}}>Start {name}</button>
     </>:phase==="complete"?<>
       <p className="arcade-taster-status" role="status">Muito bem! {score}/{total} words correct. This practice score is not saved.</p>
-      <button type="button" className="arcade-taster-primary" onClick={reset}>Do again</button>
+      <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>Do again</button>
     </>:question&&<>
       <div className="arcade-taster-hud"><span>Score <strong>{score}/{total}</strong></span><span>Word {index+1}/{total}</span></div>
       <p className="arcade-taster-description">{direction==="pt"?"EU Portuguese → English":"English → EU Portuguese"} · locked for this game</p>
@@ -276,7 +276,7 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
         </div>}
       </>}
       <p className="arcade-taster-status" role="status">{message}</p>
-      {phase==="feedback"?<button type="button" className="arcade-taster-primary" onClick={next}>{index+1===total?"See result":"Next word"}</button>:null}
+      {phase==="feedback"?<button type="button" className="arcade-taster-primary pg-start-action" onClick={next}>{index+1===total?"See result":"Next word"}</button>:null}
       <button type="button" className="arcade-taster-forfeit" onClick={reset}>Forfeit preview</button>
     </>}
   </div>;
@@ -290,7 +290,7 @@ function Sample({ level }: { level: keyof typeof previews }) {
     <VoiceControls inline />
     <p className="arcade-taster-label">{level.toUpperCase()} · Choose a free game</p>
     <div className="arcade-taster-games" role="group" aria-label="Free arcade games">
-      {options.map(item=><button type="button" key={item.id} aria-pressed={game===item.id} onClick={()=>{if(game===item.id)return;if(playing&&!window.confirm("Forfeit this round and choose another free game?"))return;setPlaying(false);setGame(item.id);}}>{item.name}</button>)}
+      {options.map(item=><button type="button" className="pg-decision" key={item.id} aria-pressed={game===item.id} onClick={()=>{if(game===item.id)return;if(playing&&!window.confirm("Forfeit this round and choose another free game?"))return;setPlaying(false);setGame(item.id);}}>{item.name}</button>)}
     </div>
     {game==="match"?<WordMatchSample key={game} level={level} onPlaying={setPlaying}/>:game?<SpellingSample key={game} level={level} game={game} onPlaying={setPlaying}/>:null}
   </div>;

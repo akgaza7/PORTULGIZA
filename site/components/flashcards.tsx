@@ -146,7 +146,8 @@ export function Flashcards({ phrases, onPractice, onListen, onAnswer }: Flashcar
               type="button"
               disabled={state.revealed || state.locked}
               onClick={() => selectAnswer(option)}
-              className={`flex items-center gap-3 rounded-2xl border p-4 text-left text-sm font-semibold transition ${
+              aria-pressed={selected}
+              className={`${!state.revealed ? "pg-decision" : ""} flex items-center gap-3 rounded-2xl border p-4 text-left text-sm font-semibold transition ${
                 correctOption
                   ? "border-portugalGreen bg-portugalGreen/10 text-portugalGreen"
                   : state.revealed && selected

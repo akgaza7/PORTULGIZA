@@ -154,7 +154,7 @@ export function SupermarketRoleplay({ onAnswer }: SupermarketRoleplayProps) {
             lang="pt-PT"
             onClick={() => chooseTile(tile.id)}
             disabled={Boolean(result)}
-            className="rounded-full border border-portugalBlue/20 bg-white px-4 py-2 font-bold text-portugalBlue transition hover:border-portugalBlue hover:bg-portugalBlue/5 disabled:opacity-45"
+            className="pg-decision rounded-full border border-portugalBlue/20 bg-white px-4 py-2 font-bold text-portugalBlue transition hover:border-portugalBlue hover:bg-portugalBlue/5 disabled:opacity-45"
           >
             <span lang="pt-PT">{tile.portuguese}</span>
           </button>
@@ -178,7 +178,7 @@ export function SupermarketRoleplay({ onAnswer }: SupermarketRoleplayProps) {
           </button>
         ) : null}
         {result === "correct" ? (
-          <button type="button" onClick={resetAttempt} className="rounded-full bg-portugalGreen px-6 py-3 font-bold text-white transition hover:bg-ink">
+          <button type="button" onClick={resetAttempt} className="pg-start-action rounded-full bg-portugalGreen px-6 py-3 font-bold text-white transition hover:bg-ink">
             Play again
           </button>
         ) : null}

@@ -114,7 +114,7 @@ export function StartStudyShell() {
                     />
                     {lesson.slug === "greetings" ? <div className="mt-4"><GreetingVocabularyGuide /></div> : null}
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                      <Link href={`/lesson/${lesson.slug}`} className="inline-flex min-h-11 items-center rounded-full bg-portugalGreen px-5 py-2 text-sm font-bold text-white hover:bg-ink">Open full lesson &amp; quiz →</Link>
+                      <Link href={`/lesson/${lesson.slug}`} className="pg-start-action inline-flex min-h-11 items-center rounded-full bg-portugalGreen px-5 py-2 text-sm font-bold text-white hover:bg-ink">Start full lesson &amp; quiz →</Link>
                       <button type="button" onClick={() => closeLesson(panelId)} className="min-h-11 rounded-full border border-portugalGreen/25 bg-white px-4 py-2 text-sm font-bold text-portugalGreen hover:bg-portugalGreen/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-portugalGreen">
                         Hide {lesson.title} ↑
                       </button>
