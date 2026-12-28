@@ -549,3 +549,18 @@ a.learning-choice-action:hover, button.learning-choice-action:hover { box-shadow
 .dashboard-game-revision span{font-size:.75rem;color:#626760}.dashboard-game-revision strong{display:block;font-size:1rem;color:#184232}
 .dashboard-game-revision button{background:#15243a;color:#fff;font-weight:700;border-radius:.6rem;padding:.6rem .75rem;min-height:44px;white-space:nowrap}
 @media(max-width:850px){.dashboard-study-row{grid-template-columns:minmax(0,1fr)}.dashboard-study-row dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Explicit, account-derived requirements in one glance. */
+.dashboard-milestone{align-content:start}
+.dashboard-pass-checklist{display:grid;gap:.5rem;list-style:none;padding:0;margin:.25rem 0 0;min-width:0}
+.dashboard-pass-item{display:grid;gap:.22rem;padding:.7rem .8rem;border:1px solid #ddd7c4;border-left:4px solid #ce9a39;border-radius:.7rem;background:#fffdf8;color:#23372f}
+.dashboard-pass-item[data-passed=true]{border-color:#badbcd;border-left-color:#178461;background:#f4fbf7}
+.dashboard-pass-item-heading,.dashboard-pass-next{display:flex;justify-content:space-between;gap:.65rem;align-items:baseline;flex-wrap:wrap}
+.dashboard-pass-item-heading strong{font-size:1rem;font-weight:800}
+.dashboard-pass-status{font-weight:800;font-size:.79rem;color:#78520e}
+.dashboard-pass-item[data-passed=true] .dashboard-pass-status{color:#07683e}
+.dashboard-pass-item .dashboard-pass-score{font-size:.83rem;font-weight:700;color:#354c46;line-height:1.4}
+.dashboard-pass-item .dashboard-pass-next p{flex:1 1 13rem;font-size:.81rem;color:#55462a;line-height:1.4}
+.dashboard-pass-item[data-passed=true] .dashboard-pass-next p{color:#246247}
+.dashboard-pass-next a{color:#075f3c;font-weight:800;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;padding:.2rem 0}
+.dashboard-pass-next a:focus-visible{outline:2px solid #123f2f;outline-offset:3px}

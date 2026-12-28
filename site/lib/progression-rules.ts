@@ -30,3 +30,11 @@ export function calculateProgression(progress:Partial<AppProgress>|null|undefine
   const sturdyPassed=smoothPassed&&gamePasses.sturdy===GAME_COUNT&&(sturdyStudy?.bestScore??0)>=PASS_PERCENT;
   return {subscriptionActive,startStudyPassed,startStudyTotal:lessons.length,startGamesPassed:gamePasses.start,smoothGamesPassed:gamePasses.smooth,sturdyGamesPassed:gamePasses.sturdy,smoothStudy,sturdyStudy,startPassed,smoothPassed,sturdyPassed,unlocked:{smooth:subscriptionActive&&startPassed,sturdy:subscriptionActive&&smoothPassed}};
 }
+
+export type StartStudyPassDetail = {slug:string;title:string;bestQuiz:number|null;phraseDone:boolean;passed:boolean};
+export function getStartStudyPassDetails(progress:Partial<AppProgress>|null|undefined):StartStudyPassDetail[]{
+  return lessons.map(lesson=>{
+    const score=progress?.completedLessons?.[lesson.slug]?.bestScore;
+    return {slug:lesson.slug,title:lesson.title,bestQuiz:typeof score==="number"&&Number.isFinite(score)&&score>=0&&score<=100?score:null,phraseDone:progress?.practiceByLesson?.[lesson.slug]?.phraseBuilderCompleted===true,passed:studyLessonPassed(progress,lesson.slug)};
+  });
+}

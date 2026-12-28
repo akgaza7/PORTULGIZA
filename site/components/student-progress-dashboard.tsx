@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { LearningSummary } from "@/lib/dashboard-summary";
 import { studyLessonPassed } from "@/lib/progression-rules";
+import { GAME_TITLES, gameChecklistItem, studyChecklistItem } from "@/lib/pass-checklist";
+import { PassChecklist } from "@/components/pass-checklist";
 import { speakEuropeanPortuguese } from "@/components/speech-button";
 import { VoiceControls } from "@/components/voice-controls";
 import { sentenceBanks } from "@/components/translate-crisis-game";
@@ -182,6 +184,8 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
   }).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
   const startGames = summary?.levels.find(level=>level.level==="start");
   const completedGames = startGames?.gamesPassed ?? 0;
+  const startGameChecklist=startGames?(Object.keys(GAME_TITLES) as Array<keyof typeof GAME_TITLES>).map(id=>gameChecklistItem(id,startGames.games[id])):null;
+  const startStudyChecklist=summary?.study.lessons?.map(studyChecklistItem)??null;
   const totalRevisions = summary?.levels.reduce((sum,level)=>sum+level.review.length,0) ?? 0;
   const qualifyingTarget = 80;
 
@@ -198,6 +202,41 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           <VoiceControls compact />
         </div>
       </header>
+      <div className="dashboard-sync-row"><p role="status">{state==="loading"?"Loading saved account scores…":state==="error"?(summary?"Could not refresh saved scores. Previous results are shown.":"Saved account scores unavailable. Sign in or refresh to retry."):"Saved account scores · Free sample games are not counted."}</p><button type="button" onClick={()=>setRevision(value=>value+1)} disabled={state==="loading"}>Refresh scores</button></div>
+
+      <section className="dashboard-detail-panel dashboard-achievements" aria-labelledby="milestone-heading">
+        <h3 id="milestone-heading">Unlock SMOOTH — START pass checklist</h3>
+        <p>See exactly what you have passed and what you still need to improve. Pass all seven Games and all four Study lessons.</p>
+        <div className="dashboard-summary-grid">
+          <div className="dashboard-milestone dashboard-milestone--games">
+            <h4>{completedGames===7?"🏆 All seven Games passed!":"Games · your next goal"}</h4>
+            <div className="dashboard-metric-line"><span>Games passed</span><strong>{summary?completedGames+"/7":"—"}</strong></div>
+            <ScoreBar label="START Games passed" value={summary?100*completedGames/7:null}/>
+            <p>{completedGames===7?"Muito bem! You passed every game.":completedGames>0?"Muito bem! Keep practising the games still to pass.":"Every correct answer is a step forward."}</p>
+            <p className="dashboard-help">Pass each game with at least {qualifyingTarget}% accuracy in a saved round with at least 5 answers. A pass stays earned when you practise again.</p>
+            {startGameChecklist?<PassChecklist items={startGameChecklist} label="START Games pass checklist"/>:<p role="status">Saved game pass requirements {state==="error"?"unavailable — refresh scores to retry.":"loading…"}</p>}
+          </div>
+          <div className="dashboard-milestone dashboard-milestone--study">
+            <h4>{summary?.study.completed===lessons.length?"🏆 START Study passed!":"Study · your next goal"}</h4>
+            <div className="dashboard-metric-line"><span>Lessons passed</span><strong>{summary?summary.study.completed+"/"+summary.study.totalLessons:"—"}</strong></div>
+            <ScoreBar label="START Study lessons passed" value={summary?100*summary.study.completed/summary.study.totalLessons:null}/>
+            <p>{summary?.study.completed===lessons.length?"Muito bem! You have passed every START Study lesson.":summary?.study.completed?"Excellent progress. Keep going one lesson at a time.":"Start with a lesson and build your confidence."}</p>
+            <p className="dashboard-help">Pass every START lesson with at least 80% in its quiz and complete its Phrase Builder. A pass stays earned when you practise again.</p>
+            {startStudyChecklist?<PassChecklist items={startStudyChecklist} label="START Study pass checklist"/>:<p role="status">Saved Study pass requirements {state==="error"?"unavailable — refresh scores to retry.":"loading…"}</p>}
+          </div>
+        </div>
+        {progression&&<div className="dashboard-unlock-status" data-passed={progression.startPassed}>
+          <strong>{progression.startPassed?(progression.unlocked.smooth?"🏆 START passed — SMOOTH unlocked!":"🏆 START passed — subscribe to unlock SMOOTH"):"SMOOTH unlocks when you pass both START Games and START Study"}</strong>
+          <p>{!progression.startPassed?`${7-progression.startGamesPassed} games and ${progression.startStudyTotal-progression.startStudyPassed} Study lessons left to pass. An active subscription is also required.`:progression.unlocked.smooth?"Congratulations! Your progress has earned the next level.":"Your passes are saved. You also need an active subscription."}</p>
+          {progression.unlocked.smooth&&<div className="dashboard-unlock-links"><Link href="/arcade/smooth">SMOOTH Games</Link><Link href="/lesson/greetings?level=Intermediate#translate-crisis-game">SMOOTH Study</Link></div>}
+        </div>}
+        {progression?.startPassed&&<div className="dashboard-unlock-status" data-passed={progression.smoothPassed}>
+          <strong>{progression.smoothPassed?(progression.unlocked.sturdy?"🏆 SMOOTH passed — STURDY unlocked!":"🏆 SMOOTH passed"):"Your next milestone: pass SMOOTH"}</strong>
+          <p>Games passed: {progression.smoothGamesPassed}/7. Study: {progression.smoothStudy?`best sentence challenge ${progression.smoothStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (80% required). Both paths must be passed to unlock STURDY.</p>
+          {progression.unlocked.sturdy&&<div className="dashboard-unlock-links"><Link href="/arcade/sturdy">STURDY Games</Link><Link href="/lesson/greetings?level=Advanced#translate-crisis-game">STURDY Study</Link></div>}
+        </div>}
+        {progression?.smoothPassed&&<div className="dashboard-unlock-status" data-passed={progression.sturdyPassed}><strong>{progression.sturdyPassed?"🏆 Muito bem! All three levels passed!":"Your final milestone: pass STURDY"}</strong><p>Games passed: {progression.sturdyGamesPassed}/7. Study: {progression.sturdyStudy?`best sentence challenge ${progression.sturdyStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (80% required).</p></div>}
+      </section>
       <div className="dashboard-summary-grid">
         <section className="dashboard-score-panel dashboard-arcade-panel" aria-labelledby="arcade-score-heading">
           <h3 id="arcade-score-heading">Arcade games</h3>
@@ -235,38 +274,6 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
 
         </section>
       </div>
-      <div className="dashboard-sync-row"><p role="status">{state==="loading"?"Loading saved account scores…":state==="error"?(summary?"Could not refresh saved scores. Previous results are shown.":"Saved account scores unavailable. Sign in or refresh to retry."):"Saved account scores · Free sample games are not counted."}</p><button type="button" onClick={()=>setRevision(value=>value+1)} disabled={state==="loading"}>Refresh scores</button></div>
-
-      <section className="dashboard-detail-panel dashboard-achievements" aria-labelledby="milestone-heading">
-        <h3 id="milestone-heading">Your START milestones</h3>
-        <div className="dashboard-summary-grid">
-          <div className="dashboard-milestone dashboard-milestone--games">
-            <h4>{completedGames===7?"🏆 All seven Games passed!":"Games · your next goal"}</h4>
-            <div className="dashboard-metric-line"><span>Games passed</span><strong>{summary?completedGames+"/7":"—"}</strong></div>
-            <ScoreBar label="START Games passed" value={summary?100*completedGames/7:null}/>
-            <p>{completedGames===7?"Muito bem! You passed every game.":completedGames>0?"Muito bem! Keep practising the games still to pass.":"Every correct answer is a step forward."}</p>
-            <p className="dashboard-help">Pass each game with at least {qualifyingTarget}% accuracy in a saved round with at least 5 answers. A pass stays earned when you practise again.</p>
-          </div>
-          <div className="dashboard-milestone dashboard-milestone--study">
-            <h4>{summary?.study.completed===lessons.length?"🏆 START Study passed!":"Study · your next goal"}</h4>
-            <div className="dashboard-metric-line"><span>Lessons passed</span><strong>{summary?summary.study.completed+"/"+summary.study.totalLessons:"—"}</strong></div>
-            <ScoreBar label="START Study lessons passed" value={summary?100*summary.study.completed/summary.study.totalLessons:null}/>
-            <p>{summary?.study.completed===lessons.length?"Muito bem! You have passed every START Study lesson.":summary?.study.completed?"Excellent progress. Keep going one lesson at a time.":"Start with a lesson and build your confidence."}</p>
-            <p className="dashboard-help">Pass every START lesson with at least 80% in its quiz and complete its Phrase Builder. A pass stays earned when you practise again.</p>
-          </div>
-        </div>
-        {progression&&<div className="dashboard-unlock-status" data-passed={progression.startPassed}>
-          <strong>{progression.startPassed?(progression.unlocked.smooth?"🏆 START passed — SMOOTH unlocked!":"🏆 START passed — subscribe to unlock SMOOTH"):"SMOOTH unlocks when you pass both START Games and START Study"}</strong>
-          <p>{!progression.startPassed?`${7-progression.startGamesPassed} games and ${progression.startStudyTotal-progression.startStudyPassed} Study lessons left to pass. An active subscription is also required.`:progression.unlocked.smooth?"Congratulations! Your progress has earned the next level.":"Your passes are saved. You also need an active subscription."}</p>
-          {progression.unlocked.smooth&&<div className="dashboard-unlock-links"><Link href="/arcade/smooth">SMOOTH Games</Link><Link href="/lesson/greetings?level=Intermediate#translate-crisis-game">SMOOTH Study</Link></div>}
-        </div>}
-        {progression?.startPassed&&<div className="dashboard-unlock-status" data-passed={progression.smoothPassed}>
-          <strong>{progression.smoothPassed?(progression.unlocked.sturdy?"🏆 SMOOTH passed — STURDY unlocked!":"🏆 SMOOTH passed"):"Your next milestone: pass SMOOTH"}</strong>
-          <p>Games passed: {progression.smoothGamesPassed}/7. Study: {progression.smoothStudy?`best sentence challenge ${progression.smoothStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (80% required). Both paths must be passed to unlock STURDY.</p>
-          {progression.unlocked.sturdy&&<div className="dashboard-unlock-links"><Link href="/arcade/sturdy">STURDY Games</Link><Link href="/lesson/greetings?level=Advanced#translate-crisis-game">STURDY Study</Link></div>}
-        </div>}
-        {progression?.smoothPassed&&<div className="dashboard-unlock-status" data-passed={progression.sturdyPassed}><strong>{progression.sturdyPassed?"🏆 Muito bem! All three levels passed!":"Your final milestone: pass STURDY"}</strong><p>Games passed: {progression.sturdyGamesPassed}/7. Study: {progression.sturdyStudy?`best sentence challenge ${progression.sturdyStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (80% required).</p></div>}
-      </section>
       <section className="dashboard-detail-panel" aria-labelledby="game-results-heading">
         <h3 id="game-results-heading">Arcade game results</h3>
         <p>See your best points, answer accuracy, vocabulary learned and next practice target for each game.</p>

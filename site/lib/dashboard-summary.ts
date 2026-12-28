@@ -2,7 +2,7 @@
 import { ARCADE_QUESTIONS } from "./arcade-content";
 import { CAFE_QUESTIONS } from "./cafe-content";
 import { MEMORY_QUESTIONS } from "./memory-content";
-import { PASS_PERCENT, MIN_GAME_ANSWERS, type LevelProgression } from "./progression-rules";
+import { PASS_PERCENT, MIN_GAME_ANSWERS, type LevelProgression, type StartStudyPassDetail } from "./progression-rules";
 export const DASHBOARD_LEVELS = ["start","smooth","sturdy"] as const;
 export type DashboardLevel = typeof DASHBOARD_LEVELS[number];
 export const DASHBOARD_GAMES = ["hangman","match","neon","piglet","bubble","cafe","maze"] as const;
@@ -11,7 +11,7 @@ export type ReviewItem = {key:string; portuguese:string; english:string; topic:s
 export type GameMetric = { bestPoints:number; rounds:number; correct:number; attempted:number; bestRoundAccuracy:number|null; bestQualifyingAccuracy:number|null; mastered:number; vocabularyTotal:number; passed:boolean };
 export type ArcadeMetric = { rounds:number; correct:number; attempted:number; accuracy:number|null; bestPoints:number };
 export type LevelMetric = ArcadeMetric & { level:DashboardLevel; unlocked:boolean; games:Record<DashboardGame,GameMetric>; review:ReviewItem[]; dates:string[]; streak:number; gamesPassed:number };
-export type LearningSummary = { study:{score:number;completed:number;totalLessons:number}; arcade:ArcadeMetric; levels:LevelMetric[]; progression:LevelProgression };
+export type LearningSummary = { study:{score:number;completed:number;totalLessons:number;lessons:StartStudyPassDetail[]}; arcade:ArcadeMetric; levels:LevelMetric[]; progression:LevelProgression };
 export const GAME_PASS_ACCURACY = PASS_PERCENT;
 export const GAME_MIN_ANSWERS = MIN_GAME_ANSWERS;
 function bank(game:DashboardGame,level:DashboardLevel){return game==="cafe"?CAFE_QUESTIONS[level]:game==="match"?MEMORY_QUESTIONS[level]:ARCADE_QUESTIONS[level];}
