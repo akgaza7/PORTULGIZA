@@ -58,3 +58,6 @@ The game gallery itself uses the centred heading LEVEL: START / LEVEL: SMOOTH / 
 
 ### Paused games
 Every game has RESUME, HOME and GAMES on the paused game's overlay. HOME uses neutral grey and GAMES uses pale teal. Both offer a clear confirmation before forfeiting an unfinished round, and completed rounds are not removed.
+
+### Game instructions
+Use the shared heading “Choose an option before playing:” on the game direction chooser. Keep the short gameplay instructions centred directly above the game cabinet, visible before and throughout the round. Do not repeat them inside the language-choice overlay; retain access errors and pause/results messages in their respective overlays.
