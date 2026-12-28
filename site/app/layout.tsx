@@ -47,11 +47,14 @@ export default function RootLayout({
 
             <HeaderActions />
           </nav>
-          <div className="mt-4">
+          <div className="mt-4 portulgiza-intro-row">
+            <div className="portulgiza-intro-text">
             <p className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               A little learning everyday
             </p>
             <StudyPageSubtitle />
+            </div>
+            <div id="home-trial-info" />
           </div>
         </header>
         <PageVoiceControls />

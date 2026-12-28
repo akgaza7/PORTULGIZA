@@ -312,15 +312,15 @@ export function ArcadeShowcase({ start, smooth, sturdy }: { start: boolean; smoo
       <div className="learning-choice-levels" aria-label="Arcade levels">
         <article className="learning-choice-level learning-choice-level--start">
           <p>Beginner</p>
-          {start ? <ArcadePlayLink level="start" className="learning-choice-action">START Games</ArcadePlayLink> : <Link href="/sign-up" aria-label="Start the 14-day free START games trial" className="learning-choice-action">START Games</Link>}
+          {start ? <ArcadePlayLink level="start" className="learning-choice-action">START</ArcadePlayLink> : <Link href="/sign-up" aria-label="Start the 14-day free START games trial" className="learning-choice-action">START</Link>}
         </article>
         <article className="learning-choice-level learning-choice-level--smooth">
           <p>Intermediate</p>
-          {smooth ? <ArcadePlayLink level="smooth" className="learning-choice-action">SMOOTH Games</ArcadePlayLink> : <button type="button" aria-expanded={sample==="smooth"} aria-controls="smooth-preview" aria-label={sample==="smooth" ? "Close SMOOTH games" : "Play free SMOOTH games"} onClick={() => setSample(s => s==="smooth" ? null : "smooth")} className="learning-choice-action">{sample==="smooth" ? "Close SMOOTH Games" : "SMOOTH Games"}</button>}
+          {smooth ? <ArcadePlayLink level="smooth" className="learning-choice-action">SMOOTH</ArcadePlayLink> : <button type="button" aria-expanded={sample==="smooth"} aria-controls="smooth-preview" aria-label={sample==="smooth" ? "Close SMOOTH games" : "Play free SMOOTH games"} onClick={() => setSample(s => s==="smooth" ? null : "smooth")} className="learning-choice-action">{sample==="smooth" ? "Close SMOOTH" : "SMOOTH"}</button>}
         </article>
         <article className="learning-choice-level learning-choice-level--sturdy">
           <p>Advanced</p>
-          {sturdy ? <ArcadePlayLink level="sturdy" className="learning-choice-action">STURDY Games</ArcadePlayLink> : <button type="button" aria-expanded={sample==="sturdy"} aria-controls="sturdy-preview" aria-label={sample==="sturdy" ? "Close STURDY games" : "Play free STURDY games"} onClick={() => setSample(s => s==="sturdy" ? null : "sturdy")} className="learning-choice-action">{sample==="sturdy" ? "Close STURDY Games" : "STURDY Games"}</button>}
+          {sturdy ? <ArcadePlayLink level="sturdy" className="learning-choice-action">STURDY</ArcadePlayLink> : <button type="button" aria-expanded={sample==="sturdy"} aria-controls="sturdy-preview" aria-label={sample==="sturdy" ? "Close STURDY games" : "Play free STURDY games"} onClick={() => setSample(s => s==="sturdy" ? null : "sturdy")} className="learning-choice-action">{sample==="sturdy" ? "Close STURDY" : "STURDY"}</button>}
         </article>
       </div>
       <div id="smooth-preview">{!smooth && sample==="smooth" && <Sample key="smooth" level="smooth"/>}</div>

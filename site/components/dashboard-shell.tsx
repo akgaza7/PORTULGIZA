@@ -11,7 +11,11 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
   const { progress, ready, subscriptionStatus, trialEndsAt, higherAccess } = useProgressState();
   const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess);
   const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null);
-  useEffect(() => { setAccountMenu(document.getElementById("home-account-menu")); }, []);
+  const [trialSlot, setTrialSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setAccountMenu(document.getElementById("home-account-menu"));
+    setTrialSlot(document.getElementById("home-trial-info"));
+  }, []);
 
   return (
     <main className="page-shell home-learning-page">
@@ -20,13 +24,13 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
         <Link href="/dashboard/preview" className="home-header-account-secondary">Preview dashboard</Link>
       </div>, accountMenu) : null}
       
-      <aside className="home-trial-message" aria-label="Free trial and level access">
+      {trialSlot ? createPortal(<aside className="home-trial-message" aria-label="Free trial and level access">
         <h2>Play games and study free for 14 days.</h2>
         <p>No credit card required.</p>
-        <p>Complete both Games and Study at each level and subscribe to unlock the next level.</p>
+        <p>Pass both Games and Study at each level and subscribe to unlock the next.</p>
         <p>Try three free games at SMOOTH and STURDY. Sample scores aren’t saved.</p>
         {!signedIn && <Link href="/sign-up" className="home-trial-link">Start free trial</Link>}
-      </aside>
+      </aside>, trialSlot) : null}
 
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
         <ArcadeShowcase start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
@@ -39,25 +43,25 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
             <article className="learning-choice-level learning-choice-level--start">
               <p>Beginner</p>
               {access.canAccessStart ? (
-                <Link href="/study/start" aria-label="Open START Study lessons" className="learning-choice-action">START Study</Link>
+                <Link href="/study/start" aria-label="Open START Study lessons" className="learning-choice-action">START</Link>
               ) : (
-                <Link href="/sign-up" aria-label="Start the 14-day free START trial" className="learning-choice-action">START Study</Link>
+                <Link href="/sign-up" aria-label="Start the 14-day free START trial" className="learning-choice-action">START</Link>
               )}
             </article>
             <article className="learning-choice-level learning-choice-level--smooth">
               <p>Intermediate</p>
               {access.canAccessSmooth ? (
-                <Link href="/lesson/greetings?level=Intermediate#translate-crisis-game" aria-label="Open SMOOTH Study lessons" className="learning-choice-action">SMOOTH Study</Link>
+                <Link href="/lesson/greetings?level=Intermediate#translate-crisis-game" aria-label="Open SMOOTH Study lessons" className="learning-choice-action">SMOOTH</Link>
               ) : (
-                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="SMOOTH Study — locked" title="Pass both START Games and START Study and subscribe to unlock">🔒 SMOOTH Study</span>
+                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="SMOOTH Study — locked" title="Pass both START Games and START Study and subscribe to unlock">🔒 SMOOTH</span>
               )}
             </article>
             <article className="learning-choice-level learning-choice-level--sturdy">
               <p>Advanced</p>
               {access.canAccessSturdy ? (
-                <Link href="/lesson/greetings?level=Advanced#translate-crisis-game" aria-label="Open STURDY Study lessons" className="learning-choice-action">STURDY Study</Link>
+                <Link href="/lesson/greetings?level=Advanced#translate-crisis-game" aria-label="Open STURDY Study lessons" className="learning-choice-action">STURDY</Link>
               ) : (
-                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="STURDY Study — locked" title="Pass both SMOOTH Games and SMOOTH Study and subscribe to unlock">🔒 STURDY Study</span>
+                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="STURDY Study — locked" title="Pass both SMOOTH Games and SMOOTH Study and subscribe to unlock">🔒 STURDY</span>
               )}
             </article>
           </div>
