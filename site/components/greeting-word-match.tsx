@@ -142,7 +142,7 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
         <p className="pg-vocab-help">The characters show grammatical forms, not who is allowed to use a word. {lessonSlug === "greetings" ? "Anyone can say bom dia, boa tarde or boa noite. Obrigado or obrigada changes with the speaker." : "A noun has its own grammatical gender."}</p>
       )}
       {showReview ? (
-        <div className="pg-vocab-groups" data-group-count={groups.length}>
+        <div className="pg-vocab-groups" data-group-count={groups.length} aria-label={itemLabel}>
           {groups.map(({ group, indices }) => <section key={group} className="pg-vocab-group">
             <GenderVocabularyHeader group={group} />
             <div className="pg-vocab-word-list">{indices.map(index => <div key={index} className="pg-vocab-review">

@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 type JourneyStep = { name: string; subtitle: string; status: "Passed" | "Current level" | "Locked" | "Loading" };
 type NextTask = { title: string; detail: string; href?: string };
 export function DashboardAtAGlance({ steps, accuracy, mastery, nextGoal, games, study, example = false }: {
@@ -14,7 +12,7 @@ export function DashboardAtAGlance({ steps, accuracy, mastery, nextGoal, games, 
   );
   const task = (name: string, item: NextTask, kind: string) => <div className={"pg-glance-task pg-glance-task--" + kind}>
     <h4>{name}</h4><strong>{item.title}</strong><p>{item.detail}</p>
-    {item.href && !example && <Link href={item.href}>CONTINUE {name.toUpperCase()} →</Link>}
+    {item.href && !example && <a href={item.href}>CONTINUE {name.toUpperCase()} →</a>}
   </div>;
   return <section className="pg-dashboard-glance" aria-labelledby="glance-title">
     <h3 id="glance-title">Your learning at a glance</h3>
