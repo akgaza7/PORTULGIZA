@@ -398,6 +398,7 @@ export function useProgressState() {
   const [ready, setReady] = useState(false);
   const [subscriptionStatus, setSubscriptionStatus] = useState<SubscriptionStatus>(null);
   const [trialEndsAt, setTrialEndsAt] = useState<string | null>(null);
+  const [ownerAccess,setOwnerAccess]=useState(false);
   const [higherAccess,setHigherAccess]=useState<HigherAccess>({smooth:false,sturdy:false});
   const [scope,setScope] = useState<{ key:string; authenticated:boolean; purgedAt:string|null } | null>(null);
 
@@ -408,17 +409,19 @@ export function useProgressState() {
       let selectedScope: {key:string;authenticated:boolean;purgedAt:string|null} | null=null;
       let accountSubscriptionStatus:SubscriptionStatus=null;
       let accountTrialEndsAt:string|null=null;
+      let accountOwner=false;
       let accountHigher:HigherAccess={smooth:false,sturdy:false};
       try {
         const response=await fetch("/api/subscriber/progress",{cache:"no-store"});
         if(response.ok){
-          const remote=await response.json() as {progress?:Partial<AppProgress>|null;updated_at?:string|null;subscription_status?:SubscriptionStatus;trial_ends_at?:string|null;account_id?:string;progress_purged_at?:string|null;higher_access?:HigherAccess};
+          const remote=await response.json() as {progress?:Partial<AppProgress>|null;updated_at?:string|null;subscription_status?:SubscriptionStatus;trial_ends_at?:string|null;account_id?:string;progress_purged_at?:string|null;higher_access?:HigherAccess;owner_access?:boolean};
           if(!remote.account_id)throw new Error("Missing account identity.");
           const purgedAt=remote.progress_purged_at??null;
           const key=STORAGE_KEY+":"+remote.account_id+":"+(purgedAt??"initial");
           // Never import the old global browser cache into an account. It may belong to another learner.
           accountSubscriptionStatus=remote.subscription_status??null;
           accountTrialEndsAt=remote.trial_ends_at??null;
+          accountOwner=remote.owner_access===true;
           accountHigher=remote.higher_access??{smooth:false,sturdy:false};
           const remoteProgress:AppProgress={...defaultProgress,...(remote.progress??{})};
           if(remoteProgress.curriculumVersion===defaultProgress.curriculumVersion)selected=remoteProgress;
@@ -439,6 +442,7 @@ export function useProgressState() {
         setSubscriptionStatus(accountSubscriptionStatus);
         setTrialEndsAt(accountTrialEndsAt);
         setHigherAccess(accountHigher);
+        setOwnerAccess(accountOwner);
         setReady(true);
       }
     }
@@ -464,5 +468,5 @@ export function useProgressState() {
   const setProgress=useCallback<Dispatch<SetStateAction<AppProgress>>>((update)=>{
     setProgressState(current=>{const next=typeof update==="function"?update(current):update;return {...next,updatedAt:new Date().toISOString()}});
   },[]);
-  return {progress,setProgress,ready,subscriptionStatus,trialEndsAt,higherAccess};
+  return {progress,setProgress,ready,subscriptionStatus,trialEndsAt,higherAccess,ownerAccess};
 }

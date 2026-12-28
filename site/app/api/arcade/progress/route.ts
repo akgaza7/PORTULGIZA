@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
   if (!isArcadeLevel(level)) return json({ error: "Invalid level." }, 400);
   const access = await getArcadeAccess(level);
   if (!access.allowed) return json({ error: "Learning access could not be verified.", redirect: access.redirect }, access.status);
+  if(access.testOnly) return json({error:"Owner test rounds are not saved to the learning record.",discard:true},403);
   const raw = await request.text();
   if (raw.length > 30000) return json({ error: "Round is too large." }, 413);
   let parsed: unknown;

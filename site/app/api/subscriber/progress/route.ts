@@ -3,6 +3,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { readSavedProgression } from "@/lib/saved-learning-progress";
+import { isVerifiedTrialAdmin } from "@/lib/trial-admin";
 import type { AppProgress } from "@/lib/storage";
 
 const headers = { "Cache-Control": "private, no-store, max-age=0" };
@@ -29,6 +30,7 @@ export async function GET() {
     }
     return json({
       higher_access,
+      owner_access:isVerifiedTrialAdmin(user),
       ...(progressResult.data ?? {progress:null,mastery_score:0,updated_at:null}),
       account_id:user.id,
       progress_purged_at:retentionResult.data?.last_purged_at ?? null,

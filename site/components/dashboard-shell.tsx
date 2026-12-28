@@ -8,8 +8,8 @@ import { getLearningAccess } from "@/lib/learning-access";
 import { useProgressState } from "@/lib/storage";
 
 export function DashboardShell({ signedIn }: { signedIn: boolean }) {
-  const { progress, ready, subscriptionStatus, trialEndsAt, higherAccess } = useProgressState();
-  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess);
+  const { progress, ready, subscriptionStatus, trialEndsAt, higherAccess, ownerAccess } = useProgressState();
+  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess, ownerAccess);
   const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null);
   const [trialSlot, setTrialSlot] = useState<HTMLElement | null>(null);
   useEffect(() => {
@@ -25,6 +25,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       </div>, accountMenu) : null}
       
       {trialSlot ? createPortal(<aside className="home-trial-message" aria-label="Free trial and level access">
+        {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All Games and Study levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
         <h2>Play games and study free for 14 days.</h2>
         <p>No credit card required.</p>
         <p>All seven START games and START Study lessons are included in the trial.</p>
@@ -33,7 +34,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       </aside>, trialSlot) : null}
 
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
-        <ArcadeShowcase ready={ready} signedIn={signedIn} paid={access.isPaidSubscriber} start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
+        <ArcadeShowcase ready={ready} signedIn={signedIn} paid={access.isPaidSubscriber||ownerAccess} ownerAccess={ownerAccess} testOnly={ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive} start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
 
         <section className="learning-choice-panel learning-choice-panel--study" aria-labelledby="study-heading">
           <div className="learning-choice-header">

@@ -24,11 +24,12 @@ import {
 
 type LessonScreenProps = {
   lesson: CategoryLesson;
+  requestedLevel?:"start"|"smooth"|"sturdy";
 };
 
-export function LessonScreen({ lesson }: LessonScreenProps) {
-  const { progress, setProgress, ready, subscriptionStatus, trialEndsAt, higherAccess } = useProgressState();
-  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess);
+export function LessonScreen({ lesson, requestedLevel="start" }: LessonScreenProps) {
+  const { progress, setProgress, ready, subscriptionStatus, trialEndsAt, higherAccess, ownerAccess } = useProgressState();
+  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess, ownerAccess);
 
   const handleQuizComplete = (score: number) => {
     const percentage = Math.round((score / lesson.quiz.length) * 100);
@@ -77,6 +78,8 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
 
   return (
     <main className="page-shell learning-page" data-learning-level="start">
+      <p className="pg-study-page-title pg-centered-learning-level" data-learning-level={requestedLevel}>LEVEL: <strong className="pg-level-badge">{requestedLevel.toUpperCase()}</strong></p>
+      {ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive&&<p className="pg-owner-notice text-center">Owner test · scores not saved</p>}
       <Link href="/study/start" className="text-sm font-semibold text-portugalGreen transition hover:text-ink">
         ← START Study
       </Link>
@@ -87,7 +90,6 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
 
       <section className="mt-6">
         <div className="card-surface pg-lesson-title p-6 sm:p-8">
-          <p className="pg-level-badge text-sm font-bold uppercase tracking-[0.12em]">START</p>
           <h1 className="mt-5 text-4xl font-semibold">{lesson.title}</h1>
         </div>
       </section>

@@ -18,7 +18,7 @@ export default async function LessonPage({
   if (access.state === "signed_out") redirect("/sign-up");
   if (access.state === "expired") redirect("/subscribe-required");
   const requested=(await searchParams).level;
-  if(requested==="Intermediate"||requested==="Advanced"){
+  if(!access.ownerAccess&&(requested==="Intermediate"||requested==="Advanced")){
     if(access.state!=="active")redirect("/dashboard");
     const progression=await readSavedProgression(await createClient(),access.user.id,true);
     if(!progression.unlocked[requested==="Intermediate"?"smooth":"sturdy"])redirect("/dashboard");
@@ -29,5 +29,5 @@ export default async function LessonPage({
     notFound();
   }
 
-  return <LessonScreen lesson={lesson} />;
+  return <LessonScreen lesson={lesson} requestedLevel={requested==="Intermediate"?"smooth":requested==="Advanced"?"sturdy":"start"} />;
 }

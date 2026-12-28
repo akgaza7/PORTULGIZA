@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { User } from "@supabase/supabase-js";
+import { isVerifiedTrialAdmin } from "@/lib/trial-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
@@ -13,6 +14,7 @@ function redirect(request: NextRequest, path: string, status = 303) {
 
 async function finishVerification(request: NextRequest, user: User) {
   if (!user.email_confirmed_at) return redirect(request, "/sign-in?error=invalid_link");
+  if(isVerifiedTrialAdmin(user)) return redirect(request,"/dashboard");
   const admin = createAdminClient();
   const { data: subscriber, error: subscriberError } = await admin.from("subscribers")
     .select("trial_activated_at,subscription_status,trial_ends_at")

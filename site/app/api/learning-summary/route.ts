@@ -11,7 +11,7 @@ function json(body:unknown,status=200){return NextResponse.json(body,{status,hea
 export async function GET(){
   try{
     const access=await getTrialAccess();
-    if(access.state!=="active"&&access.state!=="trial")return json({error:"Sign in with active learning access to view your results."},403);
+    if(access.state!=="active"&&access.state!=="trial"&&access.state!=="owner")return json({error:"Sign in with active learning access to view your results."},403);
     const db=await createClient();
     const [{data:study,error},levels]=await Promise.all([db.from("learning_progress").select("progress,mastery_score").eq("user_id",access.user.id).maybeSingle(),readSavedGameMetrics(db,access.user.id)]);
     if(error)return json({error:"Study results unavailable."},503);

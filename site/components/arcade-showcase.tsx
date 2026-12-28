@@ -308,8 +308,8 @@ function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:Tast
   </dialog>;
 }
 
-export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid}:{
-  start:boolean;smooth:boolean;sturdy:boolean;ready:boolean;signedIn:boolean;paid:boolean
+export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAccess,testOnly}:{
+  start:boolean;smooth:boolean;sturdy:boolean;ready:boolean;signedIn:boolean;paid:boolean;ownerAccess:boolean;testOnly:boolean
 }) {
   const [level,setLevel]=useState<GameLevel>("start");
   const [preview,setPreview]=useState<{level:keyof typeof previews;game:TasterGame}|null>(null);
@@ -335,7 +335,7 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid}:{
     <section id="game-library" ref={gallery} className="home-arcade-gallery pg-game-library" data-learning-level={level} aria-labelledby="game-library-heading">
       <div className="pg-game-library-heading">
         <h3 id="game-library-heading"><span>{level.toUpperCase()}</span> GAMES</h3>
-        <p role="status">{full?"7 games available · scores saved":level!=="start"?"3 free previews · 4 locked":!signedIn?"7 games included in your free trial":!ready?"Checking access…":"Trial ended · subscribe to play"}</p>
+        <p role="status">{full?(testOnly?"7 games · owner test (scores not saved)":ownerAccess?"7 games · owner test access":"7 games available · scores saved"):level!=="start"?"3 free previews · 4 locked":!signedIn?"7 games included in your free trial":!ready?"Checking access…":"Trial ended · subscribe to play"}</p>
       </div>
       {level!=="start"&&!full&&<p className="pg-game-library-note">Preview scores are not saved. Pass {previous} Games and Study and subscribe to unlock all seven.</p>}
       <div className="home-arcade-game-tiles">

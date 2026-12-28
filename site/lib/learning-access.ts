@@ -16,14 +16,15 @@ export function getLearningAccess(
   subscriptionStatus: SubscriptionStatus,
   trialEndsAt: string | null,
   now = new Date(),
-  higherAccess: HigherAccess = {smooth:false,sturdy:false}
+  higherAccess: HigherAccess = {smooth:false,sturdy:false},
+  ownerAccess = false
 ): LearningAccess {
   const isPaidSubscriber = subscriptionStatus === "active";
   const isTrialActive = subscriptionStatus === "trialing"
     && Boolean(trialEndsAt)
     && Date.parse(trialEndsAt ?? "") > now.getTime();
   const startPassed = lessons.every((lesson) => progress.completedLessons[lesson.slug]?.completed === true);
-  const canAccessStart = isPaidSubscriber || isTrialActive;
+  const canAccessStart = ownerAccess || isPaidSubscriber || isTrialActive;
 
 
   return {
@@ -31,7 +32,7 @@ export function getLearningAccess(
     isTrialActive,
     startPassed,
     canAccessStart,
-    canAccessSmooth: isPaidSubscriber && higherAccess.smooth,
-    canAccessSturdy: isPaidSubscriber && higherAccess.sturdy
+    canAccessSmooth: ownerAccess || (isPaidSubscriber && higherAccess.smooth),
+    canAccessSturdy: ownerAccess || (isPaidSubscriber && higherAccess.sturdy)
   };
 }

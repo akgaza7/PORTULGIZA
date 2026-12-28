@@ -210,6 +210,7 @@ export function TranslateCrisisGame({ onAnswer, onLevelComplete, canAccessSmooth
   return (
     <section id="translate-crisis-game" data-learning-level={learningLevels[level]} className="card-surface scroll-mt-6 overflow-hidden" aria-labelledby="tourist-scenario-heading">
       <div className="pg-scenario-heading p-6 sm:p-8">
+        <p className="pg-centered-learning-level text-center mb-4">LEVEL: <strong className="pg-level-badge">{learningLevels[level].toUpperCase()}</strong></p>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink">Tourist sentence challenge</p>
@@ -219,7 +220,6 @@ export function TranslateCrisisGame({ onAnswer, onLevelComplete, canAccessSmooth
             </p>
           </div>
           <div className="text-right">
-            <span className="pg-level-badge px-3 py-1.5 text-xs font-bold">{levelLabels[level]}</span>
             <p className="mt-2 text-sm text-ink/70">{scenarioIndex + 1}/10 · {correctCount} correct</p>
           </div>
         </div>

@@ -39,9 +39,9 @@ const coreMatchLabels: Record<
 };
 
 export function StartStudyShell() {
-  const { progress, setProgress, ready, subscriptionStatus, trialEndsAt } = useProgressState();
+  const { progress, setProgress, ready, subscriptionStatus, trialEndsAt, higherAccess, ownerAccess } = useProgressState();
   const [openLesson, setOpenLesson] = useState<CategoryLesson["slug"] | "greeting-responses" | "food-conversations" | "numbers-in-sentences" | null>(null);
-  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt);
+  const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess, ownerAccess);
 
   const closeLesson = (panelId: string) => {
     setOpenLesson(null);
@@ -56,12 +56,10 @@ export function StartStudyShell() {
   if (!access.canAccessStart) return <main className="page-shell py-6"><section className="card-surface p-6"><h1 className="font-display text-3xl font-bold">STUDY level START</h1><p className="mt-3">Your learning access could not be confirmed. Sign in to continue your trial or subscription.</p><Link href="/sign-in" className="mt-4 inline-flex rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">Log in</Link></section></main>;
 
   return <main className="page-shell start-study-page">
-    <h1 className="pg-study-page-title">STUDY</h1>
+    <h1 className="pg-study-page-title" data-learning-level="start">STUDY <span className="pg-centered-learning-level">LEVEL: <strong className="pg-level-badge">START</strong></span></h1>
     <section className="start-study-workspace" data-learning-level="start" data-expanded={openLesson!==null} aria-label="START Study learning area">
     <header className="start-study-header">
-      <div>
-        <h2 className="pg-study-level-title"><span>LEVEL:</span> <strong className="pg-level-badge">START</strong></h2>
-      </div>
+      {ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive&&<p className="pg-owner-notice">Owner test · scores not saved</p>}
       <VoiceControls compact />
     </header>
       <section id="learn" className="start-study-lessons scroll-mt-6" aria-label="START Study lessons">
