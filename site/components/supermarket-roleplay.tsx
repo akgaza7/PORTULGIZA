@@ -86,24 +86,43 @@ export function SupermarketRoleplay({ onAnswer }: SupermarketRoleplayProps) {
         </span>
       </div>
 
-      <p className="mt-3 max-w-3xl text-base leading-7 text-ink/65">
-        Tiago is in a supermarket. He needs milk and bread. Inês works in the shop. Put the taught words in the correct order to help Tiago ask politely.
-      </p>
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+      <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-stretch">
         <article className={`rounded-[1.75rem] border p-4 transition ${result === "correct" ? "border-portugalGreen bg-portugalGreen/10" : "border-portugalBlue/15 bg-portugalBlue/5"}`}>
-          <div className="flex items-center gap-4">
-            <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-white">
+          <div className="flex items-start gap-3 sm:gap-4">
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-white sm:h-24 sm:w-24">
               <Image src="/portulgiza-male-avatar.webp" alt="Tiago in the supermarket" fill sizes="96px" className="object-cover object-top" />
             </div>
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-portugalBlue">Tiago · Customer</p>
               <p className="mt-2 font-display text-xl font-bold text-ink">What should I say?</p>
+              <p className="mt-2 text-base leading-relaxed text-ink/80">
+                Tiago is in a supermarket. He needs milk and bread. Inês works in the shop. Put the taught words in the correct order to help Tiago ask politely.
+              </p>
+              <div className="mt-3 rounded-xl border border-dashed border-portugalBlue/50 bg-white/80 p-3">
+                <p className="text-sm font-semibold text-ink">Tiago says:</p>
+                <div className="mt-2 flex min-h-11 flex-wrap items-center gap-2" aria-label="Your Portuguese sentence">
+                  {selectedTiles.length ? selectedTiles.map((tile) => (
+                    <button
+                      key={tile.id}
+                      type="button"
+                      lang="pt-PT"
+                      onClick={() => removeTile(tile.id)}
+                      disabled={Boolean(result)}
+                      className="min-h-11 rounded-lg border border-portugalBlue bg-portugalBlue/10 px-3 py-2 font-bold text-ink transition hover:bg-portugalBlue/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalBlue disabled:cursor-default"
+                      aria-label={result ? tile.portuguese : `Remove ${tile.portuguese} from the sentence`}
+                    >
+                      <span lang="pt-PT">{tile.portuguese}</span>
+                    </button>
+                  )) : (
+                    <span className="text-sm text-ink/75">Choose the Portuguese words below.</span>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </article>
 
-        <span className="hidden text-2xl text-ink/25 sm:block" aria-hidden="true">→</span>
+        <span className="hidden self-center text-2xl text-ink/50 lg:block" aria-hidden="true">→</span>
 
         <article className={`relative rounded-[1.75rem] border p-4 transition ${result === "correct" ? "border-portugalGreen bg-portugalGreen/10" : result === "incorrect" ? "border-portugalRed/35 bg-portugalRed/5" : "border-portugalRed/15 bg-portugalRed/5"}`}>
           <div className="flex items-center gap-4">
@@ -123,27 +142,6 @@ export function SupermarketRoleplay({ onAnswer }: SupermarketRoleplayProps) {
             </div>
           ) : null}
         </article>
-      </div>
-
-      <div className="mt-6 rounded-[1.75rem] border border-dashed border-portugalGreen/30 bg-portugalGreen/5 p-4">
-        <p className="text-sm font-semibold text-ink/60">Tiago says:</p>
-        <div className="mt-3 flex min-h-16 flex-wrap items-center gap-2" aria-label="Your Portuguese sentence">
-          {selectedTiles.length ? selectedTiles.map((tile) => (
-            <button
-              key={tile.id}
-              type="button"
-              lang="pt-PT"
-              onClick={() => removeTile(tile.id)}
-              disabled={Boolean(result)}
-              className="rounded-full bg-portugalGreen px-4 py-2 font-bold text-white transition hover:bg-ink disabled:cursor-default"
-              aria-label={`Remove ${tile.portuguese} from the sentence`}
-            >
-              <span lang="pt-PT">{tile.portuguese}</span>
-            </button>
-          )) : (
-            <span className="text-sm text-ink/45">Choose the Portuguese words below.</span>
-          )}
-        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2" aria-label="Available Portuguese words">
