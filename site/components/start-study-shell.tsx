@@ -53,12 +53,12 @@ export function StartStudyShell() {
   };
 
   if (!ready) return <main className="page-shell py-6"><p role="status" className="card-surface p-6">Loading your START study lessons…</p></main>;
-  if (!access.canAccessStart) return <main className="page-shell py-6"><section className="card-surface p-6"><h1 className="font-display text-3xl font-bold">START Study</h1><p className="mt-3">Your learning access could not be confirmed. Sign in to continue your trial or subscription.</p><Link href="/sign-in" className="mt-4 inline-flex rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">Log in</Link></section></main>;
+  if (!access.canAccessStart) return <main className="page-shell py-6"><section className="card-surface p-6"><h1 className="font-display text-3xl font-bold">STUDY level START</h1><p className="mt-3">Your learning access could not be confirmed. Sign in to continue your trial or subscription.</p><Link href="/sign-in" className="mt-4 inline-flex rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">Log in</Link></section></main>;
 
   return <main className="page-shell start-study-page">
     <header className="start-study-header">
       <div>
-        <h1>START <span>· Beginner level</span></h1>
+        <h1>STUDY <span>level</span> START</h1>
         <p>Study European Portuguese through vocabulary, listening, matching and quizzes.</p>
       </div>
       <nav aria-label="Learning navigation">
