@@ -11,10 +11,8 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
   const { progress, ready, subscriptionStatus, trialEndsAt, higherAccess, ownerAccess } = useProgressState();
   const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess, ownerAccess);
   const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null);
-  const [trialSlot, setTrialSlot] = useState<HTMLElement | null>(null);
   useEffect(() => {
     setAccountMenu(document.getElementById("home-account-menu"));
-    setTrialSlot(document.getElementById("home-trial-info"));
   }, []);
 
   return (
@@ -24,14 +22,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
         <Link href="/dashboard/preview" className="home-header-account-secondary">Preview dashboard</Link>
       </div>, accountMenu) : null}
       
-      {trialSlot ? createPortal(<aside className="home-trial-message" aria-label="Free trial and level access">
-        {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All Games and Study levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
-        <h2>Play games and study free for 14 days.</h2>
-        <p>No credit card required.</p>
-        <p>All seven START games and START Study lessons are included in the trial.</p>
-        <p>SMOOTH and STURDY: three free game previews each. Pass both Games and Study and subscribe to unlock the full next level.</p>
-        {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
-      </aside>, trialSlot) : null}
+
 
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
         <ArcadeShowcase ready={ready} signedIn={signedIn} paid={access.isPaidSubscriber||ownerAccess} ownerAccess={ownerAccess} testOnly={ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive} start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
@@ -73,6 +64,14 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
             </article>
           </div>
         </section>
+      <aside className="home-trial-message home-study-info pg-home-trial-information" aria-label="Free trial and level access">
+        {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All Games and Study levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
+        <h2>Play games and study free for 14 days.</h2>
+        <p>No credit card required.</p>
+        <p>All seven START games and START Study lessons are included in the trial.</p>
+        <p>SMOOTH and STURDY: three free game previews each. Pass both Games and Study and subscribe to unlock the full next level.</p>
+        {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
+      </aside>
       </div>
 
 

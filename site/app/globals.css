@@ -913,3 +913,11 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 .pg-preview-dialog .arcade-taster-directions .pg-decision{min-height:48px}
 .start-study-workspace .pg-owner-notice{color:var(--pg-ink)}
 @media(max-width:550px){.pg-preview-toolbar{grid-template-columns:1fr auto}.pg-preview-close{grid-column:2}}
+
+/* Trial information uses the space under Study, beside the game gallery. */
+.home-learning-choices > .pg-home-trial-information{order:3;align-self:start;justify-self:stretch;max-width:none;width:100%;padding:clamp(14px,1.6vw,24px);gap:.6rem;text-transform:none;line-height:1.45}
+.home-learning-choices > .pg-home-trial-information h2{font-size:clamp(17px,1.6vw,22px);line-height:1.25;margin:0}
+.home-learning-choices > .pg-home-trial-information p{font-size:clamp(14px,1.12vw,17px);margin:0}
+@media(min-width:768px){.home-learning-choices > .pg-home-trial-information{grid-column:2;grid-row:2}}
+/* A heading is not an interactive level button. */
+.pg-game-library-heading h3 span{background:transparent;color:inherit;padding:0;border-radius:0}

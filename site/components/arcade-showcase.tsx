@@ -107,12 +107,13 @@ function WordMatchSample({ level, onPlaying }: { level: keyof typeof previews; o
     <div className="arcade-taster" aria-label={title + " game preview"} data-portuguese-voice-managed="true">
       <div className="arcade-taster-heading"><h3>{title}</h3><span>Free game preview</span></div>
       {phase === "ready" ? <>
-        <div className="arcade-taster-grid pg-preview-ready-board" aria-hidden="true">{Array.from({length:6},(_,i)=><div className="arcade-taster-card" key={i} data-state="covered"><strong>?</strong></div>)}</div><p className="arcade-taster-description">Flip six cards and find three matching EU Portuguese and English pairs.</p>
-        <p className="arcade-taster-label">Choose a language to play</p>
+        <p className="arcade-taster-label">Choose an option before playing:</p>
         <div className="arcade-taster-directions pg-preview-language-picker" role="group" aria-label="Language direction">
           <button type="button" className="pg-decision" data-source-language="pt" onClick={() => startGame("pt")}>PLAY · EU Portuguese → English</button>
           <button type="button" className="pg-decision" data-source-language="en" onClick={() => startGame("en")}>PLAY · English → EU Portuguese</button>
         </div>
+        <div className="arcade-taster-grid pg-preview-ready-board" aria-hidden="true">{Array.from({length:6},(_,i)=><div className="arcade-taster-card" key={i} data-state="covered"><strong>?</strong></div>)}</div><p className="arcade-taster-description">Flip six cards and find three matching EU Portuguese and English pairs.</p>
+        
       </> : <>
         <div className="arcade-taster-hud"><span>Pairs <strong>{matched.length}/3</strong></span><span>Attempts <strong>{attempts}</strong></span></div>
         <p className="arcade-taster-description">{direction==="pt" ? "EU Portuguese → English" : "English → EU Portuguese"} · locked for this game</p>
@@ -237,12 +238,13 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
   return <div className="arcade-taster" aria-label={level.toUpperCase()+" "+name+" game preview"} data-portuguese-voice-managed="true">
     <div className="arcade-taster-heading"><h3>{name}</h3><span>Free game preview</span></div>
     {phase==="ready"?<>
-      <div className="pg-preview-ready-board" aria-hidden="true">{game==="hangman"?<div className="arcade-preview-stick"><div className="arcade-preview-gallows"><span className="arcade-preview-base"/></div></div>:<div className="arcade-preview-maze">{Array.from({length:24},(_,i)=><span className="pg-preview-maze-placeholder" key={i}>?</span>)}</div>}</div><p className="arcade-taster-description">{game==="hangman"?"Spell the missing translation with the letter keyboard. Two spellings help you.":"Follow a letter trail to spell the missing translation."}</p>
-      <p className="arcade-taster-label">Choose a language to play</p>
+      <p className="arcade-taster-label">Choose an option before playing:</p>
       <div className="arcade-taster-directions pg-preview-language-picker" role="group" aria-label="Language direction">
         <button type="button" className="pg-decision" data-source-language="pt" onClick={()=>{setDirection("pt");setScore(0);prepare(0,"pt");}}>PLAY · EU Portuguese → English</button>
         <button type="button" className="pg-decision" data-source-language="en" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en");}}>PLAY · English → EU Portuguese</button>
       </div>
+        <div className="pg-preview-ready-board" aria-hidden="true">{game==="hangman"?<div className="arcade-preview-stick"><div className="arcade-preview-gallows"><span className="arcade-preview-base"/></div></div>:<div className="arcade-preview-maze">{Array.from({length:24},(_,i)=><span className="pg-preview-maze-placeholder" key={i}>?</span>)}</div>}</div><p className="arcade-taster-description">{game==="hangman"?"Spell the missing translation with the letter keyboard. Two spellings help you.":"Follow a letter trail to spell the missing translation."}</p>
+      
     </>:phase==="complete"?<>
       <p className="arcade-taster-status" role="status">Muito bem! {score}/{total} words correct. This practice score is not saved.</p>
       <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>Do again</button>
@@ -284,7 +286,7 @@ function SpellingSample({ level, game, onPlaying }: { level: keyof typeof previe
 
 const games = [
   {id:"hangman",name:"Hangman"},{id:"match",name:"Word Match"},{id:"neon",name:"Neon Surge"},
-  {id:"piglet",name:"Piglet Dash"},{id:"bubble",name:"Bubble Speak"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Maze"}
+  {id:"piglet",name:"Piglet Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Maze"}
 ] as const;
 const levels = [{id:"start",difficulty:"Beginner"},{id:"smooth",difficulty:"Intermediate"},{id:"sturdy",difficulty:"Advanced"}] as const;
 type GameLevel = typeof levels[number]["id"];
