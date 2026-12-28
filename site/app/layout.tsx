@@ -34,7 +34,7 @@ export default function RootLayout({
                 width={1946}
                 height={808}
                 priority
-                sizes="(max-width: 640px) 160px, 216px"
+                sizes="(max-width: 760px) 45vw, 368px"
                 className="h-auto w-[10rem] sm:w-[13.5rem]"
               />
             </Link>
