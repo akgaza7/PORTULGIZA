@@ -286,7 +286,7 @@ function Sample({ level }: { level: keyof typeof previews }) {
   const [game,setGame]=useState<TasterGame|null>(null);
   const [playing,setPlaying]=useState(false);
   const options: {id:TasterGame; name:string}[]=[{id:"match",name:"Word Match"},{id:"hangman",name:"Hangman"},{id:"maze",name:"Word Maze"}];
-  return <div className="arcade-free-games">
+  return <div className="arcade-free-games" data-learning-level={level}>
     <VoiceControls inline />
     <p className="arcade-taster-label">{level.toUpperCase()} · Choose a free game</p>
     <div className="arcade-taster-games" role="group" aria-label="Free arcade games">

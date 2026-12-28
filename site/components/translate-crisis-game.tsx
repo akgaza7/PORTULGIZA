@@ -139,11 +139,7 @@ const scenarioSets: Record<Level, ScenarioSeed[]> = {
   ]
 };
 
-const levelStyles: Record<Level, string> = {
-  Beginner: "bg-portugalGreen text-white",
-  Intermediate: "bg-portugalBlue text-white",
-  Advanced: "bg-portugalGold text-black"
-};
+const learningLevels: Record<Level, "start" | "smooth" | "sturdy"> = { Beginner: "start", Intermediate: "smooth", Advanced: "sturdy" };
 
 const learnedCounts: Record<Level, number> = { Beginner: 20, Intermediate: 40, Advanced: 60 };
 const levelLabels: Record<Level, string> = {
@@ -212,19 +208,19 @@ export function TranslateCrisisGame({ onAnswer, onLevelComplete, canAccessSmooth
   };
 
   return (
-    <section id="translate-crisis-game" className="card-surface scroll-mt-6 overflow-hidden" aria-labelledby="tourist-scenario-heading">
-      <div className="bg-ink p-6 text-white sm:p-8">
+    <section id="translate-crisis-game" data-learning-level={learningLevels[level]} className="card-surface scroll-mt-6 overflow-hidden" aria-labelledby="tourist-scenario-heading">
+      <div className="pg-scenario-heading p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-portugalGold">Tourist sentence challenge</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink">Tourist sentence challenge</p>
             <h3 id="tourist-scenario-heading" className="mt-2 font-display text-3xl font-bold sm:text-4xl">Choose the Right Sentence</h3>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/65">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/70">
               Ten real travel situations at each level. Every answer comes from sentences already taught in the curriculum.
             </p>
           </div>
           <div className="text-right">
-            <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold ${levelStyles[level]}`}>{levelLabels[level]}</span>
-            <p className="mt-2 text-sm text-white/60">{scenarioIndex + 1}/10 · {correctCount} correct</p>
+            <span className="pg-level-badge px-3 py-1.5 text-xs font-bold">{levelLabels[level]}</span>
+            <p className="mt-2 text-sm text-ink/70">{scenarioIndex + 1}/10 · {correctCount} correct</p>
           </div>
         </div>
 
@@ -240,11 +236,8 @@ export function TranslateCrisisGame({ onAnswer, onLevelComplete, canAccessSmooth
                 disabled={locked}
                 aria-pressed={level === levelOption}
                 aria-label={`${levelLabels[levelOption]}${locked ? " locked — pass the preceding Games and Study levels and subscribe to unlock" : ""}`}
-                className={`rounded-2xl border border-[#d8c6ae] bg-[#f3e4cf] px-4 py-3 text-left uppercase text-ink transition ${locked
-                  ? "cursor-not-allowed opacity-55"
-                  : level === levelOption
-                    ? "border-[#d6aa67] ring-2 ring-[#e2bd82]"
-                    : "hover:bg-[#ead8bf]"}`}
+                data-learning-level={learningLevels[levelOption]}
+                className="pg-level-button rounded-2xl px-4 py-3 text-left uppercase transition"
               >
                 <span className="flex items-center justify-between gap-2 text-sm font-bold">
                   {levelLabels[levelOption]}
@@ -278,7 +271,7 @@ export function TranslateCrisisGame({ onAnswer, onLevelComplete, canAccessSmooth
                 disabled={selected !== null}
                 onClick={() => chooseAnswer(sentenceIndex)}
                 aria-label={`Hear and choose ${option.portuguese}`}
-                className={`flex gap-4 rounded-2xl border p-4 text-left transition ${
+                className={`pg-scenario-answer flex gap-4 rounded-2xl border p-4 text-left transition ${
                   correctOption
                     ? "border-portugalGreen bg-[#f3e4cf] text-portugalGreen"
                     : chosen
@@ -313,7 +306,7 @@ export function TranslateCrisisGame({ onAnswer, onLevelComplete, canAccessSmooth
           type="button"
           disabled={selected === null}
           onClick={nextScenario}
-          className="mt-5 rounded-full border border-[#d8c6ae] bg-[#f3e4cf] px-5 py-3 text-sm font-bold text-ink transition hover:border-[#b99d79] hover:bg-[#ead8bf] disabled:cursor-not-allowed disabled:border-ink/10 disabled:bg-[#f3e4cf]/60 disabled:text-ink/40"
+          className="pg-scenario-next mt-5 rounded-full border px-5 py-3 text-sm font-bold transition"
         >
           {scenarioIndex === 9 ? "Do again" : "Next tourist situation"}
         </button>

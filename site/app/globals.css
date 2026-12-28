@@ -682,3 +682,86 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
   .home-brand-copy strong{font-size:clamp(.75rem,2.2vw,.96rem)}
   .home-brand-copy>span{font-size:clamp(.62rem,1.8vw,.77rem)}
 }
+
+
+/* Portulgiza brand system — use shared tokens, not new per-page colours. */
+.home-learning-choices .learning-choice-panel--arcade,
+.dashboard-arcade-panel,.dashboard-milestone--games{
+  background:var(--pg-games);color:var(--pg-ink);border-color:color-mix(in srgb,var(--pg-games) 75%,var(--pg-navy));
+}
+.home-learning-choices .learning-choice-panel--study,
+.dashboard-study-panel,.dashboard-milestone--study{
+  background:var(--pg-study);color:var(--pg-ink);border-color:#d8c6ae;
+}
+.home-learning-choices .learning-choice-panel .learning-choice-difficulty{color:var(--pg-ink)}
+.home-learning-choices .learning-choice-level--start{--arcade-level-accent:var(--pg-start)}
+.home-learning-choices .learning-choice-level--smooth{--arcade-level-accent:var(--pg-smooth)}
+.home-learning-choices .learning-choice-level--sturdy{--arcade-level-accent:var(--pg-sturdy)}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action,
+.home-learning-choices .learning-choice-panel .learning-choice-level--start .learning-choice-action{
+  background:var(--pg-level-accent);color:var(--pg-ink);
+}
+.home-learning-choices .learning-choice-frame{background:var(--pg-navy);border-color:var(--pg-level-accent)}
+.home-learning-choices .learning-choice-action--locked{opacity:.8}
+.home-learning-choices .learning-choice-action:focus-visible{outline-color:white}
+.home-learning-choices .learning-choice-action:hover{box-shadow:inset 0 0 0 2px var(--pg-navy)}
+.home-header-account-primary,.home-header-account-secondary{background:var(--pg-dashboard);color:var(--pg-ink);border-color:var(--pg-dashboard)}
+.home-header-account-secondary{background:var(--pg-home)}
+.home-header-account-primary:hover{background:#d6ceff}
+.home-header-account-secondary:hover{background:white}
+#home-trial-info .home-trial-link{background:var(--pg-subscribe);color:var(--pg-ink)}
+.arcade-taster-label{color:var(--pg-ink)}
+.arcade-taster .arcade-taster-label{color:#f5f7ff}
+.arcade-free-games .arcade-taster-heading h3,.arcade-free-games .arcade-spelling-word{color:var(--pg-level-accent)}
+.arcade-free-games .arcade-taster-primary,.arcade-free-games .arcade-preview-maze-actions button:last-child{background:var(--pg-level-accent);color:var(--pg-ink)}
+.arcade-free-games .arcade-taster-games button[aria-pressed=true],.arcade-free-games .arcade-taster-directions button[aria-pressed=true]{background:var(--pg-level-accent);color:var(--pg-ink);border-color:var(--pg-level-accent)}
+
+/* Study: beige is the section; every level-bearing control uses the matching level. */
+.start-study-workspace{background:var(--pg-study);color:var(--pg-ink);border-color:#d8c6ae}
+.start-study-workspace .start-study-header h1,.start-study-workspace .start-study-header h1 span{color:var(--pg-ink)}
+.start-study-workspace .start-study-header h1 .pg-level-badge{font-size:1em;color:var(--pg-ink)}
+.start-study-lesson-grid>div{border-color:var(--pg-level-accent);background:#fffdf9}
+.start-study-lesson-grid>div>button{background:var(--pg-level-accent);color:var(--pg-ink)}
+.start-study-lesson-grid>div>button:hover{background:color-mix(in srgb,var(--pg-level-accent) 87%,white)}
+.start-study-lesson-grid>div>button span{color:var(--pg-ink)}
+.start-study-lesson-grid>div>button>span:last-child>span{background:#ffffff60;border-color:#10182a25}
+.start-study-workspace a.bg-portugalGreen,.learning-page a.bg-portugalGreen,
+.start-study-workspace button.bg-portugalGreen:not(:disabled),.learning-page button.bg-portugalGreen:not(:disabled){
+  background:var(--pg-level-accent);color:var(--pg-ink);border-color:var(--pg-level-accent);
+}
+.start-study-workspace a.bg-portugalGreen:hover,.learning-page a.bg-portugalGreen:hover,
+.start-study-workspace button.bg-portugalGreen:not(:disabled):hover,.learning-page button.bg-portugalGreen:not(:disabled):hover{filter:brightness(.93)}
+.learning-page .pg-lesson-title{background:var(--pg-study);border-color:#d8c6ae;border-left:6px solid var(--pg-level-accent)}
+.pg-scenario-heading{background:var(--pg-study);color:var(--pg-ink);border-top:6px solid var(--pg-level-accent)}
+.pg-scenario-heading p{color:#3f485b}
+.pg-scenario-heading .pg-level-button{color:var(--pg-ink);background:var(--pg-level-accent);border-color:var(--pg-level-accent)}
+.pg-scenario-heading .pg-level-button span{color:var(--pg-ink)}
+.pg-scenario-next{background:var(--pg-level-accent);color:var(--pg-ink);border-color:var(--pg-level-accent)}
+.pg-scenario-next:disabled{opacity:.5;cursor:not-allowed}
+.pg-scenario-answer:not(:disabled){background:color-mix(in srgb,var(--pg-level-accent) 22%,white);border-color:var(--pg-level-accent)}
+.pg-scenario-answer:not(:disabled):hover{background:color-mix(in srgb,var(--pg-level-accent) 45%,white)}
+
+/* Dashboard: lavender identity; separate section and level accents remain consistent. */
+.dashboard-heading{border-bottom:4px solid var(--pg-dashboard);border-radius:0}
+.dashboard-preview-notice{background:color-mix(in srgb,var(--pg-dashboard) 25%,white);border-color:var(--pg-dashboard);color:var(--pg-ink)}
+.dashboard-preview-cta a:first-child{background:var(--pg-dashboard);color:var(--pg-ink)}
+.dashboard-preview-cta a:last-child{background:var(--pg-subscribe);color:var(--pg-ink);border-color:var(--pg-subscribe)}
+.dashboard-arcade-panel p,.dashboard-study-panel p{color:var(--pg-ink)}
+.dashboard-arcade-panel .dashboard-metric-line strong,.dashboard-study-panel h3,.dashboard-study-panel .dashboard-metric-line strong,.dashboard-proficiency-stage{color:var(--pg-ink)}
+.dashboard-arcade-panel .dashboard-stats-grid>div,.dashboard-study-panel .dashboard-stats-grid>div{background:#ffffff80;border-color:#10182a25;color:var(--pg-ink)}
+.dashboard-arcade-panel .dashboard-stats-grid strong,.dashboard-study-panel .dashboard-stats-grid strong{color:var(--pg-ink)}
+.dashboard-arcade-panel .dashboard-meter,.dashboard-study-panel .dashboard-meter,.dashboard-milestone .dashboard-meter{background:#10182a25}
+.dashboard-arcade-panel .dashboard-meter span,.dashboard-study-panel .dashboard-meter span,.dashboard-milestone .dashboard-meter span{background:var(--pg-navy)}
+.dashboard-level{background:var(--pg-level-accent);color:var(--pg-ink);border-color:var(--pg-navy)}
+.dashboard-level strong,.dashboard-level span,.dashboard-level a{color:var(--pg-ink)}
+.dashboard-detail-panel[aria-labelledby="game-results-heading"]{border-top:5px solid var(--pg-games)}
+.dashboard-detail-panel[aria-labelledby="study-results-heading"]{border-top:5px solid var(--pg-study)}
+.dashboard-game-level-title{border-left:5px solid var(--pg-level-accent);padding-left:.65rem}
+.dashboard-game-result{border-color:var(--pg-level-accent)}
+.dashboard-game-result a{color:var(--pg-level-accent)}
+.dashboard-unlock-links a{background:var(--pg-level-accent);color:var(--pg-ink)}
+.pg-footer-home{background:var(--pg-home);color:var(--pg-ink)}
+.pg-footer-dashboard{background:var(--pg-dashboard);color:var(--pg-ink)}
+
+.pg-footer-home:hover{background:var(--pg-home);filter:brightness(.96)}
+.pg-footer-dashboard:hover{background:var(--pg-dashboard);filter:brightness(.96)}

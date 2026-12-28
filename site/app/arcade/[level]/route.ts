@@ -5,6 +5,7 @@ import { ARCADE_QUESTIONS, type ArcadeLevel } from "@/lib/arcade-content";
 import { CAFE_QUESTIONS } from "@/lib/cafe-content";
 import { MEMORY_QUESTIONS } from "@/lib/memory-content";
 import { ARCADE_HTML } from "@/lib/arcade-html";
+import { PORTULGIZA_THEME_CSS } from "@/lib/brand-theme";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -42,7 +43,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   // Only the authenticated learner's permitted question bank is included in this response.
   const data = JSON.stringify({ config: { level, accountKey, backHref: backLinks[level], accessHref: "/arcade/" + level + "?access=1", progressHref: "/api/arcade/progress?level=" + level }, questions: { [level]: ARCADE_QUESTIONS[level] }, cafeQuestions: { [level]: CAFE_QUESTIONS[level] }, memoryQuestions: { [level]: MEMORY_QUESTIONS[level] } }).replace(/</g, "\\u003c");
   const configScript = "const arcadeData=" + data + ";window.PORTULGIZA_ARCADE_CONFIG=arcadeData.config;window.ARCADE_QUESTIONS=arcadeData.questions;window.CAFE_QUESTIONS=arcadeData.cafeQuestions;window.MEMORY_QUESTIONS=arcadeData.memoryQuestions;";
-  return new NextResponse(ARCADE_HTML.replace("/* PORTULGIZA_ARCADE_CONFIG */", () => configScript), {
+  return new NextResponse(ARCADE_HTML.replace("</style>", () => "</style><style>" + PORTULGIZA_THEME_CSS + "</style>").replace("/* PORTULGIZA_ARCADE_CONFIG */", () => configScript), {
     headers: {
       ...noStore,
       "Content-Type": "text/html; charset=UTF-8",

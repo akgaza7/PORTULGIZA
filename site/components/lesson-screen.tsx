@@ -76,7 +76,7 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
   }
 
   return (
-    <main className="page-shell learning-page">
+    <main className="page-shell learning-page" data-learning-level="start">
       <Link href="/study/start" className="text-sm font-semibold text-portugalGreen transition hover:text-ink">
         ← START Study
       </Link>
@@ -86,8 +86,8 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
       </div>
 
       <section className="mt-6">
-        <div className="card-surface p-6 sm:p-8">
-          <p className="text-sm font-bold uppercase tracking-[0.24em] text-portugalGreen">START</p>
+        <div className="card-surface pg-lesson-title p-6 sm:p-8">
+          <p className="pg-level-badge text-sm font-bold uppercase tracking-[0.12em]">START</p>
           <h1 className="mt-5 text-4xl font-semibold">{lesson.title}</h1>
         </div>
       </section>
@@ -135,7 +135,7 @@ export function LessonScreen({ lesson }: LessonScreenProps) {
         />
         <section>
           <div className="mb-5">
-            <p className="eyebrow">Practice games</p>
+            <p className="eyebrow">Guided practice</p>
             <h2 className="mt-2 font-display text-4xl font-bold">Learn by hearing</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/60">
               Hear useful European Portuguese, rebuild each sentence, and train your ear with immediate, friendly feedback.

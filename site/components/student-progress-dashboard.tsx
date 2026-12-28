@@ -226,12 +226,12 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         {progression&&<div className="dashboard-unlock-status" data-passed={progression.startPassed}>
           <strong>{progression.startPassed?(progression.unlocked.smooth?"🏆 START passed — SMOOTH unlocked!":"🏆 START passed — subscribe to unlock SMOOTH"):"SMOOTH unlocks when you pass both START Games and START Study"}</strong>
           <p>{!progression.startPassed?`${7-progression.startGamesPassed} games and ${progression.startStudyTotal-progression.startStudyPassed} Study lessons left to pass. An active subscription is also required.`:progression.unlocked.smooth?"Congratulations! Your progress has earned the next level.":"Your passes are saved. You also need an active subscription."}</p>
-          {progression.unlocked.smooth&&<div className="dashboard-unlock-links"><Link href="/arcade/smooth">SMOOTH Games</Link><Link href="/lesson/greetings?level=Intermediate#translate-crisis-game">SMOOTH Study</Link></div>}
+          {progression.unlocked.smooth&&<div className="dashboard-unlock-links" data-learning-level="smooth"><Link href="/arcade/smooth">SMOOTH Games</Link><Link href="/lesson/greetings?level=Intermediate#translate-crisis-game">SMOOTH Study</Link></div>}
         </div>}
         {progression?.startPassed&&<div className="dashboard-unlock-status" data-passed={progression.smoothPassed}>
           <strong>{progression.smoothPassed?(progression.unlocked.sturdy?"🏆 SMOOTH passed — STURDY unlocked!":"🏆 SMOOTH passed"):"Your next milestone: pass SMOOTH"}</strong>
           <p>Games passed: {progression.smoothGamesPassed}/7. Study: {progression.smoothStudy?`best sentence challenge ${progression.smoothStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (80% required). Both paths must be passed to unlock STURDY.</p>
-          {progression.unlocked.sturdy&&<div className="dashboard-unlock-links"><Link href="/arcade/sturdy">STURDY Games</Link><Link href="/lesson/greetings?level=Advanced#translate-crisis-game">STURDY Study</Link></div>}
+          {progression.unlocked.sturdy&&<div className="dashboard-unlock-links" data-learning-level="sturdy"><Link href="/arcade/sturdy">STURDY Games</Link><Link href="/lesson/greetings?level=Advanced#translate-crisis-game">STURDY Study</Link></div>}
         </div>}
         {progression?.smoothPassed&&<div className="dashboard-unlock-status" data-passed={progression.sturdyPassed}><strong>{progression.sturdyPassed?"🏆 Muito bem! All three levels passed!":"Your final milestone: pass STURDY"}</strong><p>Games passed: {progression.sturdyGamesPassed}/7. Study: {progression.sturdyStudy?`best sentence challenge ${progression.sturdyStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (80% required).</p></div>}
       </section>
@@ -275,7 +275,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
       <section className="dashboard-detail-panel" aria-labelledby="game-results-heading">
         <h3 id="game-results-heading">Arcade game results</h3>
         <p>See your best points, answer accuracy, vocabulary learned and next practice target for each game.</p>
-        {!summary?<p role="status">{state==="error"?"Game results could not be loaded.":"Loading saved game results…"}</p>:summary.levels.filter(level=>level.unlocked||level.rounds>0).map(level=><div key={level.level} className="dashboard-game-level">
+        {!summary?<p role="status">{state==="error"?"Game results could not be loaded.":"Loading saved game results…"}</p>:summary.levels.filter(level=>level.unlocked||level.rounds>0).map(level=><div key={level.level} className="dashboard-game-level" data-learning-level={level.level}>
           <div className="dashboard-game-level-title"><h4>{level.level.toUpperCase()} Games</h4><span>{level.gamesPassed}/7 games passed · {level.streak} day streak · {level.rounds} rounds</span></div>
           <div className="dashboard-game-grid">{Object.entries(level.games).map(([id,g])=><article key={id} className="dashboard-game-result">
             <div className="dashboard-game-result-title"><h5>{gameNames[id]}</h5><span data-passed={g.passed}>{g.passed?"✓ Passed":g.rounds?"Keep practising":"Not played"}</span></div>

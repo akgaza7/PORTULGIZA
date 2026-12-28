@@ -32,7 +32,7 @@ export function PageFooterNavigation() {
         {!isHomePage ? (
           <Link
             href="/"
-            className="rounded-full border border-ocean/20 bg-white px-5 py-3 text-sm font-semibold text-ocean transition hover:border-ocean hover:bg-sky/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+            className="pg-footer-home rounded-full border border-ocean/20 px-5 py-3 text-sm font-semibold text-ocean transition hover:border-ocean hover:bg-sky/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
           >
             Home
           </Link>
@@ -41,7 +41,7 @@ export function PageFooterNavigation() {
         {showDashboard ? (
           <Link
             href="/dashboard"
-            className="rounded-full bg-portugalGreen px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
+            className="pg-footer-dashboard rounded-full px-5 py-3 text-sm font-semibold transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
           >
             Dashboard
           </Link>

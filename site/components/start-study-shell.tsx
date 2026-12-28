@@ -56,10 +56,10 @@ export function StartStudyShell() {
   if (!access.canAccessStart) return <main className="page-shell py-6"><section className="card-surface p-6"><h1 className="font-display text-3xl font-bold">STUDY level START</h1><p className="mt-3">Your learning access could not be confirmed. Sign in to continue your trial or subscription.</p><Link href="/sign-in" className="mt-4 inline-flex rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">Log in</Link></section></main>;
 
   return <main className="page-shell start-study-page">
-    <section className="start-study-workspace" data-expanded={openLesson!==null} aria-label="START Study learning area">
+    <section className="start-study-workspace" data-learning-level="start" data-expanded={openLesson!==null} aria-label="START Study learning area">
     <header className="start-study-header">
       <div>
-        <h1>STUDY <span>level</span> START</h1>
+        <h1>STUDY <span>level</span> <strong className="pg-level-badge">START</strong></h1>
       </div>
       <VoiceControls compact />
     </header>
