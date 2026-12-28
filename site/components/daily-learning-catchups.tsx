@@ -78,13 +78,13 @@ export function DailyLearningCatchups() {
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap" role="group" aria-label="Daily learning catch-up preference">
         <button type="button" aria-pressed={optedIn === true} disabled={loading || saving || optedIn === null}
           onClick={() => void savePreference(true)}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-portugalGreen/30 bg-portugalGreen/5 px-4 py-2.5 font-semibold text-portugalGreen transition hover:bg-portugalGreen/10 disabled:opacity-60 sm:w-36">
+          className="pg-decision inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-portugalGreen/30 bg-portugalGreen/5 px-4 py-2.5 font-semibold text-portugalGreen transition hover:bg-portugalGreen/10 disabled:opacity-60 sm:w-36">
           <span className="flex h-5 w-5 items-center justify-center rounded border border-portugalGreen" aria-hidden="true">{optedIn === true && "✓"}</span>
           Opt in
         </button>
         <button type="button" aria-pressed={optedIn === false} disabled={loading || saving || optedIn === null}
           onClick={() => void savePreference(false)}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ocean/20 bg-white px-4 py-2.5 font-semibold text-ocean transition hover:bg-sky/10 disabled:opacity-60 sm:w-36">
+          className="pg-decision inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ocean/20 bg-white px-4 py-2.5 font-semibold text-ocean transition hover:bg-sky/10 disabled:opacity-60 sm:w-36">
           <span className="flex h-5 w-5 items-center justify-center rounded border border-ocean/40" aria-hidden="true">{optedIn === false && "✓"}</span>
           Opt out
         </button>

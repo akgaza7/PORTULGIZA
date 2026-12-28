@@ -186,7 +186,7 @@ export function Flashcards({ phrases, onPractice, onListen, onAnswer }: Flashcar
 
       <div className="mt-4 grid min-h-20 grid-cols-[1fr_auto_1fr] items-center gap-2">
         {state.revealed && !state.correct && !state.locked ? (
-          <button type="button" onClick={tryAgain} className="justify-self-start rounded-full bg-portugalRed px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink">
+          <button type="button" onClick={tryAgain} className="pg-start-action justify-self-start rounded-full bg-portugalRed px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink">
             Try again
           </button>
         ) : (
@@ -194,7 +194,7 @@ export function Flashcards({ phrases, onPractice, onListen, onAnswer }: Flashcar
             type="button"
             onClick={submitAnswer}
             disabled={!state.selected || state.revealed || state.locked}
-            className="justify-self-start rounded-full bg-clay px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
+            className="pg-decision justify-self-start rounded-full bg-clay px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
           >
             {state.locked ? "Revise first" : state.correct ? "Submitted" : "Submit"}
           </button>

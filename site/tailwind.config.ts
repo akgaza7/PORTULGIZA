@@ -5,10 +5,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#12211a",
+        ink: "#10182a",
         moss: "#dfece4",
         pine: "#204533",
-        sand: "#f6f3ec",
+        sand: "#fff8ec",
         coral: "#ff8d6d",
         gold: "#f2c66d",
         ocean: "#0d4b74",

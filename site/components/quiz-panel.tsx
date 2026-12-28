@@ -241,7 +241,7 @@ export function QuizPanel({ questions, phraseBuilderComplete, onComplete, onList
         <button
           type="button"
           onClick={restartQuiz}
-          className="mt-6 rounded-full bg-portugalGreen px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink"
+          className="pg-start-action mt-6 rounded-full bg-portugalGreen px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink"
         >
           Retake quiz
         </button>
@@ -289,7 +289,7 @@ export function QuizPanel({ questions, phraseBuilderComplete, onComplete, onList
         type="button"
         onClick={submitAnswer}
         disabled={!selected}
-        className="mt-6 rounded-full bg-clay px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-50"
+        className="pg-decision mt-6 rounded-full bg-clay px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-50"
       >
         {currentIndex === questions.length - 1 ? "Submit final answer" : "Submit answer"}
       </button>

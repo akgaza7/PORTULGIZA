@@ -208,7 +208,7 @@ export function ListeningMatch({ lesson, onComplete, onListen, onAnswer }: Liste
           type="button"
           disabled={!selected}
           onClick={continueGame}
-          className={`shrink-0 rounded-full px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/45 ${selected && !isCorrect ? "bg-clay" : "bg-portugalGreen"}`}
+          className={`${selected && !isCorrect ? "pg-start-action" : "pg-decision"} shrink-0 rounded-full px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/45 ${selected && !isCorrect ? "bg-clay" : "bg-portugalGreen"}`}
         >
           {!selected
             ? "Choose an answer first"

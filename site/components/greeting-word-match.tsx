@@ -132,7 +132,7 @@ export function CoreWordMatch({ phrases, lessonSlug, title, coreLabel, itemLabel
         <button
           type="button"
           onClick={handleReview}
-          className="pg-study-control min-h-11 rounded-full bg-[#F8E7D4] px-5 py-2 text-sm font-bold text-black transition hover:bg-[#F1D7BB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className={`${showReview && complete ? "pg-start-action" : "pg-decision"} pg-study-control min-h-11 rounded-full bg-[#F8E7D4] px-5 py-2 text-sm font-bold text-black transition hover:bg-[#F1D7BB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black`}
         >
           {showReview ? (complete ? "Start again" : "Continue matching") : "Words Translated"}
         </button>

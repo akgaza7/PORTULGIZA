@@ -50,7 +50,7 @@ export function VoiceControls({ inline = false, compact = false }: { inline?: bo
           setVoiceNotice("");
           setVoiceEnabled(!isVoiceEnabled());
         }}
-        className={`pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold shadow-soft transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen ${enabled ? "border-portugalGreen bg-portugalGreen text-white" : "border-portugalGreen/30 bg-white text-portugalGreen"}`}
+        className={`pg-audio-control pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold shadow-soft transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen ${enabled ? "border-portugalGreen bg-portugalGreen text-white" : "border-portugalGreen/30 bg-white text-portugalGreen"}`}
       >
         <span aria-hidden="true">{enabled ? "🔊" : "🔇"}</span>
         Voice {enabled ? "on" : "off"}

@@ -165,13 +165,13 @@ export function SupermarketRoleplay({ onAnswer }: SupermarketRoleplayProps) {
             type="button"
             onClick={checkAnswer}
             disabled={selectedIds.length !== wordTiles.length}
-            className="rounded-full bg-clay px-6 py-3 font-bold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-40"
+            className="pg-decision rounded-full bg-clay px-6 py-3 font-bold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             Check sentence
           </button>
         ) : null}
         {result === "incorrect" ? (
-          <button type="button" onClick={resetAttempt} className="rounded-full bg-portugalRed px-6 py-3 font-bold text-white transition hover:bg-ink">
+          <button type="button" onClick={resetAttempt} className="pg-start-action rounded-full bg-portugalRed px-6 py-3 font-bold text-white transition hover:bg-ink">
             {revisionRequired ? "Revise and restart" : "Try again"}
           </button>
         ) : null}

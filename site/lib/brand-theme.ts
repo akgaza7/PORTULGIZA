@@ -7,23 +7,30 @@ export const PORTULGIZA_THEME_CSS = `
   --pg-navy:#141e38;
   --pg-ink:#10182a;
   --pg-cream:#f8e7d4;
-  --pg-home:#e9eef9;
-  --pg-games:#50edc0;
-  --pg-study:#f3e4cf;
-  --pg-dashboard:#c2b6ff;
-  --pg-subscribe:#ffdc78;
-  --pg-start:#50edc0;
-  --pg-smooth:#c2b6ff;
-  --pg-sturdy:#ffdc78;
+  --pg-home:#dddddd;
+  --pg-games:#44aa99;
+  --pg-study:#f3e8d6;
+  --pg-dashboard:#332288;
+  --pg-subscribe:#ddcc77;
+  --pg-start:#44aa99;
+  --pg-smooth:#aa4499;
+  --pg-sturdy:#ddcc77;
   --pg-success:#046a38;
   --pg-error:#c8102e;
-  --pg-decision:#78c7ff;
-  --pg-action-start:#ff8d6d;
+  --pg-decision:#88ccee;
+  --pg-action-start:#cc6677;
   --pg-level-accent:var(--pg-start);
+  --pg-level-ink:var(--pg-ink);
+  --pg-level-on-dark:var(--pg-start);
+  --pg-dashboard-ink:#ffffff;
+  --pg-reading:#fff8ec;
+  --pg-games-surface:#cbe6de;
+  --pg-decision-border:#415f78;
+  --pg-action-border:#882255;
 }
-[data-learning-level="start"],.learning-choice-level--start,.dashboard-level--start{--pg-level-accent:var(--pg-start)}
-[data-learning-level="smooth"],.learning-choice-level--smooth,.dashboard-level--smooth{--pg-level-accent:var(--pg-smooth)}
-[data-learning-level="sturdy"],.learning-choice-level--sturdy,.dashboard-level--sturdy{--pg-level-accent:var(--pg-sturdy)}
+[data-learning-level="start"],.learning-choice-level--start,.dashboard-level--start{--pg-level-accent:var(--pg-start);--pg-level-ink:var(--pg-ink);--pg-level-on-dark:var(--pg-start)}
+[data-learning-level="smooth"],.learning-choice-level--smooth,.dashboard-level--smooth{--pg-level-accent:var(--pg-smooth);--pg-level-ink:#ffffff;--pg-level-on-dark:#e3b8db}
+[data-learning-level="sturdy"],.learning-choice-level--sturdy,.dashboard-level--sturdy{--pg-level-accent:var(--pg-sturdy);--pg-level-ink:var(--pg-ink);--pg-level-on-dark:var(--pg-sturdy)}
 .pg-header,.pg-header *{box-sizing:border-box}
 .pg-header{
   --pg-header-side-width:clamp(12rem,24vw,23rem);
@@ -49,10 +56,10 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-nav .pg-nav-home{background:var(--pg-home)}
 .pg-nav .pg-nav-study{background:var(--pg-study)}
 .pg-nav .pg-nav-games{background:var(--pg-games)}
-.pg-nav .pg-nav-dashboard{background:var(--pg-dashboard)}
+.pg-nav .pg-nav-dashboard{background:var(--pg-dashboard);color:var(--pg-dashboard-ink);border:1px solid #c5b9e5}
 .pg-nav .pg-nav-subscribe{background:var(--pg-subscribe);flex-direction:column;gap:.1rem;font-size:.86rem;padding:.48rem .7rem}
 .pg-nav-subscribe small{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-.pg-nav .pg-nav-item:hover{filter:brightness(1.08)}
+.pg-nav .pg-nav-item:hover{box-shadow:0 0 0 2px #fff}
 .pg-nav .pg-nav-item[aria-current="page"]{box-shadow:0 0 0 2px #fff,inset 0 0 0 2px var(--pg-navy)}
 .pg-header a:focus-visible,.pg-header button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pg-header-picture{position:relative;width:100%;aspect-ratio:2.3;overflow:hidden;border-radius:1rem}
@@ -60,10 +67,10 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-trial-row:has(#home-trial-info:not(:empty)){display:grid;grid-template-columns:minmax(0,1fr) var(--pg-header-side-width);gap:.85rem;padding:.8rem .5rem 0}
 .pg-trial-row #home-trial-info{grid-column:2}
 .pg-trial-row:has(#home-trial-info:empty){display:none}
-.pg-level-badge,.pg-level-button{background:var(--pg-level-accent);color:var(--pg-ink);border:1px solid var(--pg-level-accent);border-radius:.65rem;font-weight:800}
+.pg-level-badge,.pg-level-button{background:var(--pg-level-accent);color:var(--pg-level-ink);border:1px solid var(--pg-level-accent);border-radius:.65rem;font-weight:800}
 .pg-level-badge{display:inline-flex;padding:.25em .5em;align-items:center}
 .pg-level-button[aria-pressed="true"]{outline:2px solid var(--pg-ink);outline-offset:2px}
-.pg-level-button:disabled{opacity:.68;cursor:not-allowed}
+.pg-level-button:disabled{cursor:not-allowed;border-style:dashed}
 @media(min-width:1024px) and (max-width:1180px){.pg-header{--pg-header-side-width:clamp(10rem,20vw,14rem)}}
 @media(max-width:1023px){
   .pg-header{--pg-header-side-width:clamp(12rem,39vw,21rem)}
@@ -90,20 +97,30 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade .headstatus{display:flex;justify-content:flex-end;gap:.45rem;padding:.45rem .25rem}
 .pg-arcade.playing .headstatus>span{display:none}
 @media(max-width:759px){.pg-arcade.playing .pg-header{--pg-header-side-width:100%}.pg-arcade.playing .pg-header-bar{gap:.35rem}.pg-arcade.playing .pg-nav .pg-nav-item{font-size:.8rem;min-height:40px}.pg-arcade.playing .pg-brand-copy>span{font-size:.62rem}}
+ .pg-decision,.pg-start-action{text-transform:uppercase}
 /* Action purpose is distinct from the learner's level. */
-.pg-decision:not(:disabled){
-  background:color-mix(in srgb,var(--pg-decision) 20%,white)!important;
-  color:var(--pg-ink)!important;border-color:var(--pg-decision)!important;
+.pg-decision:not(:disabled),.pg-arcade #gameDirectionPicker button.pg-decision:not(:disabled),.arcade-taster .pg-decision:not(:disabled){
+  background:var(--pg-decision)!important;color:var(--pg-ink)!important;border-color:var(--pg-decision-border)!important;text-transform:uppercase;
 }
 .pg-decision:not(:disabled):hover,.pg-decision[aria-pressed="true"]:not(:disabled){
-  background:var(--pg-decision)!important;color:var(--pg-ink)!important;border-color:var(--pg-decision)!important;
+  box-shadow:inset 0 0 0 2px var(--pg-ink);
 }
-.pg-decision[aria-pressed="true"]:not(:disabled){box-shadow:inset 0 0 0 2px var(--pg-ink)}
-.pg-decision:focus-visible,.pg-start-action:focus-visible{outline:3px solid var(--pg-decision)!important;outline-offset:3px}
-.pg-start-action,.pg-start-action:not(:disabled):hover{background:var(--pg-action-start)!important;color:var(--pg-ink)!important;border-color:var(--pg-action-start)!important;font-weight:800;text-transform:uppercase}
-.pg-start-action:not(:disabled):hover{filter:brightness(1.05)}
-.pg-start-action:disabled{opacity:.55;cursor:not-allowed}
-.pg-arcade #gameDirectionPicker button.pg-decision:not(:disabled),.arcade-taster .pg-decision:not(:disabled){background:#23304c!important;color:#d9efff!important}
-.pg-arcade #gameDirectionPicker button.pg-decision:not(:disabled):hover,.pg-arcade #gameDirectionPicker button.pg-decision[aria-pressed="true"]:not(:disabled),.arcade-taster .pg-decision:not(:disabled):hover,.arcade-taster .pg-decision[aria-pressed="true"]:not(:disabled){background:var(--pg-decision)!important;color:var(--pg-ink)!important}
+.pg-decision[aria-pressed="true"]:not(:disabled){box-shadow:inset 0 0 0 3px var(--pg-ink)}
+.pg-decision:disabled,.pg-start-action:disabled{
+  background:var(--pg-home)!important;color:var(--pg-ink)!important;border:1px dashed #526477!important;opacity:1!important;cursor:not-allowed;
+}
+.pg-start-action:not(:disabled){
+  background:var(--pg-action-start)!important;color:var(--pg-ink)!important;border-color:var(--pg-action-border)!important;font-weight:800;text-transform:uppercase;
+}
+.pg-start-action:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--pg-ink);filter:none}
+.pg-decision:focus-visible,.pg-start-action:focus-visible,.pg-level-button:focus-visible{outline:3px solid var(--pg-ink)!important;outline-offset:3px;box-shadow:0 0 0 3px white}
+.pg-arcade .pg-decision:focus-visible,.pg-arcade .pg-start-action:focus-visible{outline-color:white!important;box-shadow:0 0 0 3px var(--pg-navy)}
+/* Audio settings retain their own neutral controls, never a level colour. */
+.pg-audio-control,.pg-arcade .headstatus .iconbtn,.pg-arcade #pauseVoiceToggle{
+  background:var(--pg-home)!important;color:var(--pg-ink)!important;border:1px solid #526477!important;text-transform:uppercase;
+}
+.pg-audio-control[aria-pressed="true"],.pg-arcade .headstatus .iconbtn[aria-pressed="true"],.pg-arcade #pauseVoiceToggle[aria-pressed="true"]{
+  box-shadow:inset 0 0 0 2px var(--pg-ink);
+}
 .pg-arcade.playing .headstatus{padding:.24rem .2rem}
 `;

@@ -1,39 +1,26 @@
-# Portulgiza colour and navigation specification
-Established 28 December 2026. Source of truth: `site/lib/brand-theme.ts` exports the shared CSS tokens and header styles for both Next.js and the standalone Arcade.
+# Portulgiza colour and navigation specification — approved
+Approved 28 December 2026. Based on the Tol Muted colour-blind-friendly palette supplied by the owner, with warm neutral reading surfaces. The single source of truth is `site/lib/brand-theme.ts` (shared between Next.js and standalone Arcade).
 
-## Section identity (menu, home cards, dashboard summaries)
-| Area | Colour | Hex | CSS token |
-|---|---|---|---|
-| Home | Cool off-white | #E9EEF9 | --pg-home |
-| Study | Warm beige | #F3E4CF | --pg-study |
-| Games | Mint/turquoise | #50EDC0 | --pg-games |
-| Dashboard | Lavender | #C2B6FF | --pg-dashboard |
-| Subscribe | Warm gold | #FFDC78 | --pg-subscribe |
+## Approved colour roles
+| Role | Colour | Background | Foreground | Text contrast | CSS token |
+|---|---|---|---|---|---|
+| HOME / neutral | Grey | #DDDDDD | #10182A | 13.04:1 | --pg-home |
+| GAMES / START level | Muted teal | #44AA99 | #10182A | 6.29:1 | --pg-games / --pg-start |
+| STUDY | Warm beige | #F3E8D6 | #10182A | 14.61:1 | --pg-study |
+| DASHBOARD | Indigo | #332288 | #FFFFFF | 12.17:1 | --pg-dashboard |
+| SMOOTH level | Muted purple | #AA4499 | #FFFFFF | 5.26:1 | --pg-smooth |
+| SUBSCRIBE / STURDY level | Muted gold | #DDCC77 | #10182A | 10.94:1 | --pg-subscribe / --pg-sturdy |
+| CHOOSE / language / answer selections | Sky blue | #88CCEE | #10182A | 10.05:1 | --pg-decision |
+| START GAME / START LESSON / RESTART | Muted rose | #CC6677 | #10182A | 4.83:1 | --pg-action-start |
+| Reading surface | Warm cream | #FFF8EC | #10182A | 16.77:1 | --pg-reading |
 
-## Level identity (both Games and Study)
-| Level | Difficulty | Colour | Hex | CSS token |
-|---|---|---|---|---|
-| START | Beginner | Mint | #50EDC0 | --pg-start |
-| SMOOTH | Intermediate | Lavender | #C2B6FF | --pg-smooth |
-| STURDY | Advanced | Gold | #FFDC78 | --pg-sturdy |
+All listed default text pairs meet WCAG AA 4.5:1 for normal text. White lettering is required on indigo and muted purple. Never darken the rose or lighten the purple for hover; use a visible outline rather than reduce text contrast. The navy header (#141E38) and original cream logo plate (#F8E7D4) remain. Games reading-heavy dashboard tiles use a softened teal #CBE6DE with navy chart bars; Study uses beige. Use pale purple #E3B8DB for SMOOTH lettering on dark game surfaces, not as the level button fill.
 
-## Action identity (all levels; proposed colours established for review)
-| Purpose | Colour | Hex | CSS token |
-|---|---|---|---|
-| Choose / select, including either language | Sky blue | #78C7FF | --pg-decision |
-| Start / begin / play again | Coral | #FF8D6D | --pg-action-start |
-
-Use `pg-decision` on neutral and selected choice controls; selected state uses the blue fill, an inset outline and pressed accessibility state. Use `pg-start-action` only for beginning or restarting activities, not for the START level label or level navigation. Correct/incorrect answer feedback retains its semantic colours.
-
-## Foundation and feedback
-- Navy #141E38: shared header and dark game frames/arcade surfaces.
-- Cream #F8E7D4: logo panel.
-- Ink #10182A: text on the light accent colours.
-- Success #046A38 and error #C8102E remain independent of level colours. Never rely on colour alone for pass/fail, locked states or answers; keep the text and symbols.
-- Keep the exact accent on level controls, badges, headings/stripes and associated lesson plan; use lighter tints for neutral answer backgrounds where needed for readability.
-- Use exact section colours for the home Games and Study panels and their Dashboard summary panels. Dark game cabinets/artwork are retained for game readability; use level accents on level outlines and labels. Use the action colours for decision and Start controls.
-- A level accent has the same meaning everywhere, irrespective of whether the learner is playing a game or studying. Mark locked levels with a lock and reduced emphasis, not a different level colour.
-- Only genuine access checks, not colours, govern access.
+## Rules
+- Section identity colours match navigation and home panels; START/SMOOTH/STURDY colours apply to level badges, lesson titles, cards and controls in both Games and Study. Use `data-learning-level="start|smooth|sturdy"` with `--pg-level-accent`, `--pg-level-ink` and `--pg-level-on-dark`.
+- Use `pg-decision` on choice controls, including both language directions. Use `pg-start-action` only on beginning/restarting activities, never level navigation. Indicate the selected option using a visible outline and pressed state. Retain explicit disabled/locked labels and symbols; do not rely on colour alone.
+- Audio preferences use neutral grey with written on/off labels. Correct/incorrect feedback retains separate success #046A38 and error #C8102E, with text and symbols. Preserve gameplay artwork, meaningful game-state colours, scoring, access and subscription rules.
+- Use neutral surfaces and dark text for longer reading; use role colours on controls and section/level accents. All primary text combinations, borders, focus and interactive states should be checked in context; palette compliance alone isn't a full accessibility audit.
 
 ## Header
 The same navy header, original wordmark (without old tagline), two-line learning copy, navigation and community illustration are used on user-facing pages. The homepage omits Home; every other page includes Home, Study, Games, Dashboard and Subscribe. Dashboard wording is consistent. All navigation buttons use uppercase lettering. Game pages use one pre-round overlay inside the selected game's cabinet; both language choices sit side by side above the Start Game button. The language stays locked throughout the round. Return to the game list via GAMES in the header. In active arcade games the same header is compact to preserve the playing area; voice/effects remain accessible just below it.
@@ -42,20 +29,6 @@ The same navy header, original wordmark (without old tagline), two-line learning
 Add or update a colour in the shared tokens, and reuse `var(--pg-…)` in CSS. For level-scoped elements add `data-learning-level="start|smooth|sturdy"` and use `var(--pg-level-accent)`. Update this guide when agreeing a palette change. Keep progression, subscriptions, permissions and scoring separate from visual changes.
 
 
-## Inclusive learning and dashboard guidance (28 December 2026)
-There is no universally best learning colour. Use consistent role colours, high contrast, calm backgrounds, and written labels and symbols (not colour alone). Existing accent colours remain for navigation, level and action identity; use pastel shades for reading-heavy surfaces. The at-a-glance dashboard uses the softer Games mint #C5E7DE, Study beige #F3E8D6, cream #FFF8EC and navy text/bars. The rest of the palette has not been changed pending review.
-
-| Purpose | Current vivid accent | Suggested softer supporting surface |
-|---|---|---|
-| START / Games | #50EDC0 | #C5E7DE |
-| SMOOTH / Dashboard | #C2B6FF | #DAD5F5 |
-| STURDY / Subscribe | #FFDC78 | #F6DF9F |
-| Choice / language direction | #78C7FF | #B8D9F2 |
-| Start activity | #FF8D6D | #F4B8A6 |
-| Study | #F3E4CF | #F3E8D6 |
-| Home / neutral | #E9EEF9 | #FFF8EC |
-Use navy ink #10182A on light colours. These pairings exceed 4.5:1 for normal text; separately verify text, focus styles, borders, and control states in the actual UI. Never rely on hue for correctness or locks. Keep text plus symbols and visible outlines. Use the existing grammatical characters once per group, together with written feminine/masculine labels, not gender-coded colours.
-
 ### Typography and learning layout
 Use Arial/Helvetica or similarly readable sans-serif, short uppercase control labels, headings and vocabulary choices. Keep longer explanations and translations in sentence case because long all-capitals text is harder to scan. Maintain 16px or larger learning text, adequate line spacing, visible focus, responsive layouts and clear buttons. Preserve exact Portuguese spelling, accents, casing in stored data and speech. START vocabulary dropdowns: Greetings, Reply to Greetings, Food, Food Conversations, Numbers, Numbers in sentences, Travel. All follow the START colour; the same principle applies to the SMOOTH and STURDY Study sentence challenges and the seven Arcade games (Hangman, Word Match, Neon Surge, Piglet Dash, Bubble Speak, Café Rush, Word Maze).
 
@@ -63,6 +36,7 @@ Use Arial/Helvetica or similarly readable sans-serif, short uppercase control la
 Place the level journey, separate Games accuracy and Study mastery bars, next milestone and a specific next practice recommendation at the top. Do not treat game points as proficiency or average the two scores. Keep the existing full pass checklists, skill breakdown, first-versus-latest quiz scores and detailed review lists on one page. Recommend activities using actual saved results and existing progression rules; never manufacture scores. The preview uses explicitly fictional data, and the logged-in dashboard uses saved data.
 
 ### References
+- Paul Tol's colour schemes: https://personal.sron.nl/~pault/
 - W3C WCAG use of colour: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
 - W3C WCAG contrast: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
 - W3C cognitive accessibility: https://www.w3.org/WAI/WCAG2/supplemental/patterns/o2p04-page-important/

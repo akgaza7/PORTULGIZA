@@ -241,7 +241,7 @@ export function PhraseBuilder({ lesson, onComplete, onAttempt }: PhraseBuilderPr
           type="button"
           disabled={!selected.length}
           onClick={result ? continueGame : checkAnswer}
-          className="shrink-0 rounded-full bg-clay px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-40"
+          className={`${result === "incorrect" ? "pg-start-action" : "pg-decision"} shrink-0 rounded-full bg-clay px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink disabled:cursor-not-allowed disabled:opacity-40`}
         >
           {result === "incorrect" ? "Try again" : result === "correct" ? "Next phrase" : "Check phrase"}
         </button>

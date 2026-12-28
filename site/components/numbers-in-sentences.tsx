@@ -223,11 +223,11 @@ export function NumbersInSentences({ onAttempt, onComplete }: NumbersInSentences
               ) : null}
               <div className="mt-4">
                 {!checked ? (
-                  <button type="button" disabled={!selectedAnswer} onClick={checkAnswer} className="rounded-full bg-portugalGreen px-5 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">Check answer</button>
+                  <button type="button" disabled={!selectedAnswer} onClick={checkAnswer} className="pg-decision rounded-full bg-portugalGreen px-5 py-3 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">Check answer</button>
                 ) : correct ? (
-                  <button type="button" onClick={nextQuestion} className="rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">{questionIndex === questions.length - 1 ? "Finish" : "Next"}</button>
+                  <button type="button" onClick={nextQuestion} className="pg-decision rounded-full bg-portugalGreen px-5 py-3 font-bold text-white">{questionIndex === questions.length - 1 ? "Finish" : "Next"}</button>
                 ) : (
-                  <button type="button" onClick={tryAgain} className="rounded-full bg-portugalBlue px-5 py-3 font-bold text-white">Try again</button>
+                  <button type="button" onClick={tryAgain} className="pg-start-action rounded-full bg-portugalBlue px-5 py-3 font-bold text-white">Try again</button>
                 )}
               </div>
             </div>
