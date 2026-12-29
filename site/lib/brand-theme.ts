@@ -551,4 +551,11 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=piglet] .piglet-target strong,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-long=true] strong,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true] strong{font:650 var(--bird-font,11px)/1.02 Arial,Helvetica,sans-serif!important;left:60%;top:73%;width:60%;letter-spacing:0;text-transform:none;padding:0}
 @media(max-width:600px){.pg-arcade.playing #playPage[data-game=piglet] .quiz .question{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);min-height:44px}.pg-arcade.playing #playPage[data-game=piglet] #question{font-size:clamp(12px,3.8vw,16px)!important}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{height:clamp(238px,calc(100dvh - 270px),490px)!important}}
 
+
+/* Colour sorting tests recall: unlabelled glossy colour counters, neutral column labels. */
+.pg-drop-tray .pg-colour-chip{display:block;width:42px;height:42px;min-height:42px;border-radius:50%;padding:0;border:2px solid #fff9}
+.pg-drop-board[data-stage=colours] .pg-drop-label{box-shadow:inset 0 -2px #a9d3fa;font-weight:700}
+.pg-drop-board[data-stage=colours] .pg-drop-slot{width:clamp(27px,5.1vh,46px);height:clamp(27px,5.1vh,46px);border-radius:50%;justify-self:center}
+.pg-drop-board[data-stage=colours] .pg-drop-slot .pg-colour-chip{width:100%;height:100%;border-radius:50%;padding:0}
+
 `;
