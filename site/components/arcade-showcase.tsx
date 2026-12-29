@@ -295,7 +295,7 @@ const games = [
   {id:"hangman",name:"Hangman"},{id:"match",name:"Match the Item"},{id:"neon",name:"Word Fishing"},
   {id:"piglet",name:"Cat Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Builder"},{id:"food",name:"Match the Food"},{id:"drop",name:"Token Drop"}
 ] as const;
-const levels = [{id:"start"},{id:"smooth"},{id:"sturdy"}] as const;
+const levels = [{id:"start",difficulty:"Beginner"},{id:"smooth",difficulty:"Intermediate"},{id:"sturdy",difficulty:"Advanced"}] as const;
 type GameLevel = typeof levels[number]["id"];
 type Game = typeof games[number];
 function isTaster(id: Game["id"]): id is TasterGame { return id==="match"||id==="hangman"||id==="maze"; }
@@ -339,11 +339,11 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAcc
   const previous=level==="smooth"?"START":"SMOOTH";
   return <>
     <section aria-labelledby="arcade-heading" className="learning-choice-panel learning-choice-panel--arcade">
-      <div className="learning-choice-header"><h2 id="arcade-heading">GAMES</h2></div>
-      <div className="learning-choice-levels" role="group" aria-label="Game level">
+      <div className="learning-choice-header"><h2 id="arcade-heading">Game mode learning</h2></div>
+      <div className="learning-choice-levels" role="group" aria-label="Game mode learning level">
         {levels.map(item=><article key={item.id} className={"learning-choice-level learning-choice-level--"+item.id}>
           <div className="learning-choice-frame">
-            <button type="button" aria-pressed={level===item.id} aria-controls="game-library" onClick={()=>setLevel(item.id)} className="learning-choice-action">{item.id.toUpperCase()}</button>
+            <button type="button" aria-pressed={level===item.id} aria-controls="game-library" onClick={()=>setLevel(item.id)} className="learning-choice-action"><span className="pg-level-choice-name">{item.id.toUpperCase()}</span><span className="pg-level-choice-difficulty">{item.difficulty}</span><span className="pg-level-choice-state" aria-hidden="true">{level===item.id?"✓ Selected":""}</span></button>
           </div>
         </article>)}
       </div>
@@ -353,7 +353,7 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAcc
         <h3 id="game-library-heading">LEVEL: <span>{level.toUpperCase()}</span></h3>
         <p role="status">{full?(testOnly?"9 games · owner test (scores not saved)":ownerAccess?"9 games · owner test access":"9 games available · scores saved"):level!=="start"?"3 free previews · 6 locked":!signedIn?"9 games included in your free trial":!ready?"Checking access…":"Trial ended · subscribe to play"}</p>
       </div>
-      {level!=="start"&&!full&&<p className="pg-game-library-note">Preview scores are not saved. Pass {previous} Games and Study and subscribe to unlock all nine.</p>}
+      {level!=="start"&&!full&&<p className="pg-game-library-note">Preview scores are not saved. Pass both {previous} learning modes and subscribe to unlock all nine.</p>}
       <div className="home-arcade-game-tiles">
       {games.map(game=>{
         const demo=level!=="start"&&!full&&isTaster(game.id);

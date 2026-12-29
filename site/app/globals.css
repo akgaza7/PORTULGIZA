@@ -995,3 +995,38 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 @media(max-width:600px){.home-level-key{justify-content:flex-start;gap:6px;padding:12px 14px}.home-level-key dl{display:grid;grid-template-columns:1fr;gap:5px}}
 
 .home-level-key dl>div{background:none!important;color:var(--pg-ink,#10182a)}
+
+/* Level choices: consistent cards; the selected game level has a non-colour marker and soft living light. */
+.home-learning-choices .learning-choice-header h2{font-size:clamp(20px,1.7vw,29px);font-weight:780;letter-spacing:-.025em;line-height:1.2;text-transform:none;margin:0 0 4px}
+.home-learning-choices .learning-choice-panel--arcade{background-image:linear-gradient(140deg,#e5fff6a6,transparent 75%)!important}
+.home-learning-choices .learning-choice-panel--study{background-image:linear-gradient(140deg,#fffbe6b3,transparent 75%)!important}
+.home-learning-choices .learning-choice-levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,16px)}
+.home-learning-choices .learning-choice-frame{width:100%;min-width:0;padding:0}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action{
+  position:relative;isolation:isolate;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;min-height:94px;padding:13px 4px 8px;
+  border:1px solid color-mix(in srgb,var(--pg-level-accent) 44%,#4b6074);border-radius:15px;outline:none;text-decoration:none!important;text-align:center;text-transform:none;
+  background:linear-gradient(150deg,#ffffff 4%,color-mix(in srgb,var(--pg-level-accent) 18%,#fff) 100%)!important;color:#162f47!important;
+  box-shadow:0 3px 0 color-mix(in srgb,var(--pg-level-accent) 36%,#899fa4),0 5px 9px #193b4012,inset 0 1px #fff;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease
+}
+.pg-level-choice-name{font-family:inherit;font-size:clamp(14px,1.15vw,18px);font-weight:800;line-height:1.15;letter-spacing:.025em}
+.pg-level-choice-difficulty{font-size:clamp(11px,.82vw,14px);line-height:1.25;font-weight:550;color:#455b67}
+.pg-level-choice-state{font-size:11px;line-height:16px;min-height:17px;font-weight:750;white-space:nowrap;color:#113f3d;letter-spacing:0}
+.home-learning-choices .learning-choice-panel .learning-choice-action:not([aria-disabled=true]):hover{transform:translateY(-2px);border-color:#2f647b;box-shadow:0 5px 0 color-mix(in srgb,var(--pg-level-accent) 36%,#899fa4),0 8px 12px #193b4024;text-decoration:none!important}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action:is([aria-pressed=true],[data-opening=true]){
+  transform:translateY(-2px);background:linear-gradient(155deg,#fffef5 0%,color-mix(in srgb,var(--pg-level-accent) 66%,white) 100%)!important;border:2px solid #fff6c6;outline:2px solid #8d691a;outline-offset:1px;
+  box-shadow:0 4px 0 #8d691a66,0 0 0 5px #fff1b7ad,0 0 18px 5px #ffdf70b8;
+  animation:pg-level-glow 3.8s ease-in-out infinite
+}
+.home-learning-choices .learning-choice-action:is([aria-pressed=true],[data-opening=true]) .pg-level-choice-state{background:#153c4f;color:white;border-radius:20px;padding:0 8px}
+.home-learning-choices .learning-choice-action:is([aria-pressed=true],[data-opening=true])::after{
+  content:"✦";position:absolute;top:-9px;right:7px;color:#fffdf1;font-size:22px;line-height:1;pointer-events:none;
+  text-shadow:0 0 6px #e79c1c,0 0 11px #e7be33,0 1px #795817;animation:pg-level-twinkle 3.8s ease-in-out infinite
+}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action--locked{border:1px dashed #71828c;outline:none;box-shadow:none;background:linear-gradient(145deg,#ffffffb8,#f3f0e899)!important;cursor:not-allowed;transform:none}
+.home-learning-choices .learning-choice-action--locked .pg-level-choice-state{color:#4c5c67;font-weight:650}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action:focus-visible{outline:3px solid #18496c;outline-offset:5px;box-shadow:0 0 0 3px #fff,0 0 0 8px #e5cd80}
+@keyframes pg-level-glow{0%,100%{box-shadow:0 4px 0 #8d691a66,0 0 0 4px #fff1b7a0,0 0 13px 3px #ffdf70a3}50%{box-shadow:0 4px 0 #8d691a66,0 0 0 5px #fff1b7db,0 0 23px 6px #ffdf70e0}}
+@keyframes pg-level-twinkle{0%,100%{transform:scale(.75);opacity:.82}48%{transform:scale(1.15);opacity:1}62%{transform:scale(.89);opacity:.92}}
+@media(max-width:767px){.home-learning-choices .learning-choice-panel{padding:16px 12px}.home-learning-choices .learning-choice-header h2{font-size:21px}.home-learning-choices .learning-choice-levels{gap:9px}.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action{min-height:83px;border-radius:12px;padding:9px 2px 6px}.pg-level-choice-name{font-size:clamp(12px,3.5vw,16px)}.pg-level-choice-difficulty{font-size:clamp(10px,2.8vw,12px)}.pg-level-choice-state{font-size:10px}.home-learning-choices .learning-choice-action:is([aria-pressed=true],[data-opening=true])::after{font-size:18px;right:4px}}
+@media(prefers-reduced-motion:reduce){.home-learning-choices .learning-choice-action,.home-learning-choices .learning-choice-action::after{animation:none!important;transition:none!important}.home-learning-choices .learning-choice-action:not([aria-pressed=true]):hover{transform:none!important}}

@@ -12,8 +12,12 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
   const { progress, ready, subscriptionStatus, trialEndsAt, higherAccess, ownerAccess } = useProgressState();
   const access = getLearningAccess(progress, subscriptionStatus, trialEndsAt, new Date(), higherAccess, ownerAccess);
   const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null);
+  const [openingStudy, setOpeningStudy] = useState<"start"|"smooth"|"sturdy"|null>(null);
   useEffect(() => {
     setAccountMenu(document.getElementById("home-account-menu"));
+    const resetOpening = () => setOpeningStudy(null);
+    window.addEventListener("pageshow", resetOpening);
+    return () => window.removeEventListener("pageshow", resetOpening);
   }, []);
 
   return (
@@ -27,52 +31,37 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
 
       <aside className="pg-home-hero" aria-label="Free trial and level access">
         <div className="pg-hero-copy">
-        {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All Games and Study levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
+        {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All learning levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
         <h1>14 days free. No credit card.</h1>
-        <p><strong>START:</strong> 9 games + study. <strong>SMOOTH &amp; STURDY:</strong> 3 previews each.</p>
-        <p>Pass both Games and Study, then subscribe to unlock the next level.</p>
+        <p><strong>START:</strong> 9 games + real world lessons. <strong>SMOOTH &amp; STURDY:</strong> 3 previews each.</p>
+        <p>Pass both learning modes, then subscribe to unlock the next level.</p>
         {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
       </div><div className="pg-hero-art" aria-hidden="true"/>
       </aside>
-      <aside className="home-level-key" aria-labelledby="home-level-key-title"><h2 id="home-level-key-title">LEVEL KEY</h2><dl><div data-key-level="start"><dt>START</dt><dd>— BEGINNER</dd></div><div data-key-level="smooth"><dt>SMOOTH</dt><dd>— INTERMEDIATE</dd></div><div data-key-level="sturdy"><dt>STURDY</dt><dd>— ADVANCE</dd></div></dl></aside>
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
         <ArcadeShowcase ready={ready} signedIn={signedIn} paid={access.isPaidSubscriber||ownerAccess} ownerAccess={ownerAccess} testOnly={ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive} start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
 
         <section className="learning-choice-panel learning-choice-panel--study" aria-labelledby="study-heading">
           <div className="learning-choice-header">
-            <h2 id="study-heading">STUDY with no games</h2>
+            <h2 id="study-heading">Real world mode learning</h2>
           </div>
-          <div className="learning-choice-levels" aria-label="Study levels">
-            <article className="learning-choice-level learning-choice-level--start">
-              <div className="learning-choice-frame">
-              {access.canAccessStart ? (
-                <Link href="/study/start" aria-label="Open START Study lessons" className="learning-choice-action">START</Link>
-              ) : (
-                <Link href="/sign-up" aria-label="Start the 14-day free START trial" className="learning-choice-action">START</Link>
-              )}
-              </div>
-              
-            </article>
-            <article className="learning-choice-level learning-choice-level--smooth">
-              <div className="learning-choice-frame">
-              {access.canAccessSmooth ? (
-                <Link href="/lesson/greetings?level=Intermediate#translate-crisis-game" aria-label="Open SMOOTH Study lessons" className="learning-choice-action">SMOOTH</Link>
-              ) : (
-                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="SMOOTH Study — locked" title="Pass both START Games and START Study and subscribe to unlock">🔒 SMOOTH</span>
-              )}
-              </div>
-              
-            </article>
-            <article className="learning-choice-level learning-choice-level--sturdy">
-              <div className="learning-choice-frame">
-              {access.canAccessSturdy ? (
-                <Link href="/lesson/greetings?level=Advanced#translate-crisis-game" aria-label="Open STURDY Study lessons" className="learning-choice-action">STURDY</Link>
-              ) : (
-                <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="STURDY Study — locked" title="Pass both SMOOTH Games and SMOOTH Study and subscribe to unlock">🔒 STURDY</span>
-              )}
-              </div>
-              
-            </article>
+          <div className="learning-choice-levels" aria-label="Real world mode learning levels">
+            {([
+              {id:"start",difficulty:"Beginner",allowed:access.canAccessStart,href:"/study/start",previous:""},
+              {id:"smooth",difficulty:"Intermediate",allowed:access.canAccessSmooth,href:"/lesson/greetings?level=Intermediate#translate-crisis-game",previous:"START"},
+              {id:"sturdy",difficulty:"Advanced",allowed:access.canAccessSturdy,href:"/lesson/greetings?level=Advanced#translate-crisis-game",previous:"SMOOTH"}
+            ] as const).map(item => {
+              const name = item.id.toUpperCase();
+              const locked = item.id !== "start" && !item.allowed;
+              const opening = openingStudy === item.id;
+              const label = <><span className="pg-level-choice-name">{name}</span><span className="pg-level-choice-difficulty">{item.difficulty}</span><span className="pg-level-choice-state" aria-hidden="true">{locked?"🔒 Locked":opening?"✓ Opening…":""}</span></>;
+              return <article key={item.id} className={"learning-choice-level learning-choice-level--"+item.id}>
+                <div className="learning-choice-frame">
+                  {locked ? <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label={name+" — "+item.difficulty+", locked"} title={"Pass both "+item.previous+" learning modes and subscribe to unlock"}>{label}</span> :
+                    <Link href={item.allowed?item.href:"/sign-up"} aria-label={item.allowed?"Open "+name+" real world lessons":"Start the 14-day free START trial"} data-opening={opening?"true":undefined} onClick={event=>{if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)setOpeningStudy(item.id)}} className="learning-choice-action">{label}</Link>}
+                </div>
+              </article>;
+            })}
           </div>
         </section>
 
