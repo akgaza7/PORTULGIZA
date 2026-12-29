@@ -698,4 +698,79 @@ export const PORTULGIZA_THEME_CSS = `
  .pg-arcade.playing #playPage[data-game=hangman] .game-screen{grid-column:1!important;grid-row:3!important;height:clamp(150px,calc(100dvh - 365px),295px)!important}
 }
 
+/* Compact shared headers and scene-specific proportional play spaces. */
+.pg-arcade.playing #playPage #headerReplay{min-height:34px;padding:5px 10px;font:650 12px/1.2 "Trebuchet MS",Arial,sans-serif;text-transform:none;background:#e2f7fd;color:#163b57;border:1px solid #83d8e8;border-radius:9px}
+.pg-arcade.playing #playPage #headerReplay[hidden],.pg-arcade.playing #playPage[data-game=drop] .memory-toolbar,.pg-arcade.playing #memoryPrompt:empty,.pg-arcade.playing #question:empty{display:none!important}
+.pg-arcade.playing #playPage[data-game=drop] .memory-board{width:100%;max-width:1050px!important;padding:8px 10px!important;gap:5px!important}
+.pg-arcade.playing #playPage[data-game=drop] #memoryPrompt{font:650 clamp(16px,2vw,22px)/1.18 "Trebuchet MS",Arial,sans-serif;min-height:0!important;padding:4px 8px!important;max-width:100%;border:0!important;background:transparent!important;box-shadow:none!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-grid{width:100%!important;max-width:960px!important;min-height:0!important;height:auto!important;margin:0 auto!important;gap:5px!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-tray{min-height:48px;gap:5px;padding:0!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-board{width:100%!important;padding:clamp(5px,1.2vw,13px);gap:6px;background:linear-gradient(145deg,#388bd5,#164883);border:2px solid #a8e5ff;box-shadow:0 6px 0 #173a69,0 8px 18px #1742733d}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-column-button{gap:5px;padding:2px}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-label{font:650 clamp(10px,1.35vw,17px)/1.15 "Trebuchet MS",Arial,sans-serif;min-height:29px;color:#fff;overflow-wrap:anywhere;padding:3px 1px}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-slot{min-height:clamp(30px,6.4dvh,54px);height:clamp(30px,6.4dvh,54px)}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-board[data-stage=colours] .pg-drop-slot{width:clamp(37px,8.2dvh,75px);height:clamp(37px,8.2dvh,75px);min-height:0;max-width:100%;aspect-ratio:1}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-tray .pg-colour-chip{width:49px;height:49px;min-height:49px}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-column-button:disabled{opacity:1}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-column-button:disabled .pg-drop-slot{opacity:1}
+.pg-arcade.playing #playPage[data-game=drop] #memoryStatus{min-height:1.35em;font-size:12px;text-transform:none}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-token{font-weight:650}
+.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .cabinet{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,57%)!important;grid-template-rows:auto auto!important;gap:8px!important;align-items:center!important;background:linear-gradient(145deg,#234d61,#142e46)!important;border-color:#dfb963!important}
+.pg-arcade.playing #playPage[data-game=cafe] .pressure{grid-column:1/-1!important;grid-row:1!important;margin:0!important;min-height:32px!important;padding:4px 8px!important}
+.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;align-self:stretch;width:100%!important;max-width:none!important;border:1px solid #c29655!important;border-radius:15px!important;padding:clamp(9px,1.5vw,20px)!important;gap:8px!important;background:linear-gradient(145deg,#fff3d5,#ffe0a6)!important}
+.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen{grid-column:2!important;grid-row:2!important;width:100%!important;max-width:none!important;aspect-ratio:900/520!important;height:auto!important;min-height:0!important;max-height:none!important;align-self:center!important;border:1px solid #edc48a!important;border-radius:15px!important;overflow:hidden}
+.pg-arcade.playing #playPage[data-game=cafe] #gameCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important}
+.pg-arcade.playing #playPage[data-game=cafe] .question{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:5px!important;align-items:center;width:100%!important}
+.pg-arcade.playing #playPage[data-game=cafe] .question-top{grid-column:2;grid-row:1;justify-self:end;width:auto!important}
+.pg-arcade.playing #playPage[data-game=cafe] #questionType{display:none!important}
+.pg-arcade.playing #playPage[data-game=cafe] #question{grid-column:1;grid-row:1;font:700 clamp(20px,2.25vw,33px)/1.14 "Trebuchet MS",Arial,sans-serif;color:#153a56;text-transform:none;overflow-wrap:anywhere}
+.pg-arcade.playing #playPage[data-game=cafe] #feedback,.pg-arcade.playing #playPage[data-game=cafe] #voiceStatus{grid-column:1/-1;font-size:12px;line-height:1.25;color:#284e5a;margin:0}
+.pg-arcade.playing #playPage[data-game=cafe] #feedback:empty,.pg-arcade.playing #playPage[data-game=cafe] #voiceStatus:empty{display:none}
+.pg-arcade.playing #playPage[data-game=cafe] #listen{min-width:38px;min-height:38px;padding:6px;background:#214f70;border:1px solid #80c4ca;border-radius:10px;color:#fff4af}
+.pg-arcade.playing #playPage[data-game=cafe] .answers{display:grid!important;grid-template-columns:1fr!important;gap:7px;width:100%!important}
+.pg-arcade.playing #playPage[data-game=cafe] .answer{justify-content:center!important;text-align:center;min-height:43px!important;padding:7px 10px!important;background:linear-gradient(150deg,#27566a,#173b52)!important;color:#ffdf6b!important;border:1px solid #538395!important;border-radius:10px;box-shadow:0 3px 0 #123445!important;font:650 clamp(14px,1.45vw,19px)/1.2 "Trebuchet MS",Arial,sans-serif;text-transform:none;opacity:1}
+.pg-arcade.playing #playPage[data-game=cafe] .answer.correct{background:#207653!important;color:#fff1a0!important;border-color:#a3e5b8!important}
+.pg-arcade.playing #playPage[data-game=cafe] .answer.wrong{background:#963d47!important;color:#fff1a0!important;border-color:#f3b6aa!important}
+.pg-arcade.playing #playPage[data-game=piglet] .piglet-target,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true]{aspect-ratio:auto!important;padding:0!important;min-height:0!important;background:transparent!important;overflow:visible!important}
+.pg-arcade.playing #playPage[data-game=piglet] .piglet-target canvas{position:absolute!important;top:auto!important;bottom:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:var(--bird-art-w,90px)!important;height:var(--bird-art-h,72px)!important;max-width:none!important}
+.pg-arcade.playing #playPage[data-game=piglet] .piglet-target strong,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-long=true] strong,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true] strong{position:absolute!important;top:0!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;display:block!important;padding:5px 6px!important;box-sizing:border-box!important;border-radius:9px!important;border:1px solid #d79c48!important;background:#fff6d9!important;color:#18344d!important;box-shadow:0 2px 5px #19324e55!important;text-shadow:none!important;font:650 var(--bird-font,13px)/1.16 "Trebuchet MS",Arial,sans-serif!important;text-align:center!important;overflow-wrap:anywhere;text-transform:none!important}
+.pg-arcade .pg-leave-dialog[data-kind=leave]{width:min(92vw,510px)!important;max-width:510px!important;padding:21px 18px!important;border:2px solid #e7b43f!important;border-radius:22px!important;background:radial-gradient(circle at 14px 10px,#d33b36 0 3px,transparent 3.5px),radial-gradient(circle at 25px 10px,#24a4bd 0 3px,transparent 3.5px),radial-gradient(circle at 36px 10px,#459b69 0 3px,transparent 3.5px),linear-gradient(145deg,#fff09e,#ffcf51)!important;box-shadow:0 12px 0 #71541944,0 20px 45px #0005!important}
+.pg-arcade .pg-leave-dialog[data-kind=leave] .pg-leave-actions{gap:10px!important}
+.pg-arcade .pg-leave-dialog[data-kind=leave] .pg-leave-actions button{border-radius:13px!important;font:650 16px/1.22 "Trebuchet MS",Arial,sans-serif!important;text-transform:none!important;min-height:58px!important;padding:10px!important}
+.pg-arcade .pg-leave-dialog[data-kind=leave] #leaveCancel{background:linear-gradient(145deg,#55d3b2,#219f88)!important;color:#112f3c!important;border:1px solid #177f76!important;box-shadow:0 3px 0 #18786b!important}
+.pg-arcade .pg-leave-dialog[data-kind=leave] #leaveConfirm{background:#fff8e7!important;color:#8b353d!important;border:1px solid #ca746a!important;box-shadow:0 3px 0 #b86c55!important}
+@media(min-width:720px) and (max-height:780px){.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .cabinet{grid-template-columns:minmax(0,1fr) minmax(0,min(57%,calc(max(235px,100dvh - 245px)*1.73)))!important}}
+@media(max-width:719px){
+ .pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .cabinet{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important;gap:5px!important}
+ .pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{grid-column:1!important;grid-row:2!important;gap:5px!important;padding:7px!important}
+ .pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen{grid-row:3!important;grid-column:1!important}
+ .pg-arcade.playing #playPage[data-game=cafe] .answer{min-height:35px!important;padding:5px 6px!important}
+ .pg-arcade.playing #playPage[data-game=drop] .game-heading-actions{flex-wrap:wrap!important;gap:3px!important}
+ .pg-arcade.playing #playPage[data-game=drop] #headerReplay{min-height:29px;font-size:10px;padding:4px 5px}
+ .pg-arcade.playing #playPage[data-game=drop] .memory-board{padding:4px 3px!important;gap:3px!important}
+ .pg-arcade.playing #playPage[data-game=drop] .pg-drop-board{gap:2px;padding:4px}
+ .pg-arcade.playing #playPage[data-game=drop] .pg-drop-column-button{gap:3px;padding:1px}
+ .pg-arcade.playing #playPage[data-game=drop] .pg-drop-label{min-height:26px;font-size:clamp(9px,2.6vw,12px)}
+ .pg-arcade.playing #playPage[data-game=drop] .pg-drop-board[data-stage=colours] .pg-drop-slot{width:clamp(32px,11.2vw,50px);height:clamp(32px,11.2vw,50px)}
+ .pg-arcade.playing #playPage[data-game=drop] .pg-drop-tray .pg-colour-chip{width:43px;height:43px;min-height:43px}
+ .pg-arcade.playing #playPage[data-game=piglet] .game-screen:has(.piglet-target[data-sentence=true]){min-height:340px!important}
+}
+
+
+.pg-arcade.playing #playPage #pressureLabel{display:none!important}
+.pg-arcade.playing #playPage .pressure{grid-template-columns:auto minmax(0,1fr)!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-board{background:linear-gradient(145deg,#25282e,#0b0d14)!important;border:2px solid #66717e!important;box-shadow:0 6px 0 #060709,0 9px 18px #12172070!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-label{color:#fff!important;text-shadow:0 1px 1px #000;font-weight:750!important;opacity:1!important;box-shadow:inset 0 -2px #f4cc58!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-label small{color:#f5dc85!important;font-weight:600}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-slot{background:#07090d!important;border:1px solid #535d6b!important;box-shadow:inset 0 3px 6px #0009!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-column-button:not(:disabled):hover{background:#ffffff15!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip{background:radial-gradient(ellipse at 35% 23%,#fff8 0%,transparent 42%),var(--token-color)!important;border:5px solid color-mix(in srgb,var(--token-color) 76%,#15151c)!important;box-shadow:inset 0 1px 0 #fff9,inset 0 -3px 6px #0004,0 4px 6px #0004!important}
+
+.pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue]{background-image:url('/arcade-art/token-jewels.webp')!important;background-size:300% 200%!important;background-repeat:no-repeat!important;border:0!important;clip-path:circle(49.4%);box-shadow:none!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=red]{background-position:0% 0%!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=yellow]{background-position:50% 0%!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=purple]{background-position:100% 0%!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=blue]{background-position:0% 100%!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=green]{background-position:50% 100%!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=silver]{background-position:100% 100%!important}
 `;
