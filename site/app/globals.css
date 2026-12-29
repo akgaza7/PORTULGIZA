@@ -977,3 +977,19 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 .home-learning-choices .pg-game-library [data-status=play] .pg-game-tile-status{background:var(--pg-action-start);color:var(--pg-ink);border:1px solid var(--pg-action-border)}
 .home-learning-choices .pg-home-trial-information{box-shadow:0 8px 24px #1645730f}
 @media(max-width:767px){.home-learning-choices{gap:22px;margin-top:16px}.home-learning-choices .learning-choice-panel{padding:18px}.home-learning-choices .learning-choice-levels{gap:12px}}
+
+/* One common level key replaces repeated difficulty captions. Level links are unfilled. */
+.home-level-key{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px clamp(18px,2.2vw,32px);margin:clamp(18px,2vw,30px) 0 0;padding:13px 18px;border:1px solid #c6d3db;border-radius:12px;background:var(--pg-reading,#fffcf5);color:var(--pg-ink,#10182a);text-transform:uppercase;font-size:clamp(12px,1.05vw,15px);line-height:1.45}
+.home-level-key h2{font-size:inherit;font-weight:800;margin:0}
+.home-level-key dl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(14px,2.3vw,32px);margin:0}
+.home-level-key dl>div{display:flex;align-items:center;gap:6px}
+.home-level-key dt{font-weight:850}.home-level-key dd{margin:0}
+.home-level-key dt:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;border:1px solid #304254;background:var(--pg-level-accent)}
+.home-level-key .learning-choice-level--start{--pg-level-accent:var(--pg-start)}
+.home-level-key .learning-choice-level--smooth{--pg-level-accent:var(--pg-smooth)}
+.home-level-key .learning-choice-level--sturdy{--pg-level-accent:var(--pg-sturdy)}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action{background:transparent!important;color:var(--pg-ink,#10182a)!important;border:1px solid #697c86;border-radius:10px;box-shadow:none}
+.home-learning-choices .learning-choice-action[aria-pressed=true]{background:transparent!important;text-decoration:underline;text-underline-offset:5px;outline:2px solid var(--pg-ink,#10182a);outline-offset:1px}
+.home-learning-choices .learning-choice-panel .learning-choice-action:hover{background:transparent!important;text-decoration:underline;text-underline-offset:5px}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action--locked{border-style:dashed}
+@media(max-width:600px){.home-level-key{justify-content:flex-start;gap:6px;padding:12px 14px}.home-level-key dl{display:grid;grid-template-columns:1fr;gap:5px}}

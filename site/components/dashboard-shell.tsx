@@ -24,6 +24,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       
 
 
+      <aside className="home-level-key" aria-labelledby="home-level-key-title"><h2 id="home-level-key-title">LEVEL KEY</h2><dl><div className="learning-choice-level--start"><dt>START</dt><dd>— BEGINNER</dd></div><div className="learning-choice-level--smooth"><dt>SMOOTH</dt><dd>— INTERMEDIATE</dd></div><div className="learning-choice-level--sturdy"><dt>STURDY</dt><dd>— ADVANCE</dd></div></dl></aside>
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
         <ArcadeShowcase ready={ready} signedIn={signedIn} paid={access.isPaidSubscriber||ownerAccess} ownerAccess={ownerAccess} testOnly={ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive} start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
 
@@ -40,7 +41,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
                 <Link href="/sign-up" aria-label="Start the 14-day free START trial" className="learning-choice-action">START</Link>
               )}
               </div>
-              <p className="learning-choice-difficulty">Beginner</p>
+              
             </article>
             <article className="learning-choice-level learning-choice-level--smooth">
               <div className="learning-choice-frame">
@@ -50,7 +51,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
                 <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="SMOOTH Study — locked" title="Pass both START Games and START Study and subscribe to unlock">🔒 SMOOTH</span>
               )}
               </div>
-              <p className="learning-choice-difficulty">Intermediate</p>
+              
             </article>
             <article className="learning-choice-level learning-choice-level--sturdy">
               <div className="learning-choice-frame">
@@ -60,7 +61,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
                 <span className="learning-choice-action learning-choice-action--locked" aria-disabled="true" aria-label="STURDY Study — locked" title="Pass both SMOOTH Games and SMOOTH Study and subscribe to unlock">🔒 STURDY</span>
               )}
               </div>
-              <p className="learning-choice-difficulty">Advance</p>
+              
             </article>
           </div>
         </section>

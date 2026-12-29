@@ -1,5 +1,5 @@
 import { PASS_PERCENT,MIN_GAME_ANSWERS,type StartStudyPassDetail } from "./progression-rules";
-export const GAME_TITLES={hangman:"Hangman",match:"Match the Item",neon:"Neon Surge",piglet:"Piglet Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Builder"} as const;
+export const GAME_TITLES={hangman:"Hangman",match:"Match the Item",neon:"Word Invaders",piglet:"Piglet Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Builder"} as const;
 type GamePassInput={rounds:number;bestQualifyingAccuracy:number|null;bestRoundAccuracy:number|null;passed:boolean};
 export type PassChecklistItem={id:string;name:string;passed:boolean;score:string;next:string;href:string};
 function improvement(score:number){return Math.ceil(PASS_PERCENT-score)+" percentage "+(Math.ceil(PASS_PERCENT-score)===1?"point":"points")+" to reach "+PASS_PERCENT+"%";}

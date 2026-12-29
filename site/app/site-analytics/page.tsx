@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 type Entry = { kind:string; level:string; item:string; total:number };
-const gameNames:Record<string,string>={hangman:"Hangman",match:"Match the Item",neon:"Neon Surge",piglet:"Piglet Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Builder"};
+const gameNames:Record<string,string>={hangman:"Hangman",match:"Match the Item",neon:"Word Invaders",piglet:"Piglet Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Builder"};
 function label(item:string){return gameNames[item]??item.replaceAll("-"," ").replace(/\b\w/g,c=>c.toUpperCase())}
 export default async function SiteAnalyticsPage(){
   const access=await getTrialAccess();

@@ -298,10 +298,10 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
 }
 
 const games = [
-  {id:"hangman",name:"Hangman"},{id:"match",name:"Match the Item"},{id:"neon",name:"Neon Surge"},
+  {id:"hangman",name:"Hangman"},{id:"match",name:"Match the Item"},{id:"neon",name:"Word Invaders"},
   {id:"piglet",name:"Piglet Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Builder"}
 ] as const;
-const levels = [{id:"start",difficulty:"Beginner"},{id:"smooth",difficulty:"Intermediate"},{id:"sturdy",difficulty:"Advance"}] as const;
+const levels = [{id:"start"},{id:"smooth"},{id:"sturdy"}] as const;
 type GameLevel = typeof levels[number]["id"];
 type Game = typeof games[number];
 function isTaster(id: Game["id"]): id is TasterGame { return id==="match"||id==="hangman"||id==="maze"; }
@@ -350,7 +350,7 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAcc
         {levels.map(item=><article key={item.id} className={"learning-choice-level learning-choice-level--"+item.id}>
           <div className="learning-choice-frame">
             <button type="button" aria-pressed={level===item.id} aria-controls="game-library" onClick={()=>setLevel(item.id)} className="learning-choice-action">{item.id.toUpperCase()}</button>
-          </div><p className="learning-choice-difficulty">{item.difficulty}</p>
+          </div>
         </article>)}
       </div>
     </section>
