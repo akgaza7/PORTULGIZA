@@ -24,23 +24,49 @@ const INVADER_SHAPES=[
 ];
 function drawShip(c,x,y,scale=1,flame=1,ratio=1){c.save();c.translate(x,y);c.scale(scale*ratio,scale);c.shadowColor="#18a8ff";c.shadowBlur=24;let g=c.createLinearGradient(-28,-32,28,25);g.addColorStop(0,"#92f3ff");g.addColorStop(.45,"#1478e8");g.addColorStop(1,"#143c91");poly(c,[[0,-36],[11,-13],[28,9],[25,22],[10,15],[6,24],[-6,24],[-10,15],[-25,22],[-28,9],[-11,-13]],g,"#6ee8ff",2.5);c.shadowBlur=0;poly(c,[[0,-28],[7,-10],[0,3],[-7,-10]],"#c7faff","#0074d8",1.3);poly(c,[[-23,8],[-12,-5],[-10,13],[-25,18]],"#154da5","#ffd568",1.6);poly(c,[[23,8],[12,-5],[10,13],[25,18]],"#154da5","#ffd568",1.6);for(let sign of [-1,1])for(let i=0;i<3;i++)circle(c,sign*(12+i*4),9+i*2,1.5,"#ffdc76");rect(c,-4,17,8,7,"#ffd568");c.shadowColor="#32caff";c.shadowBlur=18;poly(c,[[-7,24],[0,37+flame*7],[7,24]],"#34b9ff");poly(c,[[-3,24],[0,34+flame*3],[3,24]],"#fff2ac");c.restore()}
 function drawDrone(c,x,y,r,color="#ff77c4",hp=1,kind=0){c.save();c.translate(x,y);kind=((kind%10)+10)%10;c.shadowColor=color;c.shadowBlur=12;const g=c.createLinearGradient(0,-r,0,r);g.addColorStop(0,color);g.addColorStop(.44,"#25406a");g.addColorStop(1,"#101a39");poly(c,INVADER_SHAPES[kind].map(([a,b])=>[a*r,b*r*.77]),g,color,2.6);c.shadowBlur=0;const eyeY=kind===9?-r*.16:-r*.11;for(const side of [-1,1]){round(c,side*r*.29-r*.17,eyeY-r*.12,r*.34,r*.25,r*.08,"#f7ffff");circle(c,side*r*.29,eyeY,r*.055,"#08182e");}rect(c,-r*.13,r*.21,r*.26,r*.07,color);if(kind%2===0){circle(c,0,-r*.46,r*.085,"#fff8cf")}else{rect(c,-r*.4,r*.42,r*.18,r*.06,color);rect(c,r*.22,r*.42,r*.18,r*.06,color)}c.restore()}
+const fishAtlas=typeof window.Image==="function"?new window.Image():null;
+if(fishAtlas)fishAtlas.src="/arcade-art/fishing-atlas.webp";
+const FISH_COLORS=["#17b6e5","#ff7397","#ffca35","#28cc88","#a77aef"];
+const FISH_CROPS=[[746,28,660,350],[34,393,652,327],[749,391,660,335],[34,723,655,342],[746,724,665,342]];
+function fishGraphic(c,kind,w,h){
+ const i=kind%5;
+ if(fishAtlas?.complete&&fishAtlas.naturalWidth){
+  const [x,y,sw,sh]=FISH_CROPS[i];c.drawImage(fishAtlas,x,y,sw,sh,0,0,w,h);return;
+ }
+ const col=FISH_COLORS[i];poly(c,[[w*.04,h*.15],[w*.27,h*.5],[w*.04,h*.85],[w*.07,h*.5]],col,"#29728b",2);
+ c.beginPath();c.ellipse(w*.58,h*.5,w*.4,h*.4,0,0,Math.PI*2);c.fillStyle=col;c.fill();
+ c.beginPath();c.ellipse(w*.55,h*.5,w*.29,h*.30,0,0,Math.PI*2);c.fillStyle="#effff7";c.fill();circle(c,w*.89,h*.43,h*.09,"#fff");circle(c,w*.9,h*.43,h*.05,"#173447");
+}
+function fishingBoat(c,x,y,w,h){
+ if(fishAtlas?.complete&&fishAtlas.naturalWidth){c.drawImage(fishAtlas,76,0,608,390,x,y,w,h);return;}
+ poly(c,[[x,y+h*.65],[x+w,y+h*.65],[x+w*.85,y+h],[x+w*.18,y+h]],"#b87439","#724522",3);
+ circle(c,x+w*.46,y+h*.40,h*.18,"#ffdcad");round(c,x+w*.27,y+h*.20,w*.36,h*.14,8,"#edb864");rect(c,x+w*.39,y+h*.54,w*.19,h*.19,"#24a4a2");
+ c.strokeStyle="#684021";c.lineWidth=4;c.beginPath();c.moveTo(x+w*.53,y+h*.57);c.lineTo(x+w*.98,y+h*.20);c.stroke();
+}
+function fishingWater(c,t=0){
+ gradient(c,"#d7f6ff","#067eaf");
+ rect(c,0,0,W,H*.24,"#bdefff");
+ circle(c,W*.84,H*.06,31,"#fff3a2");
+ for(let i=0;i<4;i++){const x=(i*237+71)%W;for(let j=0;j<3;j++)circle(c,x+j*23,29+(i%2)*22,15+j*3,"#ffffffb7")}
+ poly(c,[[0,H*.24],[0,H*.155],[90,H*.10],[175,H*.21],[275,H*.14],[390,H*.24]],"#7ac6ab");
+ poly(c,[[W,H*.24],[W,H*.18],[W-80,H*.10],[W-210,H*.24]],"#5ab5a9");
+ let water=c.createLinearGradient(0,H*.24,0,H);water.addColorStop(0,"#89e5ee");water.addColorStop(.34,"#39c5d9");water.addColorStop(1,"#147dac");rect(c,0,H*.24,W,H*.76,water);
+ // Moving glints and rising air bubbles are deliberately behind every answer.
+ c.lineCap="round";for(let i=0;i<20;i++){const x=(i*137+Math.sin(t*.6+i)*24+W)%W,y=H*.25+(i*71)%(H*.70);c.strokeStyle=i%3===0?"#e2ffff65":"#c4f8ff45";c.lineWidth=2.5;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+17,y+3,x+40,y);c.stroke()}
+ for(let i=0;i<13;i++){const y=H*.25+((i*71-t*(9+i%5)+H*20)%(H*.73)+H*.73)%(H*.73);c.strokeStyle="#e1ffff80";c.lineWidth=1.5;c.beginPath();c.arc((i*173+35)%W,y,3+i%5,0,Math.PI*2);c.stroke()}
+ for(const x of [17,48,W-18,W-48]){c.strokeStyle="#238e8a80";c.lineWidth=5;for(let j=0;j<3;j++){c.beginPath();c.moveTo(x,H);c.quadraticCurveTo(x+26*Math.sin(t*.65+j),H-38,x+(j-1)*13,H-65-j*9);c.stroke()}}
+}
+function fishLayoutMetrics(w,h){const cols=w<640?2:3,rows=Math.ceil(6/cols),zoneW=w/cols,zoneH=h*.73/rows;return{cols,rows,zoneW,zoneH}}
+function boatGeometry(m,thumbnail){const sw=900,sh=520;const width=Math.min(sw*.43,sh*.36,235),height=width*.641;const w=width*W/sw,h=height*H/sh,x=12*W/sw,y=H*.245-h;return{x,y,w,h,tipX:x+w*.98,tipY:y+h*.22}}
 function neonScene(c,m,thumbnail=false){
- gradient(c,"#071134","#1f235c");const clock=thumbnail?1:(m?.neonMotion||0);
- for(const [x,y,r,color] of [[.17,.25,.59,"#174fb66b"],[.74,.28,.53,"#b13bb75a"],[.63,.8,.62,"#007ca958"]]){let g=c.createRadialGradient(W*x,H*y,1,W*x,H*y,W*r);g.addColorStop(0,color);g.addColorStop(1,"#0000");c.fillStyle=g;c.fillRect(0,0,W,H)}
- for(let i=0;i<stars.length;i++){const s=stars[i],y=(s.y+clock*s.speed*.065)%H,a=.45+.5*Math.pow((1+Math.sin(clock*1.8+i*2.3))/2,2);c.globalAlpha=a;circle(c,s.x,y,s.size*.65,i%5===0?"#ffe7ab":"#c2eaff");if(i%13===0){c.strokeStyle="#d5f3ff";c.lineWidth=.75;c.beginPath();c.moveTo(s.x-4,y);c.lineTo(s.x+4,y);c.moveTo(s.x,y-4);c.lineTo(s.x,y+4);c.stroke()}}c.globalAlpha=1;
- if(thumbnail){for(let i=0;i<10;i++)drawDrone(c,95+(i%5)*177,90+Math.floor(i/5)*130,38,INVADER_COLORS[i],1,i);drawShip(c,W*.5,H*.83,1.65,.9);c.strokeStyle="#94eaff";c.lineWidth=5;c.beginPath();c.moveTo(W*.5,H*.7);c.lineTo(W*.5,H*.48);c.stroke();return}
- if(!m)return;
- if(m.neonShot){c.save();c.shadowColor="#4ac8ff";c.shadowBlur=22;c.strokeStyle="#d2f8ff";c.lineWidth=5;c.beginPath();c.moveTo(m.ship.x,m.ship.y-30);c.lineTo(m.neonShot.x,m.neonShot.y);c.stroke();c.restore()}
- for(const b of m.bolts){c.shadowColor="#ffd46f";c.shadowBlur=14;rect(c,b.x-2.5,b.y-8,5,18,"#ffac62");rect(c,b.x-1,b.y-8,2,14,"#fff7cf");c.shadowBlur=0}
- const ratio=m.neonRatio||1;drawShip(c,m.ship.x,m.ship.y,1,.7+Math.sin(clock*12)*.4,ratio);
- if(m.neonHit>0){c.save();c.globalAlpha=m.neonHit/.45;c.strokeStyle="#ffd36d";c.lineWidth=3;c.beginPath();c.arc(m.ship.x,m.ship.y,39+(1-m.neonHit/.45)*20,0,Math.PI*2);c.stroke();c.restore()}
+ const t=thumbnail?1:(m?.neonMotion||0);fishingWater(c,t);
+ const b=boatGeometry(m,thumbnail);fishingBoat(c,b.x,b.y,b.w,b.h);
+ if(thumbnail){["COFFEE","BREAD","MILK","CHEESE","FISH","WATER"].forEach((s,i)=>{const x=34+i%3*292,y=164+Math.floor(i/3)*166;c.save();c.translate(x,y);fishGraphic(c,i,248,124);label(c,s,142,65,"800 24px Arial","#133c50");c.restore()});return;}
+ if(m?.neonShot){let shot=m.neonShot;const cast=clamp((.75-shot.life)/.25,0,1);const lift=clamp((.5-shot.life)/.5,0,1);const x=b.tipX+(shot.x-b.tipX)*cast*(1-lift*.9),y=b.tipY+(shot.y-b.tipY)*cast*(1-lift*.9);c.strokeStyle="#fffbe5";c.lineWidth=2.3;c.beginPath();c.moveTo(b.tipX,b.tipY);c.quadraticCurveTo((x+b.tipX)/2,y*.65+b.tipY*.35,x,y);c.stroke();c.strokeStyle="#f0a44c";c.lineWidth=3;c.beginPath();c.arc(x,y+5,6,0,Math.PI);c.stroke();circle(c,x,y,3,"#ffcd61");}
 }
 
-// Original spring-jumping ginger cat and four bright, friendly seaside birds.
-
-// User-approved kitten and flying songbird artwork. The album is cropped at render time.
 const catAtlas=typeof window.Image==="function"?new window.Image():null;
-if(catAtlas){catAtlas.src="/arcade-art/cat-birds-v2.webp";}
+if(catAtlas)catAtlas.src="/arcade-art/cat-birds-v2.webp";
 function artReady(img){return !!(img?.complete&&img.naturalWidth>0)}
 function drawCatAtlas(c,x,y,scale,run,jump){
  if(!artReady(catAtlas))return false;
@@ -316,11 +342,11 @@ function renderScene(c,id,m,thumbnail=false){c.save();c.clearRect(0,0,W,H);if(id
 function drawThumbnail(cv,id){const c=cv.getContext("2d");c.save();c.setTransform(cv.width/W,0,0,cv.height/H,0,0);renderScene(c,id,null,true);c.restore()}
 function hero(cv){let c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);let g=c.createRadialGradient(300,150,8,300,150,280);g.addColorStop(0,"#404b8e75");g.addColorStop(1,"#0000");c.fillStyle=g;c.fillRect(0,0,580,330);for(let i=0;i<65;i++)circle(c,(i*59)%580,(i*97)%330,1+(i%3)*.35,i%4===0?"#7dffd8":"#c2c8f78c");
  // A central arcade cabinet and original piglet, bubble and ship.
- c.save();c.translate(288,132);c.rotate(-.07);round(c,-103,-102,206,213,21,"#263c68","#6e82b0",3);round(c,-81,-81,162,126,11,"#0a142c","#78efd5",3);let g2=c.createLinearGradient(0,-78,0,44);g2.addColorStop(0,"#1e2356");g2.addColorStop(1,"#162c4b");round(c,-76,-76,152,116,6,g2);drawDrone(c,-47,-53,13,"#fb8aba");drawDrone(c,0,-57,13,"#b8a0ff");drawDrone(c,47,-50,13,"#ffcf83");drawShip(c,0,16,.8,0);round(c,-78,60,156,36,8,"#182d47");circle(c,-49,77,12,"#233a55","#799bbd",1.5);rect(c,-51,60,4,20,"#eee");circle(c,-49,60,6,"#f86290");circle(c,35,78,7,"#52ffd1");circle(c,55,78,7,"#fdce75");c.restore();
+ c.save();c.translate(288,132);c.rotate(-.07);round(c,-103,-102,206,213,21,"#263c68","#6e82b0",3);round(c,-81,-81,162,126,11,"#0a142c","#78efd5",3);let g2=c.createLinearGradient(0,-78,0,44);g2.addColorStop(0,"#1e2356");g2.addColorStop(1,"#162c4b");round(c,-76,-76,152,116,6,g2);c.save();c.translate(-62,-63);fishGraphic(c,0,52,26);c.translate(72,10);fishGraphic(c,1,52,26);c.translate(-37,43);fishGraphic(c,2,52,26);c.restore();round(c,-78,60,156,36,8,"#182d47");circle(c,-49,77,12,"#233a55","#799bbd",1.5);rect(c,-51,60,4,20,"#eee");circle(c,-49,60,6,"#f86290");circle(c,35,78,7,"#52ffd1");circle(c,55,78,7,"#fdce75");c.restore();
  pigSprite(c,99,250,2,2,0);bubble(c,470,117,41,"#c489ff",null);bubble(c,515,191,31,"#6fe0d0",null);bubble(c,435,209,24,"#ff98bd",null);label(c,"Olá!",480,58,"900 28px system-ui","#defff9");label(c,"Bom dia!",105,310,"900 19px system-ui","#ffe0c7");
 }
 
-if(cafeArt)cafeArt.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(catAtlas)catAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));
+if(fishAtlas)fishAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(cafeArt)cafeArt.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(catAtlas)catAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));
 window.PortulgizaHomeArt=(root)=>{const banner=root.querySelector("[data-arcade-art='hero']");if(banner)hero(banner);for(const cv of root.querySelectorAll("canvas[data-arcade-art]:not([data-arcade-art='hero'])"))drawThumbnail(cv,cv.dataset.arcadeArt);};
 })();
 

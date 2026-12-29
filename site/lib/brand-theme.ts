@@ -463,4 +463,23 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=maze] .maze-status,.pg-arcade.playing #playPage[data-game=maze] .memory-voice,.pg-arcade.playing #playPage[data-game=maze] .maze-language{color:#55351c}
 .pg-arcade.playing #playPage[data-game=maze] .maze-actions .primary,.pg-arcade.playing #playPage[data-game=maze] #fixedStartButton{background:linear-gradient(160deg,#38d2d8,#0495a6 75%);color:#073843;border:1px solid #0a7586;box-shadow:0 3px 0 #0e6b78;border-radius:14px;font-weight:800}
 .pg-arcade.playing #playPage[data-game=maze] .maze-actions .secondary,.pg-arcade.playing #playPage[data-game=maze] .maze-toolbar .secondary{background:#fff9e8;color:#37545b;border:1px solid #b19d6e;box-shadow:none}
+/* Word Fishing: original illustrated answer sprites and a water scene. */
+.pg-arcade.playing #playPage[data-game=neon] .cabinet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:5px;padding:5px;background:linear-gradient(160deg,#18587b,#18556f);border-color:#9ad6e5}
+.pg-arcade.playing #playPage[data-game=neon] .game-hud{grid-row:1;padding:3px 8px;min-height:0}
+.pg-arcade.playing #playPage[data-game=neon] .game-hud strong{font-size:18px;line-height:1.1}
+.pg-arcade.playing #playPage[data-game=neon] .pressure{grid-row:2;padding:3px 8px;min-height:34px}
+.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{width:100%;max-width:none;min-height:285px!important;height:clamp(285px,calc(100dvh - 210px),680px);grid-row:3;aspect-ratio:auto;background:#37c6dc;border:1px solid #a6e6f7;border-radius:12px;overflow:hidden}
+.pg-arcade.playing #playPage[data-game=neon][data-phase=ready] .quiz{grid-row:3;width:100%;padding:4px;min-height:0}
+.pg-arcade.playing #playPage[data-game=neon][data-phase=ready] .game-screen{grid-row:4;height:clamp(270px,calc(100dvh - 265px),600px)}
+.pg-arcade.playing #playPage[data-game=neon] #gameCanvas{position:absolute;inset:0;object-fit:fill;width:100%;height:100%;cursor:default}
+.pg-arcade.playing #playPage[data-game=neon] #neonTargets{position:absolute!important;display:block;inset:0!important;z-index:2}
+.pg-arcade.playing #playPage[data-game=neon] #neonTargets[hidden]{display:none!important}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target.fish-target{position:absolute;display:block;min-height:0;margin:0;padding:0!important;border:0!important;border-radius:50%;outline-offset:2px;color:#163f53;background:transparent!important;box-shadow:none!important;cursor:pointer;filter:drop-shadow(0 4px 4px #145b6e45);transition:opacity .25s}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target.fish-target canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto;object-fit:fill;filter:none!important}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target.fish-target span{position:absolute;left:56%;top:53%;transform:translate(-50%,-50%);width:57%;max-width:none;padding:0!important;white-space:normal;overflow-wrap:anywhere;line-height:1.1;color:#16374b!important;background:transparent!important;box-shadow:none!important;border:0!important;text-shadow:none!important;font:750 var(--fish-font,14px)/1.12 Arial,Helvetica,sans-serif;text-align:center;text-wrap:balance}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target.fish-target:focus-visible,.pg-arcade.playing #playPage[data-game=neon] .neon-target.fish-target:hover:not(:disabled){outline:3px solid #fff8ca}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target.fish-target[data-result=correct]{opacity:0}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target.fish-target[data-result=wrong]{opacity:.26}
+.pg-arcade.playing #playPage[data-game=neon] .neon-prompt{min-height:44px;max-width:60%;width:max-content;top:5%;bottom:auto;left:67%;background:#fff9db;color:#154c65;font-size:clamp(14px,2.1vw,25px);font-weight:750;line-height:1.18;text-shadow:none;border:1px solid #ffcb70;border-radius:20px;padding:7px 15px;box-shadow:0 3px 7px #236b8640}
+@media(max-width:640px){.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{min-height:330px!important;height:clamp(330px,calc(100dvh - 225px),600px)}.pg-arcade.playing #playPage[data-game=neon] .neon-prompt{max-width:60%;font-size:13px;padding:5px 8px;top:3%}}
 `;
