@@ -170,7 +170,7 @@ export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers =
     audio.src = recordedAudio;
     activeAudio = audio;
     audio.preload = "auto";
-    let timer=window.setTimeout(()=>fallback(),4500);
+    const timer=window.setTimeout(()=>fallback(),4500);
     audio.onplay = () => {window.clearTimeout(timer);start()};
     audio.onended = () => {
       if (activeAudio !== audio || !current()) return;
