@@ -1,14 +1,13 @@
 "use client";
 import Link from "next/link";
 import {useState} from "react";
-import {VoiceControls} from "@/components/voice-controls";
 import {speakEuropeanPortuguese} from "@/components/speech-button";
 import {DROP_STAGES} from "@/lib/drop-content";
 export default function TokenStudyPage(){
  const [level,setLevel]=useState<keyof typeof DROP_STAGES>("start");
  return <main className="page-shell py-5 sm:py-8"><div className="mx-auto max-w-5xl">
    <section className="rounded-3xl bg-[#ddf7ff] border border-[#aad9f1] p-5">
-    <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-bold text-[#17416b]">Learn the tokens</h1><VoiceControls compact/></div>
+    <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-bold text-[#17416b]">Learn the tokens</h1></div>
     <p className="mt-2 text-sm">Tap the words to hear them before playing Token Drop.</p>
     <div className="mt-4 flex flex-wrap gap-2">{(["start","smooth","sturdy"] as const).map(l=><button type="button" key={l} aria-pressed={level===l} onClick={()=>setLevel(l)} className={"min-h-11 rounded-xl px-4 text-sm font-bold "+(level===l?"bg-[#225da2] text-white":"bg-white text-[#17416b]")}>{l.toUpperCase()}</button>)}<Link href="/#game-library" className="ml-auto rounded-xl bg-[#167667] px-4 py-2 font-bold text-white">Games →</Link></div>
    </section>

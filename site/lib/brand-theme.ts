@@ -536,4 +536,19 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=drop] .memory-grid{height:auto!important;max-width:750px!important;gap:5px}
 @media(max-width:480px){.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .memory-grid{height:clamp(120px,calc(100dvh - 300px),310px)!important;max-width:100%!important}.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .item-prompt{font-size:clamp(13px,4vw,18px)}}
 
+
+/* Cat Dash: a fixed-height coastal scene, plain English cue, smaller moving birds. */
+.pg-arcade.playing #playPage[data-game=piglet] .cabinet{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr)!important;gap:5px}
+.pg-arcade.playing #playPage[data-game=piglet] .quiz{grid-column:1!important;grid-row:2!important;width:100%!important;min-height:38px!important;margin:0!important;align-self:stretch}
+.pg-arcade.playing #playPage[data-game=piglet] .quiz .question{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr);grid-template-rows:1fr;align-items:center;width:100%!important;min-height:40px;gap:4px}
+.pg-arcade.playing #playPage[data-game=piglet] .question-top{grid-column:3;grid-row:1;justify-content:flex-end}
+.pg-arcade.playing #playPage[data-game=piglet] #question{display:block!important;grid-column:2;grid-row:1;margin:0;text-align:center;color:#f7fbff;font-size:clamp(14px,2vw,24px)!important;font-weight:650;line-height:1.1;text-transform:none;overflow-wrap:anywhere}
+.pg-arcade.playing #playPage[data-game=piglet] #feedback,.pg-arcade.playing #playPage[data-game=piglet] #voiceStatus{display:none!important}
+.pg-arcade.playing #playPage[data-game=piglet][data-phase=ready] .quiz .question{display:none!important}
+.pg-arcade.playing #playPage[data-game=piglet] .pressure{grid-column:1!important;grid-row:3!important;min-height:33px!important;padding:3px 7px}
+.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{grid-column:1!important;grid-row:4!important;height:clamp(250px,calc(100dvh - 280px),620px)!important;width:100%!important;max-width:none!important;min-height:0!important;aspect-ratio:auto!important}
+.pg-arcade.playing #playPage[data-game=piglet][data-phase=ended] .game-screen{grid-row:4!important}
+.pg-arcade.playing #playPage[data-game=piglet] .piglet-target strong,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-long=true] strong,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true] strong{font:650 var(--bird-font,11px)/1.02 Arial,Helvetica,sans-serif!important;left:60%;top:73%;width:60%;letter-spacing:0;text-transform:none;padding:0}
+@media(max-width:600px){.pg-arcade.playing #playPage[data-game=piglet] .quiz .question{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);min-height:44px}.pg-arcade.playing #playPage[data-game=piglet] #question{font-size:clamp(12px,3.8vw,16px)!important}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{height:clamp(238px,calc(100dvh - 270px),490px)!important}}
+
 `;

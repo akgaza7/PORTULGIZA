@@ -80,11 +80,11 @@ function neonScene(c,m,thumbnail=false){
 const catAtlas=typeof window.Image==="function"?new window.Image():null;
 if(catAtlas)catAtlas.src="/arcade-art/cat-birds-v2.webp";
 function artReady(img){return !!(img?.complete&&img.naturalWidth>0)}
-function drawCatAtlas(c,x,y,scale,run,jump){
+function drawCatAtlas(c,x,y,scale,run,jump,facing=1){
  if(!artReady(catAtlas))return false;
  const cw=catAtlas.naturalWidth/2,ch=catAtlas.naturalHeight/3;
  const leap=jump>.12, bob=leap?0:Math.sin(run*11)*1.8;
- c.save();c.translate(x,y+bob);c.scale(scale,scale);
+ c.save();c.translate(x,y+bob);c.scale(scale*facing,scale);if(leap){c.rotate(-.32*jump);c.scale(1+.08*jump,1-.055*jump)}
  const w=leap?100:78,h=leap?84:89;
  c.drawImage(catAtlas,(leap?1:0)*cw+cw*.055,ch*.068,cw*.90,ch*.90,-w/2,-h,w,h);
  c.restore();return true
@@ -96,8 +96,8 @@ function drawBirdAtlas(c,x,y,scale,kind,flap){
  c.drawImage(catAtlas,(i%2)*cw+cw*.08,(1+Math.floor(i/2))*ch+ch*.095,cw*.84,ch*.75,-99,-78,198,158);
  c.restore();return true
 }
-function pigSprite(c,x,y,scale=1,run=0,shield=0,jump=0){
- if(drawCatAtlas(c,x,y,scale,run,jump))return;
+function pigSprite(c,x,y,scale=1,run=0,shield=0,jump=0,facing=1){
+ if(drawCatAtlas(c,x,y,scale,run,jump,facing))return;
  c.save();c.translate(x,y);c.scale(scale,scale);
  const fur=c.createLinearGradient(-30,-65,35,-5);fur.addColorStop(0,"#fff1c8");fur.addColorStop(.45,"#ffc46f");fur.addColorStop(1,"#ef9951");
  const outline="#924f35",cream="#fff5db",step=Math.sin(run*11)*4;

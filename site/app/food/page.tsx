@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import {useState} from "react";
-import {VoiceControls} from "@/components/voice-controls";
 import {speakEuropeanPortuguese} from "@/components/speech-button";
 import {FOOD_ENTRIES,FOOD_QUESTIONS} from "@/lib/food-content";
 type Level=keyof typeof FOOD_QUESTIONS;
@@ -10,7 +9,7 @@ export default function FoodPage(){
  return <main className="page-shell py-5 sm:py-8">
   <div className="mx-auto max-w-6xl">
    <div className="rounded-3xl bg-[#fff1d6] p-5 sm:p-7 shadow-sm border border-[#eed1a3]">
-    <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl sm:text-3xl font-bold text-[#643b1f]">Portuguese food & culture</h1><VoiceControls compact/></div>
+    <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl sm:text-3xl font-bold text-[#643b1f]">Portuguese food & culture</h1></div>
     <p className="mt-2 text-sm sm:text-base">Discover the flavours of Portugal. Tap a dish to hear the European Portuguese pronunciation.</p>
     <div className="mt-4 flex flex-wrap gap-2">{(["start","smooth","sturdy"] as const).map(l=><button type="button" key={l} aria-pressed={level===l} onClick={()=>setLevel(l)} className={"min-h-11 rounded-xl px-4 text-sm font-bold "+(level===l?"bg-[#a94d22] text-white":"bg-white text-[#63381e] border border-[#cfa36d]")}>{l.toUpperCase()}</button>)}
     <Link href="/#game-library" className="ml-auto inline-flex items-center rounded-xl bg-[#167667] px-4 py-2 font-bold text-white">Games →</Link></div>
