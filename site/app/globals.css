@@ -888,6 +888,8 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 .pg-centered-learning-level{display:block;text-align:center;font-weight:850;font-size:clamp(1.1rem,1.7vw,1.5rem);line-height:1.45}
 .pg-study-page-title .pg-centered-learning-level{margin-top:8px}
 .pg-centered-learning-level .pg-level-badge{font-size:1em}
+/* A Study level heading is a label, not an actionable level button. */
+.pg-study-page-title .pg-centered-learning-level .pg-level-badge{display:inline;background:transparent;border:0;border-radius:0;padding:0;color:inherit;font-weight:inherit}
 .pg-owner-notice{font-size:14px;line-height:1.45;padding:9px 12px;border:1px solid var(--pg-dashboard);border-radius:8px;color:var(--pg-ink,#10182a);background:var(--pg-reading,#fff8ec)}
 .pg-owner-dashboard{padding:16px 20px;background:var(--pg-reading,#fff8ec);border:1px solid var(--pg-dashboard);border-radius:14px;margin-bottom:16px}
 .pg-owner-dashboard h2{font-size:18px;font-weight:850}
