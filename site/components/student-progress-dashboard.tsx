@@ -1,4 +1,5 @@
 "use client";
+import type { Route } from "next";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -245,7 +246,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         study={nextStudy}
       />
 
-      <section className="pg-level-tests" aria-label="Level tests"><strong>LEVEL TESTS · 60% to pass</strong>{(["start","smooth","sturdy"] as const).map(level=>{const result=progress.levelTestResults?.[level];const available=level==="start"||progression?.unlocked[level];return available?<Link key={level} href={"/assessment/"+level}>{level.toUpperCase()} {result?`· ${result.bestScore}%`:"· Take test"}</Link>:<span key={level} className="pg-test-locked">{level.toUpperCase()} · Locked</span>})}</section>
+      <section className="pg-level-tests" aria-label="Level tests"><strong>LEVEL TESTS · 60% to pass</strong>{(["start","smooth","sturdy"] as const).map(level=>{const result=progress.levelTestResults?.[level];const available=level==="start"||progression?.unlocked[level];return available?<Link key={level} href={("/assessment/"+level) as Route}>{level.toUpperCase()} {result?`· ${result.bestScore}%`:"· Take test"}</Link>:<span key={level} className="pg-test-locked">{level.toUpperCase()} · Locked</span>})}</section>
       <details className="pg-progress-details"><summary>PASS CHECKLIST <span>Requirements and milestones</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel dashboard-achievements" aria-labelledby="milestone-heading">
         <h3 id="milestone-heading">Unlock SMOOTH — START pass checklist</h3>

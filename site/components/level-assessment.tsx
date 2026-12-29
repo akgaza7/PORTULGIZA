@@ -1,4 +1,5 @@
 "use client";
+import type { Route } from "next";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { ArcadeLevel } from "@/lib/arcade-content";
@@ -63,7 +64,7 @@ export function LevelAssessment({level,questions,testOnly}:{level:ArcadeLevel;qu
   </section>:<section className="pg-assessment-card">
    <h2>{percent>=PASS_PERCENT?"Muito bem! You passed":"Keep practising"}</h2>
    <p className="pg-assessment-result">{percent}%</p><p>{score}/{questions.length} correct · Pass mark {PASS_PERCENT}%</p>
-   <div className="pg-assessment-tools"><Link href="/dashboard">My dashboard</Link><Link href={"/assessment/"+level} onClick={event=>{event.preventDefault();location.reload()}}>Try another test</Link></div>
+   <div className="pg-assessment-tools"><Link href="/dashboard">My dashboard</Link><Link href={("/assessment/"+level) as Route} onClick={event=>{event.preventDefault();location.reload()}}>Try another test</Link></div>
    <details><summary>Review your missed questions</summary>{questions.filter((item,i)=>answers[i]!==item.answer).map(item=><p key={item.pt}><button lang="pt-PT" onClick={()=>speakEuropeanPortuguese(item.pt)}>{item.pt} 🔊</button> — {item.answer}</p>)}</details>
   </section>}
  </main>
