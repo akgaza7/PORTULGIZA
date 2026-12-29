@@ -418,4 +418,49 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=maze] .maze-board{padding:clamp(10px,2vw,20px);gap:7px}
 .pg-arcade.playing #playPage[data-game=bubble]:not([data-phase=ended]) .game-screen{min-height:215px!important}
 @media(max-width:600px){.pg-arcade.playing .play-page{padding-inline:5px}.pg-arcade.playing .cabinet{padding:4px;gap:4px}.pg-arcade.playing .headstatus{gap:3px}.pg-arcade.playing .headstatus .iconbtn,.pg-arcade.playing .pg-voice-gender{min-height:40px;font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:30px!important}.pg-arcade.playing #playPage[data-game=neon] .neon-target span{font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-prompt{font-size:17px}.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{width:100%}.pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pg-arcade.playing #playPage[data-game=cafe] .answer{font-size:11px;padding:5px 3px;line-height:1.2}.pg-arcade.playing #playPage[data-game=hangman] .question-top{gap:5px}.pg-arcade.playing #playPage[data-game=match] .memory-grid{max-width:100%}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:100%}}
+
+/* Cat Dash: give the actual playfield the space; the word is heard, not a repeated heading. */
+.pg-arcade.playing #playPage[data-game=piglet] #gameInstructions{display:none!important}
+.pg-arcade.playing #playPage[data-game=piglet] .cabinet{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);gap:6px;padding:6px}
+.pg-arcade.playing #playPage[data-game=piglet] .game-hud{grid-row:1;grid-column:1/-1;padding:4px 9px;gap:4px;min-height:0}
+.pg-arcade.playing #playPage[data-game=piglet] .game-hud>div{padding:0;min-height:0}
+.pg-arcade.playing #playPage[data-game=piglet] .game-hud strong{font-size:18px;line-height:1.1}
+.pg-arcade.playing #playPage[data-game=piglet] .game-hud span{font-size:10px}
+.pg-arcade.playing #playPage[data-game=piglet] .pressure{grid-row:2;grid-column:1;width:100%;min-width:0;min-height:40px;padding:4px 8px;align-self:center}
+.pg-arcade.playing #playPage[data-game=piglet] .quiz{grid-row:2;grid-column:2;width:auto;min-width:0;max-width:none;min-height:0;align-self:center;padding:0;border:0;background:transparent;gap:0;box-shadow:none}
+.pg-arcade.playing #playPage[data-game=piglet] .quiz .question{display:flex;width:auto;min-height:0;padding:0;gap:0;border:0;background:transparent}
+.pg-arcade.playing #playPage[data-game=piglet] .question-top{display:flex;justify-content:center;gap:0}
+.pg-arcade.playing #playPage[data-game=piglet] #question,.pg-arcade.playing #playPage[data-game=piglet] #questionType,.pg-arcade.playing #playPage[data-game=piglet] #answers:empty,.pg-arcade.playing #playPage[data-game=piglet] #readyDirectionSlot:not(:has(#fixedGameStart:not([hidden]))){display:none!important}
+.pg-arcade.playing #playPage[data-game=piglet] #listen{min-height:40px;padding:6px 10px;background:#e9f8ff;color:#164573;font-size:12px;font-weight:700;white-space:nowrap}
+.pg-arcade.playing #playPage[data-game=piglet] #voiceStatus:empty{display:none}
+.pg-arcade.playing #playPage[data-game=piglet] #voiceStatus:not(:empty){font-size:10px;max-width:145px;color:#e9f8ff}
+.pg-arcade.playing #playPage[data-game=piglet][data-phase=ready] .quiz .question{display:none}
+.pg-arcade.playing #playPage[data-game=piglet][data-phase=ready] #fixedGameStart{padding:0}
+.pg-arcade.playing #playPage[data-game=piglet][data-phase=ready] #fixedStartButton{min-height:40px;padding:5px 10px;font-size:12px;white-space:nowrap;min-width:0;width:auto}
+.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){grid-row:3;grid-column:1/-1;width:100%;max-width:none;justify-self:stretch;align-self:start;aspect-ratio:auto;height:clamp(300px,calc(100dvh - 220px),680px);min-height:285px!important;max-height:680px;overflow:hidden;border-radius:10px}
+.pg-arcade.playing #playPage[data-game=piglet][data-phase=ended] .game-screen{grid-row:3;grid-column:1/-1;width:100%;max-width:none}
+.pg-arcade.playing #playPage[data-game=piglet] #gameCanvas{width:100%;height:100%;object-fit:fill;inset:0}
+.pg-arcade.playing #playPage[data-game=piglet] #pigletTargets{inset:0}
+.pg-arcade.playing #playPage[data-game=piglet] .piglet-target,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true]{width:clamp(125px,17vw,235px);aspect-ratio:200/160;min-height:0;height:auto}
+.pg-arcade.playing #playPage[data-game=piglet] .piglet-target strong,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-long=true] strong,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true] strong{left:61%;top:74%;width:54%;min-height:0;height:auto;padding:1px 2px;text-wrap:balance;overflow-wrap:anywhere;color:#50372a;font:750 clamp(11px,1.15vw,17px)/1.06 Arial,Helvetica,sans-serif;background:transparent!important;text-shadow:0 1px 0 #fff9;box-shadow:none!important}
+.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-long=true] strong{font-size:clamp(10px,1vw,14px)}
+.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true] strong{font-size:clamp(9px,.95vw,13px);width:57%;top:72%;line-height:1.04}
+.pg-arcade.playing #playPage[data-game=piglet] #pigletActor{width:clamp(80px,11vw,146px);z-index:3;filter:drop-shadow(0 4px 2px #59462f40)}
+@media(max-width:850px){.pg-arcade.playing #playPage[data-game=piglet] .piglet-target,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true]{width:min(43%,180px)}}
+@media(max-width:600px){.pg-arcade.playing #playPage[data-game=piglet] .cabinet{padding:4px;gap:4px}.pg-arcade.playing #playPage[data-game=piglet] .pressure{padding:3px 4px;min-height:38px;gap:4px}.pg-arcade.playing #playPage[data-game=piglet] .pressure strong,.pg-arcade.playing #playPage[data-game=piglet] .pressure span{font-size:10px}.pg-arcade.playing #playPage[data-game=piglet] #listen{min-height:38px;padding:4px 6px;font-size:11px}.pg-arcade.playing #playPage[data-game=piglet] .piglet-target,.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true]{width:min(45%,160px)}.pg-arcade.playing #playPage[data-game=piglet] .piglet-target strong{font-size:11px}.pg-arcade.playing #playPage[data-game=piglet] .piglet-target[data-sentence=true] strong{font-size:9.5px}.pg-arcade.playing #playPage[data-game=piglet] #pigletActor{width:91px}}
+ 
+/* Light comic burst in the playfield, based on the visual direction rather than stock artwork. */
+.pg-arcade.playing #playPage[data-game=bubble] .announce.show{color:#192e4c;background:#ffe15c;box-shadow:none;text-shadow:none;padding:24px 40px;font-size:clamp(20px,3vw,34px);font-weight:850;clip-path:polygon(0 48%,10% 35%,4% 14%,24% 21%,31% 0%,43% 15%,56% 1%,65% 16%,85% 7%,88% 31%,100% 45%,87% 57%,96% 80%,76% 76%,65% 100%,51% 84%,34% 99%,28% 79%,9% 90%,14% 66%)}
+.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{width:100%;max-width:none;justify-self:stretch}
+.pg-arcade.playing #playPage[data-game=cafe] .quiz{background:linear-gradient(180deg,#ffd7b1,#f7b98e);border-color:#aa634a}
+.pg-arcade.playing #playPage[data-game=cafe] .answer{background:#fff5df;border-color:#b67f62}
+
+/* Word Builder: warm sunshine and polished teal controls, retaining the keyboard workflow. */
+.pg-arcade.playing #playPage[data-game=maze] .game-screen{background:radial-gradient(ellipse at 10% 5%,#fffdf4 0%,#ffe5a0 35%,#ffbf70 80%,#ffa574 100%);border-color:#e1b671;color:#4e321b}
+.pg-arcade.playing #playPage[data-game=maze] .maze-board{color:#4e321b;background:transparent}
+.pg-arcade.playing #playPage[data-game=maze] #mazeQuestion{background:#fff7df;color:#4e321b;border:1px solid #dba95c;box-shadow:0 3px 8px #9e62251f;font-weight:750}
+.pg-arcade.playing #playPage[data-game=maze] #mazeInput{background:#fffdf9;color:#123a42;border:2px solid #1595a6;box-shadow:0 3px 0 #117e8e33}
+.pg-arcade.playing #playPage[data-game=maze] .maze-status,.pg-arcade.playing #playPage[data-game=maze] .memory-voice,.pg-arcade.playing #playPage[data-game=maze] .maze-language{color:#55351c}
+.pg-arcade.playing #playPage[data-game=maze] .maze-actions .primary,.pg-arcade.playing #playPage[data-game=maze] #fixedStartButton{background:linear-gradient(160deg,#38d2d8,#0495a6 75%);color:#073843;border:1px solid #0a7586;box-shadow:0 3px 0 #0e6b78;border-radius:14px;font-weight:800}
+.pg-arcade.playing #playPage[data-game=maze] .maze-actions .secondary,.pg-arcade.playing #playPage[data-game=maze] .maze-toolbar .secondary{background:#fff9e8;color:#37545b;border:1px solid #b19d6e;box-shadow:none}
 `;

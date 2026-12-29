@@ -37,7 +37,29 @@ function neonScene(c,m,thumbnail=false){
 }
 
 // Original spring-jumping ginger cat and four bright, friendly seaside birds.
+
+// User-approved kitten and flying songbird artwork. The album is cropped at render time.
+const catAtlas=typeof window.Image==="function"?new window.Image():null;
+if(catAtlas){catAtlas.src="/arcade-art/cat-birds-v2.webp";}
+function artReady(img){return !!(img?.complete&&img.naturalWidth>0)}
+function drawCatAtlas(c,x,y,scale,run,jump){
+ if(!artReady(catAtlas))return false;
+ const cw=catAtlas.naturalWidth/2,ch=catAtlas.naturalHeight/3;
+ const leap=jump>.12, bob=leap?0:Math.sin(run*11)*1.8;
+ c.save();c.translate(x,y+bob);c.scale(scale,scale);
+ const w=leap?100:78,h=leap?84:89;
+ c.drawImage(catAtlas,(leap?1:0)*cw+cw*.055,ch*.068,cw*.90,ch*.90,-w/2,-h,w,h);
+ c.restore();return true
+}
+function drawBirdAtlas(c,x,y,scale,kind,flap){
+ if(!artReady(catAtlas))return false;
+ const cw=catAtlas.naturalWidth/2,ch=catAtlas.naturalHeight/3,i=((kind%4)+4)%4;
+ c.save();c.translate(x,y);c.scale(scale,scale);
+ c.drawImage(catAtlas,(i%2)*cw+cw*.08,(1+Math.floor(i/2))*ch+ch*.095,cw*.84,ch*.75,-99,-78,198,158);
+ c.restore();return true
+}
 function pigSprite(c,x,y,scale=1,run=0,shield=0,jump=0){
+ if(drawCatAtlas(c,x,y,scale,run,jump))return;
  c.save();c.translate(x,y);c.scale(scale,scale);
  const fur=c.createLinearGradient(-30,-65,35,-5);fur.addColorStop(0,"#fff1c8");fur.addColorStop(.45,"#ffc46f");fur.addColorStop(1,"#ef9951");
  const outline="#924f35",cream="#fff5db",step=Math.sin(run*11)*4;
@@ -70,6 +92,7 @@ const CAT_BIRD_PALETTES=[
  ["#55d6a4","#258469","#e4fff0"]
 ];
 function drawCatBird(c,x,y,scale=1,kind=0,flap=0){
+ if(drawBirdAtlas(c,x,y,scale,kind,flap))return;
  const [color,dark,belly]=CAT_BIRD_PALETTES[((kind%4)+4)%4];
  c.save();c.translate(x,y);c.scale(scale,scale);c.lineJoin="round";
  // A small fan tail and slightly lifted wings surround a broad, light belly.
@@ -119,16 +142,16 @@ function village(c,m,thumbnail=false){
   pigSprite(c,190,420,2.15,4,0);
   for(const [i,word] of ["NOVE","DOIS","CINCO","DEZ"].entries()){
    const x=120+i*219,y=[136,209,120,195][i];
-   drawCatBird(c,x,y,1.0,i,1.8+i);label(c,word,x+1,y+9,"900 16px Arial","#10182a");
+   drawCatBird(c,x,y,1.0,i,1.8+i);label(c,word,x+20,y+39,"800 16px Arial","#50372a");
   }
-  label(c,"JUMP TO THE CORRECT WORD",W/2,45,"900 29px Arial","#164573");
+  
  }
 }
 function pickFixed(i,arr){return arr[((i%arr.length)+arr.length)%arr.length]}
 const BUBBLE_COLORS=["#13bff4","#ff5291","#ffbe21"],BUBBLE_RADIUS=30,BUBBLE_ORIGIN={x:W/2,y:465};
 function bubble(c,x,y,r,color,num=null,glow=true){c.save();if(glow){c.shadowColor=color;c.shadowBlur=14}let g=c.createRadialGradient(x-r*.3,y-r*.4,3,x,y,r);g.addColorStop(0,"#fefeffb5");g.addColorStop(.35,color);g.addColorStop(1,"#27244a");circle(c,x,y,r,g,color,2);c.shadowBlur=0;circle(c,x-r*.32,y-r*.4,Math.max(3,r*.14),"#ffffff8f");if(num!==null){circle(c,x,y+1,r*.49,"#11182cdb");label(c,String(num),x,y+2,"900 "+(r*.66)+"px Arial, sans-serif","#fff")}c.restore()}
 function glossyBubble(c,x,y,r,index){
- const palettes=[["#ecfdff","#7feaff","#13bff4","#0875bd","#c4f7ff"],["#fff3fb","#ffaed8","#ff5291","#b91d67","#ffe2f2"],["#fffde1","#ffe78b","#ffbe21","#d36d06","#fff5bd"]];
+ const palettes=[["#efffff","#bdeffc","#4fd1e7","#1c8eac","#d7fbff"],["#fff5fa","#ffc4e2","#f875aa","#c34987","#ffe1f1"],["#fffce6","#fff5af","#ffd65c","#db953a","#fff5c4"]];
  const [light,mid,base,edge,reflect]=palettes[index];c.save();
  c.shadowColor=edge+"55";c.shadowBlur=r*.22;c.shadowOffsetY=r*.12;
  const sphere=c.createRadialGradient(x-r*.32,y-r*.44,r*.03,x+r*.12,y+r*.17,r*1.13);
@@ -157,7 +180,7 @@ function drawBubbleLauncher(c,aim){
  c.restore();circle(c,x,y,14,"#1e3e57","#b5e9f9",2);circle(c,x,y,5,"#d8f9ff");
 }
 function bubbleScene(c,m,thumbnail=false){
- gradient(c,"#afe8ff","#ffefc5");const wash=c.createRadialGradient(W*.51,H*.32,30,W*.51,H*.32,W*.65);wash.addColorStop(0,"#f9f1ff");wash.addColorStop(.70,"#cfe8ff88");wash.addColorStop(1,"#ffffff00");c.fillStyle=wash;c.fillRect(0,0,W,H);
+ gradient(c,"#96e9f7","#b2f4e2");const wash=c.createRadialGradient(W*.51,H*.32,30,W*.51,H*.32,W*.65);wash.addColorStop(0,"#f5fffd");wash.addColorStop(.70,"#d3fbf588");wash.addColorStop(1,"#ffffff00");c.fillStyle=wash;c.fillRect(0,0,W,H);
  for(let i=0;i<22;i++)circle(c,(i*137+30)%W,(i*87+32)%H,3+(i%3)*2,"#ffffff72");
  const board=thumbnail||!m?bubbleBoardLayout():m.bubbleRows,fall=m?.bubbleFall||0;
  for(const b of board)glossyBubble(c,b.x,b.y+fall,BUBBLE_RADIUS,b.index);
@@ -191,7 +214,36 @@ function departingCustomer(c,person){
  }
  c.restore();
 }
-function cafeScene(c,m,thumbnail=false){gradient(c,"#fff0d6","#ddbb97");rect(c,0,0,W,75,"#714552");for(let i=0;i<16;i++){rect(c,i*58,0,29,62,"#ea796b");rect(c,i*58+29,0,29,62,"#fff0cf");circle(c,i*58+15,63,15,"#ea796b");circle(c,i*58+44,63,15,"#fff0cf")}
+
+// A warm original Lisbon café backdrop with the existing live customer queue.
+const cafeArt=typeof window.Image==="function"?new window.Image():null;
+if(cafeArt)cafeArt.src="/arcade-art/cafe-interior-v2.webp";
+function illustratedCafe(c,m,thumbnail){
+ if(!artReady(cafeArt))return false;
+ c.save();
+ const Hc=thumbnail?H:400;
+ if(!thumbnail)c.scale(1,520/400);
+ c.drawImage(cafeArt,0,0,W,Hc);
+ const people=thumbnail?[{color:"#9cd8c5",hair:"#393645"},{color:"#e9b6bf",hair:"#79553f"},{color:"#9cc8ea",hair:"#333549"}]:(m?.customers||[]);
+ const factor=Hc/400,clock=thumbnail||window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?0:(typeof time==="number"?time:0);
+ for(let i=people.length-1;i>=0;i--){
+  const x=thumbnail?150+i*82:people[i].x,scale=(.93+(people.length-i)*.04)*factor,bob=Math.sin(clock*3+i*2.4)*2;
+  c.save();c.translate(x+Math.sin(clock*2.1+i)*2.5,286*factor+bob);c.rotate(Math.sin(clock*1.5+i)*.026);
+  customer(c,0,0,people[i],scale);c.restore();
+ }
+ if(!thumbnail)for(const person of m?.departures||[])departingCustomer(c,person);
+ // Restore the foreground serving counter in front of the animated characters.
+ const cut=.785;
+ c.drawImage(cafeArt,0,cafeArt.naturalHeight*cut,cafeArt.naturalWidth,cafeArt.naturalHeight*(1-cut),0,Hc*cut,W,Hc*(1-cut));
+ if(!thumbnail&&m){
+  round(c,12,11,172,32,10,"#fff6e8e8","#b7734c",1);
+  label(c,"SERVED "+m.served+"  ·  QUEUE "+people.length,98,27,"700 13px Arial","#67422d");
+  if(m.serviceFlash>0){circle(c,660,300,34,"#95ffd485","#fff4d7",2);label(c,"+1",660,295,"800 24px Arial","#276b58")}
+  if(m.steam>0){c.save();c.strokeStyle="#fffce1";c.lineWidth=2.5;c.globalAlpha=Math.min(1,m.steam/1.5);for(let i=0;i<3;i++){c.beginPath();c.moveTo(645+i*12,298);c.bezierCurveTo(630+i*12,277,669+i*12,270,645+i*12,250);c.stroke()}c.restore()}
+ }
+ c.restore();return true;
+}
+function cafeScene(c,m,thumbnail=false){if(illustratedCafe(c,m,thumbnail))return;gradient(c,"#fff0d6","#ddbb97");rect(c,0,0,W,75,"#714552");for(let i=0;i<16;i++){rect(c,i*58,0,29,62,"#ea796b");rect(c,i*58+29,0,29,62,"#fff0cf");circle(c,i*58+15,63,15,"#ea796b");circle(c,i*58+44,63,15,"#fff0cf")}
  rect(c,38,107,240,151,"#2b4d56");rect(c,47,116,222,133,"#1d3b42");label(c,"CAFÉ",158,145,"900 32px system-ui","#ffdb96");label(c,"CAFÉ • CHÁ",158,188,"700 20px system-ui","#f9e9c9");label(c,"PASTEL DE NATA",158,219,"700 16px system-ui","#d6e8ca");
  rect(c,621,90,216,183,"#416e85");rect(c,630,99,198,165,"#a7d7d8");rect(c,724,99,8,165,"#faf0d6");rect(c,630,177,198,8,"#faf0d6");poly(c,[[632,177],[680,128],[724,177]],"#86b3b5");poly(c,[[733,177],[785,131],[830,177]],"#8cb69f");
  for(let x=305;x<600;x+=29)for(let y=93;y<270;y+=28){rect(c,x,y,27,26,"#f0e4cf");poly(c,[[x+13,y+3],[x+24,y+13],[x+13,y+24],[x+2,y+13]],"#7fadc8");circle(c,x+13,y+13,5,"#eaf0e9")}
@@ -205,13 +257,16 @@ function cafeScene(c,m,thumbnail=false){gradient(c,"#fff0d6","#ddbb97");rect(c,0
  round(c,310,87,275,55,9,"#2c4658");label(c,"SERVED  "+m.served+"   ·   QUEUE  "+m.customers.length,447,115,"800 18px system-ui","#fff1d2");if(m.serviceFlash>0){circle(c,658,283,42,"#95ffd485","#fff4d7",2);label(c,"+1",658,269,"900 24px system-ui","#276b58")}if(m.steam>0){c.strokeStyle="#fffce1";c.lineWidth=3;c.globalAlpha=m.steam/1.5;for(let i=0;i<3;i++){c.beginPath();c.moveTo(645+i*12,288);c.bezierCurveTo(630+i*12,267,669+i*12,260,645+i*12,240);c.stroke()}c.globalAlpha=1}
 }
 function mazeScene(c,m,thumbnail=false){
- gradient(c,"#123762","#276e92");
- for(let i=0;i<28;i++)circle(c,(i*167)%900,(i*93)%520,1+(i%3),"#bce7ff66");
- label(c,"COFFEE",450,100,"900 50px system-ui","#ffe29a");
- round(c,170,172,560,128,24,"#e9f8ff","#95e3ff",4);
- label(c,"CAFÉ",450,235,"900 72px system-ui","#173f62");
- round(c,315,344,270,84,20,"#0ba78e","#a6ffe5",3);
- label(c,"✓",450,386,"900 52px system-ui","#ffffff");
+ gradient(c,"#ffb052","#ffefb0");const fg=c.createRadialGradient(125,95,5,125,95,260);fg.addColorStop(0,"#fffdf2");fg.addColorStop(.45,"#ffe99199");fg.addColorStop(1,"#fff0");c.fillStyle=fg;c.fillRect(0,0,W,H);
+ for(let i=0;i<44;i++){const x=(i*137+30)%W,y=(i*73+22)%H;circle(c,x,y,2+i%3,"#fff6d080")}
+ const letters=["O","L","Á"];for(let i=0;i<3;i++){
+  const x=235+i*220,y=H*.48+(i===1?-35:28),r=83;
+  c.shadowColor="#704e2755";c.shadowOffsetY=10;c.shadowBlur=18;
+  const g=c.createRadialGradient(x-28,y-38,5,x+12,y+14,102);g.addColorStop(0,"#c5fff4");g.addColorStop(.24,"#55dfd9");g.addColorStop(.68,"#02a4b6");g.addColorStop(1,"#087786");circle(c,x,y,r,g,"#02798d",3);
+  c.shadowBlur=0;c.shadowOffsetY=0;c.save();c.translate(x-28,y-36);c.rotate(-.4);c.beginPath();c.ellipse(0,0,28,12,0,0,Math.PI*2);c.fillStyle="#ffffffb5";c.fill();c.restore();
+  label(c,letters[i],x,y+4,"900 78px Arial","#fff");
+ }
+ if(thumbnail){label(c,"WORD BUILDER",W/2,76,"800 37px Arial","#74421f")}
 }
 function hangScene(c,m,thumb){
  gradient(c,"#112959","#193f75");
@@ -265,6 +320,7 @@ function hero(cv){let c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);
  pigSprite(c,99,250,2,2,0);bubble(c,470,117,41,"#c489ff",null);bubble(c,515,191,31,"#6fe0d0",null);bubble(c,435,209,24,"#ff98bd",null);label(c,"Olá!",480,58,"900 28px system-ui","#defff9");label(c,"Bom dia!",105,310,"900 19px system-ui","#ffe0c7");
 }
 
+if(cafeArt)cafeArt.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(catAtlas)catAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));
 window.PortulgizaHomeArt=(root)=>{const banner=root.querySelector("[data-arcade-art='hero']");if(banner)hero(banner);for(const cv of root.querySelectorAll("canvas[data-arcade-art]:not([data-arcade-art='hero'])"))drawThumbnail(cv,cv.dataset.arcadeArt);};
 })();
 
