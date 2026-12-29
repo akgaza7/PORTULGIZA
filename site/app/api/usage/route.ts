@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 const levels = new Set(["start", "smooth", "sturdy"]);
-const games = new Set(["hangman", "match", "neon", "piglet", "bubble", "cafe", "maze"]);
+const games = new Set(["hangman", "match", "neon", "piglet", "bubble", "cafe", "maze", "food", "drop"]);
 const lessons = new Set(["greetings","numbers","food","travel","introductions","polite-phrases","time-dates","family","home","daily-routine","shopping","directions","public-transport","hotel","weather","hobbies","work-study","health-basics","making-plans","beginner-review","greeting-responses","food-conversations","numbers-in-sentences"]);
 const respond = (status=204) => new NextResponse(null,{status,headers:{"Cache-Control":"no-store"}});
 export async function POST(request: NextRequest) {

@@ -2,7 +2,7 @@ import { lessons } from "./lesson-data";
 import type { AppProgress } from "./storage";
 export const PASS_PERCENT = 80;
 export const MIN_GAME_ANSWERS = 5;
-export const GAME_COUNT = 7;
+export const GAME_COUNT = 9;
 export type ScenarioLevel = "smooth"|"sturdy";
 export type ScenarioResult = {bestScore:number;latestScore:number;completedAt:string};
 export type HigherAccess = {smooth:boolean;sturdy:boolean};

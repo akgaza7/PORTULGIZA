@@ -28,17 +28,29 @@ const fishAtlas=typeof window.Image==="function"?new window.Image():null;
 if(fishAtlas)fishAtlas.src="/arcade-art/fishing-atlas.webp";
 const FISH_COLORS=["#17b6e5","#ff7397","#ffca35","#28cc88","#a77aef"];
 const FISH_CROPS=[[746,28,660,350],[34,393,652,327],[749,391,660,335],[34,723,655,342],[746,724,665,342]];
-function fishGraphic(c,kind,w,h){
+function fishGraphic(c,kind,w,h,swim=0){
  const i=kind%5;
  if(fishAtlas?.complete&&fishAtlas.naturalWidth){
-  const [x,y,sw,sh]=FISH_CROPS[i];c.drawImage(fishAtlas,x,y,sw,sh,0,0,w,h);return;
+  const [x,y,sw,sh]=FISH_CROPS[i],cut=.195;
+  if(!swim){c.drawImage(fishAtlas,x,y,sw,sh,0,0,w,h);return;}
+  // Tail paddles around its join; the belly and words remain stable.
+  c.save();c.translate(w*cut,h*.5);c.scale(1-.1*Math.abs(Math.sin(swim)),1+.20*Math.sin(swim));c.rotate(.12*Math.sin(swim));c.drawImage(fishAtlas,x,y,sw*(cut+.025),sh,-w*cut,-h/2,w*(cut+.025),h);c.restore();
+  c.drawImage(fishAtlas,x+sw*cut,y,sw*(1-cut),sh,w*cut,0,w*(1-cut),h);return;
  }
  const col=FISH_COLORS[i];poly(c,[[w*.04,h*.15],[w*.27,h*.5],[w*.04,h*.85],[w*.07,h*.5]],col,"#29728b",2);
  c.beginPath();c.ellipse(w*.58,h*.5,w*.4,h*.4,0,0,Math.PI*2);c.fillStyle=col;c.fill();
  c.beginPath();c.ellipse(w*.55,h*.5,w*.29,h*.30,0,0,Math.PI*2);c.fillStyle="#effff7";c.fill();circle(c,w*.89,h*.43,h*.09,"#fff");circle(c,w*.9,h*.43,h*.05,"#173447");
 }
-function fishingBoat(c,x,y,w,h){
- if(fishAtlas?.complete&&fishAtlas.naturalWidth){c.drawImage(fishAtlas,76,0,608,390,x,y,w,h);return;}
+function fishingBoat(c,x,y,w,h,hop=0){
+ if(fishAtlas?.complete&&fishAtlas.naturalWidth){
+  if(hop<.01){c.drawImage(fishAtlas,76,0,608,390,x,y,w,h);return;}
+  // Mask the fisherman and rod above the hull, then lift them together.
+  const points=[[.17,0],[.63,0],[.64,.25],[.99,.14],[.99,.25],[.63,.62],[.65,.76],[.60,.82],[.25,.82],[.32,.49],[.17,.34]];
+  function actorPath(){points.forEach(([px,py],i)=>i?c.lineTo(x+px*w,y+py*h):c.moveTo(x+px*w,y+py*h));c.closePath()}
+  c.save();c.beginPath();c.rect(x,y,w,h);actorPath();c.clip("evenodd");c.drawImage(fishAtlas,76,0,608,390,x,y,w,h);c.restore();
+  c.fillStyle="#bd8351";c.fillRect(x+w*.3,y+h*.73,w*.25,h*.08);
+  c.save();c.translate(0,-hop*h*.12);c.beginPath();actorPath();c.clip();c.drawImage(fishAtlas,76,0,608,390,x,y,w,h);c.restore();return;
+ }
  poly(c,[[x,y+h*.65],[x+w,y+h*.65],[x+w*.85,y+h],[x+w*.18,y+h]],"#b87439","#724522",3);
  circle(c,x+w*.46,y+h*.40,h*.18,"#ffdcad");round(c,x+w*.27,y+h*.20,w*.36,h*.14,8,"#edb864");rect(c,x+w*.39,y+h*.54,w*.19,h*.19,"#24a4a2");
  c.strokeStyle="#684021";c.lineWidth=4;c.beginPath();c.moveTo(x+w*.53,y+h*.57);c.lineTo(x+w*.98,y+h*.20);c.stroke();
@@ -59,9 +71,9 @@ function fishingWater(c,t=0){
 function fishLayoutMetrics(w,h){const cols=w<640?2:3,rows=Math.ceil(6/cols),zoneW=w/cols,zoneH=h*.73/rows;return{cols,rows,zoneW,zoneH}}
 function boatGeometry(m,thumbnail){const sw=900,sh=520;const width=Math.min(sw*.43,sh*.36,235),height=width*.641;const w=width*W/sw,h=height*H/sh,x=12*W/sw,y=H*.245-h;return{x,y,w,h,tipX:x+w*.98,tipY:y+h*.22}}
 function neonScene(c,m,thumbnail=false){
- const t=thumbnail?1:(m?.neonMotion||0);fishingWater(c,t);
- const b=boatGeometry(m,thumbnail);fishingBoat(c,b.x,b.y,b.w,b.h);
- if(thumbnail){["COFFEE","BREAD","MILK","CHEESE","FISH","WATER"].forEach((s,i)=>{const x=34+i%3*292,y=164+Math.floor(i/3)*166;c.save();c.translate(x,y);fishGraphic(c,i,248,124);label(c,s,142,65,"800 24px Arial","#133c50");c.restore()});return;}
+ const t=thumbnail?1:(m?.fishingTime||0);fishingWater(c,t);
+ const b=boatGeometry(m,thumbnail),hop=thumbnail?0:Math.sin(Math.PI*Math.min(1,(m?.fishHop||0)/.8));c.save();c.translate(b.x+b.w/2,b.y+b.h*.8+Math.sin(t*1.8)*2);c.rotate(Math.sin(t*1.4)*.045);fishingBoat(c,-b.w/2,-b.h*.8,b.w,b.h,Math.max(0,hop));c.restore();
+ if(thumbnail){["COFFEE","BREAD","MILK","CHEESE","FISH","WATER"].forEach((s,i)=>{const x=34+i%3*292,y=164+Math.floor(i/3)*166;c.save();c.translate(x,y);fishGraphic(c,i,248,124);label(c,s,142,65,"650 20px Arial","#133c50");c.restore()});return;}
  if(m?.neonShot){let shot=m.neonShot;const cast=clamp((.75-shot.life)/.25,0,1);const lift=clamp((.5-shot.life)/.5,0,1);const x=b.tipX+(shot.x-b.tipX)*cast*(1-lift*.9),y=b.tipY+(shot.y-b.tipY)*cast*(1-lift*.9);c.strokeStyle="#fffbe5";c.lineWidth=2.3;c.beginPath();c.moveTo(b.tipX,b.tipY);c.quadraticCurveTo((x+b.tipX)/2,y*.65+b.tipY*.35,x,y);c.stroke();c.strokeStyle="#f0a44c";c.lineWidth=3;c.beginPath();c.arc(x,y+5,6,0,Math.PI);c.stroke();circle(c,x,y,3,"#ffcd61");}
 }
 
@@ -338,7 +350,26 @@ function matchScene(c,m,thumb){
  const symbols=["☕","🍞","🧀","🥛","🐟","🍚"];
  for(let i=0;i<6;i++){const x=160+(i%3)*195,y=105+Math.floor(i/3)*177;round(c,x,y,170,157,14,"#f4eee2","#9acbff",3);label(c,symbols[i],x+85,y+104,"80px Arial","#142139")}
 }
-function renderScene(c,id,m,thumbnail=false){c.save();c.clearRect(0,0,W,H);if(id==="neon")neonScene(c,m,thumbnail);if(id==="piglet")village(c,m,thumbnail);if(id==="bubble")bubbleScene(c,m,thumbnail);if(id==="cafe")cafeScene(c,m,thumbnail);if(id==="maze")mazeScene(c,m,thumbnail);if(id==="hangman")hangScene(c,m,thumbnail);if(id==="match")matchScene(c,m,thumbnail);if(m&&!thumbnail){for(let p of m.particles){c.globalAlpha=clamp(p.life/.6,0,1);rect(c,p.x,p.y,p.size,p.size,p.color)}c.globalAlpha=1;if(m.pressure>75){c.strokeStyle="#ff618373";c.lineWidth=9;c.strokeRect(4,4,W-8,H-8)}if(m.flash){rect(c,0,0,W,H,"rgba(255,85,133,"+(m.flash*.26)+")")}}c.restore()}
+const foodAtlas=typeof window.Image==="function"?new window.Image():null;
+if(foodAtlas)foodAtlas.src="/arcade-art/food-everyday.webp";
+function foodScene(c,m,thumb){
+ c.fillStyle="#fce9cd";c.fillRect(0,0,W,H);
+ for(let i=0;i<6;i++){const x=(i%3)*W/3,y=Math.floor(i/3)*H/2;
+ if(foodAtlas?.complete&&foodAtlas.naturalWidth){const sw=foodAtlas.naturalWidth/3,sh=foodAtlas.naturalHeight/3;c.drawImage(foodAtlas,(i%3)*sw,Math.floor(i/3)*sh,sw,sh,x+6,y+6,W/3-12,H/2-12)}
+ else{c.fillStyle=["#ffb85f","#f7d67d","#e6b65c","#eca25d","#becbd6","#bf8a65"][i];c.fillRect(x+6,y+6,W/3-12,H/2-12)}
+ }
+}
+function dropScene(c,m,thumb){
+ c.fillStyle="#e1f7f7";c.fillRect(0,0,W,H);c.fillStyle="#245e9e";c.fillRect(115,30,670,460);
+ const colors=["#50d58f","#fd6878","#57c7ff","#ffd95d","#b798ff"];
+ for(let col=0;col<5;col++)for(let row=0;row<4;row++){
+ const x=190+130*col,y=105+105*row,r=43;
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=row>=3-col%3?colors[col]:"#174071";c.fill();
+ c.strokeStyle="#d7f4ff";c.lineWidth=5;c.stroke();
+ if(row>=3-col%3){c.beginPath();c.arc(x-10,y-12,12,0,Math.PI*2);c.fillStyle="#ffffff90";c.fill()}
+ }
+}
+function renderScene(c,id,m,thumbnail=false){c.save();c.clearRect(0,0,W,H);if(id==="neon")neonScene(c,m,thumbnail);if(id==="piglet")village(c,m,thumbnail);if(id==="bubble")bubbleScene(c,m,thumbnail);if(id==="cafe")cafeScene(c,m,thumbnail);if(id==="maze")mazeScene(c,m,thumbnail);if(id==="hangman")hangScene(c,m,thumbnail);if(id==="match")matchScene(c,m,thumbnail);if(id==="food")foodScene(c,m,thumbnail);if(id==="drop")dropScene(c,m,thumbnail);if(m&&!thumbnail){for(let p of m.particles){c.globalAlpha=clamp(p.life/.6,0,1);rect(c,p.x,p.y,p.size,p.size,p.color)}c.globalAlpha=1;if(m.pressure>75){c.strokeStyle="#ff618373";c.lineWidth=9;c.strokeRect(4,4,W-8,H-8)}if(m.flash){rect(c,0,0,W,H,"rgba(255,85,133,"+(m.flash*.26)+")")}}c.restore()}
 function drawThumbnail(cv,id){const c=cv.getContext("2d");c.save();c.setTransform(cv.width/W,0,0,cv.height/H,0,0);renderScene(c,id,null,true);c.restore()}
 function hero(cv){let c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);let g=c.createRadialGradient(300,150,8,300,150,280);g.addColorStop(0,"#404b8e75");g.addColorStop(1,"#0000");c.fillStyle=g;c.fillRect(0,0,580,330);for(let i=0;i<65;i++)circle(c,(i*59)%580,(i*97)%330,1+(i%3)*.35,i%4===0?"#7dffd8":"#c2c8f78c");
  // A central arcade cabinet and original piglet, bubble and ship.
@@ -346,7 +377,7 @@ function hero(cv){let c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);
  pigSprite(c,99,250,2,2,0);bubble(c,470,117,41,"#c489ff",null);bubble(c,515,191,31,"#6fe0d0",null);bubble(c,435,209,24,"#ff98bd",null);label(c,"Olá!",480,58,"900 28px system-ui","#defff9");label(c,"Bom dia!",105,310,"900 19px system-ui","#ffe0c7");
 }
 
-if(fishAtlas)fishAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(cafeArt)cafeArt.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(catAtlas)catAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));
+if(foodAtlas)foodAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(fishAtlas)fishAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(cafeArt)cafeArt.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(catAtlas)catAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));
 window.PortulgizaHomeArt=(root)=>{const banner=root.querySelector("[data-arcade-art='hero']");if(banner)hero(banner);for(const cv of root.querySelectorAll("canvas[data-arcade-art]:not([data-arcade-art='hero'])"))drawThumbnail(cv,cv.dataset.arcadeArt);};
 })();
 

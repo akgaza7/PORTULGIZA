@@ -179,8 +179,8 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{height:clamp(350px,var(--pg-stage-budget),540px);min-height:350px}
 .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){height:clamp(460px,var(--pg-stage-budget),640px);min-height:460px}
 .pg-arcade.playing #playPage[data-game=hangman]:not([data-phase=ended]) .game-screen{height:clamp(145px,calc(100dvh - 510px),280px);min-height:145px}
-.pg-arcade.playing #playPage[data-game=match] .memory-grid{max-width:min(100%,640px,calc((100dvh - 305px)*1.55));grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:9px;min-height:0}
-.pg-arcade.playing #playPage[data-game=match] .memory-board{gap:7px;padding:8px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{max-width:min(100%,640px,calc((100dvh - 305px)*1.55));grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:9px;min-height:0}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-board{gap:7px;padding:8px}
 .pg-arcade.playing #playPage[data-game=maze] .maze-board{gap:10px;padding:clamp(10px,1.5vw,22px)}
 .pg-arcade.playing #playPage[data-game=maze] .maze-grid{padding:4px;gap:8px}
 .pg-arcade.playing #playPage .question-top{min-width:0}
@@ -225,10 +225,10 @@ export const PORTULGIZA_THEME_CSS = `
  .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{height:clamp(370px,var(--pg-stage-budget),510px);min-height:370px}
  .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){min-height:510px;height:clamp(510px,var(--pg-stage-budget),650px)}
  .pg-arcade.playing #playPage[data-game=piglet] #pigletActor{width:90px}
- .pg-arcade.playing #playPage[data-game=match] .memory-grid{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:5px}
- .pg-arcade.playing #playPage[data-game=match] .item-card{aspect-ratio:1}
- .pg-arcade.playing #playPage[data-game=match] .memory-board{padding:6px;gap:6px}
- .pg-arcade.playing #playPage[data-game=match] #memoryPrompt{font-size:clamp(18px,5vw,25px);padding:8px}
+ .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:5px}
+ .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .item-card{aspect-ratio:1}
+ .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-board{padding:6px;gap:6px}
+ .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) #memoryPrompt{font-size:clamp(18px,5vw,25px);padding:8px}
  .pg-arcade.playing #playPage[data-game=cafe] .quiz{grid-row:3;grid-column:1}
  .pg-arcade.playing #playPage[data-game=cafe] .game-screen{grid-row:4;grid-column:1;min-height:clamp(180px,36dvh,330px);height:auto}
  .pg-arcade.playing #playPage[data-game=cafe] .controls{grid-row:5;grid-column:1}
@@ -249,9 +249,9 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing .pressure{background:#102b46;border:1px solid #80add155}
 .pg-arcade.playing .game-screen{border:1px solid #80add1;box-shadow:inset 0 0 20px #11284460,0 5px 12px #0003}
 .pg-arcade.playing .quiz{box-shadow:inset 0 1px 0 #ffffff40,0 5px 14px #0d24433a}
-.pg-arcade.playing #playPage[data-game=match] .game-screen,.pg-arcade.playing #playPage[data-game=maze] .game-screen{background:radial-gradient(ellipse at top,#d9f7ff,#a8d5ee 58%,#8bb8df);color:#153655}
-.pg-arcade.playing #playPage[data-game=match] .memory-board,.pg-arcade.playing #playPage[data-game=maze] .maze-board{background:transparent;color:#153655;max-width:980px;margin:auto}
-.pg-arcade.playing #playPage[data-game=match] .memory-status,.pg-arcade.playing #playPage[data-game=maze] .maze-status,.pg-arcade.playing #playPage[data-game=maze] .memory-voice,.pg-arcade.playing #playPage[data-game=match] .memory-voice{color:#143655}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .game-screen,.pg-arcade.playing #playPage[data-game=maze] .game-screen{background:radial-gradient(ellipse at top,#d9f7ff,#a8d5ee 58%,#8bb8df);color:#153655}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-board,.pg-arcade.playing #playPage[data-game=maze] .maze-board{background:transparent;color:#153655;max-width:980px;margin:auto}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-status,.pg-arcade.playing #playPage[data-game=maze] .maze-status,.pg-arcade.playing #playPage[data-game=maze] .memory-voice,.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-voice{color:#143655}
 .pg-arcade.playing .item-card{border:2px solid #fff;box-shadow:0 4px 0 #6ba6ce,0 7px 12px #14365530;transition:transform .16s,box-shadow .16s}
 .pg-arcade.playing .item-card:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 7px 0 #6ba6ce,0 12px 16px #14365535}
 .pg-arcade.playing .item-card[data-state=matched]{animation:pg-correct-celebrate .65s ease-out}
@@ -341,7 +341,7 @@ export const PORTULGIZA_THEME_CSS = `
  .pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:1fr}
  .pg-arcade.playing #playPage[data-game=cafe] .answer{padding:7px 8px}
 }
-@media(max-height:760px) and (min-width:851px){.pg-arcade.playing #playPage[data-game=match] .memory-grid{max-width:min(100%,calc((100dvh - 255px)*1.5));gap:6px}.pg-arcade.playing #playPage[data-game=bubble] .game-screen{height:clamp(225px,calc(100dvh - 325px),410px)}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:min(100%,calc(clamp(310px,100dvh - 285px,460px)*1.73));aspect-ratio:900/520;height:auto;min-height:0}}
+@media(max-height:760px) and (min-width:851px){.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{max-width:min(100%,calc((100dvh - 255px)*1.5));gap:6px}.pg-arcade.playing #playPage[data-game=bubble] .game-screen{height:clamp(225px,calc(100dvh - 325px),410px)}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:min(100%,calc(clamp(310px,100dvh - 285px,460px)*1.73));aspect-ratio:900/520;height:auto;min-height:0}}
 
 /* Pause is a compact toolbar state, never a page-covering overlay. */
 .pg-arcade.playing #playPage[data-phase=paused] #gameOverlay{display:none!important}
@@ -410,14 +410,14 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){min-height:210px!important}
 .pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{width:min(100%,calc(var(--pg-live-stage-height,270px)*2.25))}
 .pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen{min-height:145px!important;aspect-ratio:auto}
-.pg-arcade.playing #playPage[data-game=match] .memory-grid{width:100%;max-width:min(100%,calc(var(--pg-grid-height,360px)*1.7));height:var(--pg-grid-height,auto);grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.pg-arcade.playing #playPage[data-game=match] .item-card{height:100%;aspect-ratio:auto;min-height:0;box-shadow:none;border-width:2px}
-.pg-arcade.playing #playPage[data-game=match] .item-card img{width:100%;height:100%;object-fit:cover}
-.pg-arcade.playing #playPage[data-game=match] .memory-board{gap:4px;padding:6px}
-.pg-arcade.playing #playPage[data-game=match] .memory-status,.pg-arcade.playing #playPage[data-game=match] .memory-voice{font-size:12px;margin:0}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{width:100%;max-width:min(100%,calc(var(--pg-grid-height,360px)*1.7));height:var(--pg-grid-height,auto);grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .item-card{height:100%;aspect-ratio:auto;min-height:0;box-shadow:none;border-width:2px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .item-card img{width:100%;height:100%;object-fit:cover}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-board{gap:4px;padding:6px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-status,.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-voice{font-size:12px;margin:0}
 .pg-arcade.playing #playPage[data-game=maze] .maze-board{padding:clamp(10px,2vw,20px);gap:7px}
 .pg-arcade.playing #playPage[data-game=bubble]:not([data-phase=ended]) .game-screen{min-height:215px!important}
-@media(max-width:600px){.pg-arcade.playing .play-page{padding-inline:5px}.pg-arcade.playing .cabinet{padding:4px;gap:4px}.pg-arcade.playing .headstatus{gap:3px}.pg-arcade.playing .headstatus .iconbtn,.pg-arcade.playing .pg-voice-gender{min-height:40px;font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:30px!important}.pg-arcade.playing #playPage[data-game=neon] .neon-target span{font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-prompt{font-size:17px}.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{width:100%}.pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pg-arcade.playing #playPage[data-game=cafe] .answer{font-size:11px;padding:5px 3px;line-height:1.2}.pg-arcade.playing #playPage[data-game=hangman] .question-top{gap:5px}.pg-arcade.playing #playPage[data-game=match] .memory-grid{max-width:100%}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:100%}}
+@media(max-width:600px){.pg-arcade.playing .play-page{padding-inline:5px}.pg-arcade.playing .cabinet{padding:4px;gap:4px}.pg-arcade.playing .headstatus{gap:3px}.pg-arcade.playing .headstatus .iconbtn,.pg-arcade.playing .pg-voice-gender{min-height:40px;font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:30px!important}.pg-arcade.playing #playPage[data-game=neon] .neon-target span{font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-prompt{font-size:17px}.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{width:100%}.pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pg-arcade.playing #playPage[data-game=cafe] .answer{font-size:11px;padding:5px 3px;line-height:1.2}.pg-arcade.playing #playPage[data-game=hangman] .question-top{gap:5px}.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{max-width:100%}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:100%}}
 
 /* Cat Dash: give the actual playfield the space; the word is heard, not a repeated heading. */
 .pg-arcade.playing #playPage[data-game=piglet] #gameInstructions{display:none!important}
@@ -482,4 +482,42 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=neon] .neon-target.fish-target[data-result=wrong]{opacity:.26}
 .pg-arcade.playing #playPage[data-game=neon] .neon-prompt{min-height:44px;max-width:60%;width:max-content;top:5%;bottom:auto;left:67%;background:#fff9db;color:#154c65;font-size:clamp(14px,2.1vw,25px);font-weight:750;line-height:1.18;text-shadow:none;border:1px solid #ffcb70;border-radius:20px;padding:7px 15px;box-shadow:0 3px 7px #236b8640}
 @media(max-width:640px){.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{min-height:330px!important;height:clamp(330px,calc(100dvh - 225px),600px)}.pg-arcade.playing #playPage[data-game=neon] .neon-prompt{max-width:60%;font-size:13px;padding:5px 8px;top:3%}}
+
+#playPage[data-game=food] #screen{background:radial-gradient(ellipse at 10% 15%,#fff7dc,#ffe6a9 60%,#ffd8a0);border:2px solid #eaa54a;border-radius:22px;box-shadow:inset 0 2px 8px #b76f1835,0 12px 24px #071e3e3b}
+#playPage[data-game=food] .memory-board{background:transparent;color:#562f21}
+#playPage[data-game=food] .memory-toolbar strong{color:#6f3b24}
+#playPage[data-game=food] .item-prompt{background:#fffaf0;color:#472b1e;border:1px solid #efc47d;border-radius:13px;box-shadow:0 3px 0 #e8aa58;font-weight:700;text-transform:none}
+#playPage[data-game=food] .memory-card{background:#fff7e7;border:2px solid #f2c680;border-radius:16px;box-shadow:0 4px 0 #d99e52,0 8px 15px #a9762826;transition:transform .18s,box-shadow .18s}
+#playPage[data-game=food] .memory-card:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 7px 0 #d99e52,0 10px 15px #a9762826}
+#playPage[data-game=food] .memory-status{color:#5a3528}
+#playPage[data-game=food] #foodGuide{display:block;color:#6d3c20;font-size:.85rem;font-weight:700;text-align:center;padding:2px;margin:0}
+#playPage[data-game=food] #foodGuide[hidden]{display:none}
+
+
+#playPage[data-game=drop] #screen{background:radial-gradient(ellipse at 10% 10%,#d4fcff,#a8d8fd 70%,#9fa8f8);border:1px solid #9edcff;border-radius:22px}
+#playPage[data-game=drop] .memory-board{background:transparent;color:#153b66}
+#playPage[data-game=drop] .memory-toolbar strong{color:#153b66}
+#playPage[data-game=drop] .item-prompt{background:#f6fbff;color:#153b66;border:1px solid #a9dafa;border-radius:12px;font-weight:700;text-transform:none}
+#playPage[data-game=drop] .memory-status{color:#153b66;font-weight:600}
+#playPage[data-game=drop] #foodGuide{font-size:.85rem;color:#153b66;text-align:center;font-weight:700}
+#playPage[data-game=drop] .pg-drop-grid{display:flex!important;flex-direction:column;gap:6px;align-items:center;max-width:820px;width:100%;margin:auto;min-height:0}
+.pg-drop-tray{display:flex;align-items:center;justify-content:center;gap:6px;min-height:45px;width:100%;flex-wrap:wrap}
+.pg-drop-token{display:flex;align-items:center;justify-content:center;min-height:36px;max-width:100%;padding:4px 11px;border-radius:24px;color:#152e52;background:radial-gradient(ellipse at 30% 22%,#ffffffa0,transparent 38%),linear-gradient(155deg,var(--token-color,#ffd36b),var(--token-color,#ffd36b));border:1px solid #ffffff70;box-shadow:inset 0 -3px 5px #0002,0 3px 4px #173a6a44;font-size:clamp(10px,1.6vw,17px);line-height:1.15;text-align:center;font-weight:750;overflow-wrap:anywhere}
+.pg-drop-active{cursor:grab}
+.pg-drop-pick{background:none;border:2px solid transparent;padding:2px;border-radius:30px;cursor:pointer}
+.pg-drop-pick[aria-pressed=true]{border-color:#1754ab;transform:translateY(-3px)}
+.pg-drop-board{display:grid;gap:5px;width:min(100%,750px);background:linear-gradient(150deg,#3581cf,#214b95);padding:7px;border-radius:16px;box-shadow:0 6px 0 #16376f,0 9px 16px #214b9550;border:2px solid #79c9ff}
+.pg-drop-column{min-width:0}
+.pg-drop-column-button{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;width:100%;color:white;background:transparent;border:0;border-radius:9px;padding:2px;cursor:pointer;text-align:center;}
+.pg-drop-column-button:not(:disabled):hover{background:#ffffff20}
+.pg-drop-label{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:32px;font-size:clamp(10px,1.4vw,15px);line-height:1.05;font-weight:700;color:white;overflow-wrap:anywhere;box-shadow:inset 0 -2px var(--column-color);padding-bottom:4px}
+.pg-drop-label small{font-size:clamp(8px,1vw,12px);font-weight:500;color:#d8efff}
+.pg-drop-slot{display:flex;align-items:center;justify-content:center;border-radius:30px;min-width:0;height:clamp(24px,4.8vh,42px);background:#174071;box-shadow:inset 0 3px 6px #0b224a88;border:1px solid #95c8f388;overflow:hidden}
+.pg-drop-slot .pg-drop-token{width:100%;height:100%;min-height:0;padding:2px 4px;font-size:clamp(9px,1.3vw,14px)}
+.pg-drop-next{outline:2px solid #ffda69;outline-offset:0}
+.pg-drop-landed{animation:pg-token-land .22s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes pg-token-land{from{transform:translateY(-28px);opacity:.35}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.pg-drop-landed{animation:none}}
+@media(max-width:480px){.pg-drop-board{gap:2px;padding:4px}.pg-drop-column-button{padding:1px;gap:3px}.pg-drop-slot{height:36px}.pg-drop-label{min-height:32px}.pg-drop-token{padding:4px 6px}.pg-drop-tray{min-height:40px}}
+
 `;

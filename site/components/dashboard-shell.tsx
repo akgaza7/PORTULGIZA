@@ -28,7 +28,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
         <div className="pg-hero-copy">
         {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All Games and Study levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
         <h1>14 days free. No credit card.</h1>
-        <p><strong>START:</strong> 7 games + study. <strong>SMOOTH &amp; STURDY:</strong> 3 previews each.</p>
+        <p><strong>START:</strong> 9 games + study. <strong>SMOOTH &amp; STURDY:</strong> 3 previews each.</p>
         <p>Pass both Games and Study, then subscribe to unlock the next level.</p>
         {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
       </div><div className="pg-hero-art" aria-hidden="true"/>
@@ -78,6 +78,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       </div>
 
 
+    <section className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e8d4aa] bg-[#fff3d9] p-4"><div><h2 className="font-bold text-lg">Discover Portuguese food &amp; culture</h2><p className="text-sm">Learn dishes and everyday food vocabulary with Portuguese audio.</p></div><Link href="/food" className="rounded-xl bg-[#167667] px-4 py-2 font-bold text-white">Explore food →</Link><Link href="/token-study" className="rounded-xl border border-[#167667] px-4 py-2 font-bold text-[#167667]">Learn the tokens →</Link></section>
     </main>
   );
 }

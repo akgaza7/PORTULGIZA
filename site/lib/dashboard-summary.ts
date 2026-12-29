@@ -1,3 +1,5 @@
+import { FOOD_QUESTIONS } from "./food-content";
+import { DROP_QUESTIONS } from "./drop-content";
 // Server-only aggregation of saved Study and Arcade results.
 import { ARCADE_QUESTIONS } from "./arcade-content";
 import { CAFE_QUESTIONS } from "./cafe-content";
@@ -6,7 +8,7 @@ import { MEMORY_QUESTIONS } from "./memory-content";
 import { PASS_PERCENT, MIN_GAME_ANSWERS, type LevelProgression, type StartStudyPassDetail } from "./progression-rules";
 export const DASHBOARD_LEVELS = ["start","smooth","sturdy"] as const;
 export type DashboardLevel = typeof DASHBOARD_LEVELS[number];
-export const DASHBOARD_GAMES = ["hangman","match","neon","piglet","bubble","cafe","maze"] as const;
+export const DASHBOARD_GAMES = ["hangman","match","neon","piglet","bubble","cafe","maze","food","drop"] as const;
 export type DashboardGame = typeof DASHBOARD_GAMES[number];
 export type ReviewItem = {key:string; portuguese:string; english:string; topic:string; audio:string};
 export type GameMetric = { bestPoints:number; rounds:number; correct:number; attempted:number; bestRoundAccuracy:number|null; bestQualifyingAccuracy:number|null; mastered:number; vocabularyTotal:number; passed:boolean };
@@ -15,13 +17,13 @@ export type LevelMetric = ArcadeMetric & { level:DashboardLevel; unlocked:boolea
 export type LearningSummary = { study:{score:number;completed:number;totalLessons:number;lessons:StartStudyPassDetail[]}; arcade:ArcadeMetric; levels:LevelMetric[]; progression:LevelProgression };
 export const GAME_PASS_ACCURACY = PASS_PERCENT;
 export const GAME_MIN_ANSWERS = MIN_GAME_ANSWERS;
-function bank(game:DashboardGame,level:DashboardLevel){return game==="cafe"?CAFE_QUESTIONS[level]:game==="match"?MEMORY_QUESTIONS[level]:game==="maze"?WORD_BUILDER_QUESTIONS[level]:ARCADE_QUESTIONS[level];}
+function bank(game:DashboardGame,level:DashboardLevel){return game==="food"?FOOD_QUESTIONS[level]:game==="drop"?DROP_QUESTIONS[level]:game==="cafe"?CAFE_QUESTIONS[level]:game==="match"?MEMORY_QUESTIONS[level]:game==="maze"?WORD_BUILDER_QUESTIONS[level]:ARCADE_QUESTIONS[level];}
 function key(q:{pt:string;prompt:string}){return q.pt+"|"+q.prompt;}
 function blankGame(game:DashboardGame,level:DashboardLevel):GameMetric{return {bestPoints:0,rounds:0,correct:0,attempted:0,bestRoundAccuracy:null,bestQualifyingAccuracy:null,mastered:0,vocabularyTotal:new Set(bank(game,level).map(key)).size,passed:false};}
 function blankMetric():ArcadeMetric{return {rounds:0,correct:0,attempted:0,accuracy:null,bestPoints:0};}
 const masteryKeys=new WeakMap<GameMetric,Set<string>>();
 const questionLookup=new Map<string,ReviewItem>();
-for(const level of DASHBOARD_LEVELS)for(const q of [...ARCADE_QUESTIONS[level],...CAFE_QUESTIONS[level],...MEMORY_QUESTIONS[level],...WORD_BUILDER_QUESTIONS[level]])questionLookup.set(level+"|"+key(q),{key:key(q),portuguese:q.pt,english:q.answer,topic:q.topic,audio:q.audio});
+for(const level of DASHBOARD_LEVELS)for(const q of [...ARCADE_QUESTIONS[level],...CAFE_QUESTIONS[level],...MEMORY_QUESTIONS[level],...WORD_BUILDER_QUESTIONS[level],...FOOD_QUESTIONS[level],...DROP_QUESTIONS[level]])questionLookup.set(level+"|"+key(q),{key:key(q),portuguese:q.pt,english:q.answer,topic:q.topic,audio:q.audio});
 const allowedKeys=new Map<string,Set<string>>();
 for(const level of DASHBOARD_LEVELS)for(const game of DASHBOARD_GAMES)allowedKeys.set(level+"|"+game,new Set(bank(game,level).map(key)));
 function safeInt(value:unknown,maximum:number){return typeof value==="number"&&Number.isInteger(value)&&value>=0&&value<=maximum?value:null;}

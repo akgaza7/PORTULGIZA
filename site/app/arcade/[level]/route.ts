@@ -1,3 +1,5 @@
+import { FOOD_QUESTIONS } from "@/lib/food-content";
+import { DROP_QUESTIONS, DROP_STAGES } from "@/lib/drop-content";
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getArcadeAccess } from "@/lib/arcade-access";
@@ -45,14 +47,15 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const accountKey = createHash("sha256").update("portulgiza-arcade-v2:" + access.userId + (access.testOnly?":owner-test":"")).digest("hex").slice(0, 24);
   const norm = (text: string) => text.trim().normalize("NFC").toLocaleLowerCase("pt-PT").replace(/[.!?…,;:]+$/u, "").replace(/\s+/g, " ");
   const allowedVoiceTexts = new Set<string>(["Tente outra vez."]);
-  for (const row of [...ARCADE_QUESTIONS[level], ...CAFE_QUESTIONS[level], ...MEMORY_QUESTIONS[level], ...ITEM_MATCH_QUESTIONS[level], ...WORD_BUILDER_QUESTIONS[level]]) {
+  for (const row of [...ARCADE_QUESTIONS[level], ...CAFE_QUESTIONS[level], ...MEMORY_QUESTIONS[level], ...ITEM_MATCH_QUESTIONS[level], ...WORD_BUILDER_QUESTIONS[level], ...FOOD_QUESTIONS[level], ...DROP_QUESTIONS[level]]) {
     if ("pt" in row && typeof row.pt === "string") allowedVoiceTexts.add(row.pt);
   }
+  for(const stage of DROP_STAGES[level]) for(const sentence of stage.sentences||[]) allowedVoiceTexts.add(sentence);
   const allowedVoiceKeys = new Set([...allowedVoiceTexts].map(norm));
   const voiceRecordings = Object.fromEntries(Object.entries(portugueseAudioManifest).filter(([word]) => allowedVoiceKeys.has(norm(word))).map(([word, recordings]) => [norm(word), recordings]));
   // Only the authenticated learner's permitted question bank is included in this response.
-  const data = JSON.stringify({ config: { level, accountKey, voiceRecordings, itemRetryAudio:ITEM_MATCH_RETRY_AUDIO, backHref: backLinks[level], accessHref: "/arcade/" + level + "?access=1", ownerAccess:access.ownerAccess, testOnly:access.testOnly, ...(!access.testOnly?{progressHref:"/api/arcade/progress?level="+level}:{}) }, questions: { [level]: ARCADE_QUESTIONS[level] }, cafeQuestions: { [level]: CAFE_QUESTIONS[level] }, memoryQuestions: { [level]: MEMORY_QUESTIONS[level] }, itemQuestions: { [level]: ITEM_MATCH_QUESTIONS[level] }, builderQuestions: { [level]: WORD_BUILDER_QUESTIONS[level] } }).replace(/</g, "\\u003c");
-  const configScript = "const arcadeData=" + data + ";window.PORTULGIZA_ARCADE_CONFIG=arcadeData.config;window.ARCADE_QUESTIONS=arcadeData.questions;window.CAFE_QUESTIONS=arcadeData.cafeQuestions;window.MEMORY_QUESTIONS=arcadeData.memoryQuestions;window.ITEM_MATCH_QUESTIONS=arcadeData.itemQuestions;window.WORD_BUILDER_QUESTIONS=arcadeData.builderQuestions;";
+  const data = JSON.stringify({ config: { level, accountKey, voiceRecordings, itemRetryAudio:ITEM_MATCH_RETRY_AUDIO, backHref: backLinks[level], accessHref: "/arcade/" + level + "?access=1", ownerAccess:access.ownerAccess, testOnly:access.testOnly, ...(!access.testOnly?{progressHref:"/api/arcade/progress?level="+level}:{}) }, questions: { [level]: ARCADE_QUESTIONS[level] }, cafeQuestions: { [level]: CAFE_QUESTIONS[level] }, memoryQuestions: { [level]: MEMORY_QUESTIONS[level] }, itemQuestions: { [level]: ITEM_MATCH_QUESTIONS[level] }, builderQuestions: { [level]: WORD_BUILDER_QUESTIONS[level] }, foodQuestions: {[level]: FOOD_QUESTIONS[level]}, dropQuestions: {[level]: DROP_QUESTIONS[level]}, dropStages: {[level]: DROP_STAGES[level]} }).replace(/</g, "\\u003c");
+  const configScript = "const arcadeData=" + data + ";window.PORTULGIZA_ARCADE_CONFIG=arcadeData.config;window.ARCADE_QUESTIONS=arcadeData.questions;window.CAFE_QUESTIONS=arcadeData.cafeQuestions;window.MEMORY_QUESTIONS=arcadeData.memoryQuestions;window.ITEM_MATCH_QUESTIONS=arcadeData.itemQuestions;window.WORD_BUILDER_QUESTIONS=arcadeData.builderQuestions;window.FOOD_QUESTIONS=arcadeData.foodQuestions;window.DROP_QUESTIONS=arcadeData.dropQuestions;window.DROP_STAGES=arcadeData.dropStages;";
   return new NextResponse(ARCADE_HTML.replace("</style>", () => "</style><style>" + PORTULGIZA_THEME_CSS + "</style>").replace("/* PORTULGIZA_ARCADE_CONFIG */", () => configScript), {
     headers: {
       ...noStore,

@@ -237,7 +237,7 @@ function SpellingSample({ level, onPlaying }: { level: keyof typeof previews; on
 }
 
 function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlaying:(playing:boolean)=>void}){
-  // Only three taught questions for a locked-level preview, without altering seven-game access.
+  // Only three taught questions for a locked-level preview, without altering nine-game access.
   const samples = (level==="smooth"?[0,2,10]:[0,6,16]).map(i=>ITEM_MATCH_QUESTIONS[level][i]);
   const [phase,setPhase]=useState<"ready"|"playing"|"complete">("ready");
   const [index,setIndex]=useState(0),[score,setScore]=useState(0);
@@ -293,7 +293,7 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
 
 const games = [
   {id:"hangman",name:"Hangman"},{id:"match",name:"Match the Item"},{id:"neon",name:"Word Fishing"},
-  {id:"piglet",name:"Cat Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Builder"}
+  {id:"piglet",name:"Cat Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Builder"},{id:"food",name:"Match the Food"},{id:"drop",name:"Token Drop"}
 ] as const;
 const levels = [{id:"start"},{id:"smooth"},{id:"sturdy"}] as const;
 type GameLevel = typeof levels[number]["id"];
@@ -351,9 +351,9 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAcc
     <section id="game-library" ref={gallery} className="home-arcade-gallery pg-game-library" data-learning-level={level} aria-labelledby="game-library-heading">
       <div className="pg-game-library-heading">
         <h3 id="game-library-heading">LEVEL: <span>{level.toUpperCase()}</span></h3>
-        <p role="status">{full?(testOnly?"7 games · owner test (scores not saved)":ownerAccess?"7 games · owner test access":"7 games available · scores saved"):level!=="start"?"3 free previews · 4 locked":!signedIn?"7 games included in your free trial":!ready?"Checking access…":"Trial ended · subscribe to play"}</p>
+        <p role="status">{full?(testOnly?"9 games · owner test (scores not saved)":ownerAccess?"9 games · owner test access":"9 games available · scores saved"):level!=="start"?"3 free previews · 6 locked":!signedIn?"9 games included in your free trial":!ready?"Checking access…":"Trial ended · subscribe to play"}</p>
       </div>
-      {level!=="start"&&!full&&<p className="pg-game-library-note">Preview scores are not saved. Pass {previous} Games and Study and subscribe to unlock all seven.</p>}
+      {level!=="start"&&!full&&<p className="pg-game-library-note">Preview scores are not saved. Pass {previous} Games and Study and subscribe to unlock all nine.</p>}
       <div className="home-arcade-game-tiles">
       {games.map(game=>{
         const demo=level!=="start"&&!full&&isTaster(game.id);
