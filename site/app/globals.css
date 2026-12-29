@@ -957,3 +957,23 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 .arcade-taster[data-preview-game=hangman] .arcade-taster-description,.arcade-taster[data-preview-game=hangman] .arcade-spelling-word{text-align:center}
 .arcade-taster[data-preview-game=hangman] .pg-preview-type-label,.arcade-taster[data-preview-game=hangman] .arcade-preview-spellings{width:min(100%,420px);margin-inline:auto;text-align:center}
 .arcade-taster[data-preview-game=hangman] .pg-preview-type-input{text-align:center}
+
+/* Homepage: more breathing room and lighter, single-layer learning controls. */
+.home-learning-choices{column-gap:clamp(24px,2.7vw,42px);row-gap:clamp(24px,2.5vw,38px);margin-top:clamp(16px,1.75vw,26px);margin-bottom:clamp(24px,3.2vw,48px);align-items:start}
+.home-learning-choices .learning-choice-panel{padding:clamp(20px,2vw,30px);box-shadow:0 8px 24px #1645730f}
+.home-learning-choices .learning-choice-levels{gap:clamp(12px,1.3vw,20px)}
+.home-learning-choices .learning-choice-panel .learning-choice-level{gap:8px}
+.home-learning-choices .learning-choice-frame{background:transparent;border:0;padding:0;box-shadow:none}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action{min-height:48px;padding:10px 8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--pg-level-accent) 65%,var(--pg-ink));font-weight:750}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action--locked{border-style:dashed}
+.home-learning-choices .learning-choice-action[aria-pressed=true]{outline:2px solid var(--pg-ink);outline-offset:2px;box-shadow:none}
+.home-learning-choices .learning-choice-panel .learning-choice-action:hover{box-shadow:inset 0 0 0 1px var(--pg-ink)}
+.home-learning-choices .pg-game-library{padding:clamp(18px,1.8vw,28px);box-shadow:0 8px 24px #1645730f}
+.home-learning-choices .pg-game-library-heading{margin-bottom:18px;gap:8px}
+.home-learning-choices .pg-game-library .home-arcade-game-tiles{gap:clamp(12px,1.45vw,20px)}
+.home-learning-choices .pg-game-library .home-arcade-game-tile{padding:8px;gap:8px;background:#fff;color:var(--pg-ink);border:1px solid #8cbdba;border-radius:12px;box-shadow:0 3px 8px #1645730a}
+.home-learning-choices .pg-game-library .home-arcade-game-tile strong{font-weight:800}
+.home-learning-choices .pg-game-library .pg-game-tile-status{border-radius:8px;padding:9px 4px;font-size:clamp(11px,1vw,13px);font-weight:750}
+.home-learning-choices .pg-game-library [data-status=play] .pg-game-tile-status{background:var(--pg-action-start);color:var(--pg-ink);border:1px solid var(--pg-action-border)}
+.home-learning-choices .pg-home-trial-information{box-shadow:0 8px 24px #1645730f}
+@media(max-width:767px){.home-learning-choices{gap:22px;margin-top:16px}.home-learning-choices .learning-choice-panel{padding:18px}.home-learning-choices .learning-choice-levels{gap:12px}}

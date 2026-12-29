@@ -20,7 +20,7 @@ export const PORTULGIZA_THEME_CSS = `
   --pg-decision:#bce6fc;
   --pg-language-pt:#83d3ff;
   --pg-language-en:#ffd7a8;
-  --pg-action-start:#ff7b83;
+  --pg-action-start:#ffd0e6;
   --pg-level-accent:var(--pg-start);
   --pg-level-ink:var(--pg-ink);
   --pg-level-on-dark:var(--pg-start);
@@ -28,7 +28,7 @@ export const PORTULGIZA_THEME_CSS = `
   --pg-reading:#fffcf5;
   --pg-games-surface:#bdf4e8;
   --pg-decision-border:#315a83;
-  --pg-action-border:#a33a4c;
+  --pg-action-border:#b64e81;
 }
 [data-learning-level="start"],.learning-choice-level--start,.dashboard-level--start{--pg-level-accent:var(--pg-start);--pg-level-ink:var(--pg-ink);--pg-level-on-dark:var(--pg-start)}
 [data-learning-level="smooth"],.learning-choice-level--smooth,.dashboard-level--smooth{--pg-level-accent:var(--pg-smooth);--pg-level-ink:var(--pg-ink);--pg-level-on-dark:var(--pg-smooth)}
