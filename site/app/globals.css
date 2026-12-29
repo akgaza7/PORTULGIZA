@@ -1041,3 +1041,6 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 .pg-assessment-review li button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;text-align:left;white-space:normal}
 .pg-assessment-review li button[data-playing=true]{box-shadow:0 0 0 2px #126f5a;border-color:#126f5a}
 @media(max-width:520px){.pg-assessment-review li{gap:8px}.pg-assessment .pg-test-next{padding:10px}.pg-assessment-review li button{padding:8px;font-size:14px}.pg-assessment-review li>span{font-size:14px}}
+
+.pg-revision-priority{border-color:#d5ae5d!important;scroll-margin-top:18px}.pg-revision-priority>summary{background:#fff2ca!important;color:#193a51!important}.pg-revision-priority>summary span{color:#493b22!important}
+[data-audio-playing=true]{box-shadow:inset 0 0 0 3px #147962!important;position:relative}

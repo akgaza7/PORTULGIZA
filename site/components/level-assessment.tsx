@@ -72,7 +72,7 @@ export function LevelAssessment({level,questions,testOnly}:{level:ArcadeLevel;qu
   </section>:phase==="playing"?<section className="pg-assessment-card">
    <div className="pg-assessment-tools"><strong>Question {index+1}/{questions.length}</strong><button onClick={togglePause}>{paused?"Carry on":"Pause"}</button><Link href="/dashboard" onClick={stopPortugueseVoice}>Leave test</Link></div>
    <div className="pg-assessment-tempo" role="progressbar" aria-label="Tempo" aria-valuenow={Math.round(elapsed)} aria-valuemin={0} aria-valuemax={100}><span>TEMPO</span><div><i style={{width:elapsed+"%"}}/></div><strong>{secs}s</strong></div>
-   {paused?<p>Test paused.</p>:<><button className="pg-assessment-prompt" lang="pt-PT" onClick={()=>speakEuropeanPortuguese(q.pt)}>{q.pt} <small aria-label="Replay">🔊</small></button><div className="pg-assessment-choices">{q.choices.map(choice=><button key={choice} onClick={()=>submit(choice)}>{choice}</button>)}</div></>}
+   {paused?<p>Test paused.</p>:<><button className="pg-assessment-prompt" data-portuguese-voice-managed="true" lang="pt-PT" onClick={()=>speakEuropeanPortuguese(q.pt)}>{q.pt} <small aria-label="Replay">🔊</small></button><div className="pg-assessment-choices">{q.choices.map(choice=><button key={choice} onClick={()=>submit(choice)}>{choice}</button>)}</div></>}
   </section>:<section className="pg-assessment-card">
    <h2>{passed?"Muito bem! You passed":"Keep practising"}</h2>
    <p className="pg-assessment-result">{percent}%</p><p>{score}/{questions.length} correct · Pass mark {PASS_PERCENT}%</p>
@@ -82,7 +82,7 @@ export function LevelAssessment({level,questions,testOnly}:{level:ArcadeLevel;qu
      {nextAvailable?<Link className="pg-test-continue" href={("/?level="+nextLevel+"#learn") as Route} onClick={stopPortugueseVoice}>Continue to {nextLevel.toUpperCase()} →</Link>:<Link className="pg-test-continue" href="/dashboard" onClick={stopPortugueseVoice}>Check what’s left →</Link>}
    </div>:passed?<p className="pg-test-next">Parabéns! You passed the final level test.</p>:<p className="pg-test-next">Review the words you missed, practise this level and try the test again.</p>}
    <div className="pg-assessment-tools"><Link href="/dashboard" onClick={stopPortugueseVoice}>My dashboard</Link><Link href={("/assessment/"+level) as Route} onClick={event=>{event.preventDefault();stopPortugueseVoice();location.reload()}}>Try another test</Link></div>
-   {missed.length>0&&<details><summary>Review your missed questions ({missed.length})</summary><ul className="pg-assessment-review">{missed.map(item=><li key={item.pt}><button type="button" lang="pt-PT" aria-label={"Hear "+item.pt} data-playing={reviewVoice===item.pt} onClick={()=>replayMissed(item.pt)}>{item.pt} <span aria-hidden="true">{reviewVoice===item.pt?"◖))":"🔊"}</span></button><span>{item.answer}</span></li>)}</ul></details>}
+   {missed.length>0&&<details><summary>Review your missed questions ({missed.length})</summary><ul className="pg-assessment-review">{missed.map(item=><li key={item.pt}><button type="button" data-portuguese-voice-managed="true" lang="pt-PT" aria-label={"Hear "+item.pt} data-playing={reviewVoice===item.pt} onClick={()=>replayMissed(item.pt)}>{item.pt} <span aria-hidden="true">{reviewVoice===item.pt?"◖))":"🔊"}</span></button><span>{item.answer}</span></li>)}</ul></details>}
    {testOnly&&<p>Owner practice — results will not be saved.</p>}
   </section>}
  </main>

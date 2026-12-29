@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { speakEuropeanPortuguese } from "@/components/speech-button";
+import { speakEuropeanPortuguese, getPortugueseVoiceGender } from "@/components/speech-button";
 import { useAvatarPreference } from "@/lib/avatar-preference";
 
 const selector = '[lang="pt-PT"]';
@@ -30,8 +30,12 @@ export function PortugueseVoiceLayer() {
         ?? target.closest<HTMLElement>("button, a")?.querySelector<HTMLElement>(selector);
       if (!element || element.closest('[data-portuguese-voice-managed="true"]')) return;
 
-      const text = element.textContent?.trim();
-      if (text) speakEuropeanPortuguese(text, { voiceGender });
+      const copy=element.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("[aria-hidden=true], svg").forEach(node=>node.remove());
+      const text = copy.textContent?.replace(/[🔊🔈🔉🔇]/gu,"").trim();
+      let selectedGender=voiceGender;
+      try { if(localStorage.getItem("portulgiza-voice-gender"))selectedGender=getPortugueseVoiceGender(); } catch {}
+      if (text) speakEuropeanPortuguese(text, { voiceGender:selectedGender });
     };
     const handleClick = (event: MouseEvent) => speakFromTarget(event.target);
     const handleKeyDown = (event: KeyboardEvent) => {

@@ -11,6 +11,7 @@ type GameId = typeof games[number];
 type ReviewWord = { pt: string; prompt: string; answer: string; audio: string };
 export type ArcadeRound = {
   id: string; level: ArcadeLevel; game: GameId; score: number; correct: number; total: number;
+  completed?: number; firstCorrect?: number;
   playedAt: string; daily: boolean; missed: Record<string, ReviewWord>; mastered: string[];
 };
 export type ArcadeSummary = {
@@ -38,7 +39,7 @@ export function validateArcadeRound(raw: unknown, expectedLevel: ArcadeLevel, no
   if (!Number.isFinite(played) || played > now + 300000 || played < now - 90 * 86400000) return null;
   // Retain support for pending rounds from the previous question bank, while validating new café words.
   if ((r.game==="food"||r.game==="drop") && (r.correct!==25||r.total!<25||(r.game==="drop"&&r.total!>27))) return null;
-  const pool = r.game === "food" ? FOOD_QUESTIONS[expectedLevel] : r.game === "drop" ? DROP_QUESTIONS[expectedLevel] : r.game === "cafe" ? [...ARCADE_QUESTIONS[expectedLevel], ...CAFE_QUESTIONS[expectedLevel]] : r.game === "match" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel], ...ITEM_MATCH_QUESTIONS[expectedLevel]] : r.game === "maze" ? [...ARCADE_QUESTIONS[expectedLevel], ...WORD_BUILDER_QUESTIONS[expectedLevel]] : ARCADE_QUESTIONS[expectedLevel];
+  const pool = r.game === "food" ? FOOD_QUESTIONS[expectedLevel] : r.game === "drop" ? DROP_QUESTIONS[expectedLevel] : r.game === "cafe" ? [...ARCADE_QUESTIONS[expectedLevel], ...CAFE_QUESTIONS[expectedLevel]] : r.game === "match" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel], ...ITEM_MATCH_QUESTIONS[expectedLevel]] : r.game === "maze" ? [...ARCADE_QUESTIONS[expectedLevel], ...WORD_BUILDER_QUESTIONS[expectedLevel]] : r.game === "bubble" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel]] : ARCADE_QUESTIONS[expectedLevel];
   const questions = new Map(pool.map(q => [q.pt + "|" + q.prompt, q]));
   const missed: Record<string, ReviewWord> = {};
   const input = r.missed && typeof r.missed === "object" && !Array.isArray(r.missed) ? Object.keys(r.missed) : [];
@@ -47,7 +48,8 @@ export function validateArcadeRound(raw: unknown, expectedLevel: ArcadeLevel, no
     if (q) missed[key] = { pt: q.pt, prompt: q.prompt, answer: q.answer, audio: q.audio };
   }
   const mastered = Array.isArray(r.mastered) ? [...new Set(r.mastered.filter(k => typeof k === "string" && questions.has(k)))].slice(0, Math.min(120, r.correct!)) : [];
-  return { id: r.id, level: expectedLevel, game: r.game as GameId, score: r.score!, correct: r.correct!, total: r.total!,
+  const hasQuestionResults=Number.isInteger(r.completed)&&Number.isInteger(r.firstCorrect)&&r.completed!>=0&&r.completed!<=r.total!&&r.firstCorrect!>=0&&r.firstCorrect!<=Math.min(r.correct!,r.completed!);
+  return { id: r.id, level: expectedLevel, game: r.game as GameId, score: r.score!, correct: r.correct!, total: r.total!, ...(hasQuestionResults?{completed:r.completed!,firstCorrect:r.firstCorrect!}:{}),
     playedAt: new Date(played).toISOString(), daily: r.daily === true, missed, mastered };
 }
 export function addArcadeRound(summary: ArcadeSummary, round: ArcadeRound): ArcadeSummary {

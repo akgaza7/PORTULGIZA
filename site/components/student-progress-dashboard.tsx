@@ -154,6 +154,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
   const [summary,setSummary] = useState<LearningSummary|null>(null);
   const [state,setState] = useState<"loading"|"ready"|"error">("loading");
   const [revision,setRevision] = useState(0);
+  const [reviewExpanded,setReviewExpanded] = useState(false);
   const answers = getAnswerReview(progress);
   const mastery = calculateCourseMastery(progress, lessons.map(lesson=>lesson.slug));
   const completed = lessons.filter(lesson=>studyLessonPassed(progress,lesson.slug)).length;
@@ -188,6 +189,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
   const startGameChecklist=startGames?(Object.keys(GAME_TITLES) as Array<keyof typeof GAME_TITLES>).map(id=>gameChecklistItem(id,startGames.games[id])):null;
   const startStudyChecklist=summary?.study.lessons?.map(studyChecklistItem)??null;
   const totalRevisions = summary?.levels.reduce((sum,level)=>sum+level.review.length,0) ?? 0;
+  useEffect(()=>{if(totalRevisions>0||window.location.hash==="#words-to-revise")setReviewExpanded(true)},[totalRevisions]);
   const qualifyingTarget = 60;
   const activeLevel = progression?.unlocked.sturdy ? "sturdy" : progression?.unlocked.smooth ? "smooth" : "start";
   const currentGames = summary?.levels.find(level => level.level === activeLevel);
@@ -246,6 +248,27 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         study={nextStudy}
       />
 
+      <details id="words-to-revise" className="pg-progress-details pg-revision-priority scroll-mt-6" open={reviewExpanded} onToggle={event=>setReviewExpanded(event.currentTarget.open)}><summary>WORDS TO REVISE <span>{summary ? `${answers.needsPractice.length + totalRevisions} items to practise` : "Loading…"}</span></summary><div className="pg-progress-detail-body">
+      <section className="dashboard-detail-panel dashboard-revision-panel" aria-labelledby="game-revision-heading">
+        <h3 id="game-revision-heading">Games · Do again ({totalRevisions})</h3>
+        <p>Words and phrases missed during saved games, with the EU Portuguese and English together. Correct them first time in a later game to remove them from this list.</p>
+        {!summary?<p>Loading game revision…</p>:totalRevisions===0?<p className="dashboard-help">No missed game words waiting to be practised.</p>:summary.levels.filter(level=>level.review.length>0).map(level=><div key={level.level}><h4 className="font-bold">{level.level.toUpperCase()} Games</h4><div className="dashboard-game-revision-grid">{level.review.slice().reverse().map(item=><article key={item.key} className="dashboard-game-revision"><div><span>{item.game?gameNames[item.game]+" · "+item.topic:item.topic}</span><strong lang="pt-PT">{item.portuguese}</strong><p>{item.english}</p></div><button type="button" data-portuguese-voice-managed="true" aria-label={"Hear "+item.portuguese} onClick={()=>speakEuropeanPortuguese(item.portuguese,{rate:.9})}>🔊 Listen</button></article>)}</div></div>)}
+      </section>
+      <section className="dashboard-detail-panel dashboard-revision-panel" aria-labelledby="revision-heading">
+        <h3 id="revision-heading">What to practise next</h3>
+        <p>Study topics based on your latest recorded answers. Correcting a mistake moves it out of the practice list.</p>
+        {ready&&topics.length>0?<div className="dashboard-topic-list">{topics.map(topic=><Link key={topic.slug} href={`/lesson/${topic.slug}`}>{topic.title}<strong>{topic.missed} to revise →</strong></Link>)}</div>:<p className="dashboard-help">{ready?"No missed Study answers recorded yet.":"Loading your revision items…"}</p>}
+        <div className="grid items-start gap-3 md:grid-cols-2">
+          <div className="rounded-[1.5rem] border border-portugalRed/15 bg-portugalRed/5 p-3 sm:p-4">
+            <h4 className="text-xl font-extrabold text-portugalRed">Do again ({answers.needsPractice.length})</h4>
+            <div className="mt-3"><AnswerList answers={answers.needsPractice} needsPractice emptyMessage="Any words or sentences you miss will appear here with the correct answer."/></div>
+          </div>
+          <div className="rounded-[1.5rem] border border-portugalGreen/15 bg-portugalGreen/5 p-3 sm:p-4">
+            <h4 className="text-xl font-extrabold text-portugalGreen">Correct answers ({answers.correct.length})</h4>
+            <div className="mt-3"><AnswerList answers={answers.correct} emptyMessage="Correct answers will appear here as you complete the activities."/></div>
+          </div>
+        </div>
+      </section></div></details>
       <section className="pg-level-tests" aria-label="Level tests"><strong>LEVEL TESTS · 60% to pass</strong>{(["start","smooth","sturdy"] as const).map(level=>{const result=progress.levelTestResults?.[level];const available=level==="start"||progression?.unlocked[level];return available?<Link key={level} href={("/assessment/"+level) as Route}>{level.toUpperCase()} {result?`· ${result.bestScore}%`:"· Take test"}</Link>:<span key={level} className="pg-test-locked">{level.toUpperCase()} · Locked</span>})}</section>
       <details className="pg-progress-details"><summary>PASS CHECKLIST <span>Requirements and milestones</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel dashboard-achievements" aria-labelledby="milestone-heading">
@@ -289,7 +312,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           <div className="dashboard-metric-line"><span>Answer accuracy</span><strong>{summary?.arcade.accuracy!=null?`${summary.arcade.accuracy}%`:"—"}</strong></div>
           <ScoreBar label="Arcade answer accuracy" value={summary?.arcade.accuracy??null}/>
           <div className="dashboard-stats-grid">
-            <div><span>Correct / attempted</span><strong>{summary?`${count(summary.arcade.correct)}/${count(summary.arcade.attempted)}`:"—"}</strong></div>
+            <div><span>Correct answer attempts</span><strong>{summary?`${count(summary.arcade.correct)}/${count(summary.arcade.attempted)}`:"—"}</strong></div>{summary?.arcade.questionResults&&<div><span>Right first time (recent rounds)</span><strong>{summary.arcade.questionResults.firstCorrect}/{summary.arcade.questionResults.completed}</strong></div>}
             <div><span>Rounds played</span><strong>{summary?count(summary.arcade.rounds):"—"}</strong></div>
             <div><span>Best-game points</span><strong>{summary?count(summary.arcade.bestPoints):"—"}</strong></div>
           </div>
@@ -345,7 +368,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           <div className="dashboard-game-level-title"><h4>{level.level.toUpperCase()} Games</h4><span>{level.gamesPassed}/9 games passed · {level.streak} day streak · {level.rounds} rounds</span></div>
           <div className="dashboard-game-grid">{Object.entries(level.games).map(([id,g])=><article key={id} className="dashboard-game-result">
             <div className="dashboard-game-result-title"><h5>{gameNames[id]}</h5><span data-passed={g.passed}>{g.passed?"✓ Passed":g.rounds?"Keep practising":"Not played"}</span></div>
-            <dl><div><dt>Best points</dt><dd>{count(g.bestPoints)}</dd></div><div><dt>Correct / attempted</dt><dd>{g.correct}/{g.attempted}</dd></div><div><dt>Overall accuracy</dt><dd>{g.attempted?Math.round(100*g.correct/g.attempted)+"%":"—"}</dd></div><div><dt>Best qualifying accuracy</dt><dd>{g.bestQualifyingAccuracy===null?"—":g.bestQualifyingAccuracy+"%"}</dd></div>{["cafe","hangman","maze"].includes(id)&&<div><dt>{id==="cafe"?"Vocabulary":"Questions"} completed</dt><dd>{g.mastered}/{g.vocabularyTotal}</dd></div>}</dl>
+            <dl><div><dt>Best points</dt><dd>{count(g.bestPoints)}</dd></div><div><dt>Correct answer attempts</dt><dd>{g.correct}/{g.attempted}</dd></div>{g.questionResults&&<div><dt>Right first time (recent rounds)</dt><dd>{g.questionResults.firstCorrect}/{g.questionResults.completed}</dd></div>}<div><dt>Overall accuracy</dt><dd>{g.attempted?Math.round(100*g.correct/g.attempted)+"%":"—"}</dd></div><div><dt>Best qualifying accuracy</dt><dd>{g.bestQualifyingAccuracy===null?"—":g.bestQualifyingAccuracy+"%"}</dd></div>{["cafe","hangman","maze"].includes(id)&&<div><dt>{id==="cafe"?"Vocabulary":"Questions"} completed</dt><dd>{g.mastered}/{g.vocabularyTotal}</dd></div>}</dl>
             {level.unlocked&&<Link href={`/arcade/${level.level}?game=${id}`}>{g.passed?"Play again":g.rounds?"Practise":"Play game"} →</Link>}
           </article>)}</div>
         </div>)}
@@ -362,27 +385,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
       </section>
       {progression&&(progression.unlocked.smooth||progression.smoothStudy||progression.sturdyStudy)&&<section className="dashboard-detail-panel" aria-labelledby="higher-study-heading"><h3 id="higher-study-heading">Higher-level Study results</h3><div className="dashboard-study-rows">{(["smooth","sturdy"] as const).filter(level=>progression.unlocked[level]||progression[level==="smooth"?"smoothStudy":"sturdyStudy"]).map(level=>{const result=progression[level==="smooth"?"smoothStudy":"sturdyStudy"];return <article key={level} className="dashboard-study-row"><div><h4>{level.toUpperCase()} Study · sentence challenge</h4><span data-passed={(result?.bestScore??0)>=60}>{(result?.bestScore??0)>=60?"✓ Passed":result?"Keep practising":"Not completed"}</span></div><dl><div><dt>Best score</dt><dd>{result?result.bestScore+"%":"—"}</dd></div><div><dt>Latest score</dt><dd>{result?result.latestScore+"%":"—"}</dd></div><div><dt>Pass target</dt><dd>60% (6/10)</dd></div></dl>{progression.unlocked[level]&&<Link href={`/lesson/greetings?level=${level==="smooth"?"Intermediate":"Advanced"}#translate-crisis-game`}>Practise challenge →</Link>}</article>})}</div></section>}
       </div></details>
-      <details className="pg-progress-details"><summary>WORDS TO REVISE <span>{ready ? `${answers.needsPractice.length + totalRevisions} items to practise` : "Loading…"}</span></summary><div className="pg-progress-detail-body">
-      <section className="dashboard-detail-panel dashboard-revision-panel" aria-labelledby="game-revision-heading">
-        <h3 id="game-revision-heading">Games · Do again ({totalRevisions})</h3>
-        <p>Words and phrases missed during saved games, with the EU Portuguese and English together. Correct them in a later game to remove them from this list.</p>
-        {!summary?<p>Loading game revision…</p>:totalRevisions===0?<p className="dashboard-help">No missed game words waiting to be practised.</p>:summary.levels.filter(level=>level.review.length>0).map(level=><div key={level.level}><h4 className="font-bold">{level.level.toUpperCase()} Games</h4><div className="dashboard-game-revision-grid">{level.review.slice().reverse().map(item=><article key={item.key} className="dashboard-game-revision"><div><span>{item.topic}</span><strong lang="pt-PT">{item.portuguese}</strong><p>{item.english}</p></div><button type="button" data-portuguese-voice-managed="true" aria-label={"Hear "+item.portuguese} onClick={()=>speakEuropeanPortuguese(item.portuguese,{rate:.9})}>🔊 Listen</button></article>)}</div></div>)}
-      </section>
-      <section className="dashboard-detail-panel dashboard-revision-panel" aria-labelledby="revision-heading">
-        <h3 id="revision-heading">What to practise next</h3>
-        <p>Study topics based on your latest recorded answers. Correcting a mistake moves it out of the practice list.</p>
-        {ready&&topics.length>0?<div className="dashboard-topic-list">{topics.map(topic=><Link key={topic.slug} href={`/lesson/${topic.slug}`}>{topic.title}<strong>{topic.missed} to revise →</strong></Link>)}</div>:<p className="dashboard-help">{ready?"No missed Study answers recorded yet.":"Loading your revision items…"}</p>}
-        <div className="grid items-start gap-3 md:grid-cols-2">
-          <div className="rounded-[1.5rem] border border-portugalRed/15 bg-portugalRed/5 p-3 sm:p-4">
-            <h4 className="text-xl font-extrabold text-portugalRed">Do again ({answers.needsPractice.length})</h4>
-            <div className="mt-3"><AnswerList answers={answers.needsPractice} needsPractice emptyMessage="Any words or sentences you miss will appear here with the correct answer."/></div>
-          </div>
-          <div className="rounded-[1.5rem] border border-portugalGreen/15 bg-portugalGreen/5 p-3 sm:p-4">
-            <h4 className="text-xl font-extrabold text-portugalGreen">Correct answers ({answers.correct.length})</h4>
-            <div className="mt-3"><AnswerList answers={answers.correct} emptyMessage="Correct answers will appear here as you complete the activities."/></div>
-          </div>
-        </div>
-      </section></div></details>
+
     </section>
   );
 }
