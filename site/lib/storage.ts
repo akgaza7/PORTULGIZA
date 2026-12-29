@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { lessons } from "@/lib/lesson-data";
-import type { HigherAccess, ScenarioLevel, ScenarioResult } from "@/lib/progression-rules";
+import { PASS_PERCENT, type HigherAccess, type ScenarioLevel, type ScenarioResult } from "@/lib/progression-rules";
 
 export type LessonRecord = {
   completed: boolean;
@@ -59,6 +59,7 @@ export type AppProgress = {
   practiceByLesson: Record<string, LessonPracticeRecord>;
   answerHistory: LearningAnswer[];
   levelStudyResults?: Partial<Record<ScenarioLevel,ScenarioResult>>;
+  levelTestResults?: Partial<Record<"start"|ScenarioLevel,ScenarioResult>>;
 };
 
 export type SubscriptionStatus = "trialing" | "active" | "past_due" | "canceled" | "expired" | null;
@@ -73,7 +74,7 @@ export const defaultProgress: AppProgress = {
   completedLessons: {},
   practiceByLesson: {},
   answerHistory: [],
-  levelStudyResults: {}
+  levelStudyResults: {}, levelTestResults: {}
 };
 
 const STORAGE_KEY = "portuguese-path-progress";
@@ -175,7 +176,7 @@ export function markLessonActivity(progress: AppProgress, slug: string, score: n
   const now = new Date();
   const todayIso = now.toISOString();
   const previous = progress.completedLessons[slug];
-  const passed = score >= 80 && Boolean(progress.practiceByLesson[slug]?.phraseBuilderCompleted);
+  const passed = score >= PASS_PERCENT && Boolean(progress.practiceByLesson[slug]?.phraseBuilderCompleted);
   const alreadyCountedToday = previous?.completed && previous.lastVisited
     ? sameDay(new Date(previous.lastVisited), now)
     : false;

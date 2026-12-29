@@ -152,14 +152,14 @@ export function QuizPanel({ questions, phraseBuilderComplete, onComplete, onList
             <p className="mt-2 text-3xl font-semibold">{percentage}%</p>
           </div>
           <a
-            href={!phraseBuilderComplete ? "#phrase-builder" : percentage >= 80 ? "#translate-crisis-game" : "#core-phrases"}
+            href={!phraseBuilderComplete ? "#phrase-builder" : percentage >= 60 ? "#translate-crisis-game" : "#core-phrases"}
             className="group rounded-3xl bg-white p-4 transition hover:bg-portugalGreen/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portugalGreen"
           >
             <p className="text-sm text-ink/60">Next focus</p>
             <p className="mt-2 text-lg font-semibold text-portugalGreen group-hover:text-ink">
               {!phraseBuilderComplete
                 ? "Complete the Phrase Builder"
-                : percentage >= 80
+                : percentage >= 60
                   ? "Play the sentence challenge"
                   : "Replay the phrases once more"}
             </p>

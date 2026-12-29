@@ -50,7 +50,7 @@ function MatchItemSample({level,onPlaying}:{level:keyof typeof previews;onPlayin
   const [phase,setPhase]=useState<"ready"|"playing"|"complete">("ready");
   const [deck,setDeck]=useState<ItemQuestion[]>([]);
   const [index,setIndex]=useState(0);
-  const [score,setScore]=useState(0);
+  const [,setScore]=useState(0);
   const [options,setOptions]=useState<ItemScene[]>([]);
   const [wrong,setWrong]=useState<string[]>([]);
   const [correct,setCorrect]=useState<string|null>(null);
@@ -105,18 +105,18 @@ function MatchItemSample({level,onPlaying}:{level:keyof typeof previews;onPlayin
   const q=deck[index];
   return <div className="arcade-taster pg-item-preview" aria-label="Match the Item free preview" data-portuguese-voice-managed="true">
     <div className="arcade-taster-heading"><h3>MATCH THE ITEM</h3><span>FREE PREVIEW</span></div>
-    <div className="arcade-taster-hud"><span>SCORE <strong>{score}/{total}</strong></span></div>
+    
     {phase==="ready"?<>
       <p className="pg-item-preview-prompt">READY TO LEARN?</p>
       <button type="button" className="arcade-taster-primary pg-start-action" onClick={start}>START GAME</button>
       <div className="arcade-taster-grid pg-item-preview-grid" aria-hidden="true">{ready.map(scene=><div key={scene.id} className="pg-item-preview-card"><ItemPicture scene={scene} level={level}/></div>)}</div>
     </>:phase==="complete"?<>
-      <p className="arcade-taster-status" role="status">{message} THIS PRACTICE SCORE IS NOT SAVED.</p>
+      <p className="arcade-taster-status" role="status">{message} PRACTICE RESULTS ARE NOT SAVED.</p>
       <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>PLAY AGAIN</button>
     </>:q&&<>
       <button type="button" className="pg-item-preview-prompt" data-source-language="pt" lang="pt-PT" title="Hear the Portuguese word again" style={{width:"100%",cursor:"pointer",border:"1px solid transparent"}} disabled={!!correct} onClick={()=>say(q.pt)}>{q.pt} <span aria-hidden="true" style={{fontSize:".7em"}}>🔊</span></button>
       <button type="button" className="arcade-taster-forfeit" disabled={!!correct} onClick={()=>say(q.pt)}>🔊 REPLAY</button>
-      <div className="arcade-taster-grid pg-item-preview-grid" role="group" aria-label="Six pictures">{options.map((scene,i)=><button key={scene.id} type="button" className="pg-item-preview-card" data-state={correct===scene.id?"correct":wrong.includes(scene.id)?"wrong":"available"} disabled={!!correct||wrong.includes(scene.id)} aria-label={"Picture "+(i+1)+": "+scene.description} onClick={()=>choose(scene)}><ItemPicture scene={scene} level={level}/><span className="pg-item-index" aria-hidden="true">{i+1}</span>{(correct===scene.id||wrong.includes(scene.id))&&<span className="pg-item-mark" aria-hidden="true">{correct===scene.id?"✓":"✕"}</span>}</button>)}</div>
+      <div className="arcade-taster-grid pg-item-preview-grid" role="group" aria-label="Six pictures">{options.map((scene,i)=><button key={scene.id} type="button" className="pg-item-preview-card" data-state={correct===scene.id?"correct":wrong.includes(scene.id)?"wrong":"available"} disabled={!!correct||wrong.includes(scene.id)} aria-label={"Picture "+(i+1)+": "+scene.description} onClick={()=>choose(scene)}><ItemPicture scene={scene} level={level}/>{(correct===scene.id||wrong.includes(scene.id))&&<span className="pg-item-mark" aria-hidden="true">{correct===scene.id?"✓":"✕"}</span>}</button>)}</div>
       <p className="arcade-taster-status" role="status">{message}</p>
       <button type="button" className="arcade-taster-forfeit" onClick={reset}>FORFEIT PREVIEW</button>
     </>}
@@ -149,7 +149,7 @@ function SpellingSample({ level, onPlaying }: { level: keyof typeof previews; on
   const [direction,setDirection]=useState<PreviewLanguage|null>(null);
   const [phase,setPhase]=useState<"ready"|"playing"|"feedback"|"complete">("ready");
   const [index,setIndex]=useState(0);
-  const [score,setScore]=useState(0);
+  const [,setScore]=useState(0);
   const [question,setQuestion]=useState<SpellingPrompt|null>(null);
   const [guessed,setGuessed]=useState<string[]>([]);
 
@@ -207,10 +207,10 @@ function SpellingSample({ level, onPlaying }: { level: keyof typeof previews; on
       <button type="button" className="arcade-taster-primary pg-start-action" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en")}}>START GAME</button>
       <div className="pg-preview-ready-board" aria-hidden="true"><div className="arcade-preview-stick"><div className="arcade-preview-gallows"><span className="arcade-preview-base"/></div></div></div><p className="arcade-taster-description">Listen in European Portuguese, read the English clue and type the missing Portuguese word.</p>
     </>:phase==="complete"?<>
-      <p className="arcade-taster-status" role="status">Muito bem! {score}/{total} words correct. This practice score is not saved.</p>
+      <p className="arcade-taster-status" role="status">Muito bem! Preview complete.</p>
       <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>Do again</button>
     </>:question&&<>
-      <div className="arcade-taster-hud"><span>Score <strong>{score}/{total}</strong></span><span>Word {index+1}/{total}</span></div>
+      <div className="arcade-taster-hud"><span>Word {index+1}/{total}</span></div>
       <p className="arcade-taster-description">{"EUROPEAN PORTUGUESE SPELLING"}</p>
       <div className="arcade-spelling-prompt">
         <strong lang={direction==="pt"?"pt-PT":"en-GB"}>{question.prompt}</strong>
@@ -240,7 +240,7 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
   // Only three taught questions for a locked-level preview, without altering nine-game access.
   const samples = (level==="smooth"?[0,2,10]:[0,6,16]).map(i=>ITEM_MATCH_QUESTIONS[level][i]);
   const [phase,setPhase]=useState<"ready"|"playing"|"complete">("ready");
-  const [index,setIndex]=useState(0),[score,setScore]=useState(0);
+  const [index,setIndex]=useState(0),[,setScore]=useState(0);
   const [typed,setTyped]=useState("");
   const input=useRef<HTMLInputElement>(null);
   const [message,setMessage]=useState("");
@@ -269,12 +269,12 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
     if(phase!=="playing"||locked.current||!typed.trim())return;
     if(normal(typed)!==normal(q.pt)){setMessage("TENTE OUTRA VEZ — TRY AGAIN.");say("Tente outra vez.");input.current?.focus({preventScroll:true});return}
     locked.current=true;setCorrect(true);setTyped(q.pt);setScore(n=>n+1);setMessage("✓ MUITO BEM!");
-    say(q.pt,()=>{pending.current=setTimeout(()=>{pending.current=null;if(index+1===samples.length){setPhase("complete");onPlaying(false);setMessage("MUITO BEM! PREVIEW COMPLETE. THIS SCORE IS NOT SAVED.")}else prepare(index+1)},1200)});
+    say(q.pt,()=>{pending.current=setTimeout(()=>{pending.current=null;if(index+1===samples.length){setPhase("complete");onPlaying(false);setMessage("MUITO BEM! PREVIEW COMPLETE. PRACTICE RESULTS ARE NOT SAVED.")}else prepare(index+1)},1200)});
   };
   const showHint=()=>{if(locked.current)return;let n=0;while(n<typed.length&&n<q.pt.length&&normal(typed[n])===normal(q.pt[n]))n++;setTyped(q.pt.slice(0,Math.min(q.pt.length,n+1)));setMessage("HINT: KEEP TYPING.");input.current?.focus({preventScroll:true})};
   return <div className="arcade-taster pg-builder-preview" aria-label="Word Builder free preview" data-portuguese-voice-managed="true">
     <div className="arcade-taster-heading"><h3>WORD BUILDER</h3><span>FREE PREVIEW</span></div>
-    <div className="arcade-taster-hud"><span>SCORE <strong>{score}/{samples.length}</strong></span></div>
+    
     {phase==="ready"?<>
       <p className="pg-item-preview-prompt">READY TO LEARN?</p><button className="arcade-taster-primary pg-start-action" onClick={start}>START GAME</button>
       <p>LISTEN AND TYPE THE PORTUGUESE SENTENCE.</p>

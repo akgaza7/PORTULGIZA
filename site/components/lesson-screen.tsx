@@ -33,7 +33,7 @@ export function LessonScreen({ lesson, requestedLevel="start" }: LessonScreenPro
 
   const handleQuizComplete = (score: number) => {
     const percentage = Math.round((score / lesson.quiz.length) * 100);
-    const passed = percentage >= 80 && Boolean(progress.practiceByLesson[lesson.slug]?.phraseBuilderCompleted);
+    const passed = percentage >= 60 && Boolean(progress.practiceByLesson[lesson.slug]?.phraseBuilderCompleted);
     setProgress((current) => markLessonActivity(current, lesson.slug, percentage));
     return passed;
   };

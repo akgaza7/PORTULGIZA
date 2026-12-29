@@ -18,6 +18,19 @@ const masculineVoiceNames = ["duarte", "joaquim", "jorge", "joao", "joão", "tia
 let activeAudio: HTMLAudioElement | null = null;
 let reusableAudio: HTMLAudioElement | null = null;
 let activeUtterance: SpeechSynthesisUtterance | null = null;
+let audioContext: AudioContext | null = null;
+let activeSource: AudioBufferSourceNode | null = null;
+const decodedRecordings = new Map<string,Promise<AudioBuffer>>();
+export function primePortugueseVoice(){
+ if(typeof window==="undefined"||!isVoiceEnabled())return;
+ try{const AC=window.AudioContext||((window as Window & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext);if(AC){audioContext??=new AC();if(audioContext.state!=="running")void audioContext.resume().catch(()=>{});}}catch{}
+ try{window.speechSynthesis?.getVoices();window.speechSynthesis?.resume()}catch{}
+}
+function decodeRecording(url:string,ctx:AudioContext){
+ const previous=decodedRecordings.get(url);if(previous)return previous;
+ const result=fetch(url,{cache:"force-cache",credentials:"same-origin"}).then(response=>{if(!response.ok)throw Error("Audio missing");return response.arrayBuffer()}).then(bytes=>ctx.decodeAudioData(bytes)).catch(err=>{decodedRecordings.delete(url);throw err});
+ decodedRecordings.set(url,result);if(decodedRecordings.size>90){const oldest=decodedRecordings.keys().next().value;if(oldest)decodedRecordings.delete(oldest)}return result;
+}
 export function getPortugueseVoiceGender(): PortugueseVoiceGender { try { return localStorage.getItem("portulgiza-voice-gender") === "masculine" ? "masculine" : "feminine"; } catch { return "feminine"; } }
 export function setPortugueseVoiceGender(gender: PortugueseVoiceGender) { try { localStorage.setItem("portulgiza-voice-gender", gender); } catch {} }
 let playbackGeneration = 0;
@@ -77,15 +90,19 @@ export function stopPortugueseVoice() {
   pendingVoiceCleanup = null;
   if (activeAudio) { activeAudio.onended = activeAudio.onerror = activeAudio.onplay = null; activeAudio.pause(); }
   activeAudio = null;
-  activeUtterance = null;
-  if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  if(activeSource){activeSource.onended=null;try{activeSource.stop()}catch{}activeSource.disconnect();activeSource=null}
+  if (activeUtterance) {activeUtterance.onend=activeUtterance.onerror=null;activeUtterance=null;
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  }
 }
 
 export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers = {}) {
   if (typeof window === "undefined" || !text.trim()) return false;
 
+  const interrupted=!!activeUtterance;
   stopPortugueseVoice();
   if (!isVoiceEnabled()) return false;
+  primePortugueseVoice();
   setVoiceNotice("");
   const token = playbackGeneration;
   const current = () => token === playbackGeneration && isVoiceEnabled();
@@ -96,9 +113,11 @@ export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers =
     started = true;
     handlers.onStart?.();
   };
-  const end = () => { if (current()) handlers.onEnd?.(); };
+  let completed=false;
+  const end = () => { if (current()&&!completed) {completed=true;activeUtterance=null;handlers.onEnd?.();} };
   const fail = () => {
-    if (!current()) return;
+    if (!current()||completed) return;
+    completed=true;activeUtterance=null;
     setVoiceNotice("European Portuguese audio is unavailable for this phrase on your device. You can continue learning from the text.");
     handlers.onError?.();
   };
@@ -123,7 +142,7 @@ export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers =
       const portugalVoice = findEuropeanPortugueseVoice(window.speechSynthesis.getVoices(), gender);
       if (!portugalVoice) return false;
       utterance.voice = portugalVoice;
-      try { window.speechSynthesis.speak(utterance); return true; }
+      try { window.speechSynthesis.resume();if(interrupted)window.setTimeout(()=>{if(current())window.speechSynthesis.speak(utterance)},100);else window.speechSynthesis.speak(utterance);return true; }
       catch { fail(); return true; }
     };
 
@@ -145,26 +164,42 @@ export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers =
   };
 
   const recordedAudio = portugueseAudioManifest[text]?.[gender] ?? findRecordedAudio(text, gender);
-  if (recordedAudio) {
+  const playRecording = () => {
+    if(!current()||!recordedAudio)return false;
     const audio = reusableAudio ?? (reusableAudio = new Audio());
     audio.src = recordedAudio;
     activeAudio = audio;
     audio.preload = "auto";
-    audio.onplay = start;
+    let timer=window.setTimeout(()=>fallback(),4500);
+    audio.onplay = () => {window.clearTimeout(timer);start()};
     audio.onended = () => {
       if (activeAudio !== audio || !current()) return;
-      activeAudio = null;
+      window.clearTimeout(timer);activeAudio = null;
       end();
     };
     const fallback = () => {
       if (activeAudio !== audio || !current()) return;
-      activeAudio = null;
-      audio.pause();
+      window.clearTimeout(timer);activeAudio = null;
+      audio.onended=audio.onerror=audio.onplay=null;audio.pause();
       native();
     };
     audio.onerror = fallback;
     try { void audio.play().catch(fallback); } catch { fallback(); }
     return true;
+  };
+  if(recordedAudio){
+    const ctx=audioContext;
+    if(ctx?.state==="running"){
+      let waiting=true;
+      const timer=window.setTimeout(()=>{if(waiting&&current()){waiting=false;playRecording()}},4500);
+      decodeRecording(recordedAudio,ctx).then(buffer=>{
+        if(!waiting||!current())return;waiting=false;window.clearTimeout(timer);
+        if(ctx.state!=="running"){playRecording();return}
+        try{const source=ctx.createBufferSource();activeSource=source;source.buffer=buffer;source.connect(ctx.destination);source.onended=()=>{if(activeSource===source){activeSource=null;source.disconnect();end()}};source.start();start()}catch{playRecording()}
+      }).catch(()=>{if(waiting&&current()){waiting=false;window.clearTimeout(timer);playRecording()}});
+      return true;
+    }
+    return playRecording();
   }
   return native();
 }

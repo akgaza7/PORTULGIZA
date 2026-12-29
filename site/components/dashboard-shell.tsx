@@ -78,6 +78,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       </div>
 
 
+    <section className="pg-level-tests" aria-label="Level tests"><strong>LEVEL TESTS</strong>{(["start","smooth","sturdy"] as const).map(level=>{const allowed=level==="start"?access.canAccessStart:level==="smooth"?access.canAccessSmooth:access.canAccessSturdy;return allowed?<Link href={"/assessment/"+level} key={level}>{level.toUpperCase()} · Test</Link>:level==="start"?<Link href="/sign-up" key={level}>START · Test</Link>:<span key={level} className="pg-test-locked">{level.toUpperCase()} · Locked</span>})}</section>
     <section className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e8d4aa] bg-[#fff3d9] p-4"><div><h2 className="font-bold text-lg">Discover Portuguese food &amp; culture</h2><p className="text-sm">Learn dishes and everyday food vocabulary with Portuguese audio.</p></div><Link href="/food" className="rounded-xl bg-[#167667] px-4 py-2 font-bold text-white">Explore food →</Link><Link href="/token-study" className="rounded-xl border border-[#167667] px-4 py-2 font-bold text-[#167667]">Learn the tokens →</Link></section>
     </main>
   );

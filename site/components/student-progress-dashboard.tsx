@@ -187,35 +187,35 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
   const startGameChecklist=startGames?(Object.keys(GAME_TITLES) as Array<keyof typeof GAME_TITLES>).map(id=>gameChecklistItem(id,startGames.games[id])):null;
   const startStudyChecklist=summary?.study.lessons?.map(studyChecklistItem)??null;
   const totalRevisions = summary?.levels.reduce((sum,level)=>sum+level.review.length,0) ?? 0;
-  const qualifyingTarget = 80;
+  const qualifyingTarget = 60;
   const activeLevel = progression?.unlocked.sturdy ? "sturdy" : progression?.unlocked.smooth ? "smooth" : "start";
   const currentGames = summary?.levels.find(level => level.level === activeLevel);
   const pendingGames = currentGames ? Object.entries(currentGames.games).filter(([, game]) => !game.passed) : [];
   // Prioritise a previously attempted game that still needs improvement, then a new game.
   pendingGames.sort((a,b) => Number(b[1].rounds > 0) - Number(a[1].rounds > 0) || (a[1].bestQualifyingAccuracy ?? -1) - (b[1].bestQualifyingAccuracy ?? -1));
   const pendingGame = pendingGames[0];
-  const activeStudyPassed = activeLevel === "start" ? summary?.study.completed : Number(((activeLevel === "smooth" ? progression?.smoothStudy : progression?.sturdyStudy)?.bestScore ?? 0) >= 80);
+  const activeStudyPassed = activeLevel === "start" ? summary?.study.completed : Number(((activeLevel === "smooth" ? progression?.smoothStudy : progression?.sturdyStudy)?.bestScore ?? 0) >=60);
   const activeStudyTotal = activeLevel === "start" ? summary?.study.totalLessons : 1;
   const nextGame = !summary ? {title:"Saved scores unavailable",detail:state === "error" ? "Refresh scores to see your next game." : "Loading your next game…"} : pendingGame ? {
     title:gameNames[pendingGame[0]],
-    detail:pendingGame[1].bestQualifyingAccuracy !== null ? "Best qualifying score: " + pendingGame[1].bestQualifyingAccuracy + "%. Aim for 80% or more." : "Aim for 80% in a completed round (5+ answers).",
+    detail:pendingGame[1].bestQualifyingAccuracy !== null ? "Best qualifying score: " + pendingGame[1].bestQualifyingAccuracy + "%. Aim for 60% or more." : "Aim for 60% in a completed round (5+ answers).",
     href:"/arcade/" + activeLevel + "?game=" + pendingGame[0]
   } : {title:"✓ All " + activeLevel.toUpperCase() + " games passed",detail:"Great work! Practise any game again to build confidence.",href:"/arcade/" + activeLevel};
   const pendingStudy = summary?.study.lessons.filter(item => !item.passed).sort((a,b) => Number(b.bestQuiz !== null) - Number(a.bestQuiz !== null) || (a.bestQuiz ?? -1) - (b.bestQuiz ?? -1))[0];
   const scenario = activeLevel === "smooth" ? progression?.smoothStudy : progression?.sturdyStudy;
   const nextStudy = !summary ? {title:"Saved scores unavailable",detail:state === "error" ? "Refresh scores to see your next lesson." : "Loading your next lesson…"} : activeLevel !== "start" ? {
-    title:(scenario?.bestScore ?? 0) >= 80 ? "✓ Sentence challenge passed" : activeLevel.toUpperCase() + " sentence challenge",
-    detail:scenario ? "Best score: " + scenario.bestScore + "%. Aim for 80% or more." : "Aim for 80% in the sentence challenge.",
+    title:(scenario?.bestScore ?? 0) >=60 ? "✓ Sentence challenge passed" : activeLevel.toUpperCase() + " sentence challenge",
+    detail:scenario ? "Best score: " + scenario.bestScore + "%. Aim for 60% or more." : "Aim for 60% in the sentence challenge.",
     href:"/lesson/greetings?level=" + (activeLevel === "smooth" ? "Intermediate" : "Advanced") + "#translate-crisis-game"
   } : pendingStudy ? {
     title:pendingStudy.title,
-    detail:pendingStudy.bestQuiz === null ? "Complete the quiz and Phrase Builder." : pendingStudy.bestQuiz < 80 ? "Best quiz: " + pendingStudy.bestQuiz + "%. Aim for 80% or more." + (!pendingStudy.phraseDone ? " Complete Phrase Builder too." : "") : "Complete Phrase Builder to pass this lesson.",
+    detail:pendingStudy.bestQuiz === null ? "Complete the quiz and Phrase Builder." : pendingStudy.bestQuiz <60 ? "Best quiz: " + pendingStudy.bestQuiz + "%. Aim for 60% or more." + (!pendingStudy.phraseDone ? " Complete Phrase Builder too." : "") : "Complete Phrase Builder to pass this lesson.",
     href:"/lesson/" + pendingStudy.slug
   } : {title:"✓ All START Study lessons passed",detail:topics.length ? "Revise " + topics[0].title + " to strengthen your knowledge." : "Excellent work! Revisit lessons to keep your skills fresh.",href:topics.length ? "/lesson/" + topics[0].slug : "/study/start"};
   const nextGoal = !progression ? "Your saved progress will determine your next milestone." :
     progression.sturdyPassed ? "Congratulations! You passed all three levels." :
     progression.smoothPassed ? (progression.unlocked.sturdy ? "Pass STURDY Games and Study." : "Subscribe to unlock STURDY.") :
-    progression.startPassed ? (progression.unlocked.smooth ? "Pass " + (9-progression.smoothGamesPassed) + " more SMOOTH games" + ((progression.smoothStudy?.bestScore??0)>=80 ? "." : " and the Study sentence challenge.") : "Subscribe to unlock SMOOTH.") :
+    progression.startPassed ? (progression.unlocked.smooth ? "Pass " + (9-progression.smoothGamesPassed) + " more SMOOTH games" + ((progression.smoothStudy?.bestScore??0)>=60 ? "." : " and the Study sentence challenge.") : "Subscribe to unlock SMOOTH.") :
     "Pass START Games and Study to progress to SMOOTH. Subscription is required.";
 
 
@@ -245,6 +245,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         study={nextStudy}
       />
 
+      <section className="pg-level-tests" aria-label="Level tests"><strong>LEVEL TESTS · 60% to pass</strong>{(["start","smooth","sturdy"] as const).map(level=>{const result=progress.levelTestResults?.[level];const available=level==="start"||progression?.unlocked[level];return available?<Link key={level} href={"/assessment/"+level}>{level.toUpperCase()} {result?`· ${result.bestScore}%`:"· Take test"}</Link>:<span key={level} className="pg-test-locked">{level.toUpperCase()} · Locked</span>})}</section>
       <details className="pg-progress-details"><summary>PASS CHECKLIST <span>Requirements and milestones</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel dashboard-achievements" aria-labelledby="milestone-heading">
         <h3 id="milestone-heading">Unlock SMOOTH — START pass checklist</h3>
@@ -263,7 +264,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
             <div className="dashboard-metric-line"><span>Lessons passed</span><strong>{summary?summary.study.completed+"/"+summary.study.totalLessons:"—"}</strong></div>
             <ScoreBar label="START Study lessons passed" value={summary?100*summary.study.completed/summary.study.totalLessons:null}/>
             <p>{summary?.study.completed===lessons.length?"Muito bem! You have passed every START Study lesson.":summary?.study.completed?"Excellent progress. Keep going one lesson at a time.":"Start with a lesson and build your confidence."}</p>
-            <p className="dashboard-help">Pass every START lesson with at least 80% in its quiz and complete its Phrase Builder. A pass stays earned when you practise again.</p>
+            <p className="dashboard-help">Pass every START lesson with at least 60% in its quiz and complete its Phrase Builder. A pass stays earned when you practise again.</p>
             {startStudyChecklist?<PassChecklist items={startStudyChecklist} label="START Study pass checklist"/>:<p role="status">Saved Study pass requirements {state==="error"?"unavailable — refresh scores to retry.":"loading…"}</p>}
           </div>
         </div>
@@ -274,10 +275,10 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         </div>}
         {progression?.startPassed&&<div className="dashboard-unlock-status" data-passed={progression.smoothPassed}>
           <strong>{progression.smoothPassed?(progression.unlocked.sturdy?"🏆 SMOOTH passed — STURDY unlocked!":"🏆 SMOOTH passed"):"Your next milestone: pass SMOOTH"}</strong>
-          <p>Games passed: {progression.smoothGamesPassed}/9. Study: {progression.smoothStudy?`best sentence challenge ${progression.smoothStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (80% required). Both paths must be passed to unlock STURDY.</p>
+          <p>Games passed: {progression.smoothGamesPassed}/9. Study: {progression.smoothStudy?`best sentence challenge ${progression.smoothStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (60% required). Both paths must be passed to unlock STURDY.</p>
           {progression.unlocked.sturdy&&<div className="dashboard-unlock-links" data-learning-level="sturdy"><Link href="/arcade/sturdy">STURDY Games</Link><Link href="/lesson/greetings?level=Advanced#translate-crisis-game">STURDY Study</Link></div>}
         </div>}
-        {progression?.smoothPassed&&<div className="dashboard-unlock-status" data-passed={progression.sturdyPassed}><strong>{progression.sturdyPassed?"🏆 Muito bem! All three levels passed!":"Your final milestone: pass STURDY"}</strong><p>Games passed: {progression.sturdyGamesPassed}/9. Study: {progression.sturdyStudy?`best sentence challenge ${progression.sturdyStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (80% required).</p></div>}
+        {progression?.smoothPassed&&<div className="dashboard-unlock-status" data-passed={progression.sturdyPassed}><strong>{progression.sturdyPassed?"🏆 Muito bem! All three levels passed!":"Your final milestone: pass STURDY"}</strong><p>Games passed: {progression.sturdyGamesPassed}/9. Study: {progression.sturdyStudy?`best sentence challenge ${progression.sturdyStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (60% required).</p></div>}
       </section></div></details>
       <details className="pg-progress-details"><summary>PERFORMANCE BREAKDOWN <span>Scores and learning curve</span></summary><div className="pg-progress-detail-body">
       <div className="dashboard-summary-grid">
@@ -358,7 +359,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           return <article key={lesson.slug} className="dashboard-study-row"><div><h4>{lesson.title}</h4><span data-passed={passed}>{passed?"✓ Passed":record||phraseDone?"In progress":"Not started"}</span></div><dl><div><dt>Best quiz</dt><dd>{record?record.bestScore+"%":"—"}</dd></div><div><dt>Latest quiz</dt><dd>{latest===undefined?"—":latest+"%"}</dd></div><div><dt>Phrase Builder</dt><dd>{phraseDone?"✓ Complete":"To do"}</dd></div><div><dt>To revise</dt><dd>{misses}</dd></div></dl><Link href={`/lesson/${lesson.slug}`}>{passed?(misses?"Revise lesson":"Practise again"):!phraseDone?"Complete Phrase Builder":"Complete quiz"} →</Link></article>
         })}</div>}
       </section>
-      {progression&&(progression.unlocked.smooth||progression.smoothStudy||progression.sturdyStudy)&&<section className="dashboard-detail-panel" aria-labelledby="higher-study-heading"><h3 id="higher-study-heading">Higher-level Study results</h3><div className="dashboard-study-rows">{(["smooth","sturdy"] as const).filter(level=>progression.unlocked[level]||progression[level==="smooth"?"smoothStudy":"sturdyStudy"]).map(level=>{const result=progression[level==="smooth"?"smoothStudy":"sturdyStudy"];return <article key={level} className="dashboard-study-row"><div><h4>{level.toUpperCase()} Study · sentence challenge</h4><span data-passed={(result?.bestScore??0)>=80}>{(result?.bestScore??0)>=80?"✓ Passed":result?"Keep practising":"Not completed"}</span></div><dl><div><dt>Best score</dt><dd>{result?result.bestScore+"%":"—"}</dd></div><div><dt>Latest score</dt><dd>{result?result.latestScore+"%":"—"}</dd></div><div><dt>Pass target</dt><dd>80% (8/10)</dd></div></dl>{progression.unlocked[level]&&<Link href={`/lesson/greetings?level=${level==="smooth"?"Intermediate":"Advanced"}#translate-crisis-game`}>Practise challenge →</Link>}</article>})}</div></section>}
+      {progression&&(progression.unlocked.smooth||progression.smoothStudy||progression.sturdyStudy)&&<section className="dashboard-detail-panel" aria-labelledby="higher-study-heading"><h3 id="higher-study-heading">Higher-level Study results</h3><div className="dashboard-study-rows">{(["smooth","sturdy"] as const).filter(level=>progression.unlocked[level]||progression[level==="smooth"?"smoothStudy":"sturdyStudy"]).map(level=>{const result=progression[level==="smooth"?"smoothStudy":"sturdyStudy"];return <article key={level} className="dashboard-study-row"><div><h4>{level.toUpperCase()} Study · sentence challenge</h4><span data-passed={(result?.bestScore??0)>=60}>{(result?.bestScore??0)>=60?"✓ Passed":result?"Keep practising":"Not completed"}</span></div><dl><div><dt>Best score</dt><dd>{result?result.bestScore+"%":"—"}</dd></div><div><dt>Latest score</dt><dd>{result?result.latestScore+"%":"—"}</dd></div><div><dt>Pass target</dt><dd>60% (6/10)</dd></div></dl>{progression.unlocked[level]&&<Link href={`/lesson/greetings?level=${level==="smooth"?"Intermediate":"Advanced"}#translate-crisis-game`}>Practise challenge →</Link>}</article>})}</div></section>}
       </div></details>
       <details className="pg-progress-details"><summary>WORDS TO REVISE <span>{ready ? `${answers.needsPractice.length + totalRevisions} items to practise` : "Loading…"}</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel dashboard-revision-panel" aria-labelledby="game-revision-heading">

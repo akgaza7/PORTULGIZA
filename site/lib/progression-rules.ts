@@ -1,6 +1,6 @@
 import { lessons } from "./lesson-data";
 import type { AppProgress } from "./storage";
-export const PASS_PERCENT = 80;
+export const PASS_PERCENT = 60;
 export const MIN_GAME_ANSWERS = 5;
 export const GAME_COUNT = 9;
 export type ScenarioLevel = "smooth"|"sturdy";
@@ -15,7 +15,7 @@ export type LevelProgression = {
 
 export function studyLessonPassed(progress:Partial<AppProgress>|null|undefined,slug:string):boolean {
   const record=progress?.completedLessons?.[slug];
-  return record?.completed===true&&Number(record.bestScore)>=PASS_PERCENT&&progress?.practiceByLesson?.[slug]?.phraseBuilderCompleted===true;
+  return Number(record?.bestScore)>=PASS_PERCENT&&progress?.practiceByLesson?.[slug]?.phraseBuilderCompleted===true;
 }
 function scenarioResult(progress:Partial<AppProgress>|null|undefined,level:ScenarioLevel):ScenarioResult|null{
   const result=progress?.levelStudyResults?.[level];

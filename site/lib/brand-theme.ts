@@ -558,4 +558,144 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-drop-board[data-stage=colours] .pg-drop-slot{width:clamp(27px,5.1vh,46px);height:clamp(27px,5.1vh,46px);border-radius:50%;justify-self:center}
 .pg-drop-board[data-stage=colours] .pg-drop-slot .pg-colour-chip{width:100%;height:100%;border-radius:50%;padding:0}
 
+/* Barcelos folk palette: hand-painted red, sunshine yellow, cobalt, leaf green and ivory.
+   Small repeating dot bands decorate the frame, leaving the learning content readable. */
+:root{
+ --pg-navy:#164b78;--pg-ink:#202733;--pg-cream:#fff7df;--pg-home:#fffaf0;
+ --pg-games:#078f80;--pg-study:#ffdd57;--pg-dashboard:#2470bf;--pg-subscribe:#ffe15c;
+ --pg-start:#55d6a0;--pg-smooth:#64c8e8;--pg-sturdy:#ffcb54;
+ --pg-games-surface:#c7f5df;--pg-reading:#fffdfa;--pg-decision:#d8f5ff;
+ --pg-folk-red:#e32935;--pg-folk-yellow:#ffda36;--pg-folk-blue:#32a8d1;--pg-folk-green:#31ad6d;
+ --pg-folk-dots:radial-gradient(circle at 8px 8px,#f9d83b 2px,transparent 2.6px),radial-gradient(circle at 24px 8px,#e94349 2px,transparent 2.6px),radial-gradient(circle at 40px 8px,#38b9d7 2px,transparent 2.6px),radial-gradient(circle at 56px 8px,#4bc981 2px,transparent 2.6px);
+}
+.pg-header-bar,.pg-arcade.playing .pg-header-bar{
+ background:var(--pg-folk-dots) left bottom/64px 16px repeat-x,linear-gradient(112deg,#124979,#185f87 55%,#1c456c)!important;
+ border-color:#f7ce4e!important;box-shadow:0 5px 0 #0c315a,0 8px 25px #18304b28;
+ padding-bottom:16px!important;
+}
+.pg-nav .pg-nav-item{font-weight:720}
+.pg-nav .pg-nav-games{background:#a9ead1!important}
+.pg-nav .pg-nav-study,.pg-nav .pg-nav-subscribe{background:#ffdf65!important}
+.pg-nav .pg-nav-dashboard{background:#1e66b6!important}
+.pg-arcade.playing .cabinet{
+ background:var(--pg-folk-dots) left bottom/64px 16px repeat-x,linear-gradient(135deg,#155477,#174765 54%,#183d5a)!important;
+ padding-bottom:15px!important;border-color:#70b6c6;
+}
+.pg-arcade.playing .game-heading{
+ border-bottom:2px solid #f5cc4a!important;border-radius:10px;
+ background:linear-gradient(90deg,#175275,#163d5f)!important;
+}
+.pg-arcade.playing .game-screen{border-color:#b6e7e5!important}
+.pg-arcade.playing .meter>div{background:linear-gradient(90deg,#49d79b,#ffe05c,#ef4650)!important}
+.pg-arcade.playing .primary{background:#ffe26b!important;color:#172a39!important;border-color:#ffe98e!important}
+.pg-arcade.playing #playPage .pg-hidden-score,.pg-arcade.playing #playPage #mazeScore[hidden],.pg-arcade.playing #playPage #memoryPairs[hidden]{display:none!important}
+.pg-arcade.playing #playPage .game-hud{grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.pg-arcade.playing #playPage[data-game=piglet] .game-hud{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-arcade.playing #playPage #hearts{display:flex;gap:4px;align-items:center;line-height:1;height:33px}
+.pg-arcade.playing #playPage #hearts .pg-life{width:29px;height:33px;object-fit:contain;border-radius:5px;background:white;box-shadow:0 1px 3px #00193488}
+.pg-arcade.playing #playPage #hearts .pg-life.spent{filter:grayscale(1);opacity:.28}
+.pg-arcade.playing #playPage .memory-toolbar,.pg-arcade.playing #playPage .maze-toolbar{justify-content:flex-end}
+.pg-arcade.playing #playPage[data-game=hangman] .quiz{background:#fdf9eb!important;color:#202733;border:1px solid #f8d66e;justify-content:center;min-height:0!important}
+.pg-arcade.playing #playPage[data-game=hangman] #question{color:#25334a!important;font:650 clamp(20px,2.5vw,30px)/1.2 "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif!important;text-transform:none}
+.pg-arcade.playing #playPage[data-game=hangman] .question-top>span,.pg-arcade.playing #playPage[data-game=hangman] #gameInstructions,.pg-arcade.playing #playPage[data-game=hangman] .hang-help-label{display:none!important}
+.pg-arcade.playing #playPage[data-game=hangman] #feedback{color:#9f302f;font-size:12px;min-height:1.2em}
+.pg-arcade.playing #playPage[data-game=hangman] #voiceStatus{color:#9f302f;font-size:12px;min-height:0}
+.pg-arcade.playing #playPage[data-game=hangman] #voiceStatus:empty{display:none!important}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-prompt{
+ color:#12618b!important;background:#d7f0f5!important;font-family:"Courier New",Courier,monospace!important;font-size:clamp(16px,2.1vw,25px)!important;font-weight:600;letter-spacing:.06em;white-space:pre-wrap;line-height:1.55;padding:9px 12px;border-radius:12px;text-transform:none;
+}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-type-entry label{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;color:#12546e;font-weight:650;font-size:13px;text-transform:none}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-input{background:white;color:#24333c;border:2px solid #54a3b5;font:600 clamp(16px,2vw,22px)/1.3 "Courier New",Courier,monospace!important;text-transform:none}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-tried{color:#a03a36}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-spelling-choice{color:#174975;background:#eef8fa;border:1px solid #97c6d7;font-family:"Trebuchet MS",Arial,sans-serif;text-transform:none;font-weight:600}
+.pg-arcade.playing #playPage[data-game=hangman] .game-screen{max-height:none!important;max-width:none!important;width:100%!important;height:clamp(150px,calc(100dvh - 440px),280px)!important;min-height:150px!important}
+@media(min-width:720px){
+ .pg-arcade.playing #playPage[data-game=hangman] .cabinet{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;align-items:stretch!important}
+ .pg-arcade.playing #playPage[data-game=hangman] .game-hud,.pg-arcade.playing #playPage[data-game=hangman] .pressure{grid-column:1/-1!important}
+ .pg-arcade.playing #playPage[data-game=hangman] .quiz{grid-column:1!important;grid-row:3!important;height:100%;min-width:0}
+ .pg-arcade.playing #playPage[data-game=hangman] .game-screen{grid-column:2!important;grid-row:3!important;align-self:stretch!important;height:clamp(255px,calc(100dvh - 245px),575px)!important;min-height:255px!important}
+}
+@media(max-width:719px){
+ .pg-arcade.playing #playPage[data-game=hangman] .quiz{grid-column:1!important;grid-row:3!important;padding:6px!important}
+ .pg-arcade.playing #playPage[data-game=hangman] .game-screen{grid-column:1!important;grid-row:4!important}
+ .pg-arcade.playing #playPage[data-game=hangman] .hang-spelling-choice{min-height:35px}
+ .pg-arcade.playing #playPage #hearts .pg-life{width:23px;height:27px}
+ .pg-arcade.playing #playPage #hearts{height:27px}
+}
+/* The error/replay message has a fixed slot so image cards never jump. */
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) #memoryVoiceStatus{display:block!important;min-height:1.35em!important;max-height:2.7em;line-height:1.2;font-size:12px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) #memoryVoiceStatus:empty{visibility:hidden}
+/* Small folk-art trim on the primary site surfaces, never beneath text. */
+.pg-home-hero,.learning-choice-panel,.dashboard-milestone,.dashboard-detail-panel,.home-level-key{
+ border-bottom:3px dotted #e6b83e;
+}
+.learning-choice-panel--study{background-color:#fff0ad!important}
+.learning-choice-panel--games{background-color:#c9f5da!important}
+.pg-assessment{max-width:850px;margin:0 auto;padding:14px;display:grid;gap:12px}
+.pg-assessment-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pg-assessment-head h1{font:750 clamp(19px,3vw,28px)/1.15 "Trebuchet MS",Arial,sans-serif;color:#164b78}
+.pg-assessment-card{display:grid;gap:14px;background:var(--pg-folk-dots) left bottom/64px 16px repeat-x,#fff7df;border:1px solid #e5bf53;border-radius:19px;padding:clamp(15px,3vw,25px) clamp(12px,3vw,28px) 27px;box-shadow:0 7px 18px #1d395516;text-align:center}
+.pg-assessment-card h2{font-size:clamp(20px,3.4vw,29px);font-weight:700;color:#174975}
+.pg-assessment-card p{font-size:clamp(14px,2vw,17px)}
+.pg-assessment-card button,.pg-assessment-card a{border:1px solid #6da6bf;background:#e0f5f6;color:#174975;padding:10px 14px;border-radius:11px;font-weight:650;min-height:44px}
+.pg-assessment-card button:focus-visible,.pg-assessment-card a:focus-visible{outline:3px solid #0d75ad;outline-offset:3px}
+.pg-assessment-card .pg-assessment-start{justify-self:center;background:#ffe05c;color:#203441;border-color:#ddaf30}
+.pg-assessment-card .pg-assessment-start:disabled{opacity:.5}
+.pg-assessment-tools{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.pg-assessment-tempo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-weight:650;font-size:12px}
+.pg-assessment-tempo div{height:13px;background:#d4e3e6;border-radius:20px;overflow:hidden}
+.pg-assessment-tempo i{display:block;height:100%;background:linear-gradient(90deg,#36b97e,#ffd946,#ec3840);transition:width .12s linear;border-radius:20px}
+.pg-assessment-card .pg-assessment-prompt{font-size:clamp(20px,4.2vw,32px);font-weight:650;background:#fff;border-color:#b8e0db;padding:15px}
+.pg-assessment-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pg-assessment-choices button{min-height:55px;background:#fff}
+.pg-assessment-choices button:hover{background:#c6f5db}
+.pg-assessment-card .pg-assessment-result{font-size:clamp(45px,9vw,68px);font-weight:750;color:#07815d}
+.pg-level-tests{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 15px;border:1px solid #dfc15e;border-bottom:3px dotted #e7b51c;border-radius:12px;background:#fff6d9}
+.pg-level-tests a,.pg-level-tests .pg-test-locked{border:1px solid #8cc2c4;border-radius:9px;background:#d7f3e4;color:#144d6d;padding:7px 12px;text-decoration:none;font-weight:650}
+.pg-level-tests .pg-test-locked{opacity:.66}
+@media(max-width:480px){.pg-assessment-choices{grid-template-columns:1fr;gap:5px}.pg-assessment-card{gap:8px}.pg-assessment-choices button{min-height:44px}.pg-assessment{padding:8px}.pg-assessment-head{gap:5px}}
+
+/* All nine games: one uninterrupted compact header, no points or countdown. */
+.pg-arcade.playing #playPage .game-hud[hidden]{display:none!important}
+.pg-arcade.playing #playPage .game-heading{grid-template-columns:minmax(60px,.85fr) minmax(0,1.7fr) minmax(0,1.2fr)!important;align-items:center!important;padding:6px 10px!important}
+.pg-arcade.playing #playPage .pg-game-title-group{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2.1vw,25px);min-width:0}
+.pg-arcade.playing #playPage .pg-question-progress{display:grid;gap:1px;text-align:center;color:#d9f8f7;white-space:nowrap;font:600 12px/1.1 "Trebuchet MS",Arial,sans-serif}
+.pg-arcade.playing #playPage .pg-question-progress small{color:#b6e6ec;font-size:9px;font-weight:600;letter-spacing:.03em}
+.pg-arcade.playing #playPage .pg-question-progress strong{font-family:"Courier New",Courier,monospace;font-size:clamp(12px,1.45vw,18px);line-height:1.1;color:#fff}
+.pg-arcade.playing #playPage .game-heading-actions{display:flex!important;gap:5px!important;align-items:center!important;flex-wrap:wrap}
+.pg-arcade.playing #playPage .pg-header-lives{display:flex;margin-inline-end:5px}
+.pg-arcade.playing #playPage #hearts{height:31px}
+.pg-arcade.playing #playPage #hearts .pg-life{height:31px;width:27px}
+.pg-arcade.playing #playPage[data-game=hangman] .cabinet{grid-template-rows:auto minmax(0,1fr)!important}
+.pg-arcade.playing #playPage[data-game=hangman] .pressure{grid-column:1/-1!important;grid-row:1!important}
+.pg-arcade.playing #playPage[data-game=hangman] .quiz{grid-row:2!important;background:linear-gradient(140deg,#183c63,#183651)!important;border:1px solid #6fa4bd;color:white;gap:7px;min-width:0}
+.pg-arcade.playing #playPage[data-game=hangman] .question{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;width:100%!important;gap:4px}
+.pg-arcade.playing #playPage[data-game=hangman] .question-top{grid-column:2;grid-row:1;width:auto;justify-content:flex-end}
+.pg-arcade.playing #playPage[data-game=hangman] #question{grid-column:1;grid-row:1;color:#fff6df!important;font-weight:650;text-align:center}
+.pg-arcade.playing #playPage[data-game=hangman] #listen{font-size:19px;min-width:42px;min-height:36px;padding:4px 8px}
+.pg-arcade.playing #playPage[data-game=hangman] #feedback,.pg-arcade.playing #playPage[data-game=hangman] #voiceStatus{grid-column:1/-1;grid-row:auto;color:#ffe5a2!important}
+.pg-arcade.playing #playPage[data-game=hangman] #feedback:empty{visibility:hidden}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-prompt{color:#8fe4f5!important;background:#153855!important;letter-spacing:.075em;font-weight:600}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-entry-label{color:#fff4c1}
+.pg-arcade.playing #playPage[data-game=hangman] #hangEntryLabel{min-height:0;font-size:12px;color:#ffe58c!important}
+.pg-arcade.playing #playPage[data-game=hangman] #hangEntryLabel[style*="hidden"]{display:none}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-tried{display:none!important}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-spelling-choice{color:#ffdc4d!important;background:#204d6d!important;border:1px solid #739bb3!important;font-size:clamp(15px,1.8vw,20px);font-weight:650}
+.pg-arcade.playing #playPage[data-game=hangman] .hang-input{font-size:clamp(18px,2.2vw,25px)!important}
+.pg-arcade.playing #playPage[data-game=hangman] .game-screen{background:radial-gradient(ellipse at 65% 28%,#483373,#183b68 75%)!important}
+@media(min-width:720px){
+ .pg-arcade.playing #playPage[data-game=hangman] .quiz{grid-column:1!important;grid-row:2!important}
+ .pg-arcade.playing #playPage[data-game=hangman] .game-screen{grid-column:2!important;grid-row:2!important;height:clamp(250px,calc(100dvh - 205px),600px)!important}
+}
+@media(max-width:719px){
+ .pg-arcade.playing #playPage .game-heading{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.9fr)!important;padding:4px!important;gap:3px}
+ .pg-arcade.playing #playPage .pg-game-title-group{flex-wrap:wrap;gap:2px;flex-direction:column}
+ .pg-arcade.playing #playPage .pg-question-progress{display:flex;align-items:center;gap:4px}
+ .pg-arcade.playing #playPage .pg-header-lives{margin:0!important}
+ .pg-arcade.playing #playPage #hearts{height:24px;gap:2px}
+ .pg-arcade.playing #playPage #hearts .pg-life{height:24px;width:20px}
+ .pg-arcade.playing #playPage[data-game=hangman] .quiz{grid-column:1!important;grid-row:2!important}
+ .pg-arcade.playing #playPage[data-game=hangman] .game-screen{grid-column:1!important;grid-row:3!important;height:clamp(150px,calc(100dvh - 365px),295px)!important}
+}
+
 `;

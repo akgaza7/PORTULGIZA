@@ -1,6 +1,6 @@
 import { lessons } from "@/lib/lesson-data";
 import type { AppProgress, SubscriptionStatus } from "@/lib/storage";
-import type { HigherAccess } from "@/lib/progression-rules";
+import { studyLessonPassed, type HigherAccess } from "@/lib/progression-rules";
 
 export type LearningAccess = {
   isPaidSubscriber: boolean;
@@ -23,7 +23,7 @@ export function getLearningAccess(
   const isTrialActive = subscriptionStatus === "trialing"
     && Boolean(trialEndsAt)
     && Date.parse(trialEndsAt ?? "") > now.getTime();
-  const startPassed = lessons.every((lesson) => progress.completedLessons[lesson.slug]?.completed === true);
+  const startPassed = lessons.every((lesson) => studyLessonPassed(progress,lesson.slug));
   const canAccessStart = ownerAccess || isPaidSubscriber || isTrialActive;
 
 

@@ -299,7 +299,7 @@ export function TranslateCrisisGame({ onAnswer, onLevelComplete, canAccessSmooth
 
         {selected !== null && scenarioIndex === 9 && level !== "Beginner" ? (
           <div className="mt-5 rounded-2xl border border-ink/10 p-4" role="status">
-            <p className="font-display text-xl font-bold">{correctCount >= 8 ? "Muito bem! Study challenge passed!" : "Keep going — aim for 8 out of 10."}</p>
+            <p className="font-display text-xl font-bold">{correctCount >= 6 ? "Muito bem! Study challenge passed!" : "Keep going — aim for 6 out of 10."}</p>
             <p className="mt-1">Your score: {correctCount}/10. See your learning dashboard for your next steps.</p>
           </div>
         ) : null}
