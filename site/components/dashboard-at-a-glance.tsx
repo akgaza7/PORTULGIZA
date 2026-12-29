@@ -30,7 +30,7 @@ export function DashboardAtAGlance({ steps, accuracy, mastery, nextGoal, games, 
         {metric("GAMES ACCURACY",accuracy,"Correct answers","games")}
         {metric("STUDY MASTERY",mastery,"Guided learning","study")}
       </div>
-      {passes&&<section className="pg-pass-summary" aria-label={passes.level+" pass progress"}><h4>{passes.level} · PASSES EARNED</h4>{segments("Games",passes.games,9,"games")}{segments("Study",passes.study,passes.studyTotal,"study")}</section>}
+      {passes&&<section className="pg-pass-summary" aria-label={passes.level+" pass progress"}><h4>{passes.level} · PASSES EARNED</h4>{segments("Games",passes.games,10,"games")}{segments("Study",passes.study,passes.studyTotal,"study")}</section>}
     </div>
     <p className="pg-glance-goal"><strong>NEXT MILESTONE:</strong> {nextGoal}</p>
     <h3 className="pg-glance-next-title">WHAT TO PRACTISE NEXT</h3>

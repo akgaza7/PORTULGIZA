@@ -237,7 +237,7 @@ function SpellingSample({ level, onPlaying }: { level: keyof typeof previews; on
 }
 
 function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlaying:(playing:boolean)=>void}){
-  // Only three taught questions for a locked-level preview, without altering nine-game access.
+  // Only three taught questions for a locked-level preview, without altering ten-game access.
   const samples = (level==="smooth"?[0,2,10]:[0,6,16]).map(i=>ITEM_MATCH_QUESTIONS[level][i]);
   const [phase,setPhase]=useState<"ready"|"playing"|"complete">("ready");
   const [index,setIndex]=useState(0),[completed,setScore]=useState(0);
@@ -293,7 +293,7 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
 
 const games = [
   {id:"hangman",name:"Hangman"},{id:"match",name:"Match the Item"},{id:"neon",name:"Word Fishing"},
-  {id:"piglet",name:"Cat Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Builder"},{id:"food",name:"Match the Food"},{id:"drop",name:"Token Drop"}
+  {id:"piglet",name:"Cat Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Builder"},{id:"food",name:"Match the Food"},{id:"drop",name:"Token Drop"},{id:"calendar",name:"Calendar Quest"},{id:"transport",name:"Transport Quest"}
 ] as const;
 const levels = [{id:"start",difficulty:"Beginner"},{id:"smooth",difficulty:"Intermediate"},{id:"sturdy",difficulty:"Advanced"}] as const;
 type GameLevel = typeof levels[number]["id"];
@@ -352,15 +352,15 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAcc
     <section id="game-library" ref={gallery} className="home-arcade-gallery pg-game-library" data-learning-level={level} aria-labelledby="game-library-heading">
       <div className="pg-game-library-heading">
         <h3 id="game-library-heading">LEVEL: <span>{level.toUpperCase()}</span></h3>
-        <p role="status">{full?(testOnly?"9 games · owner test (scores not saved)":ownerAccess?"9 games · owner test access":"9 games available · scores saved"):level!=="start"?"3 free previews · 6 locked":!signedIn?"9 games included in your free trial":!ready?"Checking access…":"Trial ended · subscribe to play"}</p>
+        <p role="status">{full?(testOnly?"10 required games + 1 extra · owner test (scores not saved)":ownerAccess?"10 required games + 1 extra · owner test access":"10 required games + 1 extra available · scores saved"):level!=="start"?"3 free previews · 8 locked":!signedIn?"10 required games + 1 extra included in your free trial":!ready?"Checking access…":"Trial ended · subscribe to play"}</p>
       </div>
-      {level!=="start"&&!full&&<p className="pg-game-library-note">Preview scores are not saved. Pass both {previous} learning modes and subscribe to unlock all nine.</p>}
+      {level!=="start"&&!full&&<p className="pg-game-library-note">Preview scores are not saved. Pass both {previous} learning modes and subscribe to unlock all ten required games.</p>}
       <div className="home-arcade-game-tiles">
       {games.map(game=>{
         const demo=level!=="start"&&!full&&isTaster(game.id);
         const locked=level!=="start"&&!full&&!demo;
         const status=full?(paid?"PLAY":"TRIAL · PLAY"):demo?"FREE PREVIEW":locked?"🔒 LOCKED":!signedIn?"FREE WITH TRIAL":!ready?"CHECKING ACCESS":"🔒 SUBSCRIBE";
-        const card=<>{game.id==="match"?<div className="pg-item-cover" aria-hidden="true">{[...new Map(ITEM_MATCH_QUESTIONS[level].map(q=>[q.scene.id,q.scene])).values()].slice(0,6).map(scene=><ItemPicture key={scene.id} scene={scene} level={level}/>)}</div>:<canvas width={450} height={260} data-arcade-art={game.id} aria-hidden="true"/>}<strong>{game.name}</strong><span className="pg-game-tile-status">{status}</span></>;
+        const card=<>{game.id==="match"?<div className="pg-item-cover" aria-hidden="true">{[...new Map(ITEM_MATCH_QUESTIONS[level].map(q=>[q.scene.id,q.scene])).values()].slice(0,6).map(scene=><ItemPicture key={scene.id} scene={scene} level={level}/>)}</div>:<canvas width={450} height={260} data-arcade-art={game.id} aria-hidden="true"/>}<strong>{game.name}</strong><span className="pg-game-tile-status">{game.id==="transport"?"EXTRA PRACTICE · "+status:status}</span></>;
         const cls="home-arcade-game-tile";
         if(full)return <a key={game.id} href={"/arcade/"+level+"?game="+game.id} className={cls} data-status="play" aria-label={game.name+" — "+status}>{card}</a>;
         if(demo&&isTaster(game.id))return <button type="button" key={game.id} className={cls} data-status="preview" onClick={()=>setPreview({level,game:game.id as TasterGame})} aria-label={game.name+" — free preview"}>{card}</button>;

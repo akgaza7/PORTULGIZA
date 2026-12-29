@@ -33,7 +33,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
         <div className="pg-hero-copy">
         {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All learning levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
         <h1>14 days free. No credit card.</h1>
-        <p><strong>START:</strong> 9 games + real world lessons. <strong>SMOOTH &amp; STURDY:</strong> 3 previews each.</p>
+        <p><strong>START:</strong> 10 required games + extra transport practice + real world lessons. <strong>SMOOTH &amp; STURDY:</strong> 3 previews each.</p>
         <p>Pass both learning modes, then subscribe to unlock the next level.</p>
         {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
       </div><div className="pg-hero-art" aria-hidden="true"/>

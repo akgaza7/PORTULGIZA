@@ -179,8 +179,8 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{height:clamp(350px,var(--pg-stage-budget),540px);min-height:350px}
 .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){height:clamp(460px,var(--pg-stage-budget),640px);min-height:460px}
 .pg-arcade.playing #playPage[data-game=hangman]:not([data-phase=ended]) .game-screen{height:clamp(145px,calc(100dvh - 510px),280px);min-height:145px}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{max-width:min(100%,640px,calc((100dvh - 305px)*1.55));grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:9px;min-height:0}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-board{gap:7px;padding:8px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-grid{max-width:min(100%,640px,calc((100dvh - 305px)*1.55));grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:9px;min-height:0}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-board{gap:7px;padding:8px}
 .pg-arcade.playing #playPage[data-game=maze] .maze-board{gap:10px;padding:clamp(10px,1.5vw,22px)}
 .pg-arcade.playing #playPage[data-game=maze] .maze-grid{padding:4px;gap:8px}
 .pg-arcade.playing #playPage .question-top{min-width:0}
@@ -225,10 +225,10 @@ export const PORTULGIZA_THEME_CSS = `
  .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{height:clamp(370px,var(--pg-stage-budget),510px);min-height:370px}
  .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){min-height:510px;height:clamp(510px,var(--pg-stage-budget),650px)}
  .pg-arcade.playing #playPage[data-game=piglet] #pigletActor{width:90px}
- .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:5px}
- .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .item-card{aspect-ratio:1}
- .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-board{padding:6px;gap:6px}
- .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) #memoryPrompt{font-size:clamp(18px,5vw,25px);padding:8px}
+ .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-grid{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:5px}
+ .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .item-card{aspect-ratio:1}
+ .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-board{padding:6px;gap:6px}
+ .pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) #memoryPrompt{font-size:clamp(18px,5vw,25px);padding:8px}
  .pg-arcade.playing #playPage[data-game=cafe] .quiz{grid-row:3;grid-column:1}
  .pg-arcade.playing #playPage[data-game=cafe] .game-screen{grid-row:4;grid-column:1;min-height:clamp(180px,36dvh,330px);height:auto}
  .pg-arcade.playing #playPage[data-game=cafe] .controls{grid-row:5;grid-column:1}
@@ -249,9 +249,9 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing .pressure{background:#102b46;border:1px solid #80add155}
 .pg-arcade.playing .game-screen{border:1px solid #80add1;box-shadow:inset 0 0 20px #11284460,0 5px 12px #0003}
 .pg-arcade.playing .quiz{box-shadow:inset 0 1px 0 #ffffff40,0 5px 14px #0d24433a}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .game-screen,.pg-arcade.playing #playPage[data-game=maze] .game-screen{background:radial-gradient(ellipse at top,#d9f7ff,#a8d5ee 58%,#8bb8df);color:#153655}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-board,.pg-arcade.playing #playPage[data-game=maze] .maze-board{background:transparent;color:#153655;max-width:980px;margin:auto}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-status,.pg-arcade.playing #playPage[data-game=maze] .maze-status,.pg-arcade.playing #playPage[data-game=maze] .memory-voice,.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-voice{color:#143655}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .game-screen,.pg-arcade.playing #playPage[data-game=maze] .game-screen{background:radial-gradient(ellipse at top,#d9f7ff,#a8d5ee 58%,#8bb8df);color:#153655}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-board,.pg-arcade.playing #playPage[data-game=maze] .maze-board{background:transparent;color:#153655;max-width:980px;margin:auto}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-status,.pg-arcade.playing #playPage[data-game=maze] .maze-status,.pg-arcade.playing #playPage[data-game=maze] .memory-voice,.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-voice{color:#143655}
 .pg-arcade.playing .item-card{border:2px solid #fff;box-shadow:0 4px 0 #6ba6ce,0 7px 12px #14365530;transition:transform .16s,box-shadow .16s}
 .pg-arcade.playing .item-card:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 7px 0 #6ba6ce,0 12px 16px #14365535}
 .pg-arcade.playing .item-card[data-state=matched]{animation:pg-correct-celebrate .65s ease-out}
@@ -341,7 +341,7 @@ export const PORTULGIZA_THEME_CSS = `
  .pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:1fr}
  .pg-arcade.playing #playPage[data-game=cafe] .answer{padding:7px 8px}
 }
-@media(max-height:760px) and (min-width:851px){.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{max-width:min(100%,calc((100dvh - 255px)*1.5));gap:6px}.pg-arcade.playing #playPage[data-game=bubble] .game-screen{height:clamp(225px,calc(100dvh - 325px),410px)}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:min(100%,calc(clamp(310px,100dvh - 285px,460px)*1.73));aspect-ratio:900/520;height:auto;min-height:0}}
+@media(max-height:760px) and (min-width:851px){.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-grid{max-width:min(100%,calc((100dvh - 255px)*1.5));gap:6px}.pg-arcade.playing #playPage[data-game=bubble] .game-screen{height:clamp(225px,calc(100dvh - 325px),410px)}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:min(100%,calc(clamp(310px,100dvh - 285px,460px)*1.73));aspect-ratio:900/520;height:auto;min-height:0}}
 
 /* Pause is a compact toolbar state, never a page-covering overlay. */
 .pg-arcade.playing #playPage[data-phase=paused] #gameOverlay{display:none!important}
@@ -410,14 +410,14 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){min-height:210px!important}
 .pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{width:min(100%,calc(var(--pg-live-stage-height,270px)*2.25))}
 .pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen{min-height:145px!important;aspect-ratio:auto}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{width:100%;max-width:min(100%,calc(var(--pg-grid-height,360px)*1.7));height:var(--pg-grid-height,auto);grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .item-card{height:100%;aspect-ratio:auto;min-height:0;box-shadow:none;border-width:2px}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .item-card img{width:100%;height:100%;object-fit:cover}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-board{gap:4px;padding:6px}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-status,.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-voice{font-size:12px;margin:0}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-grid{width:100%;max-width:min(100%,calc(var(--pg-grid-height,360px)*1.7));height:var(--pg-grid-height,auto);grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .item-card{height:100%;aspect-ratio:auto;min-height:0;box-shadow:none;border-width:2px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .item-card img{width:100%;height:100%;object-fit:cover}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-board{gap:4px;padding:6px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-status,.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-voice{font-size:12px;margin:0}
 .pg-arcade.playing #playPage[data-game=maze] .maze-board{padding:clamp(10px,2vw,20px);gap:7px}
 .pg-arcade.playing #playPage[data-game=bubble]:not([data-phase=ended]) .game-screen{min-height:215px!important}
-@media(max-width:600px){.pg-arcade.playing .play-page{padding-inline:5px}.pg-arcade.playing .cabinet{padding:4px;gap:4px}.pg-arcade.playing .headstatus{gap:3px}.pg-arcade.playing .headstatus .iconbtn,.pg-arcade.playing .pg-voice-gender{min-height:40px;font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:30px!important}.pg-arcade.playing #playPage[data-game=neon] .neon-target span{font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-prompt{font-size:17px}.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{width:100%}.pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pg-arcade.playing #playPage[data-game=cafe] .answer{font-size:11px;padding:5px 3px;line-height:1.2}.pg-arcade.playing #playPage[data-game=hangman] .question-top{gap:5px}.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop]) .memory-grid{max-width:100%}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:100%}}
+@media(max-width:600px){.pg-arcade.playing .play-page{padding-inline:5px}.pg-arcade.playing .cabinet{padding:4px;gap:4px}.pg-arcade.playing .headstatus{gap:3px}.pg-arcade.playing .headstatus .iconbtn,.pg-arcade.playing .pg-voice-gender{min-height:40px;font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:30px!important}.pg-arcade.playing #playPage[data-game=neon] .neon-target span{font-size:10px}.pg-arcade.playing #playPage[data-game=neon] .neon-prompt{font-size:17px}.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{width:100%}.pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pg-arcade.playing #playPage[data-game=cafe] .answer{font-size:11px;padding:5px 3px;line-height:1.2}.pg-arcade.playing #playPage[data-game=hangman] .question-top{gap:5px}.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=drop],[data-game=calendar],[data-game=transport]) .memory-grid{max-width:100%}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:100%}}
 
 /* Cat Dash: give the actual playfield the space; the word is heard, not a repeated heading. */
 .pg-arcade.playing #playPage[data-game=piglet] #gameInstructions{display:none!important}
@@ -530,11 +530,11 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage .game-heading .game-heading-actions button{min-height:35px;font-size:clamp(10px,1.1vw,13px);padding:5px 7px}
 @media(max-width:480px){.pg-arcade.playing #playPage .game-heading{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr)!important;padding:5px 4px;gap:3px}.pg-arcade.playing #playPage .game-heading .game-title-centred h2{font-size:clamp(13px,4vw,18px)!important}.pg-arcade.playing #playPage .game-heading .game-heading-actions button{padding:4px 5px;min-height:32px}.pg-arcade.playing #playPage .game-heading #gameModeStatus{font-size:9px}}
 /* An unchanging picture grid avoids flickering as voice and feedback text changes. */
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .memory-grid{height:clamp(145px,calc(100dvh - 330px),420px)!important;max-width:min(100%,clamp(235px,calc((100dvh - 330px)*1.65),690px))!important;margin-inline:auto}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .item-prompt{height:clamp(50px,9dvh,68px);min-height:0!important;display:flex;align-items:center;justify-content:center;line-height:1.13;padding:4px 7px;overflow-wrap:anywhere;text-transform:none}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .memory-status,.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .memory-voice{min-height:1.2em;line-height:1.2}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=transport]) .memory-grid{height:clamp(145px,calc(100dvh - 330px),420px)!important;max-width:min(100%,clamp(235px,calc((100dvh - 330px)*1.65),690px))!important;margin-inline:auto}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=transport]) .item-prompt{height:clamp(50px,9dvh,68px);min-height:0!important;display:flex;align-items:center;justify-content:center;line-height:1.13;padding:4px 7px;overflow-wrap:anywhere;text-transform:none}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=transport]) .memory-status,.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=transport]) .memory-voice{min-height:1.2em;line-height:1.2}
 .pg-arcade.playing #playPage[data-game=drop] .memory-grid{height:auto!important;max-width:750px!important;gap:5px}
-@media(max-width:480px){.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .memory-grid{height:clamp(120px,calc(100dvh - 300px),310px)!important;max-width:100%!important}.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .item-prompt{font-size:clamp(13px,4vw,18px)}}
+@media(max-width:480px){.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=transport]) .memory-grid{height:clamp(120px,calc(100dvh - 300px),310px)!important;max-width:100%!important}.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=transport]) .item-prompt{font-size:clamp(13px,4vw,18px)}}
 
 
 /* Cat Dash: a fixed-height coastal scene, plain English cue, smaller moving birds. */
@@ -623,8 +623,8 @@ export const PORTULGIZA_THEME_CSS = `
  .pg-arcade.playing #playPage #hearts{height:27px}
 }
 /* The error/replay message has a fixed slot so image cards never jump. */
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) #memoryVoiceStatus{display:block!important;min-height:1.35em!important;max-height:2.7em;line-height:1.2;font-size:12px}
-.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) #memoryVoiceStatus:empty{visibility:hidden}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=transport]) #memoryVoiceStatus{display:block!important;min-height:1.35em!important;max-height:2.7em;line-height:1.2;font-size:12px}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food],[data-game=transport]) #memoryVoiceStatus:empty{visibility:hidden}
 /* Small folk-art trim on the primary site surfaces, never beneath text. */
 .pg-home-hero,.learning-choice-panel,.dashboard-milestone,.dashboard-detail-panel,.home-level-key{
  border-bottom:3px dotted #e6b83e;
@@ -781,4 +781,24 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=drop] .pg-drop-active{display:grid;place-items:center;padding:7px 13px;background:#fff9;border:2px solid #fff;border-radius:18px;box-shadow:0 5px 14px #1d5e8d28}
 .pg-arcade.playing #playPage[data-game=drop] .pg-drop-tray[data-kind=sentence]{justify-content:center!important}
 @media(max-width:719px){.pg-arcade.playing #playPage[data-game=drop] .pg-drop-grid{gap:10px!important}.pg-arcade.playing #playPage[data-game=drop] .pg-drop-tray{min-height:64px!important}.pg-arcade.playing #playPage[data-game=drop] .pg-drop-active{padding:4px 7px}}
+
+#playPage[data-game=calendar] #screen{background:radial-gradient(ellipse at 20% 10%,#fcf5d7,#ffd98a 85%);border:2px solid #dfad4f;border-radius:22px}
+#playPage[data-game=calendar] .memory-board{background:transparent;color:#143c48}
+#playPage[data-game=calendar] .item-prompt{background:#fff7e5;color:#173e4d;border:2px solid #d2af61;font-size:clamp(16px,2.6vw,27px);font-weight:750;text-transform:none;min-height:56px;padding:8px}
+#playPage[data-game=calendar] .pg-calendar-strip{width:100%;max-width:1000px;margin:4px auto 10px;display:grid;grid-template-columns:repeat(var(--calendar-columns,7),minmax(0,1fr));gap:5px}
+#playPage[data-game=calendar] .pg-calendar-strip[hidden]{display:none!important}
+#playPage[data-game=calendar] .pg-calendar-slot{display:grid;place-items:center;min-height:35px;padding:4px 2px;background:#f7edcc;border:2px dashed #c2a66b;border-radius:8px;color:#69532c;font:650 clamp(10px,1.4vw,16px)/1.05 "Trebuchet MS",sans-serif;overflow-wrap:anywhere;text-align:center}
+#playPage[data-game=calendar] .pg-calendar-slot[data-state=filled]{background:#c3eee1;color:#144f46;border:2px solid #269c83}
+#playPage[data-game=calendar] .pg-calendar-slot[data-state=next]{background:#fff3a9;border:2px solid #c5732a;box-shadow:0 0 0 3px #f8ba6470}
+.pg-arcade.playing #playPage[data-game=calendar] .memory-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(56px,1fr))!important;width:100%!important;max-width:800px!important;height:auto!important;gap:10px!important;margin:auto}
+#playPage[data-game=calendar] .memory-card{background:#154e70;border:2px solid #3e92ad;border-radius:13px;min-height:clamp(60px,10vh,100px)!important;aspect-ratio:auto!important;box-shadow:0 4px 0 #123e50}
+#playPage[data-game=calendar] .pg-calendar-choice{display:grid!important;place-items:center;width:100%;height:100%;min-height:48px;padding:8px;box-sizing:border-box;font:700 clamp(13px,2.65vw,23px)/1.16 "Trebuchet MS",sans-serif;color:#fff9e6;overflow-wrap:anywhere;background:transparent;text-align:center}
+#playPage[data-game=calendar] .memory-card[data-state=matched]{background:#167c5d;border-color:#a1f1b5}
+#playPage[data-game=calendar] .memory-card[data-state=mismatch]{background:#93424c;border-color:#f4b6a5}
+#playPage[data-game=calendar] .memory-status{color:#183e4d;text-transform:none}
+#playPage[data-game=transport] #screen{background:linear-gradient(145deg,#d9f6ec,#b2dcf7);border:2px solid #94ddd6;border-radius:22px}
+#playPage[data-game=transport] .memory-board{background:transparent;color:#164153}
+#playPage[data-game=transport] .item-prompt{background:#fffaf0;color:#174660;border:2px solid #8ac4cc;font-weight:700;text-transform:none}
+#playPage[data-game=transport] .memory-card{background:#fcf8e9;border:2px solid #93bfc5;border-radius:14px}
+@media(max-width:540px){#playPage[data-game=calendar] .pg-calendar-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.pg-arcade.playing #playPage[data-game=calendar] .memory-grid{gap:5px!important}#playPage[data-game=calendar] .pg-calendar-choice{padding:4px}}
 `;

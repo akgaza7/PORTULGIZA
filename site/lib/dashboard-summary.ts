@@ -1,3 +1,4 @@
+import { CALENDAR_QUESTIONS, TRANSPORT_QUESTIONS } from "./quest-content";
 import { FOOD_QUESTIONS } from "./food-content";
 import { DROP_QUESTIONS } from "./drop-content";
 // Server-only aggregation of saved Study and Arcade results.
@@ -9,7 +10,7 @@ import { ITEM_MATCH_QUESTIONS } from "./item-match-content";
 import { PASS_PERCENT, MIN_GAME_ANSWERS, type LevelProgression, type StartStudyPassDetail } from "./progression-rules";
 export const DASHBOARD_LEVELS = ["start","smooth","sturdy"] as const;
 export type DashboardLevel = typeof DASHBOARD_LEVELS[number];
-export const DASHBOARD_GAMES = ["hangman","match","neon","piglet","bubble","cafe","maze","food","drop"] as const;
+export const DASHBOARD_GAMES = ["hangman","match","neon","piglet","bubble","cafe","maze","food","drop","calendar","transport"] as const;
 export type DashboardGame = typeof DASHBOARD_GAMES[number];
 export type ReviewItem = {key:string; portuguese:string; english:string; topic:string; audio:string; game?:DashboardGame};
 type QuestionResults = {completed:number;firstCorrect:number};
@@ -19,13 +20,13 @@ export type LevelMetric = ArcadeMetric & { level:DashboardLevel; unlocked:boolea
 export type LearningSummary = { study:{score:number;completed:number;totalLessons:number;lessons:StartStudyPassDetail[]}; arcade:ArcadeMetric; levels:LevelMetric[]; progression:LevelProgression };
 export const GAME_PASS_ACCURACY = PASS_PERCENT;
 export const GAME_MIN_ANSWERS = MIN_GAME_ANSWERS;
-function bank(game:DashboardGame,level:DashboardLevel){return game==="food"?FOOD_QUESTIONS[level]:game==="drop"?DROP_QUESTIONS[level]:game==="cafe"?CAFE_QUESTIONS[level]:game==="match"?ITEM_MATCH_QUESTIONS[level]:game==="bubble"?MEMORY_QUESTIONS[level]:game==="maze"?WORD_BUILDER_QUESTIONS[level]:ARCADE_QUESTIONS[level];}
+function bank(game:DashboardGame,level:DashboardLevel){return game==="calendar"?CALENDAR_QUESTIONS[level]:game==="transport"?TRANSPORT_QUESTIONS[level]:game==="food"?FOOD_QUESTIONS[level]:game==="drop"?DROP_QUESTIONS[level]:game==="cafe"?CAFE_QUESTIONS[level]:game==="match"?ITEM_MATCH_QUESTIONS[level]:game==="bubble"?MEMORY_QUESTIONS[level]:game==="maze"?WORD_BUILDER_QUESTIONS[level]:ARCADE_QUESTIONS[level];}
 function key(q:{pt:string;prompt:string}){return q.pt+"|"+q.prompt;}
 function blankGame(game:DashboardGame,level:DashboardLevel):GameMetric{return {bestPoints:0,rounds:0,correct:0,attempted:0,bestRoundAccuracy:null,bestQualifyingAccuracy:null,mastered:0,vocabularyTotal:new Set(bank(game,level).map(key)).size,passed:false};}
 function blankMetric():ArcadeMetric{return {rounds:0,correct:0,attempted:0,accuracy:null,bestPoints:0};}
 const masteryKeys=new WeakMap<GameMetric,Set<string>>();
 const questionLookup=new Map<string,ReviewItem>();
-for(const level of DASHBOARD_LEVELS)for(const q of [...ARCADE_QUESTIONS[level],...CAFE_QUESTIONS[level],...MEMORY_QUESTIONS[level],...ITEM_MATCH_QUESTIONS[level],...WORD_BUILDER_QUESTIONS[level],...FOOD_QUESTIONS[level],...DROP_QUESTIONS[level]])questionLookup.set(level+"|"+key(q),{key:key(q),portuguese:q.pt,english:q.answer,topic:"topic" in q?q.topic:q.scene.group,audio:q.audio});
+for(const level of DASHBOARD_LEVELS)for(const q of [...ARCADE_QUESTIONS[level],...CAFE_QUESTIONS[level],...MEMORY_QUESTIONS[level],...ITEM_MATCH_QUESTIONS[level],...WORD_BUILDER_QUESTIONS[level],...FOOD_QUESTIONS[level],...DROP_QUESTIONS[level],...CALENDAR_QUESTIONS[level],...TRANSPORT_QUESTIONS[level]])questionLookup.set(level+"|"+key(q),{key:key(q),portuguese:q.pt,english:q.answer,topic:"topic" in q?q.topic:q.scene.group,audio:q.audio});
 const allowedKeys=new Map<string,Set<string>>();
 for(const level of DASHBOARD_LEVELS)for(const game of DASHBOARD_GAMES)allowedKeys.set(level+"|"+game,new Set(bank(game,level).map(key)));
 function safeInt(value:unknown,maximum:number){return typeof value==="number"&&Number.isInteger(value)&&value>=0&&value<=maximum?value:null;}
@@ -75,7 +76,7 @@ export function countRound(levels:LevelMetric[], level:unknown, raw:unknown){
   }
   if(typeof round.playedAt==="string"&&Number.isFinite(Date.parse(round.playedAt))){const date=new Date(round.playedAt).toISOString().slice(0,10);if(!target.dates.includes(date))target.dates.push(date);}
   target.streak=currentStreak(target.dates);
-  target.gamesPassed=Object.values(target.games).filter(game=>game.passed).length;
+  target.gamesPassed=Object.entries(target.games).filter(([id,game])=>id!=="transport"&&game.passed).length;
   target.rounds++;target.correct+=correct;target.attempted+=attempted;
   target.accuracy=target.attempted?Math.round(100*target.correct/target.attempted):null;
   target.bestPoints=Object.values(target.games).reduce((sum,value)=>sum+value.bestPoints,0);

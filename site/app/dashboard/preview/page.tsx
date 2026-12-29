@@ -19,7 +19,8 @@ const demoGames=[
   gameChecklistItem("cafe",{rounds:1,bestQualifyingAccuracy:60,bestRoundAccuracy:60,passed:false}),
   gameChecklistItem("maze",{rounds:1,bestQualifyingAccuracy:null,bestRoundAccuracy:100,passed:false}),
   gameChecklistItem("food",{rounds:0,bestQualifyingAccuracy:null,bestRoundAccuracy:null,passed:false}),
-  gameChecklistItem("drop",{rounds:0,bestQualifyingAccuracy:null,bestRoundAccuracy:null,passed:false})
+  gameChecklistItem("drop",{rounds:0,bestQualifyingAccuracy:null,bestRoundAccuracy:null,passed:false}),
+  gameChecklistItem("calendar",{rounds:0,bestQualifyingAccuracy:null,bestRoundAccuracy:null,passed:false})
 ];
 const demoStudy=[
   studyChecklistItem({slug:"greetings",title:"Greetings",bestQuiz:80,phraseDone:true,passed:true}),
@@ -42,7 +43,7 @@ export default function DashboardPreviewPage() {
           <h3>Unlock SMOOTH — START pass checklist</h3>
           <p>Example only: see the scores and activities this learner still needs to improve.</p>
           <div className="dashboard-summary-grid">
-            <div className="dashboard-milestone dashboard-milestone--games"><h4>Games passed: 3/9</h4><DemoMeter label="Example game passes" value={33}/><p>80% accuracy in a saved round of at least 5 answers.</p><PassChecklist items={demoGames} label="Example START Games checklist" example/></div>
+            <div className="dashboard-milestone dashboard-milestone--games"><h4>Games passed: 3/10</h4><DemoMeter label="Example game passes" value={30}/><p>60% accuracy in a saved round of at least 5 answers.</p><PassChecklist items={demoGames} label="Example START Games checklist" example/></div>
             <div className="dashboard-milestone dashboard-milestone--study"><h4>Study lessons passed: 2/4</h4><DemoMeter label="Example Study passes" value={50}/><p>Complete Phrase Builder and score 80% or more in each quiz.</p><PassChecklist items={demoStudy} label="Example START Study checklist" example/></div>
           </div>
           <div className="dashboard-unlock-status"><strong>SMOOTH locked — 4 games and 2 Study lessons left to pass.</strong><p>An active subscription is also required. Sample results are not saved.</p></div>

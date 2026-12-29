@@ -350,6 +350,7 @@ function matchScene(c,m,thumb){
  const symbols=["☕","🍞","🧀","🥛","🐟","🍚"];
  for(let i=0;i<6;i++){const x=160+(i%3)*195,y=105+Math.floor(i/3)*177;round(c,x,y,170,157,14,"#f4eee2","#9acbff",3);label(c,symbols[i],x+85,y+104,"80px Arial","#142139")}
 }
+const transportAtlas=typeof Image==="function"?new Image():null;if(transportAtlas)transportAtlas.src="/arcade-art/transport-atlas.webp";
 const foodAtlas=typeof window.Image==="function"?new window.Image():null;
 if(foodAtlas)foodAtlas.src="/arcade-art/food-everyday.webp";
 function foodScene(c,m,thumb){
@@ -369,7 +370,7 @@ function dropScene(c,m,thumb){
  if(row>=3-col%3){c.beginPath();c.arc(x-10,y-12,12,0,Math.PI*2);c.fillStyle="#ffffff90";c.fill()}
  }
 }
-function renderScene(c,id,m,thumbnail=false){c.save();c.clearRect(0,0,W,H);if(id==="neon")neonScene(c,m,thumbnail);if(id==="piglet")village(c,m,thumbnail);if(id==="bubble")bubbleScene(c,m,thumbnail);if(id==="cafe")cafeScene(c,m,thumbnail);if(id==="maze")mazeScene(c,m,thumbnail);if(id==="hangman")hangScene(c,m,thumbnail);if(id==="match")matchScene(c,m,thumbnail);if(id==="food")foodScene(c,m,thumbnail);if(id==="drop")dropScene(c,m,thumbnail);if(m&&!thumbnail){for(let p of m.particles){c.globalAlpha=clamp(p.life/.6,0,1);rect(c,p.x,p.y,p.size,p.size,p.color)}c.globalAlpha=1;if(m.pressure>75){c.strokeStyle="#ff618373";c.lineWidth=9;c.strokeRect(4,4,W-8,H-8)}if(m.flash){rect(c,0,0,W,H,"rgba(255,85,133,"+(m.flash*.26)+")")}}c.restore()}
+function renderScene(c,id,m,thumbnail=false){c.save();c.clearRect(0,0,W,H);if(id==="neon")neonScene(c,m,thumbnail);if(id==="piglet")village(c,m,thumbnail);if(id==="bubble")bubbleScene(c,m,thumbnail);if(id==="cafe")cafeScene(c,m,thumbnail);if(id==="maze")mazeScene(c,m,thumbnail);if(id==="hangman")hangScene(c,m,thumbnail);if(id==="match")matchScene(c,m,thumbnail);if(id==="food")foodScene(c,m,thumbnail);if(id==="calendar"){rect(c,0,0,W,H,"#ffdf86");round(c,W*.14,H*.11,W*.72,H*.78,20,"#fff8e5","#b7383a",5);round(c,W*.14,H*.11,W*.72,H*.16,15,"#bd343b");label(c,"CALENDÁRIO",W/2,H*.20,"900 30px system-ui","#fff");["SEG","TER","QUA","QUI","SEX","SÁB","DOM"].forEach((d,i)=>{round(c,W*.18+i*W*.093,H*.38,W*.076,H*.21,9,i===2?"#e7bb4e":"#dff1ec");label(c,d,W*.218+i*W*.093,H*.485,"700 19px system-ui","#163f43")})}if(id==="transport"){rect(c,0,0,W,H,"#fcf7e9");if(transportAtlas?.complete&&transportAtlas.naturalWidth){const w=transportAtlas.naturalWidth,h=transportAtlas.naturalHeight;c.drawImage(transportAtlas,0,0,w,h*2/3,0,0,W,H)}}if(id==="drop")dropScene(c,m,thumbnail);if(m&&!thumbnail){for(let p of m.particles){c.globalAlpha=clamp(p.life/.6,0,1);rect(c,p.x,p.y,p.size,p.size,p.color)}c.globalAlpha=1;if(m.pressure>75){c.strokeStyle="#ff618373";c.lineWidth=9;c.strokeRect(4,4,W-8,H-8)}if(m.flash){rect(c,0,0,W,H,"rgba(255,85,133,"+(m.flash*.26)+")")}}c.restore()}
 function drawThumbnail(cv,id){const c=cv.getContext("2d");c.save();c.setTransform(cv.width/W,0,0,cv.height/H,0,0);renderScene(c,id,null,true);c.restore()}
 function hero(cv){let c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);let g=c.createRadialGradient(300,150,8,300,150,280);g.addColorStop(0,"#404b8e75");g.addColorStop(1,"#0000");c.fillStyle=g;c.fillRect(0,0,580,330);for(let i=0;i<65;i++)circle(c,(i*59)%580,(i*97)%330,1+(i%3)*.35,i%4===0?"#7dffd8":"#c2c8f78c");
  // A central arcade cabinet and original piglet, bubble and ship.
@@ -377,7 +378,7 @@ function hero(cv){let c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);
  pigSprite(c,99,250,2,2,0);bubble(c,470,117,41,"#c489ff",null);bubble(c,515,191,31,"#6fe0d0",null);bubble(c,435,209,24,"#ff98bd",null);label(c,"Olá!",480,58,"900 28px system-ui","#defff9");label(c,"Bom dia!",105,310,"900 19px system-ui","#ffe0c7");
 }
 
-if(foodAtlas)foodAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(fishAtlas)fishAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(cafeArt)cafeArt.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(catAtlas)catAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));
+if(transportAtlas)transportAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(foodAtlas)foodAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(fishAtlas)fishAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(cafeArt)cafeArt.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));if(catAtlas)catAtlas.addEventListener("load",()=>window.PortulgizaHomeArt?.(document));
 window.PortulgizaHomeArt=(root)=>{const banner=root.querySelector("[data-arcade-art='hero']");if(banner)hero(banner);for(const cv of root.querySelectorAll("canvas[data-arcade-art]:not([data-arcade-art='hero'])"))drawThumbnail(cv,cv.dataset.arcadeArt);};
 })();
 
