@@ -31,12 +31,12 @@ export default function DashboardPreviewPage() {
     <main className="page-shell py-4 sm:py-6">
       <section className="dashboard-overview" aria-labelledby="example-dashboard-title">
         <header className="dashboard-heading">
-          <div><h1 id="example-dashboard-title" className="text-3xl font-extrabold">Preview dashboard</h1><p>Example learning level: START · Beginner</p></div>
-          <div className="dashboard-preview-cta"><Link href="/dashboard">Log in to my dashboard</Link><Link href="/sign-up">Start free trial</Link></div>
+          <div><h1 id="example-dashboard-title" className="text-xl font-extrabold">EXAMPLE DASHBOARD</h1></div>
+          <div className="dashboard-preview-cta"><Link href="/dashboard">LOG IN</Link><Link href="/sign-up">START TRIAL</Link></div>
         </header>
-        <p className="dashboard-preview-notice"><strong>Example dashboard — sample results only.</strong> These fictional scores show how your learning will be tracked. Log in to see your own private results.</p>
-        <DashboardAtAGlance example steps={[{name:"START",subtitle:"Beginner",status:"Current level"},{name:"SMOOTH",subtitle:"Intermediate",status:"Locked"},{name:"STURDY",subtitle:"Advanced",status:"Locked"}]} accuracy={88} mastery={64} nextGoal="4 more games and 2 Study lessons to pass for SMOOTH. Subscription also required." games={{title:"Café Rush",detail:"Best qualifying score: 60%. Aim for 80% or more."}} study={{title:"Numbers",detail:"Best quiz: 60%. Aim for 80% or more."}} />
-        <section className="dashboard-detail-panel dashboard-achievements">
+        <p className="dashboard-preview-notice"><strong>Sample results only.</strong> Log in to see your own progress.</p>
+        <DashboardAtAGlance example steps={[{name:"START",subtitle:"Beginner",status:"Current level"},{name:"SMOOTH",subtitle:"Intermediate",status:"Locked"},{name:"STURDY",subtitle:"Advanced",status:"Locked"}]} accuracy={88} mastery={64} passes={{level:"START",games:3,study:2,studyTotal:4}} nextGoal="Pass START Games and Study to unlock SMOOTH. Subscription required." games={{title:"Café Rush",detail:"Best qualifying score: 60%. Aim for 80% or more."}} study={{title:"Numbers",detail:"Best quiz: 60%. Aim for 80% or more."}} />
+        <details className="pg-progress-details"><summary>PASS CHECKLIST <span>Requirements and milestones</span></summary><div className="pg-progress-detail-body"><section className="dashboard-detail-panel dashboard-achievements">
           <h3>Unlock SMOOTH — START pass checklist</h3>
           <p>Example only: see the scores and activities this learner still needs to improve.</p>
           <div className="dashboard-summary-grid">
@@ -44,8 +44,8 @@ export default function DashboardPreviewPage() {
             <div className="dashboard-milestone dashboard-milestone--study"><h4>Study lessons passed: 2/4</h4><DemoMeter label="Example Study passes" value={50}/><p>Complete Phrase Builder and score 80% or more in each quiz.</p><PassChecklist items={demoStudy} label="Example START Study checklist" example/></div>
           </div>
           <div className="dashboard-unlock-status"><strong>SMOOTH locked — 4 games and 2 Study lessons left to pass.</strong><p>An active subscription is also required. Sample results are not saved.</p></div>
-        </section>
-        <div className="dashboard-summary-grid">
+        </section></div></details>
+        <details className="pg-progress-details"><summary>PERFORMANCE BREAKDOWN <span>Scores and learning curve</span></summary><div className="pg-progress-detail-body"><div className="dashboard-summary-grid">
           <section className="dashboard-score-panel dashboard-arcade-panel" aria-labelledby="demo-games">
             <h3 id="demo-games">Arcade games</h3>
             <p>See your saved game results across unlocked levels.</p>
@@ -68,7 +68,7 @@ export default function DashboardPreviewPage() {
           <section className="dashboard-detail-panel"><h3>Building proficiency</h3><p>See how your knowledge develops with practice.</p><div className="dashboard-skill-list">{[{name:"Quiz accuracy",value:70},{name:"Vocabulary retention",value:65},{name:"Sentence practice",value:60}].map(skill=><div key={skill.name}><div className="dashboard-metric-line"><span>{skill.name}</span><strong>{skill.value}%</strong></div><DemoMeter label={"Example "+skill.name} value={skill.value}/></div>)}</div></section>
           <section className="dashboard-detail-panel"><h3>Learning curve &amp; revision</h3><p>Compare attempts and review words you found difficult.</p><div className="dashboard-curve-list"><div><strong>Greetings</strong><p>First quiz: 50% · Latest quiz: 80%</p><DemoMeter label="Example latest greetings quiz" value={80}/></div><div><strong>Do again</strong><p><span lang="pt-PT">Por favor</span> — Please</p><p><span lang="pt-PT">Desculpe</span> — Excuse me / Sorry</p></div></div></section>
         </div>
-        <div className="dashboard-preview-cta"><Link href="/dashboard">Log in to my dashboard</Link><Link href="/">Return home</Link></div>
+        </div></details>
       </section>
     </main>
   );
