@@ -342,4 +342,12 @@ export const PORTULGIZA_THEME_CSS = `
  .pg-arcade.playing #playPage[data-game=cafe] .answer{padding:7px 8px}
 }
 @media(max-height:760px) and (min-width:851px){.pg-arcade.playing #playPage[data-game=match] .memory-grid{max-width:min(100%,calc((100dvh - 255px)*1.5));gap:6px}.pg-arcade.playing #playPage[data-game=bubble] .game-screen{height:clamp(225px,calc(100dvh - 325px),410px)}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:min(100%,calc(clamp(310px,100dvh - 285px,460px)*1.73));aspect-ratio:900/520;height:auto;min-height:0}}
+
+/* Pause is a compact toolbar state, never a page-covering overlay. */
+.pg-arcade.playing #playPage[data-phase=paused] #gameOverlay{display:none!important}
+.pg-arcade.playing #playPage[data-phase=paused] #pauseBtn{background:#36cda9;color:#102e44;border-color:#b8f4e7}
+.pg-arcade.playing #pauseLeaveBtn{background:#ffdc85;color:#112e46;border:1px solid #e3ad51}
+.pg-arcade.playing #pauseLeaveBtn[hidden]{display:none!important}
+.pg-arcade.playing #playPage[data-phase=paused] .game-screen{outline:1px solid #a7dfec}
+.pg-arcade.playing #playPage[data-phase=paused] .game-heading-actions{display:flex;gap:5px}
 `;
