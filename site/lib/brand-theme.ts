@@ -167,4 +167,76 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing .game-heading-actions button:focus-visible,.pg-arcade.playing .game-screen button:focus-visible,.pg-arcade.playing .quiz button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pg-arcade.playing #playPage[data-game=bubble] .quiz button:focus-visible,.pg-arcade.playing #playPage[data-game=piglet] .quiz button:focus-visible{outline-color:#164573}
 @media(max-width:640px){.pg-arcade.playing .play-page{padding-inline:8px;gap:8px}.pg-arcade.playing .game-heading{padding:6px;gap:5px}.pg-arcade.playing .cabinet{padding:7px;gap:8px;border-radius:13px}.pg-arcade.playing .game-hud{padding:6px 4px;gap:5px}.pg-arcade.playing .quiz{padding:8px}.pg-arcade.playing .pressure{padding:5px}.pg-arcade.playing .game-screen{border-radius:11px}}
+/* A single game view whenever the viewport and taught phrase length allow it.
+   Keep the full navigation, replay, score, feedback and all answer controls. */
+.pg-arcade.playing{--pg-stage-budget:calc(100dvh - 340px)}
+.pg-arcade.playing .game-instructions{font-size:14px;line-height:1.3;padding:0 4px}
+.pg-arcade.playing #playPage[data-phase=playing] .game-instructions,
+.pg-arcade.playing #playPage[data-phase=paused] .game-instructions{display:none}
+.pg-arcade.playing #playPage[data-phase=playing] .controls:has(.control-label):not(:has(button)),
+.pg-arcade.playing #playPage[data-phase=paused] .controls:has(.control-label):not(:has(button)){display:none}
+.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{height:clamp(320px,var(--pg-stage-budget),600px);min-height:320px}
+.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{height:clamp(350px,var(--pg-stage-budget),540px);min-height:350px}
+.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){height:clamp(460px,var(--pg-stage-budget),640px);min-height:460px}
+.pg-arcade.playing #playPage[data-game=hangman]:not([data-phase=ended]) .game-screen{height:clamp(145px,calc(100dvh - 510px),280px);min-height:145px}
+.pg-arcade.playing #playPage[data-game=match] .memory-grid{max-width:min(100%,640px,calc((100dvh - 305px)*1.55));grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:9px;min-height:0}
+.pg-arcade.playing #playPage[data-game=match] .memory-board{gap:7px;padding:8px}
+.pg-arcade.playing #playPage[data-game=maze] .maze-board{gap:10px;padding:clamp(10px,1.5vw,22px)}
+.pg-arcade.playing #playPage[data-game=maze] .maze-grid{padding:4px;gap:8px}
+.pg-arcade.playing #playPage .question-top{min-width:0}
+.pg-arcade.playing #playPage #voiceStatus:empty,.pg-arcade.playing #playPage #memoryVoiceStatus:empty,.pg-arcade.playing #playPage #mazeVoiceStatus:empty{display:none;min-height:0}
+@media(min-width:850px) and (max-height:850px){
+ .pg-arcade.playing .pg-header{--pg-header-side-width:clamp(9rem,15vw,13rem)}
+ .pg-arcade.playing .pg-brand-copy>span{display:none}
+ .pg-arcade.playing .pg-header-picture{aspect-ratio:3}
+ .pg-arcade.playing .pg-header-bar{padding:.35rem .55rem;gap:.6rem}
+ .pg-arcade.playing .game-hud{padding:4px 8px}
+ .pg-arcade.playing .cabinet{padding:7px;gap:7px}
+}
+@media(max-width:849px){
+ .pg-arcade.playing{--pg-stage-budget:calc(100dvh - 310px)}
+ .pg-arcade.playing .pg-header{padding:.35rem .55rem 0}
+ .pg-arcade.playing .pg-header-bar{grid-template-columns:1fr 1fr;padding:.35rem;gap:.25rem}
+ .pg-arcade.playing .pg-brand{grid-column:1;max-width:150px;justify-self:start;padding:0;background:var(--pg-cream)}
+ .pg-arcade.playing .pg-brand-wordmark{aspect-ratio:4.4}
+ .pg-arcade.playing .pg-brand-copy{display:none}
+ .pg-arcade.playing .pg-header-picture{grid-column:2;width:110px;height:34px;aspect-ratio:auto;justify-self:end;border-radius:5px}
+ .pg-arcade.playing .pg-header-centre{grid-row:2;grid-column:1/-1;padding:0}
+ .pg-arcade.playing .pg-nav{display:flex;flex-wrap:wrap;gap:4px}
+ .pg-arcade.playing .pg-nav .pg-nav-item{padding:5px 6px;min-height:44px;font-size:clamp(10px,2.95vw,14px);flex:1 1 auto;border-radius:7px}
+ .pg-arcade.playing .pg-nav .pg-nav-subscribe{font-size:clamp(10px,2.95vw,13px)}
+ .pg-arcade.playing .headstatus{padding:.25rem 0;gap:5px}
+ .pg-arcade.playing .headstatus .iconbtn{min-height:44px;font-size:12px;padding:6px 8px}
+ .pg-arcade.playing .game-heading{padding:5px;gap:5px}
+ .pg-arcade.playing .game-heading h2{font-size:clamp(15px,4vw,19px)}
+ .pg-arcade.playing #gameSubtitle{font-size:clamp(11px,2.8vw,15px)}
+ .pg-arcade.playing .game-heading button{font-size:12px;padding:5px 7px}
+ .pg-arcade.playing #playPage[data-game=neon] .game-heading,.pg-arcade.playing #playPage[data-game=bubble] .game-heading{grid-template-columns:minmax(0,1fr) auto;gap:4px;margin-bottom:0}
+ .pg-arcade.playing #playPage[data-game=neon] .game-heading>div:first-child,.pg-arcade.playing #playPage[data-game=bubble] .game-heading>div:first-child{grid-column:1;grid-row:1;text-align:left}
+ .pg-arcade.playing #playPage[data-game=neon] #gameSubtitle,.pg-arcade.playing #playPage[data-game=bubble] #gameSubtitle{grid-column:1;grid-row:2;text-align:left}
+ .pg-arcade.playing #playPage[data-game=neon] .game-heading-actions,.pg-arcade.playing #playPage[data-game=bubble] .game-heading-actions{grid-column:2;grid-row:1/3}
+ .pg-arcade.playing #playPage[data-game=neon] .game-heading h2{font-size:clamp(16px,4.2vw,22px)}
+ .pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{height:clamp(390px,var(--pg-stage-budget),620px);min-height:390px}
+ .pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) #neonTargets{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;inset-inline:2%}
+ .pg-arcade.playing #playPage[data-game=neon] .neon-target{font-size:12px;gap:2px;padding:2px;min-height:44px}
+ .pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:34px!important}
+ .pg-arcade.playing #playPage[data-game=neon] .neon-target span{padding:3px 4px;line-height:1.16}
+ .pg-arcade.playing[data-learning-level=smooth] #playPage[data-game=neon]:not([data-phase=ended]) .game-screen,.pg-arcade.playing[data-learning-level=sturdy] #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{min-height:530px;height:clamp(530px,var(--pg-stage-budget),700px)}
+ .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{height:clamp(370px,var(--pg-stage-budget),510px);min-height:370px}
+ .pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){min-height:510px;height:clamp(510px,var(--pg-stage-budget),650px)}
+ .pg-arcade.playing #playPage[data-game=piglet] #pigletActor{width:90px}
+ .pg-arcade.playing #playPage[data-game=match] .memory-grid{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:5px}
+ .pg-arcade.playing #playPage[data-game=match] .item-card{aspect-ratio:1}
+ .pg-arcade.playing #playPage[data-game=match] .memory-board{padding:6px;gap:6px}
+ .pg-arcade.playing #playPage[data-game=match] #memoryPrompt{font-size:clamp(18px,5vw,25px);padding:8px}
+ .pg-arcade.playing #playPage[data-game=cafe] .quiz{grid-row:3;grid-column:1}
+ .pg-arcade.playing #playPage[data-game=cafe] .game-screen{grid-row:4;grid-column:1;min-height:clamp(180px,36dvh,330px);height:auto}
+ .pg-arcade.playing #playPage[data-game=cafe] .controls{grid-row:5;grid-column:1}
+ .pg-arcade.playing #playPage[data-game=bubble] .game-screen{min-height:clamp(210px,35dvh,360px)}
+ .pg-arcade.playing #playPage[data-game=bubble] .quiz{padding:7px;gap:5px}
+ .pg-arcade.playing #playPage[data-game=bubble] #question{font-size:clamp(19px,4.5vw,26px)}
+ .pg-arcade.playing #playPage[data-game=maze] .maze-board{padding:8px;gap:8px}
+ .pg-arcade.playing #playPage[data-game=maze] .maze-grid{padding:2px;gap:5px}
+}
+@media(max-width:360px){.pg-arcade.playing .pg-nav .pg-nav-item{font-size:11px;padding:4px 5px}.pg-arcade.playing #playPage[data-game=neon] .neon-target{font-size:12px}}
 `;
