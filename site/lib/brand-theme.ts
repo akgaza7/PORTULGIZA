@@ -816,4 +816,26 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=cafe] .answer.wrong{background:#873d49!important;box-shadow:none!important;opacity:.8}
 .pg-arcade.playing #playPage[data-game=cafe] #feedback{min-height:1.3em!important;display:block!important;font:650 14px/1.15 "Trebuchet MS",sans-serif!important;color:#204d49!important}
 @media(max-width:719px){.pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:1fr!important;gap:4px!important}.pg-arcade.playing #playPage[data-game=cafe] .answer{grid-template-columns:37px minmax(0,1fr)!important;min-height:42px!important;gap:7px!important;padding:3px 7px!important}.pg-arcade.playing #playPage[data-game=cafe] .pg-cafe-choice-visual{max-height:36px!important}}
+
+/* Match item counts: one visual theme per question. */
+#playPage[data-game=match] .item-count[data-count-theme=triangle] i{border-radius:0;background:#d94b4b;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#playPage[data-game=match] .item-count[data-count-theme=square] i{border-radius:3px;background:#15966b}
+#playPage[data-game=match] .item-count[data-count-theme=diamond] i{border-radius:0;background:#9b56c0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#playPage[data-game=match] .item-count[data-count-theme=star] i{border-radius:0;background:#d99718;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 95%,50% 72%,21% 95%,32% 57%,2% 35%,39% 35%)}
+#playPage[data-game=match] .item-count[data-count-theme=apple] i{border-radius:3px;background: url('/arcade-art/food-everyday.webp') 100% 100% / 300% 300% no-repeat}
+#playPage[data-game=scramble] #screen{background:linear-gradient(145deg,#fff7dc,#ffd982);border:2px solid #e5bb63;border-radius:22px}
+#playPage[data-game=scramble] .memory-board{background:transparent;color:#193c4d;padding:clamp(10px,2vw,24px)}
+#playPage[data-game=scramble] .item-prompt{background:#fff8e9;color:#1b4254;border:2px solid #e2b85b;font-size:clamp(18px,2.6vw,30px);font-weight:800;text-transform:none}
+.pg-arcade.playing #playPage[data-game=scramble] .pg-scramble-practice{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:auto!important;width:100%!important;max-width:1100px!important;height:auto!important;gap:10px!important;margin:12px auto}
+#playPage[data-game=scramble] .pg-scramble-study{display:grid;gap:6px;align-content:center;min-height:100px;padding:12px 4px;background:#fffaf0;color:#183d4d;border:2px solid #e2b85b;border-radius:13px;box-shadow:0 4px 0 #ca9649;text-align:center}
+#playPage[data-game=scramble] .pg-scramble-study strong{font-size:clamp(15px,2vw,23px)}#playPage[data-game=scramble] .pg-scramble-study span{font-size:13px}#playPage[data-game=scramble] .pg-scramble-study small{font-weight:800;color:#15766d}#playPage[data-game=scramble] .pg-scramble-study[data-practised=true]{background:#d7f7e8;border-color:#329b7a;box-shadow:0 4px 0 #329b7a}
+.pg-arcade.playing #playPage[data-game=scramble] .pg-scramble-game{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important;width:100%!important;max-width:1000px!important;height:auto!important;margin:12px auto}
+.pg-scramble-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,650px)}
+.pg-scramble-slot{display:grid;place-items:center;padding:10px;color:#25404c;background:#fff8e9;border:2px dashed #c39850;border-radius:12px;min-height:65px}.pg-scramble-slot strong{font:800 clamp(16px,2.3vw,26px)/1.1 "Trebuchet MS",sans-serif}.pg-scramble-slot span{font-size:14px}.pg-scramble-slot[data-found=true]{background:#d7f7e8;border:2px solid #278c6e}
+.pg-scramble-entry{min-height:58px;width:min(100%,450px);text-align:center;background:#fffdf5;border:2px solid #cc9d49;border-radius:12px;padding:9px;font:800 clamp(22px,3vw,36px)/1.1 "Trebuchet MS",sans-serif;letter-spacing:.13em}
+.pg-scramble-rack,.pg-scramble-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pg-scramble-letter{width:clamp(38px,7vw,70px);height:clamp(48px,8vw,80px);background:#17786d;border:2px solid #fff6c5;color:white;border-radius:13px;font-size:clamp(20px,3vw,36px);font-weight:800;box-shadow:0 5px 0 #10544d}.pg-scramble-letter:nth-child(3n+1){background:#b53843;box-shadow:0 5px 0 #7b2732}.pg-scramble-letter:nth-child(3n+2){background:#176aab;box-shadow:0 5px 0 #124f77}.pg-scramble-letter:disabled{opacity:.3;box-shadow:none}
+.pg-scramble-actions button{background:#fffdf3;color:#154454;padding:12px 15px;font-weight:800;border:1px solid #ca9c4c;border-radius:10px}.pg-scramble-actions button:last-child{background:#174c64;color:#fff5b5}.pg-scramble-actions button:disabled{opacity:.45}
+#playPage[data-game=scramble] .memory-status{color:#193e4e;text-transform:none}
+@media(max-width:700px){.pg-arcade.playing #playPage[data-game=scramble] .pg-scramble-practice{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pg-scramble-study{min-height:68px!important;padding:6px!important}}
 `;

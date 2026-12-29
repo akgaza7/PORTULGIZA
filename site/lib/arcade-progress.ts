@@ -1,3 +1,4 @@
+import { SCRAMBLE_QUESTIONS } from "./scramble-content";
 import { CALENDAR_QUESTIONS, TRANSPORT_QUESTIONS } from "./quest-content";
 import { FOOD_QUESTIONS } from "./food-content";
 import { DROP_QUESTIONS } from "./drop-content";
@@ -40,7 +41,7 @@ export function validateArcadeRound(raw: unknown, expectedLevel: ArcadeLevel, no
   if (!Number.isFinite(played) || played > now + 300000 || played < now - 90 * 86400000) return null;
   // Retain support for pending rounds from the previous question bank, while validating new café words.
   if ((r.game==="food"||r.game==="drop") && (r.correct!==25||r.total!<25||(r.game==="drop"&&r.total!>27))) return null;
-  const pool = r.game === "calendar" ? CALENDAR_QUESTIONS[expectedLevel] : r.game === "transport" ? TRANSPORT_QUESTIONS[expectedLevel] : r.game === "food" ? FOOD_QUESTIONS[expectedLevel] : r.game === "drop" ? DROP_QUESTIONS[expectedLevel] : r.game === "cafe" ? [...ARCADE_QUESTIONS[expectedLevel], ...CAFE_QUESTIONS[expectedLevel]] : r.game === "match" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel], ...ITEM_MATCH_QUESTIONS[expectedLevel]] : r.game === "maze" ? [...ARCADE_QUESTIONS[expectedLevel], ...WORD_BUILDER_QUESTIONS[expectedLevel]] : r.game === "bubble" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel]] : ARCADE_QUESTIONS[expectedLevel];
+  const pool = r.game === "hangman" ? [...ARCADE_QUESTIONS[expectedLevel], ...SCRAMBLE_QUESTIONS[expectedLevel]] : r.game === "calendar" ? CALENDAR_QUESTIONS[expectedLevel] : r.game === "transport" ? TRANSPORT_QUESTIONS[expectedLevel] : r.game === "food" ? FOOD_QUESTIONS[expectedLevel] : r.game === "drop" ? DROP_QUESTIONS[expectedLevel] : r.game === "cafe" ? [...ARCADE_QUESTIONS[expectedLevel], ...CAFE_QUESTIONS[expectedLevel]] : r.game === "match" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel], ...ITEM_MATCH_QUESTIONS[expectedLevel]] : r.game === "maze" ? [...ARCADE_QUESTIONS[expectedLevel], ...WORD_BUILDER_QUESTIONS[expectedLevel]] : r.game === "bubble" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel]] : ARCADE_QUESTIONS[expectedLevel];
   const questions = new Map(pool.map(q => [q.pt + "|" + q.prompt, q]));
   const missed: Record<string, ReviewWord> = {};
   const input = r.missed && typeof r.missed === "object" && !Array.isArray(r.missed) ? Object.keys(r.missed) : [];
@@ -63,7 +64,7 @@ export function addArcadeRound(summary: ArcadeSummary, round: ArcadeRound): Arca
     summary.cafeCompleted[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));
   }
   if (round.game === "maze" || round.game === "hangman") {
-    const allowed = new Set((round.game === "maze" ? [...ARCADE_QUESTIONS[round.level], ...WORD_BUILDER_QUESTIONS[round.level]] : ARCADE_QUESTIONS[round.level]).map(q => q.pt + "|" + q.prompt));
+    const allowed = new Set((round.game === "maze" ? [...ARCADE_QUESTIONS[round.level], ...WORD_BUILDER_QUESTIONS[round.level]] : [...ARCADE_QUESTIONS[round.level], ...SCRAMBLE_QUESTIONS[round.level]]).map(q => q.pt + "|" + q.prompt));
     const completed = round.game === "maze" ? summary.mazeCompleted : summary.hangmanCompleted;
     const previous = completed[round.level] ?? [];
     completed[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));

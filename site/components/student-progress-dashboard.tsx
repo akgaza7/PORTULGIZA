@@ -142,7 +142,7 @@ function AnswerList({ answers, emptyMessage, needsPractice = false }: {
   );
 }
 
-const gameNames: Record<string,string> = {hangman:"Hangman",match:"Match the Item",neon:"Word Fishing",piglet:"Cat Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Builder",food:"Match the Food",drop:"Token Drop",calendar:"Calendar Quest",transport:"Transport Quest (extra practice)"};
+const gameNames: Record<string,string> = {hangman:"Scramble Words",match:"Match the Item",neon:"Word Fishing",piglet:"Cat Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Builder",food:"Match the Food",drop:"Token Drop",calendar:"Calendar Quest",transport:"Transport Quest (extra practice)"};
 const count = (value: number) => value.toLocaleString("en-GB");
 const breakdownLabels = {quiz:"Quiz knowledge",catchUp:"Vocabulary retention",practice:"Listening & guided practice",sentenceBuilding:"Sentence building",completion:"Lesson completion",consistency:"Learning consistency"} as const;
 

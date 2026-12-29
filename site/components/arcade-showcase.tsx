@@ -8,6 +8,8 @@ import { VoiceControls } from "@/components/voice-controls";
 import { isVoiceEnabled, subscribeVoicePreference } from "@/lib/voice-preference";
 import { ITEM_MATCH_QUESTIONS, itemOptions, shuffleItems, type ItemQuestion, type ItemScene } from "@/lib/item-match-content";
 
+import { SCRAMBLE_QUESTIONS } from "@/lib/scramble-content";
+
 const previews = {
   smooth: [
     { pt: "Já almoçaste?", en: "Have you had lunch yet?" },
@@ -124,116 +126,15 @@ function MatchItemSample({level,onPlaying}:{level:keyof typeof previews;onPlayin
 }
 
 type TasterGame = "match" | "hangman" | "maze";
-type SpellingPrompt = { prompt: string; answer: string; word: string; context: string; decoy: string };
-
-
-
-const baseLetter = (letter: string) => letter.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
-
-function makeSpellingPrompt(level: keyof typeof previews, index: number, direction: PreviewLanguage): SpellingPrompt {
-  const pair = previews[level][index];
-  const prompt = direction === "pt" ? pair.pt : pair.en;
-  const answer = direction === "pt" ? pair.en : pair.pt;
-  const wordMatch = [...answer.matchAll(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g)].sort((a,b)=>b[0].length-a[0].length)[0];
-  const word = wordMatch[0].toUpperCase();
-  const letters = [...word];
-  const swap = letters.findIndex((letter, i) => i > 0 && letter !== letters[i-1]);
-  if (swap > 0) [letters[swap-1], letters[swap]] = [letters[swap], letters[swap-1]];
-  else letters[0] = letters[0] === "A" ? "B" : "A";
-  const offset = wordMatch.index ?? 0;
-  return {prompt,answer,word,context:answer.slice(0, offset)+"___"+answer.slice(offset+wordMatch[0].length),decoy:letters.join("")};
-}
-
-function SpellingSample({ level, onPlaying }: { level: keyof typeof previews; onPlaying: (playing: boolean)=>void }) {
-  const game = "hangman";
-  const [direction,setDirection]=useState<PreviewLanguage|null>(null);
-  const [phase,setPhase]=useState<"ready"|"playing"|"feedback"|"complete">("ready");
-  const [index,setIndex]=useState(0);
-  const [,setScore]=useState(0);
-  const [question,setQuestion]=useState<SpellingPrompt|null>(null);
-  const [guessed,setGuessed]=useState<string[]>([]);
-
-
-
-  const [won,setWon]=useState<boolean|null>(null);
-  const [message,setMessage]=useState("");
-  const [optionOrder,setOptionOrder]=useState(false);
-  const inputRef=useRef<HTMLInputElement>(null);
-  useEffect(()=>{if(phase==="playing")inputRef.current?.focus({preventScroll:true})},[game,phase,index]);
-
-  useEffect(()=>()=>stopPortugueseVoice(),[]);
-  const name="Hangman";
-  const total=previews[level].length;
-  const misses=question?guessed.filter(g=>![...question.word].map(baseLetter).includes(g)).length:0;
-  const playVoice=(text:string,lang:PreviewLanguage)=>speakPreviewCard({id:"spoken",pair:0,text,lang});
-  const prepare=(nextIndex:number,chosen:PreviewLanguage)=>{
-    const q=makeSpellingPrompt(level,nextIndex,chosen);
-    setIndex(nextIndex);setQuestion(q);setGuessed([]);setWon(null);setOptionOrder(Math.random()<.5);setPhase("playing");onPlaying(true);
-    setMessage("Type the missing word using your keyboard.");
-    playVoice(q.answer,"pt");
-  };
-  const reset=()=>{
-    stopPortugueseVoice();onPlaying(false);setPhase("ready");setDirection(null);setIndex(0);setScore(0);setQuestion(null);setGuessed([]);setWon(null);setMessage("");
-  };
-  const resolve=(correct:boolean)=>{
-    if(!question||!direction||phase!=="playing")return;
-    setWon(correct);if(correct)setScore(n=>n+1);setPhase("feedback");
-    setMessage((correct?"Muito bem! ":"Correct spelling: ")+question.word+". "+question.answer);
-    playVoice(question.answer,direction==="pt"?"en":"pt");
-  };
-  const guess=(letters:string)=>{
-    if(!question||phase!=="playing")return;
-    const next=[...guessed],needed=[...question.word].map(baseLetter);
-    for(const char of letters){
-      const letter=baseLetter(char);
-      if(!/^[A-Z]$/.test(letter)||next.includes(letter))continue;
-      next.push(letter);
-      if(needed.every(c=>next.includes(c))||next.filter(c=>!needed.includes(c)).length>=6)break;
-    }
-    setGuessed(next);
-    if(needed.every(char=>next.includes(char)))resolve(true);
-    else if(next.filter(char=>!needed.includes(char)).length>=6)resolve(false);
-    else setMessage("KEEP TYPING THE MISSING WORD.");
-  };
-  const next=()=>{
-    if(phase!=="feedback"||!direction)return;
-    if(index+1===total){setPhase("complete");onPlaying(false);setMessage("Muito bem — free game complete!");}
-    else prepare(index+1,direction);
-  };
-
-  return <div className="arcade-taster" data-preview-game={game} aria-label={level.toUpperCase()+" "+name+" game preview"} data-portuguese-voice-managed="true">
-    <div className="arcade-taster-heading"><h3>{name}</h3><span aria-live="polite">Questions {phase==="ready"?0:phase==="complete"?total:index+(phase==="feedback"?1:0)}/{total}</span></div>
-    {phase==="ready"?<>
-      <button type="button" className="arcade-taster-primary pg-start-action" onClick={()=>{setDirection("en");setScore(0);prepare(0,"en")}}>START GAME</button>
-      <div className="pg-preview-ready-board" aria-hidden="true"><div className="arcade-preview-stick"><div className="arcade-preview-gallows"><span className="arcade-preview-base"/></div></div></div><p className="arcade-taster-description">Listen in European Portuguese, read the English clue and type the missing Portuguese word.</p>
-    </>:phase==="complete"?<>
-      <p className="arcade-taster-status" role="status">Muito bem! Preview complete.</p>
-      <button type="button" className="arcade-taster-primary pg-start-action" onClick={reset}>Do again</button>
-    </>:question&&<>
-      
-      
-      <div className="arcade-spelling-prompt">
-        <strong lang={direction==="pt"?"pt-PT":"en-GB"}>{question.prompt}</strong>
-        <button type="button" className="arcade-taster-forfeit" onClick={()=>{if(direction)playVoice(question.answer,"pt");if(phase==="playing")inputRef.current?.focus({preventScroll:true});}}>🔊 Replay</button>
-      </div>
-      <p className="arcade-taster-description">{phase==="feedback"?question.answer:question.context}</p>
-      <div className="arcade-spelling-word" aria-label="Current spelling" aria-live="polite">{phase==="feedback"?question.word:[...question.word].map(c=>guessed.includes(baseLetter(c))?c:"_").join(" ")}</div>
-      <>
-        <label className="pg-preview-type-label">TYPE YOUR ANSWER
-          <input ref={inputRef} className="pg-preview-type-input" type="text" lang="pt-PT" autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="TYPE LETTERS HERE" disabled={phase!=="playing"} onChange={e=>{guess(e.currentTarget.value);e.currentTarget.value=""}}/>
-        </label>
-        <p className="arcade-taster-status">{guessed.filter(g=>![...question.word].map(baseLetter).includes(g)).join(" · ")}</p>
-        <div className="arcade-preview-spellings" aria-label="Possible spellings"><span>{optionOrder?question.word:question.decoy}</span><span>{optionOrder?question.decoy:question.word}</span></div>
-        <div className="arcade-preview-stick" aria-label={misses+" incorrect letters"}>
-          <div className="arcade-preview-gallows" aria-hidden="true"><span className="arcade-preview-base"/>{Array.from({length:misses},(_,part)=><span key={part} className={"arcade-preview-part arcade-preview-part-"+part}/>)}</div>
-          {won===true?<span className="arcade-preview-celebration" aria-label="Well done">✨</span>:null}
-        </div>
-      </>
-      <p className="arcade-taster-status" role="status">{message}</p>
-      {phase==="feedback"?<button type="button" className="arcade-taster-primary pg-start-action" onClick={next}>{index+1===total?"See result":"Next word"}</button>:null}
-      <button type="button" className="arcade-taster-forfeit" onClick={reset}>Forfeit preview</button>
-    </>}
-  </div>;
+function SpellingSample({level,onPlaying}:{level:keyof typeof previews;onPlaying:(playing:boolean)=>void}){
+ const words=SCRAMBLE_QUESTIONS[level].filter(q=>q.group===0);
+ const [reviewed,setReviewed]=useState<string[]>([]),[playing,setPlaying]=useState(false),[found,setFound]=useState<string[]>([]),[letters,setLetters]=useState<string[]>([]),[selected,setSelected]=useState<number[]>([]),[message,setMessage]=useState("");
+ useEffect(()=>()=>stopPortugueseVoice(),[]);
+ const complete=found.length===words.length;
+ const reset=()=>{stopPortugueseVoice();setReviewed([]);setPlaying(false);setFound([]);setSelected([]);setMessage("");onPlaying(false)};
+ const scramble=()=>{setLetters([...words[0].rack].sort(()=>Math.random()-.5));setSelected([])};
+ const check=()=>{const q=words.find(w=>w.pt===selected.map(i=>letters[i]).join("").toLocaleLowerCase("pt-PT"));if(!q||found.includes(q.pt)){setMessage("Try another word.");setSelected([]);return}setFound([...found,q.pt]);speakEuropeanPortuguese(q.pt);setMessage(q.pt+" — "+q.answer);setSelected([]);if(found.length+1===words.length)onPlaying(false)};
+ return <div className="arcade-taster"><h3 className="text-xl font-bold">Scramble Words</h3>{!playing?<><p>Practise these words before playing.</p><div className="grid grid-cols-2 gap-2">{words.map(q=><button key={q.pt} type="button" className="rounded-xl bg-[#fff3bd] text-[#123d4d] p-3 font-bold" onClick={()=>{speakEuropeanPortuguese(q.pt);setReviewed(v=>[...new Set([...v,q.pt])])}}>{q.pt} 🔊<span className="block text-sm">{q.answer} {reviewed.includes(q.pt)?"✓":""}</span></button>)}</div><button type="button" className="arcade-taster-primary pg-start-action" disabled={reviewed.length!==words.length} onClick={()=>{scramble();setPlaying(true);onPlaying(true)}}>Start preview</button></>:<><p>{found.length}/{words.length} words</p><div className="flex flex-wrap justify-center gap-2">{words.map(q=><span key={q.pt} className="rounded-lg bg-[#fff2b5] text-[#173e4d] p-2 font-bold">{found.includes(q.pt)?q.pt:[...q.pt].map(()=>"_").join(" ")}</span>)}</div><p className="text-xl font-bold">{selected.map(i=>letters[i]).join("")||"Choose letters"}</p><div className="flex flex-wrap justify-center gap-2">{letters.map((l,i)=><button key={i} className="rounded-lg bg-[#167c74] text-white px-4 py-3 font-bold" disabled={complete||selected.includes(i)} onClick={()=>setSelected(v=>[...v,i])}>{l}</button>)}</div><div className="flex flex-wrap justify-center gap-2"><button type="button" disabled={complete} onClick={scramble}>Shuffle</button><button type="button" onClick={()=>setSelected([])}>Clear</button><button type="button" className="arcade-taster-primary" disabled={complete||selected.length<3} onClick={check}>Check word</button></div><p role="status">{complete?"Muito bem!":message}</p><button type="button" className="arcade-taster-forfeit" onClick={reset}>{complete?"Play again":"Leave preview"}</button></>}</div>
 }
 
 function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlaying:(playing:boolean)=>void}){
@@ -292,7 +193,7 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
 }
 
 const games = [
-  {id:"hangman",name:"Hangman"},{id:"match",name:"Match the Item"},{id:"neon",name:"Word Fishing"},
+  {id:"hangman",name:"Scramble Words"},{id:"match",name:"Match the Item"},{id:"neon",name:"Word Fishing"},
   {id:"piglet",name:"Cat Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Builder"},{id:"food",name:"Match the Food"},{id:"drop",name:"Token Drop"},{id:"calendar",name:"Calendar Quest"},{id:"transport",name:"Transport Quest"}
 ] as const;
 const levels = [{id:"start",difficulty:"Beginner"},{id:"smooth",difficulty:"Intermediate"},{id:"sturdy",difficulty:"Advanced"}] as const;

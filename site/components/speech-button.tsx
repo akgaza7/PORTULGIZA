@@ -76,12 +76,14 @@ function findEuropeanPortugueseVoice(voices: SpeechSynthesisVoice[], voiceGender
     : voiceGender === "masculine"
       ? masculineVoiceNames
       : [];
-  const matchedGenderVoice = portugalVoices.find((voice) => {
+  const highQuality=(voice:SpeechSynthesisVoice)=>/neural|natural|premium|enhanced|online/i.test(voice.name+" "+voice.voiceURI);
+  const preferredVoices=[...portugalVoices].sort((a,b)=>Number(highQuality(b))-Number(highQuality(a)));
+  const matchedGenderVoice = preferredVoices.find((voice) => {
     const identity = `${voice.name} ${voice.voiceURI}`.toLocaleLowerCase();
     return genderNames.some((name) => name === "male" || name === "female" ? identity.split(/[^a-z]+/).includes(name) : identity.includes(name));
   });
 
-  return matchedGenderVoice ?? portugalVoices.find((voice) => voice.localService) ?? portugalVoices[0];
+  return matchedGenderVoice ?? preferredVoices.find(highQuality) ?? portugalVoices.find((voice) => voice.localService) ?? portugalVoices[0];
 }
 
 export function stopPortugueseVoice() {

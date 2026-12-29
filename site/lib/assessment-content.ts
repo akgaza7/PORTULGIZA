@@ -1,3 +1,4 @@
+import { SCRAMBLE_QUESTIONS } from "./scramble-content";
 import { CALENDAR_QUESTIONS } from "./quest-content";
 import { ARCADE_QUESTIONS, type ArcadeLevel } from "./arcade-content";
 import { CAFE_QUESTIONS } from "./cafe-content";
@@ -9,7 +10,7 @@ export type AssessmentItem = { pt:string; answer:string; topic:string; choices:s
 const key = (v:string) => v.trim().normalize("NFC").toLocaleLowerCase("pt-PT").replace(/[.!?…,;:]+$/u,"");
 const shuffle = <T>(items:readonly T[]) => { const result=[...items]; for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [result[i],result[j]]=[result[j],result[i]];} return result; };
 export function assessmentPool(level:ArcadeLevel) {
- const raw=[...ARCADE_QUESTIONS[level],...CAFE_QUESTIONS[level],...ITEM_MATCH_QUESTIONS[level].map(q=>({...q,topic:q.scene.group})),...WORD_BUILDER_QUESTIONS[level],...FOOD_QUESTIONS[level],...DROP_QUESTIONS[level],...CALENDAR_QUESTIONS[level]];
+ const raw=[...ARCADE_QUESTIONS[level],...SCRAMBLE_QUESTIONS[level],...CAFE_QUESTIONS[level],...ITEM_MATCH_QUESTIONS[level].map(q=>({...q,topic:q.scene.group})),...WORD_BUILDER_QUESTIONS[level],...FOOD_QUESTIONS[level],...DROP_QUESTIONS[level],...CALENDAR_QUESTIONS[level]];
  const unique=new Map<string,{pt:string;answer:string;topic:string}>();
  for(const q of raw) if(q.pt?.trim()&&q.answer?.trim()&&q.topic?.trim()&&!unique.has(key(q.pt))) unique.set(key(q.pt),{pt:q.pt,answer:q.answer,topic:q.topic});
  return [...unique.values()];
