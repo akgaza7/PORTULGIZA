@@ -25,8 +25,22 @@ function village(c,m,thumbnail=false){gradient(c,"#77b8ed","#ffd6ad");circle(c,7
 
 }
 function pickFixed(i,arr){return arr[((i%arr.length)+arr.length)%arr.length]}
-const BUBBLE_COLORS=["#b79bff","#ff8cbd","#65e6b6"],BUBBLE_RADIUS=28,BUBBLE_ORIGIN={x:W/2,y:465};
+const BUBBLE_COLORS=["#13bff4","#ff5291","#ffbe21"],BUBBLE_RADIUS=30,BUBBLE_ORIGIN={x:W/2,y:465};
 function bubble(c,x,y,r,color,num=null,glow=true){c.save();if(glow){c.shadowColor=color;c.shadowBlur=14}let g=c.createRadialGradient(x-r*.3,y-r*.4,3,x,y,r);g.addColorStop(0,"#fefeffb5");g.addColorStop(.35,color);g.addColorStop(1,"#27244a");circle(c,x,y,r,g,color,2);c.shadowBlur=0;circle(c,x-r*.32,y-r*.4,Math.max(3,r*.14),"#ffffff8f");if(num!==null){circle(c,x,y+1,r*.49,"#11182cdb");label(c,String(num),x,y+2,"900 "+(r*.66)+"px Arial, sans-serif","#fff")}c.restore()}
+function glossyBubble(c,x,y,r,index){
+ const palettes=[["#ecfdff","#7feaff","#13bff4","#0875bd","#c4f7ff"],["#fff3fb","#ffaed8","#ff5291","#b91d67","#ffe2f2"],["#fffde1","#ffe78b","#ffbe21","#d36d06","#fff5bd"]];
+ const [light,mid,base,edge,reflect]=palettes[index];c.save();
+ c.shadowColor=edge+"55";c.shadowBlur=r*.22;c.shadowOffsetY=r*.12;
+ const sphere=c.createRadialGradient(x-r*.32,y-r*.44,r*.03,x+r*.12,y+r*.17,r*1.13);
+ sphere.addColorStop(0,light);sphere.addColorStop(.27,mid);sphere.addColorStop(.64,base);sphere.addColorStop(1,edge);
+ circle(c,x,y,r,sphere,edge,1.5);c.shadowBlur=0;c.shadowOffsetY=0;
+ const rim=c.createLinearGradient(x-r,y-r,x+r,y+r);rim.addColorStop(0,"#ffffffdf");rim.addColorStop(.45,"#ffffff40");rim.addColorStop(1,reflect);
+ c.beginPath();c.arc(x,y,r-2,0,Math.PI*2);c.strokeStyle=rim;c.lineWidth=2;c.stroke();
+ c.save();c.translate(x-r*.29,y-r*.42);c.rotate(-.52);c.beginPath();c.ellipse(0,0,r*.27,r*.145,0,0,Math.PI*2);c.fillStyle="#ffffffed";c.fill();c.restore();
+ circle(c,x-r*.49,y-r*.17,r*.055,"#ffffffcf");
+ c.beginPath();c.arc(x,y,r*.77,.25,1.3);c.strokeStyle=reflect+"bd";c.lineWidth=r*.09;c.lineCap="round";c.stroke();
+ c.restore();
+}
 function bubbleBoardLayout(numbers=Array.from({length:40},(_,i)=>(i+Math.floor(i/10))%3)){return numbers.map((index,i)=>({index,x:64+(i%10)*82+(Math.floor(i/10)%2)*34,y:47+Math.floor(i/10)*63}))}
 function bubbleTip(aim){const {x,y}=BUBBLE_ORIGIN,dx=aim.x-x,dy=aim.y-y,d=Math.hypot(dx,dy)||1;const length=Math.min(70,Math.max(0,d-8));return{x:x+dx/d*length,y:y+dy/d*length}}
 function drawBubbleLauncher(c,aim){
@@ -43,11 +57,12 @@ function drawBubbleLauncher(c,aim){
  c.restore();circle(c,x,y,14,"#1e3e57","#b5e9f9",2);circle(c,x,y,5,"#d8f9ff");
 }
 function bubbleScene(c,m,thumbnail=false){
- gradient(c,"#191738","#242044");for(let i=0;i<28;i++)circle(c,(i*137)%W,(i*87)%H,1.5,"#c593ff44");
+ gradient(c,"#afe8ff","#ffefc5");const wash=c.createRadialGradient(W*.51,H*.32,30,W*.51,H*.32,W*.65);wash.addColorStop(0,"#f9f1ff");wash.addColorStop(.70,"#cfe8ff88");wash.addColorStop(1,"#ffffff00");c.fillStyle=wash;c.fillRect(0,0,W,H);
+ for(let i=0;i<22;i++)circle(c,(i*137+30)%W,(i*87+32)%H,3+(i%3)*2,"#ffffff72");
  const board=thumbnail||!m?bubbleBoardLayout():m.bubbleRows,fall=m?.bubbleFall||0;
- for(const b of board)bubble(c,b.x,b.y+fall,BUBBLE_RADIUS,BUBBLE_COLORS[b.index],null,false);
+ for(const b of board)glossyBubble(c,b.x,b.y+fall,BUBBLE_RADIUS,b.index);
  const aim=m?.bubbleAim||{x:W/2,y:200},shot=m?.bubbleShot;
- c.save();if(!shot){c.strokeStyle="#d9edf8a0";c.lineWidth=2;c.setLineDash([5,10]);c.beginPath();const tip=bubbleTip(aim);c.moveTo(tip.x,tip.y);c.lineTo(aim.x,aim.y);c.stroke();c.setLineDash([]);circle(c,aim.x,aim.y,9,"#0000","#d9edf8",2)}c.restore();
+ c.save();if(!shot){c.strokeStyle="#16457390";c.lineWidth=2;c.setLineDash([5,10]);c.beginPath();const tip=bubbleTip(aim);c.moveTo(tip.x,tip.y);c.lineTo(aim.x,aim.y);c.stroke();c.setLineDash([]);circle(c,aim.x,aim.y,9,"#0000","#164573",2)}c.restore();
  if(shot){c.save();c.shadowColor="#f7fdff";c.shadowBlur=12;circle(c,shot.x,shot.y,9,"#f7fdff","#bad8ed",2);c.restore()}
  drawBubbleLauncher(c,aim);
  for(const p of m?.bubblePopFx||[]){c.save();c.globalAlpha=clamp(p.life/.38,0,1);circle(c,p.x,p.y,BUBBLE_RADIUS+(1-p.life/.38)*29,"#0000",BUBBLE_COLORS[p.index],5);c.restore()}
