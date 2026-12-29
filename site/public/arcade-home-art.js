@@ -90,16 +90,12 @@ function cafeScene(c,m,thumbnail=false){gradient(c,"#fff0d6","#ddbb97");rect(c,0
  round(c,310,87,275,55,9,"#2c4658");label(c,"SERVED  "+m.served+"   ·   QUEUE  "+m.customers.length,447,115,"800 18px system-ui","#fff1d2");if(m.serviceFlash>0){circle(c,658,283,42,"#95ffd485","#fff4d7",2);label(c,"+1",658,269,"900 24px system-ui","#276b58")}if(m.steam>0){c.strokeStyle="#fffce1";c.lineWidth=3;c.globalAlpha=m.steam/1.5;for(let i=0;i<3;i++){c.beginPath();c.moveTo(645+i*12,288);c.bezierCurveTo(630+i*12,267,669+i*12,260,645+i*12,240);c.stroke()}c.globalAlpha=1}
 }
 function mazeScene(c,m,thumbnail=false){
- gradient(c,"#10243b","#13394a");
- const letters=["O","L","Á","S","F","M","C","T","E","D","A","U","R","P","N","O","S","I","B","V","E","M","O","L"];
- const trail=new Set([0,1,2,8,14,15]),walls=new Set([5,10,13,19]);
- for(let i=0;i<letters.length;i++){
-  const x=190+(i%6)*85,y=78+Math.floor(i/6)*88;
-  const active=trail.has(i),wall=walls.has(i);
-  round(c,x,y,76,74,12,wall?"#101b2e":active?"#51e3b1":"#29475c",wall?"#264051":active?"#c4ffeb":"#66899e",2);
-  if(!wall)label(c,letters[i],x+38,y+37,"900 34px system-ui",active?"#0d352d":"#e8f4fa");
- }
- label(c,"FOLLOW THE LETTER TRAIL",450,474,"900 27px system-ui","#c0ffe9")
+ gradient(c,"#10243b","#173e53");
+ label(c,"WORD BUILDER",450,72,"900 40px system-ui","#d1edf7");
+ const letters=["F","É","C","A"];
+ for(let i=0;i<4;i++){const x=210+i*126;round(c,x,158,104,100,13,"#88ccee","#d7eeff",3);label(c,letters[i],x+52,208,"900 48px system-ui","#10182a")}
+ for(let i=0;i<4;i++){const x=210+i*126;round(c,x,314,104,100,13,"#233850","#7795ac",2);label(c,"—",x+52,364,"900 38px system-ui","#a9bbcf")}
+ label(c,"LISTEN  ·  BUILD  ·  LEARN",450,477,"900 27px system-ui","#cbe6de")
 }
 function hangScene(c,m,thumb){
  gradient(c,"#1e1735","#3b2848");

@@ -1,6 +1,7 @@
 import { ARCADE_QUESTIONS, type ArcadeLevel } from "./arcade-content";
 import { CAFE_QUESTIONS } from "./cafe-content";
 import { ITEM_MATCH_QUESTIONS } from "./item-match-content";
+import { WORD_BUILDER_QUESTIONS } from "./word-builder-content";
 import { MEMORY_QUESTIONS } from "./memory-content";
 
 const games = ["hangman", "match", "neon", "piglet", "bubble", "cafe", "maze"] as const;
@@ -34,7 +35,7 @@ export function validateArcadeRound(raw: unknown, expectedLevel: ArcadeLevel, no
   const played = Date.parse(r.playedAt);
   if (!Number.isFinite(played) || played > now + 300000 || played < now - 90 * 86400000) return null;
   // Retain support for pending rounds from the previous question bank, while validating new café words.
-  const pool = r.game === "cafe" ? [...ARCADE_QUESTIONS[expectedLevel], ...CAFE_QUESTIONS[expectedLevel]] : r.game === "match" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel], ...ITEM_MATCH_QUESTIONS[expectedLevel]] : ARCADE_QUESTIONS[expectedLevel];
+  const pool = r.game === "cafe" ? [...ARCADE_QUESTIONS[expectedLevel], ...CAFE_QUESTIONS[expectedLevel]] : r.game === "match" ? [...ARCADE_QUESTIONS[expectedLevel], ...MEMORY_QUESTIONS[expectedLevel], ...ITEM_MATCH_QUESTIONS[expectedLevel]] : r.game === "maze" ? [...ARCADE_QUESTIONS[expectedLevel], ...WORD_BUILDER_QUESTIONS[expectedLevel]] : ARCADE_QUESTIONS[expectedLevel];
   const questions = new Map(pool.map(q => [q.pt + "|" + q.prompt, q]));
   const missed: Record<string, ReviewWord> = {};
   const input = r.missed && typeof r.missed === "object" && !Array.isArray(r.missed) ? Object.keys(r.missed) : [];
@@ -56,7 +57,7 @@ export function addArcadeRound(summary: ArcadeSummary, round: ArcadeRound): Arca
     summary.cafeCompleted[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));
   }
   if (round.game === "maze" || round.game === "hangman") {
-    const allowed = new Set(ARCADE_QUESTIONS[round.level].map(q => q.pt + "|" + q.prompt));
+    const allowed = new Set((round.game === "maze" ? [...ARCADE_QUESTIONS[round.level], ...WORD_BUILDER_QUESTIONS[round.level]] : ARCADE_QUESTIONS[round.level]).map(q => q.pt + "|" + q.prompt));
     const completed = round.game === "maze" ? summary.mazeCompleted : summary.hangmanCompleted;
     const previous = completed[round.level] ?? [];
     completed[round.level] = [...new Set([...previous, ...round.mastered])].filter(k => allowed.has(k));
