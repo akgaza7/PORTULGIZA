@@ -9,7 +9,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
       ? "This verification link is invalid or has expired. Request a fresh email, then use only the newest link."
       : "";
   return (
-    <main className="page-shell py-10 sm:py-16">
+    <main className="page-shell pg-auth-page">
       <Link href="/" className="text-sm font-semibold text-ocean hover:text-ink">← Back</Link>
       <div className="mt-8"><AuthForm mode="sign-in" initialMessage={initialMessage} /></div>
     </main>

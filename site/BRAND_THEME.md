@@ -99,3 +99,10 @@ Retain the stable internal game id `maze` to preserve existing rounds, analytics
 **Homepage breathing space:** Keep section and level colours, but place Games, Study, the game gallery and trial information in separate panels with 24–42 CSS px desktop gaps (22px on phones). Use single-layer 48px-high level buttons, with a fine outline, smaller difficulty caption, and a clear selected or locked state. No thick navy outer button frames. Use white game tiles with light borders and soft pink PLAY buttons; maintain the same action token across games.
 
 **Homepage level key:** One shared LEVEL KEY box defines START — BEGINNER, SMOOTH — INTERMEDIATE, STURDY — ADVANCE. Remove repeated difficulty captions in both panels; use transparent, thin-outlined level controls, preserving selected, locked and focus states. Keep the Games and Study panel palette and soft pink PLAY actions.
+
+## Creative direction — preview-only visual refresh (29 December 2026)
+- Retain the current bright section and level palette, transparent level selection controls, uppercase learning labels, and semantic colour roles. No changes to unlocks, trial, payment, scoring or content.
+- Shared compact header, minimum 44px controls, generous 18–24px group spacing, subtle lift on game cards (disabled for reduced-motion preference).
+- Original Lisbon/Tagus illustration anchors the home trial information. Game library spans the full content width: 4 columns desktop, 3 tablet, 2 phones; no duplicated lesson-level labels.
+- Study selection stays on the shared yellow surface with subtle row separators; proficiency uses clearly labelled meter bars rather than decorative charts.
+- Use the same visual treatment across all seven game cabinets and the yellow leave confirmation. Free previews explicitly do not record results.

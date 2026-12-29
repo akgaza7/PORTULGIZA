@@ -133,4 +133,38 @@ export const PORTULGIZA_THEME_CSS = `
  background:var(--pg-language-en)!important;color:var(--pg-ink)!important;border-color:var(--pg-ink)!important;
 }
 .pg-decision[data-source-language] small{text-transform:uppercase;color:inherit!important}
+/* Creative direction: compact, familiar site-wide navigation. */
+.pg-header{--pg-header-side-width:clamp(10rem,17vw,15rem);padding-top:clamp(.6rem,1vw,1rem)}
+.pg-header-bar{gap:clamp(.5rem,1vw,1rem);padding:.65rem;border-radius:1.3rem;box-shadow:0 7px 22px #16457322}
+.pg-brand{gap:.25rem;padding:0 .45rem .5rem}
+.pg-brand-copy strong{font-size:clamp(.75rem,1.05vw,.99rem)}
+.pg-brand-copy>span{font-size:clamp(.66rem,.82vw,.78rem);line-height:1.3}
+.pg-header-picture{aspect-ratio:2.15;border-radius:.8rem}
+.pg-nav{gap:.5rem}
+.pg-nav .pg-nav-item{font-size:clamp(.82rem,1.22vw,1rem);border-radius:.75rem;min-height:44px;padding:.58rem .75rem}
+.pg-nav .pg-nav-subscribe{font-size:.82rem}
+.pg-header .pg-nav-item{transition:transform .15s,box-shadow .15s}
+.pg-header .pg-nav-item:hover{transform:translateY(-2px)}
+@media(max-width:1023px){.pg-header{--pg-header-side-width:clamp(9rem,37vw,15rem)}.pg-header-bar{gap:.5rem}.pg-header-picture{aspect-ratio:2.3}}
+@media(max-width:759px){.pg-header{--pg-header-side-width:100%;padding-inline:.65rem}.pg-header-bar{padding:.45rem;gap:.35rem}.pg-brand-copy strong{font-size:.75rem}.pg-brand-copy>span{font-size:.63rem;line-height:1.2}.pg-nav{gap:.4rem}.pg-nav .pg-nav-item{font-size:.76rem;padding:.45rem .63rem;min-height:44px}.pg-header-centre{padding:.15rem}.pg-arcade.playing .pg-nav .pg-nav-item{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.pg-header .pg-nav-item{transition:none}.pg-header .pg-nav-item:hover{transform:none}}
+/* Visual refinement only: keep the existing canvas coordinates and learning engine. */
+.pg-arcade.playing .play-page{gap:10px;padding-top:7px}
+.pg-arcade.playing .game-heading{padding:7px 10px;gap:8px;border-radius:12px;background:#163c5d; border:1px solid #47789e}
+.pg-arcade.playing .game-heading h2{letter-spacing:.015em}
+.pg-arcade.playing .game-heading-actions button{border-radius:10px}
+.pg-arcade.playing .cabinet{border-radius:18px;padding:clamp(8px,1.15vw,16px);gap:12px;box-shadow:0 8px 24px #081d3a24}
+.pg-arcade.playing .game-hud{padding:8px 10px;gap:10px;border-radius:10px}
+.pg-arcade.playing .pressure{padding:7px 10px;border-radius:12px}
+.pg-arcade.playing .game-screen{border-radius:14px;overflow:hidden}
+.pg-arcade.playing .quiz{border-radius:14px;padding:clamp(9px,1.25vw,16px)}
+.pg-arcade.playing #question{line-height:1.2;letter-spacing:.01em}
+.pg-arcade.playing .question-top .listen,.pg-arcade.playing .maze-toolbar button,.pg-arcade.playing .memory-toolbar button{min-height:44px;border-radius:9px}
+.pg-arcade.playing .memory-grid,.pg-arcade.playing .maze-grid{gap:clamp(8px,1.2vw,16px)}
+.pg-arcade.playing .memory-grid button,.pg-arcade.playing .maze-grid button{border-radius:12px}
+.pg-arcade.playing #memoryPrompt,.pg-arcade.playing #mazeQuestion{border-radius:12px}
+.pg-arcade.playing .game-overlay .overlay-card{border-radius:18px}
+.pg-arcade.playing .game-heading-actions button:focus-visible,.pg-arcade.playing .game-screen button:focus-visible,.pg-arcade.playing .quiz button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pg-arcade.playing #playPage[data-game=bubble] .quiz button:focus-visible,.pg-arcade.playing #playPage[data-game=piglet] .quiz button:focus-visible{outline-color:#164573}
+@media(max-width:640px){.pg-arcade.playing .play-page{padding-inline:8px;gap:8px}.pg-arcade.playing .game-heading{padding:6px;gap:5px}.pg-arcade.playing .cabinet{padding:7px;gap:8px;border-radius:13px}.pg-arcade.playing .game-hud{padding:6px 4px;gap:5px}.pg-arcade.playing .quiz{padding:8px}.pg-arcade.playing .pressure{padding:5px}.pg-arcade.playing .game-screen{border-radius:11px}}
 `;

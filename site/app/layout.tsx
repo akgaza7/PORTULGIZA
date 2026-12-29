@@ -8,6 +8,7 @@ import { PortugueseVoiceLayer } from "@/components/portuguese-voice-layer";
 import { PageVoiceControls } from "@/components/voice-controls";
 import { PORTULGIZA_THEME_CSS } from "@/lib/brand-theme";
 import "./globals.css";
+import "./creative-refresh.css";
 
 export const metadata: Metadata = {
   title: "Portulgiza | European Portuguese for beginners",

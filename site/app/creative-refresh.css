@@ -1,0 +1,61 @@
+/* Portulgiza creative direction — spacious, sunlit and inviting. */
+.home-learning-page{padding-top:clamp(1.1rem,2.2vw,2rem)}
+.pg-home-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);min-height:clamp(250px,24vw,340px);overflow:hidden;border:1px solid #ddceaf;border-radius:24px;background:#fff7e7;box-shadow:0 8px 24px #1645730b;margin:0 0 24px}
+.pg-home-hero .pg-hero-copy{position:relative;z-index:1;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;justify-content:center;color:var(--pg-ink)}
+.pg-home-hero h1{font-size:clamp(1.7rem,3.2vw,2.85rem);font-weight:850;letter-spacing:-.025em;line-height:1.1;color:var(--pg-navy);max-width:19ch;margin:0 0 .3rem}
+.pg-home-hero p{font-size:clamp(.86rem,1.12vw,1rem);line-height:1.46;margin:0;max-width:43ch}
+.pg-home-hero .pg-hero-subline{font-weight:700;color:#07675c;margin-bottom:.3rem}
+.pg-home-hero .home-trial-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:.65rem;padding:.7rem 1.2rem;border-radius:12px;text-decoration:none;font-size:1rem}
+.pg-hero-art{min-width:0;background-size:auto 100%;background-position:right center;background-repeat:no-repeat;position:relative}
+.pg-hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff7e7 0%,#fff7e700 16%);pointer-events:none}
+.pg-home-hero .pg-owner-notice{background:#fff;border-color:var(--pg-dashboard);padding:8px 12px;font-size:13px}
+.home-level-key{margin:24px 0 0!important;padding:12px 20px!important;border-radius:14px!important;box-shadow:none!important}
+.home-learning-choices{gap:24px;margin-top:24px}
+.home-learning-choices .learning-choice-panel{border-radius:20px;box-shadow:0 5px 16px #1645730a}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action{border:1px solid #67818c;min-height:50px;font-size:clamp(.86rem,1.2vw,1.05rem);border-radius:10px}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action[aria-pressed=true]{outline:2px solid var(--pg-navy);outline-offset:2px;text-decoration:none;font-weight:850}
+.home-learning-choices>.home-arcade-gallery.pg-game-library{grid-column:1/-1;grid-row:2;order:3;padding:clamp(16px,2vw,28px);background:linear-gradient(155deg,#dcfbf2,#f0fcff);border-color:#9bd6c9;border-radius:22px}
+.home-learning-choices .pg-game-library-heading{display:flex;justify-content:space-between;text-align:left;align-items:center;margin-bottom:20px}
+.home-learning-choices .pg-game-library-heading h3{font-size:clamp(1.2rem,2vw,1.6rem)}
+.home-learning-choices .pg-game-library .home-arcade-game-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.65vw,24px)}
+.home-learning-choices .pg-game-library .home-arcade-game-tile{border:1px solid #b6d6d3;border-radius:16px;padding:10px;gap:10px;box-shadow:0 4px 12px #16457312;transition:transform .18s,box-shadow .18s;min-width:0}
+.home-learning-choices .pg-game-library .home-arcade-game-tile strong{font-size:clamp(.88rem,1.35vw,1.06rem);line-height:1.25;text-align:center;min-height:2.4em;display:grid;place-items:center}
+.home-learning-choices .pg-game-library .home-arcade-game-tile:is(a,button):hover{transform:translateY(-4px);outline:2px solid #127a71;box-shadow:0 9px 24px #16457324}
+.home-learning-choices .pg-game-library .pg-game-tile-status{min-height:44px;display:grid;place-items:center;border-radius:9px;font-size:clamp(.7rem,1vw,.9rem);line-height:1.2}
+.home-learning-choices .pg-game-library [data-status=play] .pg-game-tile-status{background:#ffd0e6;border-color:#ce729d}
+.home-learning-choices .pg-game-library [data-status=preview] .pg-game-tile-status{background:#c9ecff;border:1px solid #78b9e2}
+.home-learning-choices .pg-game-library [data-status=trial] .pg-game-tile-status{background:#fff0b5;border:1px solid #d6ab46}
+.home-learning-choices .pg-game-library [data-status=locked]{background:#f4f7f9;box-shadow:none}
+.pg-preview-dialog{width:min(780px,calc(100% - 24px));border:1px solid #8bc0dc;padding:18px;border-radius:22px;background:linear-gradient(140deg,#18517f,#253f77);box-shadow:0 16px 60px #0d294b80}
+.pg-preview-dialog .pg-preview-toolbar{grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding-bottom:10px}
+.pg-preview-dialog .pg-preview-level{grid-column:1;text-align:left;font-size:16px}
+.pg-preview-dialog .pg-preview-level .pg-level-badge{background:transparent;border:0;color:var(--pg-level-on-dark);padding:0}
+.pg-preview-dialog .pg-preview-close{min-height:44px}
+.pg-preview-dialog .arcade-taster{padding:clamp(12px,2vw,20px);border:1px solid #5e83aa;border-radius:16px;margin-top:0;background:#183655;gap:10px}
+.pg-preview-dialog .arcade-taster-heading h3{font-size:clamp(1.4rem,2.8vw,2rem);color:#fff}
+.pg-preview-dialog .arcade-taster-hud{background:#214568;border-radius:10px;padding:8px 12px}
+.pg-preview-dialog .pg-item-preview-card,.pg-preview-dialog .arcade-taster-primary{border-radius:12px}
+.pg-preview-dialog .arcade-taster-primary{min-height:48px}
+.pg-preview-leave{position:sticky;top:0;z-index:10; padding:18px;border-radius:16px;background:#ffdb4f;color:#10182a;box-shadow:0 8px 28px #0005}
+.pg-preview-leave-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pg-preview-leave-actions button{padding:12px 10px;min-height:62px;border-radius:10px;border:1px solid #526477;font:800 14px/1.3 Arial,sans-serif}
+.pg-preview-sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pg-auth-page{padding-top:20px;padding-bottom:40px}
+.pg-auth-page>.mt-8{margin-top:1rem}
+.dashboard-overview{gap:clamp(14px,2vw,24px)}
+.dashboard-heading{border-bottom-width:2px;padding-bottom:12px}
+.dashboard-overview .dashboard-score-panel,.dashboard-overview .dashboard-detail-panel,.pg-dashboard-glance{border-radius:20px;box-shadow:0 4px 18px #1645730b}
+.dashboard-overview .dashboard-detail-panel{padding:clamp(16px,2vw,24px)}
+.dashboard-overview .dashboard-meter{height:12px;border-radius:99px;overflow:hidden}
+.dashboard-overview .dashboard-meter span{border-radius:99px}
+.dashboard-overview .dashboard-arcade-panel .dashboard-meter span,.dashboard-overview .dashboard-milestone--games .dashboard-meter span{background:#127f75}
+.dashboard-overview .dashboard-study-panel .dashboard-meter span{background:#a96700}
+.start-study-workspace{border-radius:22px;box-shadow:0 5px 17px #1645730a}
+.start-study-lesson-grid>div{border-bottom:1px solid #16457333!important}
+.start-study-lesson-grid>div>button{min-height:56px!important;padding:12px 16px!important}
+.start-study-lesson-grid>div>button:hover{background:#ffffff50!important}
+@media(max-width:900px){.home-learning-choices .pg-game-library .home-arcade-game-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.pg-home-hero{display:flex;flex-direction:column;min-height:0;margin-bottom:18px}.pg-home-hero .pg-hero-copy{padding:20px;gap:.5rem}.pg-home-hero h1{font-size:1.7rem}.pg-home-hero .pg-hero-art{height:clamp(100px,29vw,170px);background-size:cover;background-position:right center}.pg-hero-art:after{background:linear-gradient(180deg,#fff7e7 0%,#fff7e700 18%)}.home-learning-choices{gap:18px;margin-top:18px}.home-learning-choices>.home-arcade-gallery.pg-game-library{grid-column:auto;grid-row:auto;order:3}.home-learning-choices>.learning-choice-panel--study{order:1}.home-level-key{margin-top:18px!important;padding:12px!important}.home-learning-choices .pg-game-library-heading{display:grid;gap:4px}.home-learning-choices .pg-game-library .home-arcade-game-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-learning-choices .pg-game-library .home-arcade-game-tile{padding:7px;gap:6px}.pg-preview-dialog{padding:10px}.pg-preview-dialog .pg-preview-toolbar{grid-template-columns:1fr auto;gap:6px}.pg-preview-dialog .pg-preview-level{grid-column:1/-1;text-align:center}.pg-preview-dialog .pg-preview-close{grid-column:2}.pg-preview-leave-actions{grid-template-columns:1fr}.pg-preview-dialog .arcade-taster-status,.pg-preview-dialog .arcade-taster-description{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.home-learning-choices .pg-game-library .home-arcade-game-tile{transition:none}.home-learning-choices .pg-game-library .home-arcade-game-tile:is(a,button):hover{transform:none}}
+
+.pg-hero-art{background-image:url("/portulgiza-lisbon-hero.webp")}

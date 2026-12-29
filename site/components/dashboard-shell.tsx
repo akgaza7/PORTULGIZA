@@ -24,6 +24,17 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       
 
 
+      <aside className="pg-home-hero" aria-label="Free trial and level access">
+        <div className="pg-hero-copy">
+        {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All Games and Study levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
+        <h1>Play games and study free for 14 days.</h1>
+        <p className="pg-hero-subline">No credit card required.</p>
+        <p><strong>START:</strong> All 7 games and study lessons.</p>
+        <p><strong>SMOOTH &amp; STURDY:</strong> 3 free game previews per level.</p>
+        <p>Pass Games and Study, then subscribe to unlock the next level.</p>
+        {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
+      </div><div className="pg-hero-art" aria-hidden="true"/>
+      </aside>
       <aside className="home-level-key" aria-labelledby="home-level-key-title"><h2 id="home-level-key-title">LEVEL KEY</h2><dl><div data-key-level="start"><dt>START</dt><dd>— BEGINNER</dd></div><div data-key-level="smooth"><dt>SMOOTH</dt><dd>— INTERMEDIATE</dd></div><div data-key-level="sturdy"><dt>STURDY</dt><dd>— ADVANCE</dd></div></dl></aside>
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
         <ArcadeShowcase ready={ready} signedIn={signedIn} paid={access.isPaidSubscriber||ownerAccess} ownerAccess={ownerAccess} testOnly={ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive} start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
@@ -65,15 +76,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
             </article>
           </div>
         </section>
-      <aside className="home-trial-message home-study-info pg-home-trial-information" aria-label="Free trial and level access">
-        {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All Games and Study levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
-        <h2>Play games and study free for 14 days.</h2>
-        <p>No credit card required.</p>
-        <p><strong>START:</strong> All 7 games and study lessons.</p>
-        <p><strong>SMOOTH &amp; STURDY:</strong> 3 free game previews per level.</p>
-        <p>Pass Games and Study, then subscribe to unlock the next level.</p>
-        {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
-      </aside>
+
       </div>
 
 

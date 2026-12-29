@@ -226,7 +226,7 @@ function SpellingSample({ level, onPlaying }: { level: keyof typeof previews; on
         <div className="arcade-preview-spellings" aria-label="Possible spellings"><span>{optionOrder?question.word:question.decoy}</span><span>{optionOrder?question.decoy:question.word}</span></div>
         <div className="arcade-preview-stick" aria-label={misses+" incorrect letters"}>
           <div className="arcade-preview-gallows" aria-hidden="true"><span className="arcade-preview-base"/>{Array.from({length:misses},(_,part)=><span key={part} className={"arcade-preview-part arcade-preview-part-"+part}/>)}</div>
-          {won===true?<span className="arcade-preview-celebration" aria-label="Well done">🐷 ✨</span>:null}
+          {won===true?<span className="arcade-preview-celebration" aria-label="Well done">✨</span>:null}
         </div>
       </>
       <p className="arcade-taster-status" role="status">{message}</p>
@@ -321,9 +321,9 @@ function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:Tast
   return <dialog ref={ref} className="pg-preview-dialog" data-learning-level={level}
     aria-label={level.toUpperCase()+" "+games.find(g=>g.id===game)?.name+" free preview"}
     onCancel={e=>{e.preventDefault();if(confirmClose)setConfirmClose(false);else requestClose();}}>
-    {confirmClose&&<div role="alertdialog" aria-modal="true" aria-labelledby="preview-leave-title" style={{position:"sticky",top:8,zIndex:10,padding:"20px",border:"2px solid var(--pg-games-surface)",borderRadius:16,background:"var(--pg-study,#ffecae)",color:"#10182a",textAlign:"center",boxShadow:"0 10px 30px #0005"}}>
-      <h3 id="preview-leave-title" style={{margin:"0 0 10px"}}>LEAVE THIS ROUND?</h3><p>You&apos;re free to keep learning. Your unfinished preview will not be recorded.</p>
-      <div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:10}}><button type="button" autoFocus style={{background:"var(--pg-decision,#bce6fc)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={()=>setConfirmClose(false)}>KEEP LEARNING</button><button type="button" style={{background:"var(--pg-home,#f0f5fa)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={close}>LEAVE ROUND</button></div>
+    {confirmClose&&<div role="alertdialog" aria-modal="true" aria-labelledby="preview-leave-title" className="pg-preview-leave">
+      <h3 id="preview-leave-title" className="pg-preview-sr-only">LEAVE THIS ROUND?</h3><p className="pg-preview-sr-only">This preview is not recorded.</p>
+      <div className="pg-preview-leave-actions"><button type="button" autoFocus className="pg-decision" onClick={()=>setConfirmClose(false)}>CARRY ON LEARNING</button><button type="button" className="pg-preview-close" onClick={close}>PROGRESS NOT ADDED — LEAVE</button></div>
     </div>}
     <div ref={node=>{if(node)node.inert=confirmClose;}}><div className="pg-preview-toolbar"><p className="pg-preview-level">LEVEL: <span className="pg-level-badge">{level.toUpperCase()}</span></p><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
     {game==="match"?<MatchItemSample level={level} onPlaying={onPreviewPlaying}/>:game==="maze"?<WordBuilderSample level={level} onPlaying={onPreviewPlaying}/>:<SpellingSample level={level} onPlaying={onPreviewPlaying}/>}
