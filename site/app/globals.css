@@ -1030,3 +1030,14 @@ header:has(.home-header-visual) .portulgiza-intro-row:has(#home-trial-info:not(:
 @keyframes pg-level-twinkle{0%,100%{transform:scale(.75);opacity:.82}48%{transform:scale(1.15);opacity:1}62%{transform:scale(.89);opacity:.92}}
 @media(max-width:767px){.home-learning-choices .learning-choice-panel{padding:16px 12px}.home-learning-choices .learning-choice-header h2{font-size:21px}.home-learning-choices .learning-choice-levels{gap:9px}.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action{min-height:83px;border-radius:12px;padding:9px 2px 6px}.pg-level-choice-name{font-size:clamp(12px,3.5vw,16px)}.pg-level-choice-difficulty{font-size:clamp(10px,2.8vw,12px)}.pg-level-choice-state{font-size:10px}.home-learning-choices .learning-choice-action:is([aria-pressed=true],[data-opening=true])::after{font-size:18px;right:4px}}
 @media(prefers-reduced-motion:reduce){.home-learning-choices .learning-choice-action,.home-learning-choices .learning-choice-action::after{animation:none!important;transition:none!important}.home-learning-choices .learning-choice-action:not([aria-pressed=true]):hover{transform:none!important}}
+
+/* Keep results actionable, and make each review recording an independent replay control. */
+.pg-assessment .pg-test-next{margin:12px auto;padding:12px 16px;max-width:600px;border:1px solid #c4aa59;border-radius:14px;background:#fffef5;text-align:center;line-height:1.4}
+.pg-assessment .pg-test-next strong{color:#174b6d;font-size:clamp(16px,1.3vw,20px)}
+.pg-assessment .pg-test-next p{margin:5px 0 10px}
+.pg-assessment .pg-test-continue{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:8px 18px;border-radius:12px;background:#086c54!important;color:white!important;font-weight:750;text-decoration:none}
+.pg-assessment-review{list-style:none;padding:0;display:grid;gap:7px;max-width:570px;margin:12px auto 0}
+.pg-assessment-review li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;text-align:left}
+.pg-assessment-review li button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;text-align:left;white-space:normal}
+.pg-assessment-review li button[data-playing=true]{box-shadow:0 0 0 2px #126f5a;border-color:#126f5a}
+@media(max-width:520px){.pg-assessment-review li{gap:8px}.pg-assessment .pg-test-next{padding:10px}.pg-assessment-review li button{padding:8px;font-size:14px}.pg-assessment-review li>span{font-size:14px}}

@@ -6,25 +6,37 @@ import type { ArcadeLevel } from "@/lib/arcade-content";
 import type { AssessmentItem } from "@/lib/assessment-content";
 import { PASS_PERCENT } from "@/lib/progression-rules";
 import { useProgressState } from "@/lib/storage";
-import { speakEuropeanPortuguese, stopPortugueseVoice } from "@/components/speech-button";
+import { getLearningAccess } from "@/lib/learning-access";
+import { speakEuropeanPortuguese, stopPortugueseVoice, preloadPortugueseVoice } from "@/components/speech-button";
 import { VoiceControls } from "@/components/voice-controls";
 
 const secondsFor = (q:AssessmentItem,level:ArcadeLevel)=>Math.min(45,Math.max(level==="start"?18:level==="smooth"?22:25,Math.ceil(q.pt.length/4)+12));
 
 export function LevelAssessment({level,questions,testOnly}:{level:ArcadeLevel;questions:AssessmentItem[];testOnly:boolean}){
- const {ready,setProgress}=useProgressState();
+ const {ready,setProgress,progress,subscriptionStatus,trialEndsAt,higherAccess,ownerAccess}=useProgressState();
  const [phase,setPhase]=useState<"ready"|"playing"|"done">("ready");
  const [index,setIndex]=useState(0),[secs,setSecs]=useState(0),[answers,setAnswers]=useState<(string|null)[]>([]);
  const [paused,setPaused]=useState(false);
  const [elapsed,setElapsed]=useState(0);
+ const [reviewVoice,setReviewVoice]=useState<string|null>(null);
  const indexRef=useRef(0),phaseRef=useRef("ready"),answersRef=useRef<(string|null)[]>([]),deadline=useRef(0),duration=useRef(0);
  const q=questions[index];
  const score=answers.filter((a,i)=>a===questions[i]?.answer).length;
  const percent=questions.length?Math.floor(score*100/questions.length):0;
+ const passed=percent>=PASS_PERCENT;
+ const nextLevel=level==="start"?"smooth":level==="smooth"?"sturdy":null;
+ const access=getLearningAccess(progress,subscriptionStatus,trialEndsAt,new Date(),higherAccess,ownerAccess);
+ const nextAvailable=nextLevel==="smooth"?access.canAccessSmooth:nextLevel==="sturdy"?access.canAccessSturdy:false;
+ const missed=questions.filter((item,i)=>answers[i]!==item.answer);
+ function replayMissed(text:string){
+  setReviewVoice(text);
+  if(!speakEuropeanPortuguese(text,{onEnd:()=>setReviewVoice(current=>current===text?null:current),onError:()=>setReviewVoice(current=>current===text?null:current)}))setReviewVoice(null);
+ }
  function showQuestion(i:number){
   const item=questions[i];if(!item)return;
   indexRef.current=i;setIndex(i);setElapsed(0);duration.current=secondsFor(item,level)*1000;deadline.current=Date.now()+duration.current;setSecs(Math.ceil(duration.current/1000));
   speakEuropeanPortuguese(item.pt);
+  preloadPortugueseVoice(questions.slice(i+1,i+4).map(next=>next.pt));
  }
  function start(){if(!ready||questions.length<25)return;phaseRef.current="playing";answersRef.current=[];setAnswers([]);setPaused(false);setPhase("playing");setElapsed(0);showQuestion(0)}
  function submit(answer:string|null){
@@ -62,10 +74,16 @@ export function LevelAssessment({level,questions,testOnly}:{level:ArcadeLevel;qu
    <div className="pg-assessment-tempo" role="progressbar" aria-label="Tempo" aria-valuenow={Math.round(elapsed)} aria-valuemin={0} aria-valuemax={100}><span>TEMPO</span><div><i style={{width:elapsed+"%"}}/></div><strong>{secs}s</strong></div>
    {paused?<p>Test paused.</p>:<><button className="pg-assessment-prompt" lang="pt-PT" onClick={()=>speakEuropeanPortuguese(q.pt)}>{q.pt} <small aria-label="Replay">🔊</small></button><div className="pg-assessment-choices">{q.choices.map(choice=><button key={choice} onClick={()=>submit(choice)}>{choice}</button>)}</div></>}
   </section>:<section className="pg-assessment-card">
-   <h2>{percent>=PASS_PERCENT?"Muito bem! You passed":"Keep practising"}</h2>
+   <h2>{passed?"Muito bem! You passed":"Keep practising"}</h2>
    <p className="pg-assessment-result">{percent}%</p><p>{score}/{questions.length} correct · Pass mark {PASS_PERCENT}%</p>
-   <div className="pg-assessment-tools"><Link href="/dashboard">My dashboard</Link><Link href={("/assessment/"+level) as Route} onClick={event=>{event.preventDefault();location.reload()}}>Try another test</Link></div>
-   <details><summary>Review your missed questions</summary>{questions.filter((item,i)=>answers[i]!==item.answer).map(item=><p key={item.pt}><button lang="pt-PT" onClick={()=>speakEuropeanPortuguese(item.pt)}>{item.pt} 🔊</button> — {item.answer}</p>)}</details>
+   {passed && nextLevel ? <div className="pg-test-next">
+     <strong>Next level: {nextLevel.toUpperCase()}</strong>
+     <p>{nextAvailable?"You’re ready to move on to "+nextLevel.toUpperCase()+".":"You passed this test. Complete the remaining "+level.toUpperCase()+" games and real world lessons"+(access.isPaidSubscriber?"":" and subscribe")+" to unlock "+nextLevel.toUpperCase()+"."}</p>
+     {nextAvailable?<Link className="pg-test-continue" href={("/?level="+nextLevel+"#learn") as Route} onClick={stopPortugueseVoice}>Continue to {nextLevel.toUpperCase()} →</Link>:<Link className="pg-test-continue" href="/dashboard" onClick={stopPortugueseVoice}>Check what’s left →</Link>}
+   </div>:passed?<p className="pg-test-next">Parabéns! You passed the final level test.</p>:<p className="pg-test-next">Review the words you missed, practise this level and try the test again.</p>}
+   <div className="pg-assessment-tools"><Link href="/dashboard" onClick={stopPortugueseVoice}>My dashboard</Link><Link href={("/assessment/"+level) as Route} onClick={event=>{event.preventDefault();stopPortugueseVoice();location.reload()}}>Try another test</Link></div>
+   {missed.length>0&&<details><summary>Review your missed questions ({missed.length})</summary><ul className="pg-assessment-review">{missed.map(item=><li key={item.pt}><button type="button" lang="pt-PT" aria-label={"Hear "+item.pt} data-playing={reviewVoice===item.pt} onClick={()=>replayMissed(item.pt)}>{item.pt} <span aria-hidden="true">{reviewVoice===item.pt?"◖))":"🔊"}</span></button><span>{item.answer}</span></li>)}</ul></details>}
+   {testOnly&&<p>Owner practice — results will not be saved.</p>}
   </section>}
  </main>
 }

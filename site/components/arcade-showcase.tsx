@@ -328,6 +328,7 @@ export function ArcadeShowcase({start,smooth,sturdy,ready,signedIn,paid,ownerAcc
   start:boolean;smooth:boolean;sturdy:boolean;ready:boolean;signedIn:boolean;paid:boolean;ownerAccess:boolean;testOnly:boolean
 }) {
   const [level,setLevel]=useState<GameLevel>("start");
+  useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("level");if(requested==="start"||requested==="smooth"||requested==="sturdy")setLevel(requested)},[]);
   const [preview,setPreview]=useState<{level:keyof typeof previews;game:TasterGame}|null>(null);
   const gallery=useRef<HTMLElement>(null);
   const draw=useCallback(()=>{

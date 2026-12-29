@@ -78,7 +78,7 @@ function findEuropeanPortugueseVoice(voices: SpeechSynthesisVoice[], voiceGender
       : [];
   const matchedGenderVoice = portugalVoices.find((voice) => {
     const identity = `${voice.name} ${voice.voiceURI}`.toLocaleLowerCase();
-    return genderNames.some((name) => identity.includes(name));
+    return genderNames.some((name) => name === "male" || name === "female" ? identity.split(/[^a-z]+/).includes(name) : identity.includes(name));
   });
 
   return matchedGenderVoice ?? portugalVoices.find((voice) => voice.localService) ?? portugalVoices[0];
@@ -122,84 +122,133 @@ export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers =
     handlers.onError?.();
   };
 
-  // Use the existing European Portuguese system voice if a recording is unavailable or fails.
-  const native = () => {
-    if (!current()) return false;
-    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-      fail();
-      return false;
-    }
-    const utterance = new SpeechSynthesisUtterance(text);
-    activeUtterance = utterance;
-    utterance.lang = "pt-PT";
-    utterance.rate = handlers.rate ?? 0.9;
-    utterance.onstart = start;
-    utterance.onend = end;
-    utterance.onerror = fail;
-
+  const recordedAudio = portugueseAudioManifest[text]?.[gender] ?? findRecordedAudio(text, gender);
+  let triedRecording = false, triedNative = false;
+  const syntheticBackup = Boolean(recordedAudio?.includes("/fallback-"));
+  // A generated offline clip guarantees coverage; prefer a natural Portugal device
+  // voice for those clips, while preserving the original recorded speaker when available.
+  const tryNative = () => {
+    if (!current() || triedNative) return false;
+    triedNative = true;
+    const synth = window.speechSynthesis;
+    if (!synth || !("SpeechSynthesisUtterance" in window)) return tryRecording() || (fail(), false);
     const play = () => {
       if (!current()) return true;
-      const portugalVoice = findEuropeanPortugueseVoice(window.speechSynthesis.getVoices(), gender);
-      if (!portugalVoice) return false;
-      utterance.voice = portugalVoice;
-      try { window.speechSynthesis.resume();if(interrupted)window.setTimeout(()=>{if(current())window.speechSynthesis.speak(utterance)},100);else window.speechSynthesis.speak(utterance);return true; }
-      catch { fail(); return true; }
-    };
-
-    if (!play()) {
+      const voice = findEuropeanPortugueseVoice(synth.getVoices(), gender);
+      if (!voice) return false;
+      const utterance = new SpeechSynthesisUtterance(text);
+      activeUtterance = utterance;
+      utterance.lang = "pt-PT";
+      utterance.voice = voice;
+      utterance.rate = handlers.rate ?? 0.9;
+      let timeout = 0;
       const cleanup = () => {
         window.clearTimeout(timeout);
-        window.speechSynthesis.removeEventListener("voiceschanged", retry);
         if (pendingVoiceCleanup === cleanup) pendingVoiceCleanup = null;
       };
-      const retry = () => {
+      const recover = () => {
         cleanup();
-        if (current() && !play()) fail();
+        if (!current() || activeUtterance !== utterance) return;
+        utterance.onstart = utterance.onend = utterance.onerror = null;
+        activeUtterance = null;
+        try { synth.cancel(); } catch {}
+        if (!tryRecording()) fail();
       };
-      const timeout = window.setTimeout(retry, 1200);
+      utterance.onstart = () => { cleanup();start(); };
+      utterance.onend = () => { cleanup();end(); };
+      utterance.onerror = recover;
       pendingVoiceCleanup = cleanup;
-      window.speechSynthesis.addEventListener("voiceschanged", retry, { once: true });
-    }
+      timeout = window.setTimeout(recover, 2800);
+      try {
+        synth.resume();
+        if (interrupted) window.setTimeout(() => { if (current() && activeUtterance === utterance) { try { synth.speak(utterance); } catch { recover(); } } }, 100);
+        else synth.speak(utterance);
+      } catch { recover(); }
+      return true;
+    };
+    if (play()) return true;
+    // Do not silently wait for unavailable OS voices when a bundled clip exists.
+    if (recordedAudio && !triedRecording) return tryRecording();
+    const cleanup = () => {
+      window.clearTimeout(timeout);
+      synth.removeEventListener("voiceschanged", retry);
+      if (pendingVoiceCleanup === cleanup) pendingVoiceCleanup = null;
+    };
+    const retry = () => { cleanup();if (current() && !play()) fail(); };
+    const timeout = window.setTimeout(retry, 1200);
+    pendingVoiceCleanup = cleanup;
+    synth.addEventListener("voiceschanged", retry, { once: true });
     return true;
   };
-
-  const recordedAudio = portugueseAudioManifest[text]?.[gender] ?? findRecordedAudio(text, gender);
-  const playRecording = () => {
-    if(!current()||!recordedAudio)return false;
-    const audio = reusableAudio ?? (reusableAudio = new Audio());
-    audio.src = recordedAudio;
-    activeAudio = audio;
-    audio.preload = "auto";
-    const timer=window.setTimeout(()=>fallback(),4500);
-    audio.onplay = () => {window.clearTimeout(timer);start()};
-    audio.onended = () => {
-      if (activeAudio !== audio || !current()) return;
-      window.clearTimeout(timer);activeAudio = null;
-      end();
+  const recordingFailed = () => { if (current() && !tryNative()) fail(); };
+  const playMedia = () => {
+    if (!current() || !recordedAudio) return false;
+    const element = reusableAudio ?? (reusableAudio = new Audio());
+    activeAudio = element;
+    element.preload = "auto";
+    element.src = recordedAudio;
+    let timer = 0;
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      if (pendingVoiceCleanup === cleanup) pendingVoiceCleanup = null;
     };
     const fallback = () => {
-      if (activeAudio !== audio || !current()) return;
-      window.clearTimeout(timer);activeAudio = null;
-      audio.onended=audio.onerror=audio.onplay=null;audio.pause();
-      native();
+      if (activeAudio !== element || !current()) return;
+      cleanup();
+      activeAudio = null;
+      element.onended = element.onerror = element.onplay = null;
+      element.pause();
+      recordingFailed();
     };
-    audio.onerror = fallback;
-    try { void audio.play().catch(fallback); } catch { fallback(); }
+    element.onplay = () => { cleanup();start(); };
+    element.onended = () => {
+      if (activeAudio !== element || !current()) return;
+      cleanup();activeAudio = null;end();
+    };
+    element.onerror = fallback;
+    pendingVoiceCleanup = cleanup;
+    timer = window.setTimeout(fallback, 5500);
+    try { void element.play().catch(fallback); } catch { fallback(); }
     return true;
   };
-  if(recordedAudio){
-    const ctx=audioContext;
-    if(ctx?.state==="running"){
-      let waiting=true;
-      const timer=window.setTimeout(()=>{if(waiting&&current()){waiting=false;playRecording()}},4500);
-      decodeRecording(recordedAudio,ctx).then(buffer=>{
-        if(!waiting||!current())return;waiting=false;window.clearTimeout(timer);
-        if(ctx.state!=="running"){playRecording();return}
-        try{const source=ctx.createBufferSource();activeSource=source;source.buffer=buffer;source.connect(ctx.destination);source.onended=()=>{if(activeSource===source){activeSource=null;source.disconnect();end()}};source.start();start()}catch{playRecording()}
-      }).catch(()=>{if(waiting&&current()){waiting=false;window.clearTimeout(timer);playRecording()}});
-      return true;
-    }
-    return playRecording();
+  function tryRecording() {
+    if (!current() || !recordedAudio || triedRecording) return false;
+    triedRecording = true;
+    const ctx = audioContext;
+    if (ctx?.state !== "running") return playMedia();
+    let waiting = true;
+    const cleanup = () => {
+      waiting = false;window.clearTimeout(timer);
+      if (pendingVoiceCleanup === cleanup) pendingVoiceCleanup = null;
+    };
+    const tryMedia = () => { if (!waiting || !current()) return;cleanup();playMedia(); };
+    const timer = window.setTimeout(tryMedia, 3500);
+    pendingVoiceCleanup = cleanup;
+    decodeRecording(recordedAudio, ctx).then(buffer => {
+      if (!waiting || !current()) return;
+      cleanup();
+      if (ctx.state !== "running") { playMedia();return; }
+      try {
+        const source = ctx.createBufferSource();
+        activeSource = source;source.buffer = buffer;source.connect(ctx.destination);
+        source.onended = () => { if (activeSource === source) { activeSource = null;source.disconnect();end(); } };
+        source.start();start();
+      } catch { playMedia(); }
+    }).catch(tryMedia);
+    return true;
   }
-  return native();
+  if (syntheticBackup && window.speechSynthesis && findEuropeanPortugueseVoice(window.speechSynthesis.getVoices(), gender)) return tryNative();
+  return tryRecording() || tryNative();
+
+}
+
+/** Warm the next few test recordings after a user gesture, never start audio here. */
+export function preloadPortugueseVoice(texts: readonly string[]) {
+ const ctx = audioContext;
+ if (!ctx || !isVoiceEnabled()) return;
+ for (const text of texts.slice(0,3)) {
+  const gender = resolvePortugueseVoiceGender(text);
+  const url = portugueseAudioManifest[text]?.[gender] ?? findRecordedAudio(text,gender);
+  if (url) void decodeRecording(url,ctx).catch(()=>{});
+ }
 }
