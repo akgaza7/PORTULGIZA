@@ -299,7 +299,7 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
 
 const games = [
   {id:"hangman",name:"Hangman"},{id:"match",name:"Match the Item"},{id:"neon",name:"Word Invaders"},
-  {id:"piglet",name:"Piglet Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Builder"}
+  {id:"piglet",name:"Cat Dash"},{id:"bubble",name:"Bubble Match"},{id:"cafe",name:"Café Rush"},{id:"maze",name:"Word Builder"}
 ] as const;
 const levels = [{id:"start"},{id:"smooth"},{id:"sturdy"}] as const;
 type GameLevel = typeof levels[number]["id"];

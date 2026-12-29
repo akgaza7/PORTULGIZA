@@ -36,30 +36,57 @@ function neonScene(c,m,thumbnail=false){
  if(m.neonHit>0){c.save();c.globalAlpha=m.neonHit/.45;c.strokeStyle="#ffd36d";c.lineWidth=3;c.beginPath();c.arc(m.ship.x,m.ship.y,39+(1-m.neonHit/.45)*20,0,Math.PI*2);c.stroke();c.restore()}
 }
 
-function pigSprite(c,x,y,scale=1,run=0,shield=0){
+// Original spring-jumping ginger cat and four bright, friendly seaside birds.
+function pigSprite(c,x,y,scale=1,run=0,shield=0,jump=0){
  c.save();c.translate(x,y);c.scale(scale,scale);
- if(shield)circle(c,0,-28,52,"#8ffce82b","#c0ffe9",3);
- const pink=c.createRadialGradient(-14,-48,2,1,-25,50);pink.addColorStop(0,"#fff1f5");pink.addColorStop(.5,"#ffb9d0");pink.addColorStop(1,"#ee7eab");
- const head=c.createRadialGradient(5,-49,1,19,-37,39);head.addColorStop(0,"#fff1f6");head.addColorStop(.45,"#ffc5d6");head.addColorStop(1,"#f58aaf");
- // Curled tail, rounded body, tiny bouncing boots and blue dungarees.
- c.beginPath();c.moveTo(-33,-29);c.bezierCurveTo(-51,-22,-54,-45,-42,-42);c.bezierCurveTo(-33,-40,-41,-32,-44,-37);c.strokeStyle="#ef83ac";c.lineWidth=5;c.lineCap="round";c.stroke();
- round(c,-37,-43,56,39,19,pink,"#a34e77",1.8);
- round(c,-24,-24,36,22,8,"#477fbb","#335b89",1.5);round(c,-18,-37,7,24,3,"#72b7f0");round(c,0,-37,7,24,3,"#72b7f0");
- circle(c,-14.5,-22,2.4,"#ffdf6e");circle(c,3.5,-22,2.4,"#ffdf6e");
- const step=Math.sin(run*10)*4;round(c,-24,-12+step,16,11,5,"#7b4778");round(c,0,-12-step,16,11,5,"#7b4778");
- // Big soft ears and an oversized round head.
- poly(c,[[-10,-48],[-15,-66],[5,-54]],"#f7a3c1","#a34e77",1.8);poly(c,[[-11,-61],[0,-52],[-8,-50]],"#ee7ea8");
- poly(c,[[23,-51],[30,-66],[37,-48]],"#f7a3c1","#a34e77",1.8);poly(c,[[29,-60],[34,-49],[26,-52]],"#ee7ea8");
- round(c,-6,-56,49,43,21,head,"#a34e77",1.7);
- // Wide sparkling eyes and blushing cheeks.
- for(const [ex,ey,r] of [[6,-41,8.2],[24,-42,9.5]]){
-  circle(c,ex,ey,r,"#fff","#b56b89",.65);circle(c,ex+1.3,ey+.8,r*.69,"#332a46");circle(c,ex+3,ey-2.1,r*.23,"#fff");circle(c,ex-1,ey+3,r*.105,"#d7e7ff");
- }
- circle(c,-1,-28,5,"#ef83a780");circle(c,37,-29,5,"#ef83a780");
- round(c,24,-33,25,17,8,"#f59ab8","#ae4b76",1.6);circle(c,32,-25,2.45,"#97406b");circle(c,41,-25,2.45,"#97406b");
- c.beginPath();c.arc(18,-24,7,.25,1.9);c.strokeStyle="#8c3f62";c.lineWidth=1.7;c.stroke();
+ const fur=c.createLinearGradient(-30,-65,35,-5);fur.addColorStop(0,"#fff1c8");fur.addColorStop(.45,"#ffc46f");fur.addColorStop(1,"#ef9951");
+ const outline="#924f35",cream="#fff5db",step=Math.sin(run*11)*4;
+ // Curved upwards tail visibly follows the spring.
+ c.lineCap="round";c.beginPath();c.moveTo(-33,-25);c.bezierCurveTo(-52,-30,-54,-52,-38,-54);c.bezierCurveTo(-27,-55,-31,-42,-38,-44);c.strokeStyle=outline;c.lineWidth=9;c.stroke();c.strokeStyle="#f4aa55";c.lineWidth=6;c.stroke();
+ round(c,-37,-42,56,37,18,fur,outline,1.6);
+ // Ginger tabby markings.
+ for(let i=0;i<3;i++){c.beginPath();c.moveTo(-26+i*10,-40);c.quadraticCurveTo(-21+i*10,-36,-24+i*10,-32);c.strokeStyle="#c77a42";c.lineWidth=3;c.stroke()}
+ // Hind paws and front paws stretch towards a selected bird.
+ const stretch=jump?12*jump:0;
+ round(c,-30,-14+step-jump*7,18,12,6,fur,outline,1.4);round(c,-6,-14-step-jump*7,17,12,6,cream,outline,1.4);
+ if(jump){round(c,17,-26-stretch,15,12,6,cream,outline,1.3);round(c,27,-30-stretch,15,12,6,cream,outline,1.3)}else round(c,19,-15+step,18,13,6,cream,outline,1.4);
+ // Large pointed ears, round head and expressive eyes.
+ poly(c,[[-9,-51],[-12,-72],[7,-60]],fur,outline,1.9);poly(c,[[-8,-66],[2,-59],[-6,-56]],"#f9a3a6");
+ poly(c,[[23,-59],[38,-72],[39,-48]],fur,outline,1.9);poly(c,[[35,-65],[35,-54],[28,-58]],"#f9a3a6");
+ round(c,-8,-60,52,47,23,fur,outline,1.8);
+ for(let i=0;i<3;i++){c.beginPath();c.moveTo(9+i*8,-58);c.lineTo(11+i*8,-51);c.strokeStyle="#bf7444";c.lineWidth=2.6;c.stroke()}
+ for(const [ex,ey,r] of [[6,-43,9],[25,-43,10]]){circle(c,ex,ey,r,"#fff","#ad7049",.7);circle(c,ex+1,ey+.6,r*.71,"#24654d");circle(c,ex+2,ey+.8,r*.42,"#172946");circle(c,ex+3.2,ey-2.4,r*.22,"#fff");circle(c,ex-2,ey+2,r*.085,"#bbf3e4")}
+ round(c,5,-34,27,15,7,cream);circle(c,0,-30,3.4,"#f1a091");circle(c,36,-30,3.4,"#f1a091");
+ poly(c,[[15,-32],[23,-32],[19,-27]],"#b65f69");c.strokeStyle="#874348";c.lineWidth=1.3;c.beginPath();c.moveTo(19,-27);c.quadraticCurveTo(17,-21,13,-25);c.moveTo(19,-27);c.quadraticCurveTo(23,-21,26,-25);c.stroke();
+ for(const side of [-1,1])for(let i=0;i<2;i++){c.beginPath();c.moveTo(19+side*12,-28+i*4);c.lineTo(19+side*22,-31+i*6);c.strokeStyle="#9b6344";c.lineWidth=1;c.stroke()}
+ // Blue collar and golden bell.
+ round(c,2,-19,31,6,3,"#3286c5");circle(c,18,-13,4.8,"#ffce42","#af7024",1);
  c.restore();
 }
+const CAT_BIRD_PALETTES=[
+ ["#43b8eb","#18659e","#e4f7ff"],
+ ["#fb8a68","#aa4f58","#fff0dc"],
+ ["#ad8bfa","#6d4caa","#f4edff"],
+ ["#55d6a4","#258469","#e4fff0"]
+];
+function drawCatBird(c,x,y,scale=1,kind=0,flap=0){
+ const [color,dark,belly]=CAT_BIRD_PALETTES[((kind%4)+4)%4];
+ c.save();c.translate(x,y);c.scale(scale,scale);c.lineJoin="round";
+ // A small fan tail and slightly lifted wings surround a broad, light belly.
+ poly(c,[[-56,-9],[-91,-25],[-78,0],[-94,15],[-52,19]],color,dark,2);
+ c.save();c.translate(-23,-6);c.rotate(-.18+Math.sin(flap)*.24);poly(c,[[-45,0],[-69,-29],[-26,-45],[9,-28],[28,-2],[8,19]],color,dark,2);c.restore();
+ const g=c.createLinearGradient(0,-36,0,37);g.addColorStop(0,color);g.addColorStop(1,dark);
+ c.beginPath();c.ellipse(0,3,66,37,0,0,Math.PI*2);c.fillStyle=g;c.fill();c.lineWidth=2;c.strokeStyle=dark;c.stroke();
+ // Belly is deliberately broad and clean; the real text is an HTML overlay.
+ c.beginPath();c.ellipse(1,9,57,29,0,0,Math.PI*2);c.fillStyle=belly;c.fill();c.lineWidth=1.2;c.strokeStyle="#ffffffa0";c.stroke();
+ const head=c.createRadialGradient(43,-35,1,53,-22,25);head.addColorStop(0,"#fff5e8");head.addColorStop(.27,color);head.addColorStop(1,color);
+ circle(c,54,-23,23,head,dark,1.7);
+ poly(c,[[72,-26],[92,-18],[72,-11]],"#ffbc3b","#a86723",1.2);
+ circle(c,60,-27,7,"#fff");circle(c,62,-26,4.2,"#172637");circle(c,63,-28,1.5,"#fff");
+ circle(c,63,-13,3,"#ffbeac99");circle(c,-39,28,2.5,"#fff9");
+ c.restore()
+}
+
 function village(c,m,thumbnail=false){
  const road=m?.road||0;
  gradient(c,"#64c7f7","#f7efe5");
@@ -91,11 +118,8 @@ function village(c,m,thumbnail=false){
  if(thumbnail){
   pigSprite(c,190,420,2.15,4,0);
   for(const [i,word] of ["NOVE","DOIS","CINCO","DEZ"].entries()){
-   const x=119+i*216,y=137,r=48,g=c.createRadialGradient(x-17,y-23,1,x,y,r);
-   g.addColorStop(0,"#fff9ba");g.addColorStop(.3,"#ffe36d");g.addColorStop(.75,"#f9bd2c");g.addColorStop(1,"#d88910");
-   circle(c,x,y,r,g,"#af660e",4);c.beginPath();c.arc(x,y,r-6,0,Math.PI*2);c.strokeStyle="#fff19e";c.lineWidth=3;c.stroke();
-   label(c,word,x,y,"900 21px Arial","#39240b");
-   c.beginPath();c.arc(x-4,y-3,r-10,3.6,4.9);c.strokeStyle="#fff7cb";c.lineWidth=3;c.stroke();
+   const x=120+i*219,y=[136,209,120,195][i];
+   drawCatBird(c,x,y,1.0,i,1.8+i);label(c,word,x+1,y+9,"900 16px Arial","#10182a");
   }
   label(c,"JUMP TO THE CORRECT WORD",W/2,45,"900 29px Arial","#164573");
  }

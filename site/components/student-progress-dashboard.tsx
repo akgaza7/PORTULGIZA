@@ -141,7 +141,7 @@ function AnswerList({ answers, emptyMessage, needsPractice = false }: {
   );
 }
 
-const gameNames: Record<string,string> = {hangman:"Hangman",match:"Match the Item",neon:"Word Invaders",piglet:"Piglet Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Builder"};
+const gameNames: Record<string,string> = {hangman:"Hangman",match:"Match the Item",neon:"Word Invaders",piglet:"Cat Dash",bubble:"Bubble Match",cafe:"Café Rush",maze:"Word Builder"};
 const count = (value: number) => value.toLocaleString("en-GB");
 const breakdownLabels = {quiz:"Quiz knowledge",catchUp:"Vocabulary retention",practice:"Listening & guided practice",sentenceBuilding:"Sentence building",completion:"Lesson completion",consistency:"Learning consistency"} as const;
 
