@@ -838,4 +838,45 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-scramble-actions button{background:#fffdf3;color:#154454;padding:12px 15px;font-weight:800;border:1px solid #ca9c4c;border-radius:10px}.pg-scramble-actions button:last-child{background:#174c64;color:#fff5b5}.pg-scramble-actions button:disabled{opacity:.45}
 #playPage[data-game=scramble] .memory-status{color:#193e4e;text-transform:none}
 @media(max-width:700px){.pg-arcade.playing #playPage[data-game=scramble] .pg-scramble-practice{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pg-scramble-study{min-height:68px!important;padding:6px!important}}
+
+/* Token Drop: illuminated candy jars, with a clear centre replay button and no board. */
+.pg-arcade.playing #playPage[data-game=drop] #screen{background:radial-gradient(ellipse at 25% 4%,#fffbe9 0%,#e6f9f0 47%,#c2e8fa 100%)!important;border:2px solid #b9e6e1!important;border-radius:22px}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-game{position:relative;width:100%!important;max-width:1200px!important;gap:clamp(8px,2.5vh,27px)!important;margin:0 auto!important;padding:0 4px 10px}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-game .pg-drop-tray{justify-content:center!important;padding:4px 0!important;min-height:clamp(76px,11vh,115px)!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-active{position:relative;display:flex!important;align-items:center;justify-content:center;min-width:106px;min-height:78px;padding:7px 16px!important;background:linear-gradient(180deg,#fffefa,#fff1c9)!important;border:2px solid #fff!important;border-radius:22px!important;box-shadow:0 5px 0 #dfa94f,0 9px 20px #31576424!important;cursor:grab;color:#1e566b}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-active:not(:disabled):hover{box-shadow:0 5px 0 #dfa94f,0 0 0 4px #ffd66370!important;transform:translateY(-2px)}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-active[data-state=moving]{opacity:0!important;pointer-events:none}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-active .pg-colour-chip{width:clamp(55px,7vh,72px)!important;height:clamp(55px,7vh,72px)!important;min-height:0!important;flex-shrink:0}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-active .pg-drop-token:not(.pg-colour-chip){font-size:clamp(16px,2.1vw,24px);padding:10px 18px;min-height:52px;max-width:min(64vw,360px)}
+.pg-jar-audio{font-size:16px;position:absolute;right:-10px;bottom:-6px;border:2px solid #fff;background:#e3f4ff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;box-shadow:0 2px 5px #174a6840}
+.pg-jars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,22px);width:100%;align-items:end;margin:0 auto}
+.pg-jars[data-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pg-jars[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg-jars[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:480px}
+.pg-jar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;gap:7px;background:transparent!important;padding:3px 2px!important;border:0!important;box-shadow:none!important;color:#123e4e;opacity:1!important;transition:transform .18s ease;cursor:pointer}
+.pg-jar:not(:disabled):hover{transform:translateY(-5px)}
+.pg-jar:not(:disabled):hover .pg-jar-glass{box-shadow:inset 8px 0 14px #ffffff80,inset -8px 0 14px #928ea22c,0 0 0 3px #f4bf4b,0 12px 17px #3e809a20}
+.pg-jar-vessel{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:min(100%,184px);height:clamp(154px,29vh,268px);position:relative;isolation:isolate}
+.pg-jar-mouth{position:absolute;top:2%;left:15%;width:70%;height:13%;border-radius:50%;z-index:3;background:linear-gradient(180deg,#edf8ff,#d5e4f6 44%,#9cafc9 48%,#d8e6f2 100%);border:3px solid #f9fcff;box-shadow:0 1px 2px #4d698e54,0 5px 0 #afbed2}
+.pg-jar-mouth::after{content:"";position:absolute;inset:14% 10%;border-radius:50%;background:#6b849f50;box-shadow:inset 0 2px 3px #47658440}
+.pg-jar-glass{position:absolute;top:10%;left:3%;right:3%;bottom:0;border:3px solid #9aafc8;border-top:4px solid #c5d6e6;border-bottom:6px solid #aabbd1;border-radius:24% 24% 19% 19% / 17% 17% 13% 13%;background:linear-gradient(105deg,#ffffffb0 0%,#dbeaf749 25%,#b5d1ed44 67%,#eff7ffbe 100%);box-shadow:inset 8px 0 14px #ffffff80,inset -8px 0 14px #928ea22c,0 12px 17px #3e809a20;overflow:hidden}
+.pg-jar-glass::before{content:"";position:absolute;z-index:3;pointer-events:none;left:10%;top:12%;height:45%;width:10%;border-radius:100px;background:linear-gradient(180deg,#ffffffe8,#ffffff22);transform:rotate(4deg)}
+.pg-jar-glass::after{content:"";position:absolute;z-index:3;pointer-events:none;right:10%;bottom:8%;height:42%;width:9%;border-radius:100px;background:linear-gradient(0deg,#ffffffda,#ffffff08)}
+.pg-jar-pile{position:absolute;left:9%;right:9%;bottom:6%;display:flex;flex-wrap:wrap;align-content:flex-end;align-items:flex-end;justify-content:center;gap:3px;min-height:18%;max-height:86%;overflow:hidden}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-pile .pg-colour-chip{flex:0 0 clamp(24px,4vw,48px);width:clamp(24px,4vw,48px)!important;height:clamp(24px,4vw,48px)!important;min-height:0!important;display:block;padding:0!important;border-radius:50%;filter:drop-shadow(0 1px 2px #172c4b66)}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-pile .pg-drop-token:not(.pg-colour-chip){background:linear-gradient(155deg,#fff3b8,#ffcf63);font-size:clamp(9px,1.12vw,13px);min-height:24px;padding:3px 6px;line-height:1.12;box-shadow:0 2px 2px #71551544}
+.pg-jar-label{width:100%;max-width:194px;min-height:36px;padding:8px 3px 7px;border:1px solid #e2b75b;border-radius:10px;background:#fffaf0;color:#183e4b;font:800 clamp(11px,1.4vw,19px)/1.05 "Trebuchet MS",Arial,sans-serif;text-align:center;box-shadow:0 3px 0 #d6ad63;overflow-wrap:anywhere}
+.pg-jar-label small{display:block;font:600 clamp(9px,1vw,12px)/1.1 "Trebuchet MS",Arial,sans-serif;color:#365767;margin-top:4px}
+.pg-jar-flight{position:absolute;top:0;left:0;z-index:15;pointer-events:none;display:grid;place-items:center;transform:translate(0,0);will-change:transform}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-flight .pg-colour-chip{height:clamp(55px,7vh,72px)!important;width:clamp(55px,7vh,72px)!important;min-height:0!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-jar-flight .pg-drop-token:not(.pg-colour-chip){min-height:48px;padding:9px 15px;font-size:clamp(14px,1.8vw,20px)}
+.pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=orange]{background-position:50% 0%!important;filter:hue-rotate(-28deg) saturate(1.35)!important}
+.pg-sentence-rows{display:grid;gap:12px;width:min(100%,800px);padding:14px;background:transparent}
+.pg-sentence-row{display:grid;gap:6px}
+.pg-sentence-slot{display:grid;place-items:center;min-height:55px;padding:4px;border:2px dashed #87b5c2;border-radius:12px;color:#527785;background:#fff9e9;font-weight:750;opacity:1!important;min-width:0}
+.pg-sentence-slot[data-next=true]{border-color:#deac39;background:#ffeda7;box-shadow:0 0 0 3px #ffdc7445}
+.pg-sentence-slot[data-filled=true]{border:1px solid #4cae92;background:#d7f7e8}
+.pg-sentence-slot .pg-drop-token{width:100%;font-size:clamp(10px,1.7vw,16px)}
+@media(max-width:719px){.pg-jars{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 7px}.pg-jars[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:300px}.pg-jar-vessel{height:clamp(105px,18vh,160px)}.pg-jar-pile{gap:2px}.pg-jar-pile .pg-colour-chip{width:clamp(25px,9vw,35px)!important;height:clamp(25px,9vw,35px)!important;flex-basis:clamp(25px,9vw,35px)!important}.pg-jar-label{font-size:12px;min-height:30px;padding:6px 2px}.pg-jar-active{min-height:65px!important}.pg-jar-game{padding-bottom:3px!important}}
+@media(prefers-reduced-motion:reduce){.pg-jar,.pg-jar-active{transition:none!important}}
 `;
