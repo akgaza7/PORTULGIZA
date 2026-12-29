@@ -275,7 +275,7 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
   };
   const showHint=()=>{if(locked.current)return;let n=0;while(n<selected.length&&tiles[selected[n]]===ordered[n])n++;const prefix=selected.slice(0,n);setSelected(prefix);setHint(tiles.findIndex((t,i)=>t===ordered[n]&&!prefix.includes(i)));setMessage("HINT: CHOOSE "+ordered[n]+".")};
   const row:React.CSSProperties={display:"flex",flexWrap:"wrap",gap:8,justifyContent:"center",margin:"14px 0"};
-  const tileStyle:React.CSSProperties={minHeight:46,padding:"10px 13px",background:"var(--pg-language-pt,#88ccee)",color:"#10182a",fontWeight:850,borderRadius:8,border:"2px solid #bce2f3",fontSize:16};
+  const tileStyle:React.CSSProperties={minHeight:46,padding:"10px 13px",background:"var(--pg-language-pt,#83d3ff)",color:"#10182a",fontWeight:850,borderRadius:8,border:"2px solid #bce2f3",fontSize:16};
   return <div className="arcade-taster" aria-label="Word Builder free preview" data-portuguese-voice-managed="true">
     <div className="arcade-taster-heading"><h3>WORD BUILDER</h3><span>FREE PREVIEW</span></div>
     <div className="arcade-taster-hud"><span>SCORE <strong>{score}/{samples.length}</strong></span></div>
@@ -286,7 +286,7 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
     </>:phase==="complete"?<>
       <p className="arcade-taster-status" role="status">{message}</p><button className="arcade-taster-primary pg-start-action" onClick={reset}>PLAY AGAIN</button>
     </>:<>
-      <p style={{background:"var(--pg-language-en,#999933)",borderRadius:10,color:"#10182a",padding:12,fontSize:20,fontWeight:850,textAlign:"center"}} lang="en-GB">{q.answer.toUpperCase()}</p>
+      <p style={{background:"var(--pg-language-en,#ffd7a8)",borderRadius:10,color:"#10182a",padding:12,fontSize:20,fontWeight:850,textAlign:"center"}} lang="en-GB">{q.answer.toUpperCase()}</p>
       <button type="button" className="arcade-taster-forfeit" disabled={correct} onClick={()=>say(q.pt)}>🔊 REPLAY</button>
       <div style={{...row,border:"2px dashed #7895ad",borderRadius:10,padding:12}} aria-live="polite" lang="pt-PT" aria-label="Your Portuguese sentence">{ordered.map((_,i)=><span key={i} style={{...tileStyle,background:i<selected.length?tileStyle.background:"#26394e",color:i<selected.length?"#10182a":"white",minWidth:40}}>{i<selected.length?tiles[selected[i]]:"—"}</span>)}</div>
       <div style={row} role="group" aria-label="Portuguese word tiles">{tiles.map((t,i)=><button key={i} type="button" style={{...tileStyle,visibility:selected.includes(i)?"hidden":"visible",outline:hint===i?"3px dashed #ffe1a0":undefined}} lang="pt-PT" disabled={correct||selected.includes(i)||selected.length===ordered.length} onClick={()=>choose(i)}>{t}</button>)}</div>
@@ -321,9 +321,9 @@ function PreviewDialog({level,game,close}:{level:keyof typeof previews;game:Tast
   return <dialog ref={ref} className="pg-preview-dialog" data-learning-level={level}
     aria-label={level.toUpperCase()+" "+games.find(g=>g.id===game)?.name+" free preview"}
     onCancel={e=>{e.preventDefault();if(confirmClose)setConfirmClose(false);else requestClose();}}>
-    {confirmClose&&<div role="alertdialog" aria-modal="true" aria-labelledby="preview-leave-title" style={{position:"sticky",top:8,zIndex:10,padding:"20px",border:"2px solid #cbe6de",borderRadius:16,background:"var(--pg-study,#f3e8d6)",color:"#10182a",textAlign:"center",boxShadow:"0 10px 30px #0005"}}>
+    {confirmClose&&<div role="alertdialog" aria-modal="true" aria-labelledby="preview-leave-title" style={{position:"sticky",top:8,zIndex:10,padding:"20px",border:"2px solid var(--pg-games-surface)",borderRadius:16,background:"var(--pg-study,#ffecae)",color:"#10182a",textAlign:"center",boxShadow:"0 10px 30px #0005"}}>
       <h3 id="preview-leave-title" style={{margin:"0 0 10px"}}>LEAVE THIS ROUND?</h3><p>You&apos;re free to keep learning. Your unfinished preview will not be recorded.</p>
-      <div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:10}}><button type="button" autoFocus style={{background:"var(--pg-decision,#88ccee)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={()=>setConfirmClose(false)}>KEEP LEARNING</button><button type="button" style={{background:"var(--pg-home,#ddd)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={close}>LEAVE ROUND</button></div>
+      <div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",gap:10}}><button type="button" autoFocus style={{background:"var(--pg-decision,#bce6fc)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={()=>setConfirmClose(false)}>KEEP LEARNING</button><button type="button" style={{background:"var(--pg-home,#f0f5fa)",color:"#10182a",borderRadius:9,padding:"12px 18px",fontWeight:850}} onClick={close}>LEAVE ROUND</button></div>
     </div>}
     <div ref={node=>{if(node)node.inert=confirmClose;}}><div className="pg-preview-toolbar"><p className="pg-preview-level">LEVEL: <span className="pg-level-badge">{level.toUpperCase()}</span></p><VoiceControls inline/><button type="button" className="pg-preview-close" onClick={requestClose}>CLOSE</button></div>
     {game==="match"?<MatchItemSample level={level} onPlaying={onPreviewPlaying}/>:game==="maze"?<WordBuilderSample level={level} onPlaying={onPreviewPlaying}/>:<SpellingSample level={level} onPlaying={onPreviewPlaying}/>}

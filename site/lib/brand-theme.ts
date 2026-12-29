@@ -4,34 +4,34 @@
  */
 export const PORTULGIZA_THEME_CSS = `
 :root{
-  --pg-navy:#141e38;
+  --pg-navy:#164573;
   --pg-ink:#10182a;
   --pg-cream:#f8e7d4;
-  --pg-home:#dddddd;
-  --pg-games:#44aa99;
-  --pg-study:#f3e8d6;
-  --pg-dashboard:#332288;
-  --pg-subscribe:#ddcc77;
-  --pg-start:#44aa99;
-  --pg-smooth:#aa4499;
-  --pg-sturdy:#ddcc77;
+  --pg-home:#f0f5fa;
+  --pg-games:#1aa99a;
+  --pg-study:#ffecae;
+  --pg-dashboard:#3459c9;
+  --pg-subscribe:#ffcf57;
+  --pg-start:#51e1bd;
+  --pg-smooth:#cab9ff;
+  --pg-sturdy:#ffae78;
   --pg-success:#046a38;
   --pg-error:#c8102e;
-  --pg-decision:#88ccee;
-  --pg-language-pt:var(--pg-decision);
-  --pg-language-en:#999933;
-  --pg-action-start:#cc6677;
+  --pg-decision:#bce6fc;
+  --pg-language-pt:#83d3ff;
+  --pg-language-en:#ffd7a8;
+  --pg-action-start:#ff7b83;
   --pg-level-accent:var(--pg-start);
   --pg-level-ink:var(--pg-ink);
   --pg-level-on-dark:var(--pg-start);
   --pg-dashboard-ink:#ffffff;
-  --pg-reading:#fff8ec;
-  --pg-games-surface:#cbe6de;
-  --pg-decision-border:#415f78;
-  --pg-action-border:#882255;
+  --pg-reading:#fffcf5;
+  --pg-games-surface:#bdf4e8;
+  --pg-decision-border:#315a83;
+  --pg-action-border:#a33a4c;
 }
 [data-learning-level="start"],.learning-choice-level--start,.dashboard-level--start{--pg-level-accent:var(--pg-start);--pg-level-ink:var(--pg-ink);--pg-level-on-dark:var(--pg-start)}
-[data-learning-level="smooth"],.learning-choice-level--smooth,.dashboard-level--smooth{--pg-level-accent:var(--pg-smooth);--pg-level-ink:#ffffff;--pg-level-on-dark:#e3b8db}
+[data-learning-level="smooth"],.learning-choice-level--smooth,.dashboard-level--smooth{--pg-level-accent:var(--pg-smooth);--pg-level-ink:var(--pg-ink);--pg-level-on-dark:var(--pg-smooth)}
 [data-learning-level="sturdy"],.learning-choice-level--sturdy,.dashboard-level--sturdy{--pg-level-accent:var(--pg-sturdy);--pg-level-ink:var(--pg-ink);--pg-level-on-dark:var(--pg-sturdy)}
 .pg-header,.pg-header *{box-sizing:border-box}
 .pg-header{
@@ -41,8 +41,8 @@ export const PORTULGIZA_THEME_CSS = `
 }
 .pg-header-bar{
   display:grid;grid-template-columns:var(--pg-header-side-width) minmax(0,1fr) var(--pg-header-side-width);
-  align-items:center;gap:.65rem;padding:.5rem;border:1px solid #38486c;border-radius:1.5rem;
-  background:linear-gradient(115deg,var(--pg-navy),#14213d 46%,#181643);box-shadow:0 16px 40px #10253d2b;
+  align-items:center;gap:.65rem;padding:.5rem;border:1px solid #376c9b;border-radius:1.5rem;
+  background:linear-gradient(115deg,var(--pg-navy),#205d8f 46%,#233f7d);box-shadow:0 16px 40px #10253d2b;
 }
 .pg-brand{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.45rem;min-width:0;
   padding:0 .75rem .8rem;border-radius:1rem;background:var(--pg-cream);color:var(--pg-ink);text-decoration:none;text-align:center;overflow:hidden}
@@ -58,7 +58,7 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-nav .pg-nav-home{background:var(--pg-home)}
 .pg-nav .pg-nav-study{background:var(--pg-study)}
 .pg-nav .pg-nav-games{background:var(--pg-games-surface)}
-.pg-nav .pg-nav-dashboard{background:var(--pg-dashboard);color:var(--pg-dashboard-ink);border:1px solid #c5b9e5}
+.pg-nav .pg-nav-dashboard{background:var(--pg-dashboard);color:var(--pg-dashboard-ink);border:1px solid #a7c7ff}
 .pg-nav .pg-nav-subscribe{background:var(--pg-subscribe);flex-direction:column;gap:.1rem;font-size:.86rem;padding:.48rem .7rem}
 .pg-nav-subscribe small{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 .pg-nav .pg-nav-item:hover{box-shadow:0 0 0 2px #fff}
