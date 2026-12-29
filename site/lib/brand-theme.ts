@@ -520,4 +520,20 @@ export const PORTULGIZA_THEME_CSS = `
 @media(prefers-reduced-motion:reduce){.pg-drop-landed{animation:none}}
 @media(max-width:480px){.pg-drop-board{gap:2px;padding:4px}.pg-drop-column-button{padding:1px;gap:3px}.pg-drop-slot{height:36px}.pg-drop-label{min-height:32px}.pg-drop-token{padding:4px 6px}.pg-drop-tray{min-height:40px}}
 
+
+/* Unified cabinet heading. Equal outer columns keep game title centred. */
+.pg-arcade.playing #playPage .game-heading{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:center;gap:5px;padding:5px 8px}
+.pg-arcade.playing #playPage .game-heading .game-title-centred{grid-column:2!important;grid-row:1!important;text-align:center!important;min-width:0}
+.pg-arcade.playing #playPage .game-heading .game-title-centred h2{font-size:clamp(14px,2.2vw,25px)!important;line-height:1.12;font-weight:750;overflow-wrap:anywhere;text-align:center}
+.pg-arcade.playing #playPage .game-heading #gameSubtitle{grid-column:1!important;grid-row:1!important;justify-self:start;text-align:left!important;font-size:clamp(10px,1.3vw,15px)!important;line-height:1.1}
+.pg-arcade.playing #playPage .game-heading .game-heading-actions{grid-column:3!important;grid-row:1!important;justify-self:end;justify-content:flex-end;flex-wrap:wrap;gap:3px;min-width:0}
+.pg-arcade.playing #playPage .game-heading .game-heading-actions button{min-height:35px;font-size:clamp(10px,1.1vw,13px);padding:5px 7px}
+@media(max-width:480px){.pg-arcade.playing #playPage .game-heading{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr)!important;padding:5px 4px;gap:3px}.pg-arcade.playing #playPage .game-heading .game-title-centred h2{font-size:clamp(13px,4vw,18px)!important}.pg-arcade.playing #playPage .game-heading .game-heading-actions button{padding:4px 5px;min-height:32px}.pg-arcade.playing #playPage .game-heading #gameModeStatus{font-size:9px}}
+/* An unchanging picture grid avoids flickering as voice and feedback text changes. */
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .memory-grid{height:clamp(145px,calc(100dvh - 330px),420px)!important;max-width:min(100%,clamp(235px,calc((100dvh - 330px)*1.65),690px))!important;margin-inline:auto}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .item-prompt{height:clamp(50px,9dvh,68px);min-height:0!important;display:flex;align-items:center;justify-content:center;line-height:1.13;padding:4px 7px;overflow-wrap:anywhere;text-transform:none}
+.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .memory-status,.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .memory-voice{min-height:1.2em;line-height:1.2}
+.pg-arcade.playing #playPage[data-game=drop] .memory-grid{height:auto!important;max-width:750px!important;gap:5px}
+@media(max-width:480px){.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .memory-grid{height:clamp(120px,calc(100dvh - 300px),310px)!important;max-width:100%!important}.pg-arcade.playing #playPage:is([data-game=match],[data-game=food]) .item-prompt{font-size:clamp(13px,4vw,18px)}}
+
 `;

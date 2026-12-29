@@ -13,7 +13,7 @@ export default function FoodPage(){
     <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl sm:text-3xl font-bold text-[#643b1f]">Portuguese food & culture</h1><VoiceControls compact/></div>
     <p className="mt-2 text-sm sm:text-base">Discover the flavours of Portugal. Tap a dish to hear the European Portuguese pronunciation.</p>
     <div className="mt-4 flex flex-wrap gap-2">{(["start","smooth","sturdy"] as const).map(l=><button type="button" key={l} aria-pressed={level===l} onClick={()=>setLevel(l)} className={"min-h-11 rounded-xl px-4 text-sm font-bold "+(level===l?"bg-[#a94d22] text-white":"bg-white text-[#63381e] border border-[#cfa36d]")}>{l.toUpperCase()}</button>)}
-    <Link href={"/?gameLevel="+level+"#game-library"} className="ml-auto inline-flex items-center rounded-xl bg-[#167667] px-4 py-2 font-bold text-white">Games →</Link></div>
+    <Link href="/#game-library" className="ml-auto inline-flex items-center rounded-xl bg-[#167667] px-4 py-2 font-bold text-white">Games →</Link></div>
    </div>
    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
      {FOOD_ENTRIES.map((e,i)=>{const q=FOOD_QUESTIONS[level][i];return <article key={e.id} className="overflow-hidden rounded-2xl bg-white border border-[#efd1aa] shadow-sm">
