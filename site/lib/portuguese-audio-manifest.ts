@@ -41,28 +41,28 @@ export const portugueseAudioManifest: Record<string, { feminine: string; masculi
     "masculine": "/audio/pt-pt/masculine-4c2c7d04c92b2de2.mp3"
   },
   "um": {
-    "feminine": "/audio/pt-pt/feminine-6404004c67928594.mp3",
-    "masculine": "/audio/pt-pt/masculine-53a0c9add1be8293.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-289c90decf40c8ec.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-289c90decf40c8ec.mp3"
   },
   "dois": {
-    "feminine": "/audio/pt-pt/feminine-cb7d7af2b29f7208.mp3",
-    "masculine": "/audio/pt-pt/masculine-70825fad33e9155f.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-51a2ebe1a8d420ab.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-51a2ebe1a8d420ab.mp3"
   },
   "três": {
-    "feminine": "/audio/pt-pt/feminine-ab8b4fa54890e222.mp3",
-    "masculine": "/audio/pt-pt/masculine-9b26bc99b7d2fef9.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-9b24146c15fcabd8.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-9b24146c15fcabd8.mp3"
   },
   "quatro": {
-    "feminine": "/audio/pt-pt/feminine-98c33a3a969b2913.mp3",
-    "masculine": "/audio/pt-pt/masculine-f54d05a3f6e31112.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-d50a50e4611c8267.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-d50a50e4611c8267.mp3"
   },
   "cinco": {
-    "feminine": "/audio/pt-pt/feminine-1d3f8342ea659a60.mp3",
-    "masculine": "/audio/pt-pt/masculine-1e45b8d8c61774a5.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-216e1e3f8fed804b.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-216e1e3f8fed804b.mp3"
   },
   "seis": {
-    "feminine": "/audio/pt-pt/feminine-c2ced8353e18b3ae.mp3",
-    "masculine": "/audio/pt-pt/masculine-76051e455e442d06.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-061b38e441371bac.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-061b38e441371bac.mp3"
   },
   "sete": {
     "feminine": "/audio/pt-pt/feminine-57f12d8062b1bc0a.mp3",
@@ -193,8 +193,8 @@ export const portugueseAudioManifest: Record<string, { feminine: string; masculi
     "masculine": "/audio/pt-pt/masculine-0afb81bf40455843.mp3"
   },
   "Não faz mal": {
-    "feminine": "/audio/pt-pt/feminine-49128e26f237d460.mp3",
-    "masculine": "/audio/pt-pt/masculine-4285898b7f6ff8e3.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-422f1f26d0a8390a.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-422f1f26d0a8390a.mp3"
   },
   "Que horas são?": {
     "feminine": "/audio/pt-pt/feminine-745cca5b9be85314.mp3",
@@ -773,8 +773,8 @@ export const portugueseAudioManifest: Record<string, { feminine: string; masculi
     "masculine": "/audio/pt-pt/masculine-c1fa2a949ba9d9ae.mp3"
   },
   "laranja": {
-    "feminine": "/audio/pt-pt/feminine-c1fce38f86e77557.mp3",
-    "masculine": "/audio/pt-pt/masculine-6f5ed1f65bc95a5c.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-7595ad35b6d1dc21.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-7595ad35b6d1dc21.mp3"
   },
   "pastel": {
     "feminine": "/audio/pt-pt/feminine-fd3b150b680c2004.mp3",
@@ -1121,8 +1121,8 @@ export const portugueseAudioManifest: Record<string, { feminine: string; masculi
     "masculine": "/audio/pt-pt/masculine-4814076f1263ef4b.mp3"
   },
   "azul": {
-    "feminine": "/audio/pt-pt/feminine-c5b7a4065a1a56f7.mp3",
-    "masculine": "/audio/pt-pt/masculine-cb310961dda2e8f5.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-a4bd1d3a69aa0ea6.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-a4bd1d3a69aa0ea6.mp3"
   },
   "experimentar": {
     "feminine": "/audio/pt-pt/feminine-7f35bfba54a4da01.mp3",
@@ -1169,8 +1169,8 @@ export const portugueseAudioManifest: Record<string, { feminine: string; masculi
     "masculine": "/audio/pt-pt/masculine-0bd99a65e34b726d.mp3"
   },
   "Um": {
-    "feminine": "/audio/pt-pt/feminine-a8113c692a311a60.mp3",
-    "masculine": "/audio/pt-pt/masculine-541660692e5ffe2d.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-289c90decf40c8ec.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-289c90decf40c8ec.mp3"
   },
   "daqui": {
     "feminine": "/audio/pt-pt/feminine-943af1c12ba31974.mp3",
@@ -2311,5 +2311,29 @@ export const portugueseAudioManifest: Record<string, { feminine: string; masculi
   "O meu progresso": {
     "feminine": "/audio/pt-pt/feminine-6c8d3e7164cb1e18.mp3",
     "masculine": "/audio/pt-pt/masculine-ba65e474af4552bd.mp3"
+  },
+  "verde": {
+    "feminine": "/audio/pt-pt/natural-feminine-ec061fafb777f294.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-ec061fafb777f294.mp3"
+  },
+  "vermelho": {
+    "feminine": "/audio/pt-pt/natural-feminine-c89ca7a4cf3426e8.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-c89ca7a4cf3426e8.mp3"
+  },
+  "amarelo": {
+    "feminine": "/audio/pt-pt/natural-feminine-b2c30a22b8ed6884.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-b2c30a22b8ed6884.mp3"
+  },
+  "roxo": {
+    "feminine": "/audio/pt-pt/natural-feminine-4c4528caad8b9632.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-4c4528caad8b9632.mp3"
+  },
+  "não faz mal": {
+    "feminine": "/audio/pt-pt/natural-feminine-422f1f26d0a8390a.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-422f1f26d0a8390a.mp3"
+  },
+  "tente outra vez": {
+    "feminine": "/audio/pt-pt/natural-feminine-b36e9989fb1726c4.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-b36e9989fb1726c4.mp3"
   }
 };
