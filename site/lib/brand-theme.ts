@@ -801,4 +801,19 @@ export const PORTULGIZA_THEME_CSS = `
 #playPage[data-game=transport] .item-prompt{background:#fffaf0;color:#174660;border:2px solid #8ac4cc;font-weight:700;text-transform:none}
 #playPage[data-game=transport] .memory-card{background:#fcf8e9;border:2px solid #93bfc5;border-radius:14px}
 @media(max-width:540px){#playPage[data-game=calendar] .pg-calendar-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.pg-arcade.playing #playPage[data-game=calendar] .memory-grid{gap:5px!important}#playPage[data-game=calendar] .pg-calendar-choice{padding:4px}}
+
+/* An order ticket and illustrated service choices make the café a serving game. */
+.pg-arcade.playing #playPage[data-game=cafe] .quiz{background:linear-gradient(145deg,#fff4d7,#ffdf8c)!important}
+.pg-arcade.playing #playPage[data-game=cafe] .question-top{display:flex!important;align-items:center!important;justify-content:space-between!important}
+.pg-arcade.playing #playPage[data-game=cafe] #questionType{font:750 clamp(12px,1.1vw,16px)/1.1 "Trebuchet MS",sans-serif!important;color:#794b28!important;text-transform:none!important}
+.pg-arcade.playing #playPage[data-game=cafe] #question{background:#fffaf0!important;border:1px dashed #c58a53!important;border-radius:11px;padding:9px 8px!important;color:#183d4e!important;box-shadow:0 3px 0 #d39a5940!important}
+.pg-arcade.playing #playPage[data-game=cafe] .answer{display:grid!important;grid-template-columns:clamp(42px,5.5vw,66px) minmax(0,1fr)!important;align-items:center!important;justify-content:start!important;gap:10px!important;padding:5px 11px!important;text-align:left!important;min-height:54px!important;background:linear-gradient(135deg,#174b63,#163d54)!important}
+.pg-arcade.playing #playPage[data-game=cafe] .answer b{font:700 clamp(13px,1.3vw,19px)/1.15 "Trebuchet MS",sans-serif!important;color:#ffdf6b!important;text-align:left}
+.pg-arcade.playing #playPage[data-game=cafe] .pg-cafe-choice-visual{display:grid!important;place-items:center!important;width:100%!important;aspect-ratio:1!important;max-height:66px!important;min-width:0!important;border-radius:9px!important;background-color:#fff8e8!important;background-repeat:no-repeat!important;box-shadow:0 2px 3px #0b293866!important}
+.pg-arcade.playing #playPage[data-game=cafe] .pg-cafe-service-icon{font-size:clamp(23px,2.9vw,35px)!important}
+.pg-arcade.playing #playPage[data-game=cafe] .answer:not(:disabled):hover{transform:translateX(3px);border-color:#ffdd7f!important}
+.pg-arcade.playing #playPage[data-game=cafe] .answer.correct{background:#218160!important;box-shadow:0 3px 0 #166044!important}
+.pg-arcade.playing #playPage[data-game=cafe] .answer.wrong{background:#873d49!important;box-shadow:none!important;opacity:.8}
+.pg-arcade.playing #playPage[data-game=cafe] #feedback{min-height:1.3em!important;display:block!important;font:650 14px/1.15 "Trebuchet MS",sans-serif!important;color:#204d49!important}
+@media(max-width:719px){.pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:1fr!important;gap:4px!important}.pg-arcade.playing #playPage[data-game=cafe] .answer{grid-template-columns:37px minmax(0,1fr)!important;min-height:42px!important;gap:7px!important;padding:3px 7px!important}.pg-arcade.playing #playPage[data-game=cafe] .pg-cafe-choice-visual{max-height:36px!important}}
 `;
