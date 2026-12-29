@@ -106,3 +106,17 @@
 .home-learning-choices .pg-game-library-heading{margin-bottom:12px}
 .home-learning-choices .pg-game-library .home-arcade-game-tiles{gap:12px}
 @media(max-width:767px){.pg-home-hero{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:10px}.pg-home-hero .pg-hero-copy{padding:14px;gap:4px}.pg-home-hero h1{font-size:1.25rem}.pg-home-hero .pg-hero-art{display:none}.home-level-key{justify-content:center}.home-level-key dl{display:flex!important;gap:5px 10px;justify-content:center}.home-level-key dl>div{gap:3px}.home-learning-choices .learning-choice-panel{padding:12px!important}.home-learning-choices .pg-game-library .home-arcade-game-tiles{gap:9px}.home-learning-choices .pg-game-library .home-arcade-game-tile{padding:7px}}
+
+/* Owner shortcuts: each section title appears once, with the three level names only. */
+.pg-owner-dashboard{padding:clamp(12px,1.25vw,19px)!important;margin-bottom:18px!important}
+.pg-owner-dashboard .pg-owner-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pg-owner-heading h2{font-size:1.1rem;margin:0}
+.pg-owner-heading .pg-start-action{padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;font-size:.8rem;border-radius:8px}
+.pg-owner-dashboard p{font-size:.92rem;margin:5px 0 10px}
+.pg-owner-groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1000px}
+.pg-owner-group h3{font-size:.85rem;margin:0 0 5px;font-weight:800}
+.pg-owner-dashboard .pg-owner-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.pg-owner-dashboard .pg-owner-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;font-size:clamp(.76rem,1vw,.91rem);text-align:center;text-transform:uppercase;border-radius:8px}
+.pg-owner-dashboard .pg-owner-games a{background:var(--pg-games,#bdeee9)!important;color:#102a42!important}
+.pg-owner-dashboard .pg-owner-study a{background:var(--pg-study,#ffedb2)!important;color:#102a42!important}
+@media(max-width:650px){.pg-owner-groups{grid-template-columns:1fr;gap:8px}.pg-owner-heading h2{font-size:.95rem}.pg-owner-heading .pg-start-action{min-height:40px}.pg-owner-dashboard p{font-size:.85rem}}

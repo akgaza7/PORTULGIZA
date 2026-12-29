@@ -350,4 +350,18 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #pauseLeaveBtn[hidden]{display:none!important}
 .pg-arcade.playing #playPage[data-phase=paused] .game-screen{outline:1px solid #a7dfec}
 .pg-arcade.playing #playPage[data-phase=paused] .game-heading-actions{display:flex;gap:5px}
+
+/* Use the whole stage width, with real circular bubbles maintained by the renderer. */
+.pg-arcade.playing #playPage[data-game=bubble]:not([data-phase=ended]) .game-screen{width:100%;max-width:none;min-height:265px;max-height:720px;height:clamp(265px,calc(100dvh - 280px),720px);aspect-ratio:auto;justify-self:stretch;align-self:start;border-radius:10px}
+.pg-arcade.playing #playPage[data-game=bubble]:not([data-phase=ended]) #gameCanvas{object-fit:fill;width:100%;height:100%;position:absolute;inset:0}
+.pg-arcade.playing #playPage[data-game=bubble]:not([data-phase=ended]) .cabinet{grid-template-rows:auto auto minmax(0,1fr);gap:5px;padding:6px}
+.pg-arcade.playing #playPage[data-game=bubble] .quiz{gap:4px;padding:6px}
+.pg-arcade.playing #playPage[data-game=bubble] .question{gap:3px}
+.pg-arcade.playing #playPage[data-game=bubble] #question{font-size:clamp(18px,2vw,25px)}
+.pg-arcade.playing #playPage[data-game=bubble] .answers{max-width:none;gap:6px}
+.pg-arcade.playing #playPage[data-game=bubble] .answer{min-height:46px;padding:4px 8px;font-size:clamp(12px,1.3vw,16px)}
+.pg-arcade.playing #playPage[data-game=bubble] .bubble-answer-icon{width:34px;height:34px;flex-basis:34px}
+.pg-arcade.playing #playPage[data-game=bubble] .controls,.pg-arcade.playing #playPage[data-game=cafe] .controls{display:none}
+.pg-arcade.playing .game-instructions{font-size:clamp(11px,1.1vw,14px);line-height:1.25;padding:1px 3px}
+@media(max-width:600px){.pg-arcade.playing #playPage[data-game=bubble] .answers{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pg-arcade.playing #playPage[data-game=bubble] .answer{display:flex;flex-direction:column;text-align:center;justify-content:center;min-height:54px;padding:4px 3px;font-size:11px;gap:2px;line-height:1.2}.pg-arcade.playing #playPage[data-game=bubble] .bubble-answer-icon{width:26px;height:26px;flex-basis:26px}.pg-arcade.playing #playPage[data-game=bubble] .game-screen{min-height:265px}}
 `;
