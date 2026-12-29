@@ -33,7 +33,7 @@ export function PortugueseVoiceLayer() {
       const copy=element.cloneNode(true) as HTMLElement;
       copy.querySelectorAll("[aria-hidden=true], svg").forEach(node=>node.remove());
       const text = copy.textContent?.replace(/[🔊🔈🔉🔇]/gu,"").trim();
-      let selectedGender=voiceGender;
+      let selectedGender: "masculine" | "feminine" = voiceGender;
       try { if(localStorage.getItem("portulgiza-voice-gender"))selectedGender=getPortugueseVoiceGender(); } catch {}
       if (text) speakEuropeanPortuguese(text, { voiceGender:selectedGender });
     };

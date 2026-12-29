@@ -773,4 +773,12 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=blue]{background-position:0% 100%!important}
 .pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=green]{background-position:50% 100%!important}
 .pg-arcade.playing #playPage[data-game=drop] .pg-colour-chip[data-hue=silver]{background-position:100% 100%!important}
+
+/* The waiting token sits in a separate launch bay, not over a column. */
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-grid{gap:clamp(13px,2.5vh,28px)!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-tray{min-height:clamp(74px,10vh,105px)!important;padding:6px 0!important;box-sizing:border-box}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-tray:not([data-kind=sentence]){justify-content:flex-start!important;padding-left:56%!important}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-active{display:grid;place-items:center;padding:7px 13px;background:#fff9;border:2px solid #fff;border-radius:18px;box-shadow:0 5px 14px #1d5e8d28}
+.pg-arcade.playing #playPage[data-game=drop] .pg-drop-tray[data-kind=sentence]{justify-content:center!important}
+@media(max-width:719px){.pg-arcade.playing #playPage[data-game=drop] .pg-drop-grid{gap:10px!important}.pg-arcade.playing #playPage[data-game=drop] .pg-drop-tray{min-height:64px!important}.pg-arcade.playing #playPage[data-game=drop] .pg-drop-active{padding:4px 7px}}
 `;

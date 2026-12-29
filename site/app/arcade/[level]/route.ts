@@ -46,7 +46,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if(request.nextUrl.searchParams.get("view")==="progress") return NextResponse.redirect(new URL("/dashboard",request.url),{headers:noStore});
   const accountKey = createHash("sha256").update("portulgiza-arcade-v2:" + access.userId + (access.testOnly?":owner-test":"")).digest("hex").slice(0, 24);
   const norm = (text: string) => text.trim().normalize("NFC").toLocaleLowerCase("pt-PT").replace(/[.!?…,;:]+$/u, "").replace(/\s+/g, " ");
-  const allowedVoiceTexts = new Set<string>(["Tente outra vez."]);
+  const allowedVoiceTexts = new Set<string>(["Tente outra vez.","Não faz mal"]);
   for (const row of [...ARCADE_QUESTIONS[level], ...CAFE_QUESTIONS[level], ...MEMORY_QUESTIONS[level], ...ITEM_MATCH_QUESTIONS[level], ...WORD_BUILDER_QUESTIONS[level], ...FOOD_QUESTIONS[level], ...DROP_QUESTIONS[level]]) {
     if ("pt" in row && typeof row.pt === "string") allowedVoiceTexts.add(row.pt);
   }
