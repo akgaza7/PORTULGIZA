@@ -977,8 +977,8 @@ export const portugueseAudioManifest: Record<string, { feminine: string; masculi
     "masculine": "/audio/pt-pt/masculine-797f8fca3da96f0d.mp3"
   },
   "segunda-feira": {
-    "feminine": "/audio/pt-pt/feminine-ef8c3dcbc827afce.mp3",
-    "masculine": "/audio/pt-pt/masculine-39e7b314d5bf63c7.mp3"
+    "feminine": "/audio/pt-pt/natural-feminine-80ad11ffa6b15ba9.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-80ad11ffa6b15ba9.mp3"
   },
   "Amanhã": {
     "feminine": "/audio/pt-pt/feminine-3179b36530c7cc4e.mp3",
@@ -2335,5 +2335,77 @@ export const portugueseAudioManifest: Record<string, { feminine: string; masculi
   "tente outra vez": {
     "feminine": "/audio/pt-pt/natural-feminine-b36e9989fb1726c4.mp3",
     "masculine": "/audio/pt-pt/natural-masculine-b36e9989fb1726c4.mp3"
+  },
+  "terça-feira": {
+    "feminine": "/audio/pt-pt/natural-feminine-b2b6f80a93c80adf.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-b2b6f80a93c80adf.mp3"
+  },
+  "quarta-feira": {
+    "feminine": "/audio/pt-pt/natural-feminine-3e6931a9eda045c1.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-3e6931a9eda045c1.mp3"
+  },
+  "quinta-feira": {
+    "feminine": "/audio/pt-pt/natural-feminine-708f0a8e7b2f8472.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-708f0a8e7b2f8472.mp3"
+  },
+  "sexta-feira": {
+    "feminine": "/audio/pt-pt/natural-feminine-edefa6e76832ee3d.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-edefa6e76832ee3d.mp3"
+  },
+  "sábado": {
+    "feminine": "/audio/pt-pt/natural-feminine-04bc66d1db77f0ba.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-04bc66d1db77f0ba.mp3"
+  },
+  "domingo": {
+    "feminine": "/audio/pt-pt/natural-feminine-7800630f3def1ccd.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-7800630f3def1ccd.mp3"
+  },
+  "janeiro": {
+    "feminine": "/audio/pt-pt/natural-feminine-908066daa8bdbe1a.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-908066daa8bdbe1a.mp3"
+  },
+  "fevereiro": {
+    "feminine": "/audio/pt-pt/natural-feminine-f3621ffd540a20be.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-f3621ffd540a20be.mp3"
+  },
+  "março": {
+    "feminine": "/audio/pt-pt/natural-feminine-bf6476c02143e66d.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-bf6476c02143e66d.mp3"
+  },
+  "abril": {
+    "feminine": "/audio/pt-pt/natural-feminine-d6c025ab87684015.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-d6c025ab87684015.mp3"
+  },
+  "maio": {
+    "feminine": "/audio/pt-pt/natural-feminine-334fa3ef88b581ba.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-334fa3ef88b581ba.mp3"
+  },
+  "junho": {
+    "feminine": "/audio/pt-pt/natural-feminine-1c21c4817ad8ac02.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-1c21c4817ad8ac02.mp3"
+  },
+  "julho": {
+    "feminine": "/audio/pt-pt/natural-feminine-4348e4d162a4418c.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-4348e4d162a4418c.mp3"
+  },
+  "agosto": {
+    "feminine": "/audio/pt-pt/natural-feminine-bd9ed22b98e52113.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-bd9ed22b98e52113.mp3"
+  },
+  "setembro": {
+    "feminine": "/audio/pt-pt/natural-feminine-6606858d4909fe33.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-6606858d4909fe33.mp3"
+  },
+  "outubro": {
+    "feminine": "/audio/pt-pt/natural-feminine-0d8379937a2bf759.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-0d8379937a2bf759.mp3"
+  },
+  "novembro": {
+    "feminine": "/audio/pt-pt/natural-feminine-b3e9c3eaaa561c29.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-b3e9c3eaaa561c29.mp3"
+  },
+  "dezembro": {
+    "feminine": "/audio/pt-pt/natural-feminine-575bb429408c1233.mp3",
+    "masculine": "/audio/pt-pt/natural-masculine-575bb429408c1233.mp3"
   }
 };

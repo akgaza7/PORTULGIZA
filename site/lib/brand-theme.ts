@@ -879,4 +879,40 @@ export const PORTULGIZA_THEME_CSS = `
 .pg-sentence-slot .pg-drop-token{width:100%;font-size:clamp(10px,1.7vw,16px)}
 @media(max-width:719px){.pg-jars{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 7px}.pg-jars[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:300px}.pg-jar-vessel{height:clamp(105px,18vh,160px)}.pg-jar-pile{gap:2px}.pg-jar-pile .pg-colour-chip{width:clamp(25px,9vw,35px)!important;height:clamp(25px,9vw,35px)!important;flex-basis:clamp(25px,9vw,35px)!important}.pg-jar-label{font-size:12px;min-height:30px;padding:6px 2px}.pg-jar-active{min-height:65px!important}.pg-jar-game{padding-bottom:3px!important}}
 @media(prefers-reduced-motion:reduce){.pg-jar,.pg-jar-active{transition:none!important}}
+
+/* Calendar Quest: learn the full week or year, then gradually fill missing words. */
+.pg-arcade.playing #playPage[data-game=calendar] #screen{min-height:0!important;height:auto!important;aspect-ratio:auto!important;overflow:visible;background:radial-gradient(ellipse at 15% 5%,#fff9e8,#ffe3a2 80%);padding:clamp(9px,1.6vw,24px)}
+.pg-arcade.playing #playPage[data-game=calendar] .memory-board{width:100%;max-width:1320px!important;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:0}
+.pg-arcade.playing #playPage[data-game=calendar] .pressure,.pg-arcade.playing #playPage[data-game=calendar] .pg-header-lives,.pg-arcade.playing #playPage[data-game=calendar] .memory-toolbar,.pg-arcade.playing #playPage[data-game=calendar] #memoryPrompt,.pg-arcade.playing #playPage[data-game=calendar] #gameInstructions,.pg-arcade.playing #playPage[data-game=calendar] #itemDirectionSlot{display:none!important}
+.pg-arcade.playing #playPage[data-game=calendar] .memory-grid.pg-week-grid{display:flex!important;flex-direction:column;align-items:stretch;justify-content:start;width:100%!important;max-width:1320px!important;height:auto!important;min-height:0;gap:clamp(12px,1.6vw,24px)!important;margin:0}
+.pg-calendar-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pg-calendar-tab{min-height:48px;padding:10px 24px;border:2px solid #92adae;border-radius:12px;background:#fff9eb;color:#194862;font-family:inherit;font-size:clamp(15px,1.5vw,21px);font-weight:800;line-height:1.15;cursor:pointer;text-align:center}
+.pg-calendar-tab[aria-pressed=true]{background:#154e70;color:#fff9db;border-color:#f3c64d;box-shadow:0 0 0 3px #f2c74f70,0 3px 0 #0c354c}
+.pg-calendar-instruction{margin:0;color:#163e51;text-align:center;font-size:clamp(14px,1.45vw,20px);font-weight:650;line-height:1.35;text-transform:none}
+.pg-week-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,.7vw,12px);width:100%;align-items:stretch}
+.pg-week-grid[data-activity=months] .pg-week-board{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pg-week-day{min-width:0;display:flex;flex-direction:column;border:1px solid #8ba6ae;border-radius:12px;overflow:hidden;background:#fffaf0;box-shadow:0 3px 0 #ba9b6160}
+.pg-week-en{display:flex;justify-content:center;align-items:center;text-align:center;min-height:44px;padding:9px 3px;background:#174e70;color:#fff8e7;font-size:clamp(11px,1.28vw,18px);font-weight:850;letter-spacing:.005em;line-height:1.1;overflow-wrap:normal}
+.pg-week-slot{min-height:clamp(68px,9.4vh,112px);height:100%;margin:7px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:2px dashed #a3b8b6;background:#f8f2dd;color:#164d48;font-size:clamp(12px,1.45vw,21px);font-weight:800;line-height:1.15;text-transform:none;white-space:normal;overflow-wrap:normal;hyphens:manual;cursor:pointer;padding:5px 1px;box-sizing:border-box;min-width:0}
+.pg-week-slot[data-state=filled]{background:#c9f1de;border:2px solid #269b84;box-shadow:inset 0 2px 0 #fff7}
+.pg-week-slot[data-state=next]{border:3px dashed #b37014;background:#fff1ad;box-shadow:0 0 0 2px #ffd96166}
+.pg-week-slot:not(:disabled):hover,.pg-week-tile:not(:disabled):hover{outline:2px solid #17a28b;outline-offset:2px}
+.pg-week-slot:focus-visible,.pg-week-tile:focus-visible,.pg-calendar-tab:focus-visible,.pg-week-next:focus-visible,.pg-week-repeat:focus-visible{outline:3px solid #1e7197!important;outline-offset:3px}
+.pg-week-tray{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;min-height:66px;padding:12px;background:#fffaf0ad;border:2px solid #e0be72;border-radius:15px}
+.pg-week-tile{min-height:48px;padding:10px 16px;background:#175575;color:#fff9df;border:2px solid #0b405f;box-shadow:0 4px 0 #092e47;border-radius:11px;font-size:clamp(14px,1.7vw,21px);font-weight:800;line-height:1.1;cursor:grab;text-transform:none;touch-action:manipulation}
+.pg-week-tile[aria-pressed=true]{background:#ffdc6a;color:#173e51;border-color:#a97118;box-shadow:0 0 0 3px #cda43d88,0 3px 0 #a77824}
+.pg-week-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.pg-week-next,.pg-week-repeat{min-height:50px;min-width:175px;padding:11px 26px;border-radius:11px;border:2px solid #d3a52d;background:#ffdf6b;color:#16384b;font-size:clamp(16px,1.6vw,21px);font-weight:850;line-height:1.2;cursor:pointer;box-shadow:0 4px 0 #be9635;text-transform:none}
+.pg-week-repeat{background:#d7f4eb;border-color:#4b9e97;box-shadow:0 4px 0 #4b9e97}
+.pg-week-next:disabled,.pg-week-repeat:disabled{opacity:.46;cursor:not-allowed;box-shadow:none}
+.pg-arcade.playing #playPage[data-game=calendar] .memory-status{color:#153f4c;font-size:clamp(14px,1.4vw,19px);line-height:1.35;text-align:center;min-height:1.3em;margin:0;font-weight:700}
+.pg-calendar-pass{font-size:clamp(16px,1.8vw,22px);color:#ffdb77;font-weight:800;text-align:center;margin:10px 0}
+.pg-calendar-pass[data-passed=true]{color:#7bf0bc}
+.pg-calendar-other{display:block;margin:12px auto 0;color:#143c51;background:#d5f3e9;font-weight:800;padding:12px 20px;border-radius:10px}
+@media(max-width:1000px){.pg-week-board,.pg-week-grid[data-activity=months] .pg-week-board{grid-template-columns:repeat(4,minmax(0,1fr))}.pg-week-en{font-size:clamp(12px,1.8vw,18px)}.pg-week-slot{font-size:clamp(14px,2.1vw,20px);min-height:65px}}
+@media(max-width:600px){.pg-week-board,.pg-week-grid[data-activity=months] .pg-week-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pg-week-en{font-size:14px;min-height:38px;padding:6px 2px}.pg-week-slot{min-height:55px;margin:5px;font-size:17px}.pg-calendar-tabs{gap:6px;flex-wrap:nowrap}.pg-calendar-tab{flex:1;min-width:0;padding:8px 6px;font-size:14px;min-height:46px}.pg-week-tile{font-size:15px;padding:8px 12px;min-height:44px}.pg-week-tray{gap:7px;padding:8px}.pg-week-actions{gap:9px}.pg-week-next,.pg-week-repeat{width:auto;min-width:145px;font-size:16px;padding:10px 14px}}
+
+.pg-arcade.playing #playPage[data-game=calendar][data-phase=ended] #memoryBoard{display:none!important}
+.pg-arcade.playing #playPage[data-game=calendar][data-phase=ended] #gameOverlay{position:relative!important;inset:auto!important;height:auto!important;min-height:415px;width:100%;max-height:none;overflow:visible;border-radius:14px;padding:12px;box-sizing:border-box}
+@media(max-width:600px){.pg-arcade.playing #playPage[data-game=calendar][data-phase=ended] #gameOverlay{min-height:430px;padding:6px}}
 `;
