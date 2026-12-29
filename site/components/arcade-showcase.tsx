@@ -94,7 +94,7 @@ function MatchItemSample({level,onPlaying}:{level:keyof typeof previews;onPlayin
     setDeck(items);setIndex(0);setScore(0);setPhase("playing");onPlaying(true);prepare(items[0]);
   };
   const choose=(scene:ItemScene)=>{
-    if(phase!=="playing"||locked.current||speaking.current||wrong.includes(scene.id))return;
+    if(phase!=="playing"||locked.current||wrong.includes(scene.id))return;
     const q=deck[index];
     if(q.scene.id!==scene.id){setWrong(old=>[...old,scene.id]);setMessage("TENTE OUTRA VEZ — TRY ANOTHER PICTURE.");say("Tente outra vez.");return}
     locked.current=true;setCorrect(scene.id);setScore(n=>n+1);setMessage("✓ MUITO BEM!");
