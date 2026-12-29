@@ -241,8 +241,9 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
   const samples = (level==="smooth"?[0,2,10]:[0,6,16]).map(i=>ITEM_MATCH_QUESTIONS[level][i]);
   const [phase,setPhase]=useState<"ready"|"playing"|"complete">("ready");
   const [index,setIndex]=useState(0),[score,setScore]=useState(0);
-  const [tiles,setTiles]=useState<string[]>([]),[selected,setSelected]=useState<number[]>([]);
-  const [hint,setHint]=useState<number|null>(null),[message,setMessage]=useState("");
+  const [typed,setTyped]=useState("");
+  const input=useRef<HTMLInputElement>(null);
+  const [message,setMessage]=useState("");
   const [correct,setCorrect]=useState(false);
   const locked=useRef(false),generation=useRef(0);
   const pending=useRef<ReturnType<typeof setTimeout>|null>(null),timeout=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -256,42 +257,35 @@ function WordBuilderSample({level,onPlaying}:{level:keyof typeof previews;onPlay
     timeout.current=setTimeout(()=>{stopPortugueseVoice();finish()},Math.min(20000,Math.max(6500,text.length*115+2200)));
     if(!speakEuropeanPortuguese(text,{onEnd:finish,onError:finish}))finish();
   };
-  const tokens=(pt:string)=>pt.normalize("NFC").toLocaleUpperCase("pt-PT").trim().split(/\s+/);
+  const normal=(text:string)=>text.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase("pt-PT").replace(/[.!?…,;:]+$/u,"").replace(/[^\p{L}\p{N}\s'-]/gu," ").replace(/\s+/g," ").trim();
   const prepare=(i:number)=>{
-    const source=samples[i],ordered=tokens(source.pt),shuffled=shuffleItems(ordered);
-    if(shuffled.every((t,j)=>t===ordered[j])){const j=shuffled.findIndex(t=>t!==shuffled[0]);if(j>0)[shuffled[0],shuffled[j]]=[shuffled[j],shuffled[0]];}
-    locked.current=false;setIndex(i);setTiles(shuffled);setSelected([]);setHint(null);setCorrect(false);setMessage("LISTEN, THEN ARRANGE THE PORTUGUESE WORDS.");say(source.pt);
+    locked.current=false;setIndex(i);setTyped("");setCorrect(false);setMessage("LISTEN, TYPE THE PORTUGUESE SENTENCE AND PRESS ENTER.");say(samples[i].pt);
   };
+  useEffect(()=>{if(phase==="playing"&&!correct)input.current?.focus({preventScroll:true})},[phase,index,correct]);
   const start=()=>{cancel();setScore(0);setPhase("playing");onPlaying(true);prepare(0)};
   const reset=()=>{cancel();locked.current=false;setPhase("ready");setScore(0);onPlaying(false)};
-  const q=samples[index],ordered=tokens(q.pt);
-  const choose=(i:number)=>{
-    if(phase!=="playing"||locked.current||selected.includes(i)||selected.length>=ordered.length)return;
-    const next=[...selected,i];setSelected(next);setHint(null);
-    if(next.length!==ordered.length){setMessage("CHOOSE THE NEXT WORD.");return}
-    if(!next.every((tile,j)=>tiles[tile]===ordered[j])){setMessage("TENTE OUTRA VEZ — TRY AGAIN. USE UNDO, CLEAR OR HINT.");say("Tente outra vez.");return}
-    locked.current=true;setCorrect(true);setScore(n=>n+1);setMessage("✓ MUITO BEM!");
+  const q=samples[index];
+  const check=()=>{
+    if(phase!=="playing"||locked.current||!typed.trim())return;
+    if(normal(typed)!==normal(q.pt)){setMessage("TENTE OUTRA VEZ — TRY AGAIN.");say("Tente outra vez.");input.current?.focus({preventScroll:true});return}
+    locked.current=true;setCorrect(true);setTyped(q.pt);setScore(n=>n+1);setMessage("✓ MUITO BEM!");
     say(q.pt,()=>{pending.current=setTimeout(()=>{pending.current=null;if(index+1===samples.length){setPhase("complete");onPlaying(false);setMessage("MUITO BEM! PREVIEW COMPLETE. THIS SCORE IS NOT SAVED.")}else prepare(index+1)},1200)});
   };
-  const showHint=()=>{if(locked.current)return;let n=0;while(n<selected.length&&tiles[selected[n]]===ordered[n])n++;const prefix=selected.slice(0,n);setSelected(prefix);setHint(tiles.findIndex((t,i)=>t===ordered[n]&&!prefix.includes(i)));setMessage("HINT: CHOOSE "+ordered[n]+".")};
-  const row:React.CSSProperties={display:"flex",flexWrap:"wrap",gap:8,justifyContent:"center",margin:"14px 0"};
-  const tileStyle:React.CSSProperties={minHeight:46,padding:"10px 13px",background:"var(--pg-language-pt,#83d3ff)",color:"#10182a",fontWeight:850,borderRadius:8,border:"2px solid #bce2f3",fontSize:16};
-  return <div className="arcade-taster" aria-label="Word Builder free preview" data-portuguese-voice-managed="true">
+  const showHint=()=>{if(locked.current)return;let n=0;while(n<typed.length&&n<q.pt.length&&normal(typed[n])===normal(q.pt[n]))n++;setTyped(q.pt.slice(0,Math.min(q.pt.length,n+1)));setMessage("HINT: KEEP TYPING.");input.current?.focus({preventScroll:true})};
+  return <div className="arcade-taster pg-builder-preview" aria-label="Word Builder free preview" data-portuguese-voice-managed="true">
     <div className="arcade-taster-heading"><h3>WORD BUILDER</h3><span>FREE PREVIEW</span></div>
     <div className="arcade-taster-hud"><span>SCORE <strong>{score}/{samples.length}</strong></span></div>
     {phase==="ready"?<>
       <p className="pg-item-preview-prompt">READY TO LEARN?</p><button className="arcade-taster-primary pg-start-action" onClick={start}>START GAME</button>
-      <div style={row} aria-hidden="true">{["PORTUGUÊS","APRENDER"].map(t=><span style={tileStyle} key={t}>{t}</span>)}</div>
-      <p>LISTEN AND PUT THE PORTUGUESE WORDS IN ORDER.</p>
+      <p>LISTEN AND TYPE THE PORTUGUESE SENTENCE.</p>
     </>:phase==="complete"?<>
       <p className="arcade-taster-status" role="status">{message}</p><button className="arcade-taster-primary pg-start-action" onClick={reset}>PLAY AGAIN</button>
     </>:<>
-      <p style={{background:"var(--pg-language-en,#ffd7a8)",borderRadius:10,color:"#10182a",padding:12,fontSize:20,fontWeight:850,textAlign:"center"}} lang="en-GB">{q.answer.toUpperCase()}</p>
+      <p className="pg-builder-clue" lang="en-GB">{q.answer.toUpperCase()}</p>
       <button type="button" className="arcade-taster-forfeit" disabled={correct} onClick={()=>say(q.pt)}>🔊 REPLAY</button>
-      <div style={{...row,border:"2px dashed #7895ad",borderRadius:10,padding:12}} aria-live="polite" lang="pt-PT" aria-label="Your Portuguese sentence">{ordered.map((_,i)=><span key={i} style={{...tileStyle,background:i<selected.length?tileStyle.background:"#26394e",color:i<selected.length?"#10182a":"white",minWidth:40}}>{i<selected.length?tiles[selected[i]]:"—"}</span>)}</div>
-      <div style={row} role="group" aria-label="Portuguese word tiles">{tiles.map((t,i)=><button key={i} type="button" style={{...tileStyle,visibility:selected.includes(i)?"hidden":"visible",outline:hint===i?"3px dashed #ffe1a0":undefined}} lang="pt-PT" disabled={correct||selected.includes(i)||selected.length===ordered.length} onClick={()=>choose(i)}>{t}</button>)}</div>
+      <form className="pg-builder-form" onSubmit={e=>{e.preventDefault();check()}}><input ref={input} className="pg-builder-input" type="text" value={typed} lang="pt-PT" aria-label="Type the Portuguese answer" placeholder="TYPE YOUR ANSWER HERE" autoComplete="off" spellCheck={false} disabled={correct} onChange={e=>setTyped(e.target.value)}/><button type="submit" className="arcade-taster-primary pg-start-action" disabled={correct||!typed.trim()}>CHECK ANSWER</button></form>
       <p role="status" className="arcade-taster-status">{message}</p>
-      <div style={row}><button type="button" className="arcade-taster-forfeit" disabled={correct} onClick={showHint}>HINT</button><button type="button" className="arcade-taster-forfeit" disabled={correct||!selected.length} onClick={()=>{setSelected(selected.slice(0,-1));setHint(null);setMessage("CHOOSE ANOTHER WORD.")}}>UNDO</button><button type="button" className="arcade-taster-forfeit" disabled={correct||!selected.length} onClick={()=>{setSelected([]);setHint(null);setMessage("TRY THE WORDS AGAIN.")}}>CLEAR</button></div>
+      <div className="pg-builder-actions"><button type="button" className="arcade-taster-forfeit" disabled={correct} onClick={showHint}>HINT</button><button type="button" className="arcade-taster-forfeit" disabled={correct||!typed.length} onClick={()=>{setTyped("");input.current?.focus({preventScroll:true})}}>CLEAR</button></div>
       <button type="button" className="arcade-taster-forfeit" onClick={reset}>FORFEIT PREVIEW</button>
     </>}
   </div>;

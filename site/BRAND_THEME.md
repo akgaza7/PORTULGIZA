@@ -107,3 +107,10 @@ Retain the stable internal game id `maze` to preserve existing rounds, analytics
 - Study selection stays on the shared yellow surface with subtle row separators; proficiency uses clearly labelled meter bars rather than decorative charts.
 - Use the same visual treatment across all seven game cabinets and the yellow leave confirmation. Free previews explicitly do not record results.
 - Responsive play: keep the logo, community image and all menu controls in a compact header on small screens; suppress only repeated instructions during active/paused play (retain them before starting), never hide answers or replay/feedback. Six images use 3×2, ten invaders use compact 3-column phone formation, Cat Dash adapts to available height. Long sentences and unusually short/zoomed displays retain natural scrolling rather than clipping or shrinking type.
+
+
+## Preview refinement — Study, games and speech
+- Compact STUDY index: 30px heading, 16–17px links, 48px targets, 24px column spacing; mobile one-column.
+- WORD BUILDER uses typed answers, 25 questions per level; START words, SMOOTH/STURDY sentences. Check with Enter. Accept equivalent case, punctuation and accentless input; show the exact Portuguese spelling on success. Continue automatically, retain scoring, audio, hint, pause, access and progress.
+- Voice selection: shared local male/female preference, existing recorded Portuguese voices when available; fallback to compatible native Portuguese voices. Character-specific Study voice assignments still take priority.
+- Play panels use layered blues, pale clear question areas for picture/word exercises, glow on success, and reduced-motion support. Maintain the real 900×520 desktop artwork aspect ratio; mobile can scroll where long sentences require it.

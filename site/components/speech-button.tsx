@@ -16,6 +16,10 @@ type SpeechHandlers = {
 const feminineVoiceNames = ["helia", "joana", "raquel", "fernanda", "ines", "inês", "maria", "catarina", "luciana", "francisca", "female", "mulher"];
 const masculineVoiceNames = ["duarte", "joaquim", "jorge", "joao", "joão", "tiago", "antonio", "antónio", "ricardo", "cristiano", "male", "homem"];
 let activeAudio: HTMLAudioElement | null = null;
+let reusableAudio: HTMLAudioElement | null = null;
+let activeUtterance: SpeechSynthesisUtterance | null = null;
+export function getPortugueseVoiceGender(): PortugueseVoiceGender { try { return localStorage.getItem("portulgiza-voice-gender") === "masculine" ? "masculine" : "feminine"; } catch { return "feminine"; } }
+export function setPortugueseVoiceGender(gender: PortugueseVoiceGender) { try { localStorage.setItem("portulgiza-voice-gender", gender); } catch {} }
 let playbackGeneration = 0;
 let pendingVoiceCleanup: (() => void) | null = null;
 let normalizedAudioManifest: Map<string, (typeof portugueseAudioManifest)[string]> | null = null;
@@ -34,7 +38,7 @@ export function resolvePortugueseVoiceGender(text: string, voiceGender?: Portugu
   // character voice; the lesson still correctly teaches dia as masculine.
   if (/\bbom dia\b/u.test(normalizePortugueseText(text))) return "feminine";
 
-  return voiceGender ?? "feminine";
+  return voiceGender ?? getPortugueseVoiceGender();
 }
 
 function findRecordedAudio(text: string, gender: PortugueseVoiceGender) {
@@ -71,8 +75,9 @@ export function stopPortugueseVoice() {
   playbackGeneration++;
   pendingVoiceCleanup?.();
   pendingVoiceCleanup = null;
-  activeAudio?.pause();
+  if (activeAudio) { activeAudio.onended = activeAudio.onerror = activeAudio.onplay = null; activeAudio.pause(); }
   activeAudio = null;
+  activeUtterance = null;
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 
@@ -106,6 +111,7 @@ export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers =
       return false;
     }
     const utterance = new SpeechSynthesisUtterance(text);
+    activeUtterance = utterance;
     utterance.lang = "pt-PT";
     utterance.rate = handlers.rate ?? 0.9;
     utterance.onstart = start;
@@ -140,7 +146,8 @@ export function speakEuropeanPortuguese(text: string, handlers: SpeechHandlers =
 
   const recordedAudio = portugueseAudioManifest[text]?.[gender] ?? findRecordedAudio(text, gender);
   if (recordedAudio) {
-    const audio = new Audio(recordedAudio);
+    const audio = reusableAudio ?? (reusableAudio = new Audio());
+    audio.src = recordedAudio;
     activeAudio = audio;
     audio.preload = "auto";
     audio.onplay = start;

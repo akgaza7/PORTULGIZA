@@ -6,6 +6,7 @@ import { CAFE_QUESTIONS } from "@/lib/cafe-content";
 import { ITEM_MATCH_QUESTIONS, ITEM_MATCH_RETRY_AUDIO } from "@/lib/item-match-content";
 import { MEMORY_QUESTIONS } from "@/lib/memory-content";
 import { WORD_BUILDER_QUESTIONS } from "@/lib/word-builder-content";
+import { portugueseAudioManifest } from "@/lib/portuguese-audio-manifest";
 import { ARCADE_HTML } from "@/lib/arcade-html";
 import { PORTULGIZA_THEME_CSS } from "@/lib/brand-theme";
 
@@ -42,8 +43,15 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   if (request.nextUrl.searchParams.has("access")) return NextResponse.json({ allowed: true }, { headers: noStore });
   if(request.nextUrl.searchParams.get("view")==="progress") return NextResponse.redirect(new URL("/dashboard",request.url),{headers:noStore});
   const accountKey = createHash("sha256").update("portulgiza-arcade-v2:" + access.userId + (access.testOnly?":owner-test":"")).digest("hex").slice(0, 24);
+  const norm = (text: string) => text.trim().normalize("NFC").toLocaleLowerCase("pt-PT").replace(/[.!?…,;:]+$/u, "").replace(/\s+/g, " ");
+  const allowedVoiceTexts = new Set<string>(["Tente outra vez."]);
+  for (const row of [...ARCADE_QUESTIONS[level], ...CAFE_QUESTIONS[level], ...MEMORY_QUESTIONS[level], ...ITEM_MATCH_QUESTIONS[level], ...WORD_BUILDER_QUESTIONS[level]]) {
+    if ("pt" in row && typeof row.pt === "string") allowedVoiceTexts.add(row.pt);
+  }
+  const allowedVoiceKeys = new Set([...allowedVoiceTexts].map(norm));
+  const voiceRecordings = Object.fromEntries(Object.entries(portugueseAudioManifest).filter(([word]) => allowedVoiceKeys.has(norm(word))).map(([word, recordings]) => [norm(word), recordings]));
   // Only the authenticated learner's permitted question bank is included in this response.
-  const data = JSON.stringify({ config: { level, accountKey, itemRetryAudio:ITEM_MATCH_RETRY_AUDIO, backHref: backLinks[level], accessHref: "/arcade/" + level + "?access=1", ownerAccess:access.ownerAccess, testOnly:access.testOnly, ...(!access.testOnly?{progressHref:"/api/arcade/progress?level="+level}:{}) }, questions: { [level]: ARCADE_QUESTIONS[level] }, cafeQuestions: { [level]: CAFE_QUESTIONS[level] }, memoryQuestions: { [level]: MEMORY_QUESTIONS[level] }, itemQuestions: { [level]: ITEM_MATCH_QUESTIONS[level] }, builderQuestions: { [level]: WORD_BUILDER_QUESTIONS[level] } }).replace(/</g, "\\u003c");
+  const data = JSON.stringify({ config: { level, accountKey, voiceRecordings, itemRetryAudio:ITEM_MATCH_RETRY_AUDIO, backHref: backLinks[level], accessHref: "/arcade/" + level + "?access=1", ownerAccess:access.ownerAccess, testOnly:access.testOnly, ...(!access.testOnly?{progressHref:"/api/arcade/progress?level="+level}:{}) }, questions: { [level]: ARCADE_QUESTIONS[level] }, cafeQuestions: { [level]: CAFE_QUESTIONS[level] }, memoryQuestions: { [level]: MEMORY_QUESTIONS[level] }, itemQuestions: { [level]: ITEM_MATCH_QUESTIONS[level] }, builderQuestions: { [level]: WORD_BUILDER_QUESTIONS[level] } }).replace(/</g, "\\u003c");
   const configScript = "const arcadeData=" + data + ";window.PORTULGIZA_ARCADE_CONFIG=arcadeData.config;window.ARCADE_QUESTIONS=arcadeData.questions;window.CAFE_QUESTIONS=arcadeData.cafeQuestions;window.MEMORY_QUESTIONS=arcadeData.memoryQuestions;window.ITEM_MATCH_QUESTIONS=arcadeData.itemQuestions;window.WORD_BUILDER_QUESTIONS=arcadeData.builderQuestions;";
   return new NextResponse(ARCADE_HTML.replace("</style>", () => "</style><style>" + PORTULGIZA_THEME_CSS + "</style>").replace("/* PORTULGIZA_ARCADE_CONFIG */", () => configScript), {
     headers: {

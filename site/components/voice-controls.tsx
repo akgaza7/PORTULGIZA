@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { stopPortugueseVoice } from "@/components/speech-button";
+import { stopPortugueseVoice, getPortugueseVoiceGender, setPortugueseVoiceGender, type PortugueseVoiceGender } from "@/components/speech-button";
 import {
   getVoiceNotice, isVoiceEnabled, setVoiceEnabled, setVoiceNotice,
   subscribeVoicePreference, VOICE_NOTICE_EVENT
@@ -16,6 +16,7 @@ export function PageVoiceControls() {
 export function VoiceControls({ inline = false, compact = false }: { inline?: boolean; compact?: boolean } = {}) {
   const [enabled, setEnabled] = useState(true);
   const [notice, setNotice] = useState("");
+  const [gender, setGender] = useState<PortugueseVoiceGender>("feminine");
 
   useEffect(() => {
     const update = () => {
@@ -25,6 +26,7 @@ export function VoiceControls({ inline = false, compact = false }: { inline?: bo
     };
     const updateNotice = () => setNotice(getVoiceNotice());
     update();
+    setGender(getPortugueseVoiceGender());
     updateNotice();
     const unsubscribe = subscribeVoicePreference(update);
     window.addEventListener(VOICE_NOTICE_EVENT, updateNotice);
@@ -55,6 +57,7 @@ export function VoiceControls({ inline = false, compact = false }: { inline?: bo
         <span aria-hidden="true">{enabled ? "🔊" : "🔇"}</span>
         Voice {enabled ? "on" : "off"}
       </button>
+      <select className="pg-audio-control pg-voice-gender pointer-events-auto min-h-11 rounded-xl px-2 text-sm font-bold" aria-label="Portuguese voice" value={gender} onChange={e=>{const next=e.target.value as PortugueseVoiceGender;setGender(next);setPortugueseVoiceGender(next);}}><option value="feminine">FEMALE VOICE</option><option value="masculine">MALE VOICE</option></select>
     </div>
   );
 }

@@ -13,18 +13,24 @@ function redirect(request: NextRequest, path: string, status = 303) {
 }
 
 async function finishVerification(request: NextRequest, user: User) {
+  const wantsSubscription = request.cookies.get("portulgiza_subscribe_intent")?.value === "1" || request.nextUrl.searchParams.get("next") === "/subscribe";
+  const destination = (normal: string) => {
+    const response = redirect(request, wantsSubscription ? "/subscribe" : normal);
+    if (wantsSubscription) response.cookies.delete("portulgiza_subscribe_intent");
+    return response;
+  };
   if (!user.email_confirmed_at) return redirect(request, "/sign-in?error=invalid_link");
-  if(isVerifiedTrialAdmin(user)) return redirect(request,"/dashboard");
+  if(isVerifiedTrialAdmin(user)) return destination("/dashboard");
   const admin = createAdminClient();
   const { data: subscriber, error: subscriberError } = await admin.from("subscribers")
     .select("trial_activated_at,subscription_status,trial_ends_at")
     .eq("user_id", user.id).maybeSingle();
   if (subscriberError || !subscriber) return redirect(request, "/sign-in?error=account_unavailable");
 
-  if (subscriber.subscription_status === "active") return redirect(request, "/dashboard");
+  if (subscriber.subscription_status === "active") return destination("/dashboard");
   const expired = subscriber.subscription_status === "expired" ||
     (subscriber.trial_activated_at && subscriber.trial_ends_at && new Date(subscriber.trial_ends_at).getTime() <= Date.now());
-  if (expired) return redirect(request, "/subscribe-required");
+  if (expired) return destination("/subscribe-required");
 
   // Idempotent: a successful sign-in never resets or extends an existing trial.
   const firstActivation = !subscriber.trial_activated_at && subscriber.subscription_status === "trialing";
@@ -43,13 +49,13 @@ async function finishVerification(request: NextRequest, user: User) {
     // verification may also have activated the same account; re-read in that case.
     const resolved = activated ?? (await admin.from("subscribers").select("trial_activated_at,subscription_status,trial_ends_at").eq("user_id",user.id).maybeSingle()).data;
     if (!resolved) return redirect(request, "/sign-in?error=account_unavailable");
-    if (resolved.subscription_status === "active") return redirect(request, "/dashboard");
-    if (resolved.subscription_status !== "trialing" || !resolved.trial_activated_at || !resolved.trial_ends_at) return redirect(request, "/subscribe-required");
+    if (resolved.subscription_status === "active") return destination("/dashboard");
+    if (resolved.subscription_status !== "trialing" || !resolved.trial_activated_at || !resolved.trial_ends_at) return destination("/subscribe-required");
   } else if (subscriber.subscription_status !== "trialing" || !subscriber.trial_ends_at) {
-    return redirect(request, "/subscribe-required");
+    return destination("/subscribe-required");
   }
 
-  return redirect(request, firstActivation ? "/lesson/greetings" : "/dashboard");
+  return destination(firstActivation ? "/lesson/greetings" : "/dashboard");
 }
 
 // Legacy Supabase PKCE link support. A token-hash link instead opens an

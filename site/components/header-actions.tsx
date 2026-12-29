@@ -14,7 +14,7 @@ export function LearningNavigation() {
     <Link href="/study/start" className="pg-nav-item pg-nav-study" aria-current={studying?"page":undefined}>Study</Link>
     <Link href="/#arcade-heading" className="pg-nav-item pg-nav-games">Games</Link>
     <Link href="/dashboard" className="pg-nav-item pg-nav-dashboard" aria-current={dashboard?"page":undefined}>Dashboard</Link>
-    <Link href="/sign-up" className="pg-nav-item pg-nav-subscribe" aria-current={pathname==="/sign-up"?"page":undefined}><span>Subscribe £4.99</span><small>Monthly</small></Link>
+    <Link href="/subscribe" className="pg-nav-item pg-nav-subscribe" aria-current={pathname==="/subscribe"?"page":undefined}><span>Subscribe £4.99</span><small>Monthly</small></Link>
   </nav>;
 }
 

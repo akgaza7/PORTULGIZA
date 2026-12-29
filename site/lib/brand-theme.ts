@@ -239,4 +239,107 @@ export const PORTULGIZA_THEME_CSS = `
  .pg-arcade.playing #playPage[data-game=maze] .maze-grid{padding:2px;gap:5px}
 }
 @media(max-width:360px){.pg-arcade.playing .pg-nav .pg-nav-item{font-size:11px;padding:4px 5px}.pg-arcade.playing #playPage[data-game=neon] .neon-target{font-size:12px}}
+
+/* Arcade cabinet: layered surfaces, consistent controls and undistorted scenes. */
+.pg-arcade.playing{background:radial-gradient(ellipse at 12% 18%,#235e90 0%,transparent 48%),radial-gradient(ellipse at 92% 54%,#393d80 0%,transparent 47%),#102743}
+.pg-arcade.playing .play-page{max-width:1380px}
+.pg-arcade.playing .game-heading{background:linear-gradient(145deg,#255e8e,#143655);border-color:#72b6d9;box-shadow:0 5px 0 #0e2945,0 10px 22px #0003}
+.pg-arcade.playing .cabinet{background:linear-gradient(145deg,#1c5278,#132c4b 75%);border:1px solid #73aac6;box-shadow:inset 0 1px 0 #ffffff38,0 8px 0 #0a2138,0 15px 35px #0004}
+.pg-arcade.playing .game-hud{background:linear-gradient(135deg,#244766,#203654);border:1px solid #84aecc55;box-shadow:inset 0 1px 0 #ffffff26}
+.pg-arcade.playing .pressure{background:#102b46;border:1px solid #80add155}
+.pg-arcade.playing .game-screen{border:1px solid #80add1;box-shadow:inset 0 0 20px #11284460,0 5px 12px #0003}
+.pg-arcade.playing .quiz{box-shadow:inset 0 1px 0 #ffffff40,0 5px 14px #0d24433a}
+.pg-arcade.playing #playPage[data-game=match] .game-screen,.pg-arcade.playing #playPage[data-game=maze] .game-screen{background:radial-gradient(ellipse at top,#d9f7ff,#a8d5ee 58%,#8bb8df);color:#153655}
+.pg-arcade.playing #playPage[data-game=match] .memory-board,.pg-arcade.playing #playPage[data-game=maze] .maze-board{background:transparent;color:#153655;max-width:980px;margin:auto}
+.pg-arcade.playing #playPage[data-game=match] .memory-status,.pg-arcade.playing #playPage[data-game=maze] .maze-status,.pg-arcade.playing #playPage[data-game=maze] .memory-voice,.pg-arcade.playing #playPage[data-game=match] .memory-voice{color:#143655}
+.pg-arcade.playing .item-card{border:2px solid #fff;box-shadow:0 4px 0 #6ba6ce,0 7px 12px #14365530;transition:transform .16s,box-shadow .16s}
+.pg-arcade.playing .item-card:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 7px 0 #6ba6ce,0 12px 16px #14365535}
+.pg-arcade.playing .item-card[data-state=matched]{animation:pg-correct-celebrate .65s ease-out}
+.pg-arcade.playing .item-card[data-state=mismatch]{opacity:.3}
+.pg-arcade.playing #playPage[data-game=maze] .maze-board{padding:clamp(14px,2.2vw,26px);gap:12px}
+.pg-arcade.playing #playPage[data-game=maze] .maze-board-heading:has(#mazeTileLabel:empty){display:none}
+.pg-arcade.playing #playPage[data-game=maze] #mazeWord{display:block;width:min(100%,680px);margin-inline:auto;background:transparent;border:0;padding:0}
+.pg-arcade.playing #playPage[data-game=maze] #mazeWord[hidden]{display:none}
+.pg-arcade.playing #playPage[data-game=maze] #mazeInput{box-sizing:border-box;width:100%;font:700 clamp(1rem,2.5vw,1.4rem)/1.5 Arial,sans-serif;color:#102b46;background:#fff;border:2px solid #72aaca;border-radius:12px;padding:14px;text-align:center;text-transform:uppercase;min-height:56px;outline-offset:3px}
+.pg-arcade.playing #playPage[data-game=maze] #mazeWord[data-state=correct] #mazeInput{background:#defff0;border-color:#09896f;animation:pg-correct-celebrate .65s ease-out}
+.pg-arcade.playing #playPage[data-game=maze] #mazeWord[data-state=wrong] #mazeInput{border-color:#c87526}
+.pg-arcade.playing #playPage[data-game=maze] .maze-actions button{min-height:44px}
+.pg-arcade .pg-voice-gender{background:var(--pg-home)!important;color:var(--pg-ink)!important;border:1px solid #526477!important;min-height:44px;font-size:12px}
+.pg-arcade.playing .answer,.pg-arcade.playing .game-heading-actions button,.pg-arcade.playing .primary{transition:transform .15s,box-shadow .15s}
+.pg-arcade.playing .answer:not(:disabled):hover,.pg-arcade.playing .primary:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 4px 10px #112c4c45}
+@keyframes pg-correct-celebrate{0%,100%{transform:scale(1)}40%{transform:scale(1.035);box-shadow:0 0 0 7px #3ae1a555,0 7px 25px #27c49b80}}
+/* On desktop use the real 900 × 520 stage proportion, never stretch the art. */
+@media(min-width:850px){.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:min(100%,calc(max(350px,var(--pg-stage-budget))*1.73));height:auto;min-height:0;aspect-ratio:900/520;justify-self:center}
+.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen:has(.piglet-target[data-sentence=true]){width:min(100%,calc(max(460px,var(--pg-stage-budget))*1.73));height:auto;min-height:0;aspect-ratio:900/520}}
+@media(max-width:849px){.pg-arcade.playing .play-page{padding-inline:7px}.pg-arcade.playing .headstatus{justify-content:center}.pg-arcade.playing .game-heading{grid-template-columns:minmax(0,1fr) auto;gap:6px}.pg-arcade.playing #gameSubtitle{grid-column:1;grid-row:2;text-align:left}.pg-arcade.playing .game-heading-actions{grid-column:2;grid-row:1/3}.pg-arcade.playing #playPage[data-game=maze] .maze-board{padding:10px}.pg-arcade.playing #playPage[data-game=maze] #mazeInput{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.pg-arcade.playing .item-card,.pg-arcade.playing .item-card[data-state=matched],.pg-arcade.playing #playPage[data-game=maze] #mazeWord[data-state=correct] #mazeInput,.pg-arcade.playing .answer,.pg-arcade.playing .primary{animation:none;transition:none;transform:none}}
+
+/* Game geometry: invaders must stay well above the ship; use a deeper field, not a compressed strip. */
+.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{width:min(100%,1080px);height:clamp(550px,calc(100dvh - 245px),700px);min-height:550px;aspect-ratio:auto;align-self:start;justify-self:center;background:#0a1740}
+.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) #neonTargets{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 12px;inset-inline:3%}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:clamp(42px,5vw,70px)!important}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target{gap:3px;min-height:44px;font-size:clamp(12px,1.15vw,15px)}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target span{padding:4px 6px;line-height:1.2}
+.pg-arcade.playing #playPage[data-game=hangman] .game-screen{width:min(100%,840px);height:auto;aspect-ratio:900/520;min-height:0;background:#173b70;border:1px solid #9aeaff;box-shadow:0 0 24px #4adfff35,0 8px 0 #102743}
+.pg-arcade.playing #playPage[data-game=hangman] #gameCanvas{object-fit:contain}
+@media(max-width:850px){.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{width:100%;height:clamp(510px,calc(100dvh - 220px),650px);min-height:510px}
+.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) #neonTargets{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 6px}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:36px!important}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target{font-size:12px;padding:2px;gap:2px}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target span{padding:3px 4px}
+.pg-arcade.playing #playPage[data-game=hangman] .game-screen{width:100%;aspect-ratio:900/520;height:auto;min-height:0}}
+
+/* Keep the whole game within easy reach; the full site menu remains available. */
+.pg-arcade.playing .pg-header{padding:5px 9px 0}
+.pg-arcade.playing .pg-header-bar{display:flex;align-items:center;justify-content:center;gap:9px;padding:5px 8px;border-radius:11px}
+.pg-arcade.playing .pg-brand{width:clamp(100px,12vw,150px);padding:0;flex:none}
+.pg-arcade.playing .pg-brand-copy,.pg-arcade.playing .pg-header-picture{display:none}
+.pg-arcade.playing .pg-header-centre{padding:0;flex:1}
+.pg-arcade.playing .pg-nav{justify-content:center;gap:5px}
+.pg-arcade.playing .pg-nav .pg-nav-item{padding:5px 9px;min-height:40px;font-size:clamp(11px,1.15vw,15px)}
+.pg-arcade.playing .headstatus{padding:4px 0;gap:5px}
+.pg-arcade.playing .headstatus .iconbtn{min-height:38px;padding:5px 8px;font-size:12px}
+.pg-arcade.playing .play-page{padding-top:0;gap:6px}
+.pg-arcade.playing .game-heading{margin:0;padding:5px 8px;box-shadow:none}
+.pg-arcade.playing .game-heading h2{font-size:clamp(17px,2vw,25px)}
+.pg-arcade.playing #gameSubtitle{font-size:clamp(11px,1.1vw,14px)}
+.pg-arcade.playing .game-hud{padding:4px 8px;gap:4px}
+.pg-arcade.playing .game-hud strong{font-size:20px;line-height:1.05}
+.pg-arcade.playing .game-hud span{font-size:10px}
+.pg-arcade.playing .pressure{padding:4px 8px;min-height:30px}
+.pg-arcade.playing .meter{height:15px;min-height:15px}
+.pg-arcade.playing .cabinet{padding:6px;gap:6px}
+.pg-arcade.playing .quiz{padding:8px;gap:6px}
+.pg-arcade.playing .controls:empty{display:none}
+.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{height:clamp(390px,calc(100dvh - 220px),660px);min-height:390px}
+.pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:clamp(38px,4.2vw,62px)!important}
+.pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) #neonTargets{gap:8px 8px}
+.pg-arcade.playing #playPage[data-game=hangman] .game-screen{width:min(100%,calc(clamp(190px,100dvh - 395px,420px)*1.73));aspect-ratio:900/520;height:auto}
+.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .cabinet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;gap:0;background:linear-gradient(150deg,#f8e6bb,#f7d9a6);border-color:#daa162;padding:7px}
+.pg-arcade.playing #playPage[data-game=cafe] .game-hud{grid-column:1;grid-row:1;margin-bottom:5px}
+.pg-arcade.playing #playPage[data-game=cafe] .pressure{grid-column:1;grid-row:2;margin-bottom:5px}
+.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen{grid-column:1;grid-row:3;width:min(100%,calc(clamp(180px,100dvh - 360px,340px)*2.25));height:auto;min-height:0;aspect-ratio:900/400;justify-self:center;border-radius:12px 12px 0 0;background:#ffe9c5;border:1px solid #bf845c;border-bottom:0;position:relative}
+.pg-arcade.playing #playPage[data-game=cafe] #gameCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{grid-column:1;grid-row:4;width:min(100%,calc(clamp(180px,100dvh - 360px,340px)*2.25));justify-self:center;border-radius:0 0 12px 12px;border:1px solid #bf845c;border-top:6px solid #b7734c;background:linear-gradient(145deg,#ffedc7,#ffdfab);box-shadow:0 5px 10px #7b4a2c35;color:#27334b;text-align:center;padding:8px;gap:6px}
+.pg-arcade.playing #playPage[data-game=cafe] .question{width:100%;text-align:center}
+.pg-arcade.playing #playPage[data-game=cafe] #question{color:#172a42;font-size:clamp(18px,2.2vw,27px)}
+.pg-arcade.playing #playPage[data-game=cafe] #feedback,.pg-arcade.playing #playPage[data-game=cafe] #questionType{color:#284e5a}
+.pg-arcade.playing #playPage[data-game=cafe] .answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+.pg-arcade.playing #playPage[data-game=cafe] .answer{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;font-size:clamp(12px,1.15vw,15px);background:#fff8e6;color:#152c43;border-color:#b3845a;box-shadow:0 3px 0 #c38b56}
+.pg-arcade.playing #playPage[data-game=cafe] .answer[data-state=correct]{background:#a8f0d7}
+.pg-arcade.playing #playPage[data-game=cafe] .controls{grid-row:5;grid-column:1;color:#20354b}
+@media(max-width:850px){
+ .pg-arcade.playing .pg-brand{display:none}
+ .pg-arcade.playing .pg-nav .pg-nav-item{min-height:44px;padding:4px 5px;font-size:clamp(10px,2.8vw,13px)}
+ .pg-arcade.playing .pg-header-bar{padding:3px;gap:3px}
+ .pg-arcade.playing .headstatus .iconbtn{min-height:44px;padding:4px 6px}
+ .pg-arcade.playing .pg-voice-gender{min-height:44px}
+ .pg-arcade.playing #playPage[data-game=neon]:not([data-phase=ended]) .game-screen{height:clamp(360px,calc(100dvh - 235px),610px);min-height:360px}
+ .pg-arcade.playing #playPage[data-game=neon] .neon-target canvas{width:34px!important}
+ .pg-arcade.playing #playPage[data-game=hangman] .game-screen{width:min(100%,520px)}
+ .pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .game-screen,.pg-arcade.playing #playPage[data-game=cafe]:not([data-phase=ended]) .quiz{width:100%}
+ .pg-arcade.playing #playPage[data-game=cafe] .answers{grid-template-columns:1fr}
+ .pg-arcade.playing #playPage[data-game=cafe] .answer{padding:7px 8px}
+}
+@media(max-height:760px) and (min-width:851px){.pg-arcade.playing #playPage[data-game=match] .memory-grid{max-width:min(100%,calc((100dvh - 255px)*1.5));gap:6px}.pg-arcade.playing #playPage[data-game=bubble] .game-screen{height:clamp(225px,calc(100dvh - 325px),410px)}.pg-arcade.playing #playPage[data-game=piglet]:not([data-phase=ended]) .game-screen{width:min(100%,calc(clamp(310px,100dvh - 285px,460px)*1.73));aspect-ratio:900/520;height:auto;min-height:0}}
 `;

@@ -27,11 +27,9 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       <aside className="pg-home-hero" aria-label="Free trial and level access">
         <div className="pg-hero-copy">
         {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All Games and Study levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
-        <h1>Play games and study free for 14 days.</h1>
-        <p className="pg-hero-subline">No credit card required.</p>
-        <p><strong>START:</strong> All 7 games and study lessons.</p>
-        <p><strong>SMOOTH &amp; STURDY:</strong> 3 free game previews per level.</p>
-        <p>Pass Games and Study, then subscribe to unlock the next level.</p>
+        <h1>14 days free. No credit card.</h1>
+        <p><strong>START:</strong> 7 games + study. <strong>SMOOTH &amp; STURDY:</strong> 3 previews each.</p>
+        <p>Pass both Games and Study, then subscribe to unlock the next level.</p>
         {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
       </div><div className="pg-hero-art" aria-hidden="true"/>
       </aside>

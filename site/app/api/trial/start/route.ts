@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
-type RequestBody = { name?: unknown; email?: unknown; intent?: unknown };
+type RequestBody = { name?: unknown; email?: unknown; intent?: unknown; subscribeIntent?: unknown };
 
 function normaliseEmail(value: unknown) {
   return typeof value === "string" ? value.trim().toLowerCase() : "";
@@ -43,6 +43,7 @@ export async function POST(request: NextRequest) {
     if (intent === "start" && !subscriber) response.cookies.set("portulgiza_trial_browser", browser, {
       httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 90 * 24 * 60 * 60
     });
+    if (body?.subscribeIntent === true && status === 200) response.cookies.set("portulgiza_subscribe_intent", "1", { httpOnly:true, sameSite:"lax", secure: process.env.NODE_ENV==="production", path:"/", maxAge:3600 });
     return response;
   }
   if (intent === "start" && !subscriber) {
@@ -55,7 +56,7 @@ export async function POST(request: NextRequest) {
   const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
   const previewUrl = configuredUrl && new URL(configuredUrl).hostname.endsWith(".vercel.app") ? configuredUrl : request.nextUrl.origin;
   const siteUrl = (process.env.VERCEL_ENV === "preview" ? previewUrl : (configuredUrl ?? request.nextUrl.origin)).replace(/\/$/, "");
-  const next = subscriber?.subscription_status === "active" ? "/dashboard" : "/lesson/greetings";
+  const next = body?.subscribeIntent === true ? "/subscribe" : subscriber?.subscription_status === "active" ? "/dashboard" : "/lesson/greetings";
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({
     email,

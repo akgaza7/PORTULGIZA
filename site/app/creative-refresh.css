@@ -59,3 +59,50 @@
 @media(prefers-reduced-motion:reduce){.home-learning-choices .pg-game-library .home-arcade-game-tile{transition:none}.home-learning-choices .pg-game-library .home-arcade-game-tile:is(a,button):hover{transform:none}}
 
 .pg-hero-art{background-image:url("/portulgiza-lisbon-hero.webp")}
+
+/* Clean study index, readable lesson content, and arcade controls. */
+.start-study-page{padding-top:clamp(1rem,2vw,1.75rem);padding-bottom:1.5rem}
+.start-study-page .pg-study-page-title{font-size:clamp(1.5rem,2vw,1.9rem);line-height:1.15;margin-bottom:18px}
+.start-study-page .pg-study-page-title .pg-centered-learning-level{font-size:clamp(.95rem,1.3vw,1.1rem);margin-top:5px}
+.start-study-page .start-study-workspace{width:min(100%,1050px);margin-inline:auto;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:clamp(14px,2vw,24px)!important;box-shadow:0 6px 22px #16457313}
+.start-study-page .start-study-workspace[data-expanded=true]{width:100%}
+.start-study-page .start-study-header{padding:0!important;align-items:flex-end!important;justify-content:flex-end!important;flex-direction:row!important}
+.start-study-page .start-study-header .dashboard-voice{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.start-study-page .start-study-lesson-grid{column-gap:24px;row-gap:0!important}
+.start-study-page .start-study-lesson-grid>div>button{min-height:48px!important;padding:10px 8px!important;box-shadow:none!important}
+.start-study-page .start-study-lesson-grid>div>button>span:first-child,.start-study-page .start-study-lesson-grid>div>button>span:first-child>span{font-size:clamp(.95rem,1.05vw,1.07rem)!important;font-weight:700!important;line-height:1.35}
+.start-study-page .start-study-lesson-grid>div>button[aria-expanded=true]{background:#ffffff7d!important;border-radius:8px!important}
+.start-study-page .start-study-lesson-grid>div>div:not([hidden]){background:#ffffffd8;border-radius:12px;padding:clamp(10px,1.5vw,20px)!important}
+.start-study-page .start-study-lesson-grid>div>div:not([hidden]) :is(h2,h3){font-size:clamp(1.15rem,1.5vw,1.45rem)!important;line-height:1.3}
+.start-study-page .start-study-lesson-grid>div>div:not([hidden]) :is(p,li),.learning-page :is(p,li){font-size:clamp(.95rem,1.02vw,1.04rem);line-height:1.55;overflow-wrap:anywhere}
+.learning-page{max-width:min(1280px,100%)}
+.learning-page h1{font-size:clamp(1.6rem,2.4vw,2.1rem)!important;line-height:1.2}
+.learning-page h2{font-size:clamp(1.2rem,1.9vw,1.6rem)!important;line-height:1.35}
+.learning-page h3{font-size:clamp(1.04rem,1.4vw,1.25rem)!important;line-height:1.35}
+.start-study-page .pg-word-match button,.learning-page .pg-word-match button{font-size:clamp(.92rem,1.15vw,1.05rem)!important;line-height:1.35;min-height:44px;overflow-wrap:anywhere}
+.pg-builder-input{box-sizing:border-box;width:100%;font:700 clamp(1rem,2vw,1.25rem)/1.5 Arial,sans-serif;color:#102b46;background:#fff;border:2px solid #72aaca;border-radius:12px;padding:14px;text-align:center;text-transform:uppercase;min-height:52px;outline-offset:3px}
+.pg-builder-form{display:grid;gap:12px}.pg-builder-clue{font-size:clamp(1.05rem,2vw,1.45rem);font-weight:750;color:#102b46;background:#ffdfa3;text-align:center;padding:12px;border-radius:12px}.pg-builder-actions{display:flex;justify-content:center;gap:10px}
+.pg-voice-gender{cursor:pointer;background:var(--pg-home)!important;color:var(--pg-ink)!important;font-size:12px;letter-spacing:.02em;border-radius:10px!important;border:1px solid #526477}
+.pg-item-preview-card[data-state=correct]{animation:pg-win-pulse .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes pg-win-pulse{0%{transform:scale(1)}40%{transform:scale(1.05);box-shadow:0 0 0 6px #53d8a855,0 12px 30px #12ad8370}100%{transform:scale(1)}}
+@media(max-width:680px){.start-study-page .start-study-workspace{width:100%;gap:8px!important;padding:12px!important}.start-study-page .start-study-header{align-items:center!important}.start-study-page .start-study-lesson-grid{grid-template-columns:1fr!important}.start-study-page .start-study-lesson-grid>div>button{padding:10px 8px!important}.learning-page{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.pg-item-preview-card[data-state=correct]{animation:none}}
+
+/* Mobile-first home: priority is choosing study or game, not scrolling past hero. */
+.pg-home-hero{min-height:0;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-bottom:14px}
+.pg-home-hero .pg-hero-copy{padding:clamp(14px,1.7vw,22px);gap:5px}
+.pg-home-hero h1{font-size:clamp(1.25rem,2vw,1.75rem);max-width:none;margin:0}
+.pg-home-hero p{font-size:clamp(.86rem,.95vw,.97rem);line-height:1.4;max-width:none}
+.pg-home-hero .home-trial-link{margin-top:4px;min-height:44px;padding:9px 14px;font-size:.9rem}
+.pg-home-hero .pg-owner-notice{padding:6px 9px;font-size:12px}
+.pg-hero-art{background-size:cover;background-position:center}
+.home-level-key{margin:12px 0 0!important;padding:8px 12px!important;gap:8px 14px!important;font-size:clamp(.73rem,.9vw,.88rem)!important}
+.home-learning-choices{margin-top:14px!important;gap:14px!important}
+.home-learning-choices .learning-choice-panel{padding:clamp(12px,1.4vw,18px)!important}
+.home-learning-choices .learning-choice-header h2{font-size:clamp(1.2rem,1.8vw,1.6rem)!important;line-height:1.15}
+.home-learning-choices .learning-choice-levels{gap:8px!important}
+.home-learning-choices .learning-choice-panel .learning-choice-level .learning-choice-action{min-height:44px!important;font-size:clamp(.78rem,1vw,.94rem)!important;padding:8px 6px!important}
+.home-learning-choices>.home-arcade-gallery.pg-game-library{padding:clamp(12px,1.5vw,18px)}
+.home-learning-choices .pg-game-library-heading{margin-bottom:12px}
+.home-learning-choices .pg-game-library .home-arcade-game-tiles{gap:12px}
+@media(max-width:767px){.pg-home-hero{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:10px}.pg-home-hero .pg-hero-copy{padding:14px;gap:4px}.pg-home-hero h1{font-size:1.25rem}.pg-home-hero .pg-hero-art{display:none}.home-level-key{justify-content:center}.home-level-key dl{display:flex!important;gap:5px 10px;justify-content:center}.home-level-key dl>div{gap:3px}.home-learning-choices .learning-choice-panel{padding:12px!important}.home-learning-choices .pg-game-library .home-arcade-game-tiles{gap:9px}.home-learning-choices .pg-game-library .home-arcade-game-tile{padding:7px}}
