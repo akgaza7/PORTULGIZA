@@ -157,7 +157,6 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
   const mastery = calculateCourseMastery(progress, lessons.map(lesson=>lesson.slug));
   const completed = lessons.filter(lesson=>studyLessonPassed(progress,lesson.slug)).length;
   const progression=summary?.progression;
-  const currentLevel=progression?.unlocked.sturdy?"STURDY · Advanced":progression?.unlocked.smooth?"SMOOTH · Intermediate":"START · Beginner";
   const studyScore = accountDashboard ? summary?.study.score??null : mastery.score;
 
   useEffect(()=>{
@@ -195,16 +194,18 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
   // Prioritise a previously attempted game that still needs improvement, then a new game.
   pendingGames.sort((a,b) => Number(b[1].rounds > 0) - Number(a[1].rounds > 0) || (a[1].bestQualifyingAccuracy ?? -1) - (b[1].bestQualifyingAccuracy ?? -1));
   const pendingGame = pendingGames[0];
+  const activeStudyPassed = activeLevel === "start" ? summary?.study.completed : Number(((activeLevel === "smooth" ? progression?.smoothStudy : progression?.sturdyStudy)?.bestScore ?? 0) >= 80);
+  const activeStudyTotal = activeLevel === "start" ? summary?.study.totalLessons : 1;
   const nextGame = !summary ? {title:"Saved scores unavailable",detail:state === "error" ? "Refresh scores to see your next game." : "Loading your next game…"} : pendingGame ? {
     title:gameNames[pendingGame[0]],
-    detail:pendingGame[1].bestQualifyingAccuracy !== null ? "Best qualifying score: " + pendingGame[1].bestQualifyingAccuracy + "%. Aim for 80% or more." : "Complete a saved round with at least 5 answers and 80% accuracy.",
+    detail:pendingGame[1].bestQualifyingAccuracy !== null ? "Best qualifying score: " + pendingGame[1].bestQualifyingAccuracy + "%. Aim for 80% or more." : "Aim for 80% in a completed round (5+ answers).",
     href:"/arcade/" + activeLevel + "?game=" + pendingGame[0]
   } : {title:"✓ All " + activeLevel.toUpperCase() + " games passed",detail:"Great work! Practise any game again to build confidence.",href:"/arcade/" + activeLevel};
   const pendingStudy = summary?.study.lessons.filter(item => !item.passed).sort((a,b) => Number(b.bestQuiz !== null) - Number(a.bestQuiz !== null) || (a.bestQuiz ?? -1) - (b.bestQuiz ?? -1))[0];
   const scenario = activeLevel === "smooth" ? progression?.smoothStudy : progression?.sturdyStudy;
   const nextStudy = !summary ? {title:"Saved scores unavailable",detail:state === "error" ? "Refresh scores to see your next lesson." : "Loading your next lesson…"} : activeLevel !== "start" ? {
     title:(scenario?.bestScore ?? 0) >= 80 ? "✓ Sentence challenge passed" : activeLevel.toUpperCase() + " sentence challenge",
-    detail:scenario ? "Best score: " + scenario.bestScore + "%. Aim for 80% or more." : "Complete the sentence challenge with 80% or more.",
+    detail:scenario ? "Best score: " + scenario.bestScore + "%. Aim for 80% or more." : "Aim for 80% in the sentence challenge.",
     href:"/lesson/greetings?level=" + (activeLevel === "smooth" ? "Intermediate" : "Advanced") + "#translate-crisis-game"
   } : pendingStudy ? {
     title:pendingStudy.title,
@@ -215,21 +216,20 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
     progression.sturdyPassed ? "Congratulations! You passed all three levels." :
     progression.smoothPassed ? (progression.unlocked.sturdy ? "Pass STURDY Games and Study." : "Subscribe to unlock STURDY.") :
     progression.startPassed ? (progression.unlocked.smooth ? "Pass " + (7-progression.smoothGamesPassed) + " more SMOOTH games" + ((progression.smoothStudy?.bestScore??0)>=80 ? "." : " and the Study sentence challenge.") : "Subscribe to unlock SMOOTH.") :
-    (7-progression.startGamesPassed) + " more games and " + (progression.startStudyTotal-progression.startStudyPassed) + " more Study lessons to pass for SMOOTH. Subscription also required.";
+    "Pass START Games and Study to progress to SMOOTH. Subscription is required.";
 
 
   return (
     <section id="learning-dashboard" className="dashboard-overview scroll-mt-6" aria-labelledby="student-progress-heading">
       <header className="dashboard-heading">
         <div>
-          <h2 id="student-progress-heading">My learning dashboard</h2>
-          <p>Current learning level: {currentLevel}</p>
+          <h2 id="student-progress-heading">MY LEARNING</h2>
         </div>
         <div className="dashboard-nav">
           <VoiceControls compact />
         </div>
       </header>
-      <div className="dashboard-sync-row"><p role="status">{state==="loading"?"Loading saved account scores…":state==="error"?(summary?"Could not refresh saved scores. Previous results are shown.":"Saved account scores unavailable. Sign in or refresh to retry."):"Saved account scores · Free sample games are not counted."}</p><button type="button" onClick={()=>setRevision(value=>value+1)} disabled={state==="loading"}>Refresh scores</button></div>
+      <div className="dashboard-sync-row"><p role="status">{state==="loading"?"Loading saved account scores…":state==="error"?(summary?"Could not refresh saved scores. Previous results are shown.":"Saved account scores unavailable. Sign in or refresh to retry."):"Saved rounds only · Free previews excluded."}</p><button type="button" onClick={()=>setRevision(value=>value+1)} disabled={state==="loading"}>REFRESH</button></div>
 
       <DashboardAtAGlance
         steps={[
@@ -240,10 +240,12 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         accuracy={summary?.arcade.accuracy??null}
         mastery={studyScore}
         nextGoal={nextGoal}
+        passes={summary ? { level: activeLevel.toUpperCase(), games: currentGames?.gamesPassed ?? 0, study: activeStudyPassed ?? 0, studyTotal: activeStudyTotal ?? 1 } : undefined}
         games={nextGame}
         study={nextStudy}
       />
 
+      <details className="pg-progress-details"><summary>PASS CHECKLIST <span>Requirements and milestones</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel dashboard-achievements" aria-labelledby="milestone-heading">
         <h3 id="milestone-heading">Unlock SMOOTH — START pass checklist</h3>
         <p>See exactly what you have passed and what you still need to improve. Pass all seven Games and all four Study lessons.</p>
@@ -276,7 +278,8 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           {progression.unlocked.sturdy&&<div className="dashboard-unlock-links" data-learning-level="sturdy"><Link href="/arcade/sturdy">STURDY Games</Link><Link href="/lesson/greetings?level=Advanced#translate-crisis-game">STURDY Study</Link></div>}
         </div>}
         {progression?.smoothPassed&&<div className="dashboard-unlock-status" data-passed={progression.sturdyPassed}><strong>{progression.sturdyPassed?"🏆 Muito bem! All three levels passed!":"Your final milestone: pass STURDY"}</strong><p>Games passed: {progression.sturdyGamesPassed}/7. Study: {progression.sturdyStudy?`best sentence challenge ${progression.sturdyStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (80% required).</p></div>}
-      </section>
+      </section></div></details>
+      <details className="pg-progress-details"><summary>PERFORMANCE BREAKDOWN <span>Scores and learning curve</span></summary><div className="pg-progress-detail-body">
       <div className="dashboard-summary-grid">
         <section className="dashboard-score-panel dashboard-arcade-panel" aria-labelledby="arcade-score-heading">
           <h3 id="arcade-score-heading">Arcade games</h3>
@@ -331,6 +334,8 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           <p className="dashboard-help">Recorded lesson quizzes only; comparisons are not a combined Study and Games percentage.</p>
         </section>
       </div>
+      </div></details>
+      <details className="pg-progress-details"><summary>GAME &amp; STUDY RESULTS <span>Individual results</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel" aria-labelledby="game-results-heading">
         <h3 id="game-results-heading">Arcade game results</h3>
         <p>See your best points, answer accuracy, vocabulary learned and next practice target for each game.</p>
@@ -354,6 +359,8 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         })}</div>}
       </section>
       {progression&&(progression.unlocked.smooth||progression.smoothStudy||progression.sturdyStudy)&&<section className="dashboard-detail-panel" aria-labelledby="higher-study-heading"><h3 id="higher-study-heading">Higher-level Study results</h3><div className="dashboard-study-rows">{(["smooth","sturdy"] as const).filter(level=>progression.unlocked[level]||progression[level==="smooth"?"smoothStudy":"sturdyStudy"]).map(level=>{const result=progression[level==="smooth"?"smoothStudy":"sturdyStudy"];return <article key={level} className="dashboard-study-row"><div><h4>{level.toUpperCase()} Study · sentence challenge</h4><span data-passed={(result?.bestScore??0)>=80}>{(result?.bestScore??0)>=80?"✓ Passed":result?"Keep practising":"Not completed"}</span></div><dl><div><dt>Best score</dt><dd>{result?result.bestScore+"%":"—"}</dd></div><div><dt>Latest score</dt><dd>{result?result.latestScore+"%":"—"}</dd></div><div><dt>Pass target</dt><dd>80% (8/10)</dd></div></dl>{progression.unlocked[level]&&<Link href={`/lesson/greetings?level=${level==="smooth"?"Intermediate":"Advanced"}#translate-crisis-game`}>Practise challenge →</Link>}</article>})}</div></section>}
+      </div></details>
+      <details className="pg-progress-details"><summary>WORDS TO REVISE <span>{ready ? `${answers.needsPractice.length + totalRevisions} items to practise` : "Loading…"}</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel dashboard-revision-panel" aria-labelledby="game-revision-heading">
         <h3 id="game-revision-heading">Games · Do again ({totalRevisions})</h3>
         <p>Words and phrases missed during saved games, with the EU Portuguese and English together. Correct them in a later game to remove them from this list.</p>
@@ -373,7 +380,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
             <div className="mt-3"><AnswerList answers={answers.correct} emptyMessage="Correct answers will appear here as you complete the activities."/></div>
           </div>
         </div>
-      </section>
+      </section></div></details>
     </section>
   );
 }

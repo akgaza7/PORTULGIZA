@@ -120,3 +120,58 @@
 .pg-owner-dashboard .pg-owner-games a{background:var(--pg-games,#bdeee9)!important;color:#102a42!important}
 .pg-owner-dashboard .pg-owner-study a{background:var(--pg-study,#ffedb2)!important;color:#102a42!important}
 @media(max-width:650px){.pg-owner-groups{grid-template-columns:1fr;gap:8px}.pg-owner-heading h2{font-size:.95rem}.pg-owner-heading .pg-start-action{min-height:40px}.pg-owner-dashboard p{font-size:.85rem}}
+
+/* Compact, data-led dashboard: real account scores only. */
+.dashboard-overview{gap:10px!important;max-width:1140px!important}
+.dashboard-overview .dashboard-heading{padding:0!important;gap:8px}
+.dashboard-overview .dashboard-heading h2{font-size:clamp(1.25rem,2vw,1.65rem)}
+.dashboard-overview .dashboard-sync-row{font-size:.77rem;gap:5px}
+.dashboard-overview .dashboard-sync-row button{font-size:.72rem;padding:6px 10px;min-height:36px}
+.pg-glance-modern{padding:clamp(12px,1.6vw,20px)!important;gap:10px!important;background:#fffdf7!important;border-radius:20px;box-shadow:0 6px 22px #173f7110}
+.pg-glance-modern h3{font-size:clamp(.95rem,1.4vw,1.2rem);font-weight:800;margin:0;letter-spacing:.015em}
+.pg-glance-modern .pg-journey{gap:6px}
+.pg-glance-modern .pg-journey li{border:1px solid #d9e2ed;background:#f5f8fb;padding:7px 4px;border-radius:10px;gap:1px;font-size:.76rem}
+.pg-glance-modern .pg-journey li>strong{font-size:clamp(.85rem,1.3vw,1.1rem)}
+.pg-glance-modern .pg-journey li[data-status="Current level"]{background:#d6f7ef;border:2px solid #087f79;color:#143b49}
+.pg-glance-modern .pg-journey li[data-status="Passed"]{background:#d9f6e3;border-color:#4c9d7c}
+.pg-glance-overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:9px}
+.pg-glance-modern .pg-glance-metrics{gap:9px}
+.pg-glance-modern .pg-glance-metric{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #c7e7e0;border-radius:13px;background:#e8fbf6}
+.pg-glance-modern .pg-glance-metric--study{border-color:#f2da8c;background:#fff4c8}
+.pg-score-ring{position:relative;flex:0 0 auto;width:clamp(54px,6vw,82px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#118c83 var(--score),#cde2df 0);isolation:isolate}
+.pg-glance-metric--study .pg-score-ring{background:conic-gradient(#a16a00 var(--score),#eee1b0 0)}
+.pg-score-ring::before{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%;z-index:-1}
+.pg-score-ring strong{font-size:clamp(.9rem,1.75vw,1.45rem);color:#16364e;font-weight:850;line-height:1;font-variant-numeric:tabular-nums}
+.pg-glance-modern .pg-score-description h4{font-size:clamp(.72rem,1.08vw,.9rem);line-height:1.2;overflow-wrap:normal}
+.pg-glance-modern .pg-score-description p{font-size:.78rem;margin-top:4px;line-height:1.3}
+.pg-pass-summary{border:1px solid #d7e3ec;border-radius:13px;padding:10px 12px;background:#f2f7fc;display:grid;gap:8px}
+.pg-pass-summary h4{font-size:.75rem;font-weight:800;letter-spacing:.015em;margin:0}
+.pg-pass-track>div:first-child{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;margin-bottom:3px}
+.pg-pass-segments{display:flex;gap:4px;height:8px}
+.pg-pass-segments>span{flex:1;background:#d5dfe9;border-radius:3px}
+.pg-pass-track--games .pg-pass-segments>span[data-done=true]{background:#159b85}
+.pg-pass-track--study .pg-pass-segments>span[data-done=true]{background:#d19318}
+.pg-glance-modern .pg-glance-goal{font-size:.82rem;padding:8px 10px;background:#f0f5ff;border-radius:7px;border-left:3px solid #4b6bdc}
+.pg-glance-modern .pg-glance-tasks{gap:9px}
+.pg-glance-modern .pg-glance-task{border:1px solid #c7e7e0;background:#e8fbf6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:11px}
+.pg-glance-modern .pg-glance-task--study{background:#fff4c8;border-color:#f2da8c}
+.pg-next-copy{flex:1;min-width:0}
+.pg-glance-modern .pg-next-copy h4{font-size:.7rem;letter-spacing:.045em;color:#355365;margin:0}
+.pg-glance-modern .pg-next-copy strong{display:block;margin:3px 0;font-size:clamp(.92rem,1.4vw,1.08rem);line-height:1.25}
+.pg-glance-modern .pg-next-copy p{font-size:.77rem;line-height:1.35;margin:2px 0 0}
+.pg-glance-modern .pg-glance-task a{min-height:40px;padding:6px 9px;font-size:.68rem;white-space:nowrap;margin:0;align-self:center;background:#175a79}
+.pg-glance-modern .pg-glance-task--study a{background:#8b5b08}
+.pg-glance-modern .pg-glance-note{font-size:.71rem;color:#506279}
+.pg-progress-details{background:#fff;border:1px solid #d9e3ed;border-radius:12px;overflow:hidden}
+.pg-progress-details>summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;padding:10px 14px;font-size:.8rem;font-weight:800;list-style:none;color:#183f62}
+.pg-progress-details>summary::-webkit-details-marker{display:none}
+.pg-progress-details>summary::after{content:"+";margin-left:auto;font-size:1.1rem;line-height:1;color:#225f93}
+.pg-progress-details[open]>summary::after{content:"−"}
+.pg-progress-details>summary span{font-size:.74rem;color:#607187;font-weight:500}
+.pg-progress-detail-body{display:grid;gap:12px;padding:10px}
+.pg-progress-detail-body .dashboard-detail-panel,.pg-progress-detail-body .dashboard-score-panel{padding:clamp(10px,1.5vw,17px);border-radius:12px}
+.pg-progress-detail-body .dashboard-detail-panel h3,.pg-progress-detail-body .dashboard-score-panel h3{font-size:1.1rem}
+.pg-progress-detail-body .dashboard-game-result a,.pg-progress-detail-body .dashboard-study-row a{width:fit-content;min-height:40px;padding:7px 10px}
+.pg-owner-dashboard{max-width:1140px;margin:16px auto!important}
+@media(max-width:760px){.pg-glance-overview{grid-template-columns:1fr}.pg-glance-modern .pg-glance-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-glance-modern .pg-glance-metric{padding:8px;gap:6px}.pg-score-ring{width:57px}.pg-score-ring::before{inset:5px}.pg-glance-modern .pg-score-description p{font-size:.7rem}.pg-pass-summary{grid-template-columns:1fr 1fr;gap:4px 12px}.pg-pass-summary h4{grid-column:1/-1}.pg-glance-modern .pg-glance-tasks{grid-template-columns:1fr}.pg-progress-details>summary{padding:9px 12px}.pg-progress-details>summary span{font-size:.67rem}.pg-glance-modern .pg-journey li{font-size:.67rem}.pg-glance-modern .pg-journey li>strong{font-size:.84rem}}
+@media(max-width:370px){.pg-glance-modern .pg-glance-metric{flex-direction:column;text-align:center}.pg-progress-details>summary span{display:none}}
