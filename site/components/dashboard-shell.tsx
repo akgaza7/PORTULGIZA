@@ -24,7 +24,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
       
 
 
-      <aside className="home-level-key" aria-labelledby="home-level-key-title"><h2 id="home-level-key-title">LEVEL KEY</h2><dl><div className="learning-choice-level--start"><dt>START</dt><dd>— BEGINNER</dd></div><div className="learning-choice-level--smooth"><dt>SMOOTH</dt><dd>— INTERMEDIATE</dd></div><div className="learning-choice-level--sturdy"><dt>STURDY</dt><dd>— ADVANCE</dd></div></dl></aside>
+      <aside className="home-level-key" aria-labelledby="home-level-key-title"><h2 id="home-level-key-title">LEVEL KEY</h2><dl><div data-key-level="start"><dt>START</dt><dd>— BEGINNER</dd></div><div data-key-level="smooth"><dt>SMOOTH</dt><dd>— INTERMEDIATE</dd></div><div data-key-level="sturdy"><dt>STURDY</dt><dd>— ADVANCE</dd></div></dl></aside>
       <div id="learn" className="home-learning-choices scroll-mt-6" aria-label="Choose how to learn">
         <ArcadeShowcase ready={ready} signedIn={signedIn} paid={access.isPaidSubscriber||ownerAccess} ownerAccess={ownerAccess} testOnly={ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive} start={ready && access.canAccessStart} smooth={ready && access.canAccessSmooth} sturdy={ready && access.canAccessSturdy} />
 
