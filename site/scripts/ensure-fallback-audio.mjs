@@ -19,7 +19,8 @@ const voices={feminine:"pt+f3",masculine:"pt+m3"};
 async function main(){
  const gamePhrases=JSON.parse(await readFile(join(root,"scripts/game-voice-phrases.json"),"utf8"));
  const discoverPhrases=JSON.parse(await readFile(join(root,"lib/discover-examples.json"),"utf8")).map(entry=>entry.pt);
- const phrases=[...new Set([...gamePhrases,...discoverPhrases])];
+ const pronunciationWords=Object.keys(JSON.parse(await readFile(join(root,"lib/pronunciation-cues.json"),"utf8")));
+ const phrases=[...new Set([...gamePhrases,...discoverPhrases,...pronunciationWords])];
  const src=await readFile(manifestPath,"utf8"),start=src.indexOf("= {")+2,end=src.lastIndexOf("}")+1;
  const manifest=JSON.parse(src.slice(start,end)),normalized=new Map(Object.entries(manifest).map(([k,v])=>[normal(k),v]));
  const missing=[];
