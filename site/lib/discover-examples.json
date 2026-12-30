@@ -1,0 +1,722 @@
+[
+  {
+    "level": "start",
+    "word": "Olá",
+    "pt": "Olá, bom dia.",
+    "en": "Hello, good morning."
+  },
+  {
+    "level": "start",
+    "word": "Bom dia",
+    "pt": "Olá, bom dia.",
+    "en": "Hello, good morning."
+  },
+  {
+    "level": "start",
+    "word": "Como está?",
+    "pt": "Olá, como está?",
+    "en": "Hello, how are you?"
+  },
+  {
+    "level": "start",
+    "word": "Obrigado",
+    "pt": "Muito obrigado pela ajuda",
+    "en": "Thank you very much for the help."
+  },
+  {
+    "level": "start",
+    "word": "Obrigada",
+    "pt": "Obrigada pela ajuda.",
+    "en": "Thank you for your help."
+  },
+  {
+    "level": "start",
+    "word": "Por favor",
+    "pt": "Pode repetir, por favor?",
+    "en": "Can you repeat, please?"
+  },
+  {
+    "level": "start",
+    "word": "Não",
+    "pt": "Não, está tudo bem.",
+    "en": "No, everything is fine."
+  },
+  {
+    "level": "start",
+    "word": "Sim",
+    "pt": "Sim, com prazer",
+    "en": "Yes, with pleasure."
+  },
+  {
+    "level": "start",
+    "word": "Desculpe",
+    "pt": "Desculpe, pode ajudar-me?",
+    "en": "Excuse me, can you help me?"
+  },
+  {
+    "level": "start",
+    "word": "De nada",
+    "pt": "De nada, foi um prazer.",
+    "en": "You’re welcome, it was a pleasure."
+  },
+  {
+    "level": "start",
+    "word": "água",
+    "pt": "Queria um copo de água, por favor.",
+    "en": "I’d like a glass of water, please."
+  },
+  {
+    "level": "start",
+    "word": "pão",
+    "pt": "Queria leite e pão, por favor.",
+    "en": "I would like milk and bread, please."
+  },
+  {
+    "level": "start",
+    "word": "Queijo",
+    "pt": "Queria um pouco de queijo, por favor.",
+    "en": "I’d like a little cheese, please."
+  },
+  {
+    "level": "start",
+    "word": "sopa",
+    "pt": "Queria uma sopa, por favor.",
+    "en": "I’d like a soup, please."
+  },
+  {
+    "level": "start",
+    "word": "leite",
+    "pt": "Queria leite e pão, por favor.",
+    "en": "I would like milk and bread, please."
+  },
+  {
+    "level": "start",
+    "word": "café",
+    "pt": "Queria um café, por favor.",
+    "en": "I would like a coffee, please."
+  },
+  {
+    "level": "start",
+    "word": "Queria",
+    "pt": "Queria leite e pão, por favor.",
+    "en": "I would like milk and bread, please."
+  },
+  {
+    "level": "start",
+    "word": "conta",
+    "pt": "A conta, por favor.",
+    "en": "The bill, please."
+  },
+  {
+    "level": "start",
+    "word": "cartão",
+    "pt": "Pago com cartão",
+    "en": "I’ll pay by card."
+  },
+  {
+    "level": "start",
+    "word": "açúcar",
+    "pt": "Queria um pouco de açúcar, por favor.",
+    "en": "I’d like a little sugar, please."
+  },
+  {
+    "level": "start",
+    "word": "um",
+    "pt": "Tenho um irmão",
+    "en": "I have one brother."
+  },
+  {
+    "level": "start",
+    "word": "dois",
+    "pt": "Tenho dois irmãos.",
+    "en": "I have two brothers."
+  },
+  {
+    "level": "start",
+    "word": "três",
+    "pt": "Encontramo-nos às três",
+    "en": "We’ll meet at three."
+  },
+  {
+    "level": "start",
+    "word": "quatro",
+    "pt": "São quatro horas.",
+    "en": "It’s four o’clock."
+  },
+  {
+    "level": "start",
+    "word": "cinco",
+    "pt": "São cinco horas.",
+    "en": "It’s five o’clock."
+  },
+  {
+    "level": "start",
+    "word": "seis",
+    "pt": "São seis horas.",
+    "en": "It’s six o’clock."
+  },
+  {
+    "level": "start",
+    "word": "sete",
+    "pt": "Acordo às sete",
+    "en": "I wake up at seven."
+  },
+  {
+    "level": "start",
+    "word": "oito",
+    "pt": "Janto às oito",
+    "en": "I have dinner at eight."
+  },
+  {
+    "level": "start",
+    "word": "nove",
+    "pt": "São nove horas.",
+    "en": "It’s nine o’clock."
+  },
+  {
+    "level": "start",
+    "word": "dez",
+    "pt": "São dez horas.",
+    "en": "It’s ten o’clock."
+  },
+  {
+    "level": "start",
+    "word": "Onde",
+    "pt": "Onde fica a estação?",
+    "en": "Where is the station?"
+  },
+  {
+    "level": "start",
+    "word": "estação",
+    "pt": "Onde fica a estação?",
+    "en": "Where is the station?"
+  },
+  {
+    "level": "start",
+    "word": "bilhete",
+    "pt": "Quanto custa o bilhete?",
+    "en": "How much does the ticket cost?"
+  },
+  {
+    "level": "start",
+    "word": "esquerda",
+    "pt": "Vire à esquerda",
+    "en": "Turn left."
+  },
+  {
+    "level": "start",
+    "word": "direita",
+    "pt": "Vire à direita",
+    "en": "Turn right."
+  },
+  {
+    "level": "start",
+    "word": "paragem",
+    "pt": "Onde fica a paragem?",
+    "en": "Where is the stop?"
+  },
+  {
+    "level": "start",
+    "word": "Preciso",
+    "pt": "Preciso de um táxi",
+    "en": "I need a taxi."
+  },
+  {
+    "level": "start",
+    "word": "Quanto",
+    "pt": "Quanto custa o bilhete?",
+    "en": "How much does the ticket cost?"
+  },
+  {
+    "level": "start",
+    "word": "Vou",
+    "pt": "Vou para o trabalho",
+    "en": "I’m going to work."
+  },
+  {
+    "level": "start",
+    "word": "comboio",
+    "pt": "É este o comboio?",
+    "en": "Is this the train?"
+  },
+  {
+    "level": "smooth",
+    "word": "Já",
+    "pt": "Já moro em Portugal há seis meses.",
+    "en": "I have been living in Portugal for six months."
+  },
+  {
+    "level": "smooth",
+    "word": "moro",
+    "pt": "Já moro em Portugal há seis meses.",
+    "en": "I have been living in Portugal for six months."
+  },
+  {
+    "level": "smooth",
+    "word": "há",
+    "pt": "Já moro em Portugal há seis meses.",
+    "en": "I have been living in Portugal for six months."
+  },
+  {
+    "level": "smooth",
+    "word": "aprender",
+    "pt": "Estou a tentar aprender português, mas ainda é difícil.",
+    "en": "I am trying to learn Portuguese, but it is still difficult."
+  },
+  {
+    "level": "smooth",
+    "word": "ainda",
+    "pt": "Estou a tentar aprender português, mas ainda é difícil.",
+    "en": "I am trying to learn Portuguese, but it is still difficult."
+  },
+  {
+    "level": "smooth",
+    "word": "hoje",
+    "pt": "Hoje está frio",
+    "en": "It’s cold today."
+  },
+  {
+    "level": "smooth",
+    "word": "contente",
+    "pt": "Fiquei muito contente por te ver hoje.",
+    "en": "I was very happy to see you today."
+  },
+  {
+    "level": "smooth",
+    "word": "concordo",
+    "pt": "Não sei se concordo com isso, mas compreendo o teu ponto.",
+    "en": "I don’t know if I agree, but I understand your point."
+  },
+  {
+    "level": "smooth",
+    "word": "compreendo",
+    "pt": "Não sei se concordo com isso, mas compreendo o teu ponto.",
+    "en": "I don’t know if I agree, but I understand your point."
+  },
+  {
+    "level": "smooth",
+    "word": "amanhã",
+    "pt": "Se eu tiver tempo amanhã, passo por tua casa.",
+    "en": "If I have time tomorrow, I’ll stop by your house."
+  },
+  {
+    "level": "smooth",
+    "word": "restaurante",
+    "pt": "Disseram-me que este restaurante era muito bom.",
+    "en": "They told me this restaurant was very good."
+  },
+  {
+    "level": "smooth",
+    "word": "mesa",
+    "pt": "Prefiro uma mesa junto à janela.",
+    "en": "I prefer a table by the window."
+  },
+  {
+    "level": "smooth",
+    "word": "pagamento",
+    "pt": "Aceitam pagamento com cartão ou tem de ser em dinheiro?",
+    "en": "Do you accept card payment or does it have to be cash?"
+  },
+  {
+    "level": "smooth",
+    "word": "cartão",
+    "pt": "Aceitam pagamento com cartão ou tem de ser em dinheiro?",
+    "en": "Do you accept card payment or does it have to be cash?"
+  },
+  {
+    "level": "smooth",
+    "word": "dinheiro",
+    "pt": "Aceitam pagamento com cartão ou tem de ser em dinheiro?",
+    "en": "Do you accept card payment or does it have to be cash?"
+  },
+  {
+    "level": "smooth",
+    "word": "pedido",
+    "pt": "Há algum problema com o meu pedido, falta aqui um prato.",
+    "en": "There is a problem with my order; a dish is missing."
+  },
+  {
+    "level": "smooth",
+    "word": "prato",
+    "pt": "Há algum problema com o meu pedido, falta aqui um prato.",
+    "en": "There is a problem with my order; a dish is missing."
+  },
+  {
+    "level": "smooth",
+    "word": "falta",
+    "pt": "Há algum problema com o meu pedido, falta aqui um prato.",
+    "en": "There is a problem with my order; a dish is missing."
+  },
+  {
+    "level": "smooth",
+    "word": "comida",
+    "pt": "Diverti-me imenso e a comida estava deliciosa.",
+    "en": "I had a great time and the food was delicious."
+  },
+  {
+    "level": "smooth",
+    "word": "deliciosa",
+    "pt": "Diverti-me imenso e a comida estava deliciosa.",
+    "en": "I had a great time and the food was delicious."
+  },
+  {
+    "level": "smooth",
+    "word": "meses",
+    "pt": "Já moro em Portugal há seis meses.",
+    "en": "I have been living in Portugal for six months."
+  },
+  {
+    "level": "smooth",
+    "word": "horas",
+    "pt": "Combinado, encontramo-nos às oito horas.",
+    "en": "Agreed, we’ll meet at eight o’clock."
+  },
+  {
+    "level": "smooth",
+    "word": "Combinado",
+    "pt": "Combinado, encontramo-nos às oito horas.",
+    "en": "Agreed, we’ll meet at eight o’clock."
+  },
+  {
+    "level": "smooth",
+    "word": "tempo",
+    "pt": "Se eu tiver tempo amanhã, passo por tua casa.",
+    "en": "If I have time tomorrow, I’ll stop by your house."
+  },
+  {
+    "level": "smooth",
+    "word": "próximo",
+    "pt": "No próximo fim de semana gostava de ir passear a Sintra.",
+    "en": "Next weekend I would like to take a trip to Sintra."
+  },
+  {
+    "level": "smooth",
+    "word": "semana",
+    "pt": "No próximo fim de semana gostava de ir passear a Sintra.",
+    "en": "Next weekend I would like to take a trip to Sintra."
+  },
+  {
+    "level": "smooth",
+    "word": "tarde",
+    "pt": "Acho que vai chover mais tarde, é melhor levar o guarda-chuva.",
+    "en": "I think it will rain later; it’s better to take an umbrella."
+  },
+  {
+    "level": "smooth",
+    "word": "agora",
+    "pt": "Tenho de ir embora agora, senão vou perder o comboio.",
+    "en": "I have to leave now, otherwise I’ll miss the train."
+  },
+  {
+    "level": "smooth",
+    "word": "gostava",
+    "pt": "No próximo fim de semana gostava de ir passear a Sintra.",
+    "en": "Next weekend I would like to take a trip to Sintra."
+  },
+  {
+    "level": "smooth",
+    "word": "senão",
+    "pt": "Tenho de ir embora agora, senão vou perder o comboio.",
+    "en": "I have to leave now, otherwise I’ll miss the train."
+  },
+  {
+    "level": "smooth",
+    "word": "recomenda",
+    "pt": "O que é que me recomenda fazer por aqui?",
+    "en": "What do you recommend I do around here?"
+  },
+  {
+    "level": "smooth",
+    "word": "perto",
+    "pt": "Sabe se há alguma farmácia ou supermercado por perto?",
+    "en": "Do you know if there is a pharmacy or supermarket nearby?"
+  },
+  {
+    "level": "smooth",
+    "word": "paragem",
+    "pt": "Pode dizer-me onde fica a paragem de autocarro mais próxima?",
+    "en": "Can you tell me where the nearest bus stop is?"
+  },
+  {
+    "level": "smooth",
+    "word": "autocarro",
+    "pt": "Pode dizer-me onde fica a paragem de autocarro mais próxima?",
+    "en": "Can you tell me where the nearest bus stop is?"
+  },
+  {
+    "level": "smooth",
+    "word": "próxima",
+    "pt": "Pode dizer-me onde fica a paragem de autocarro mais próxima?",
+    "en": "Can you tell me where the nearest bus stop is?"
+  },
+  {
+    "level": "smooth",
+    "word": "trânsito",
+    "pt": "Desculpe o atraso, houve muito trânsito no caminho.",
+    "en": "Sorry for the delay; there was a lot of traffic on the way."
+  },
+  {
+    "level": "smooth",
+    "word": "caminho",
+    "pt": "Desculpe o atraso, houve muito trânsito no caminho.",
+    "en": "Sorry for the delay; there was a lot of traffic on the way."
+  },
+  {
+    "level": "smooth",
+    "word": "telemóvel",
+    "pt": "O meu telemóvel ficou sem bateria, pode ajudar-me?",
+    "en": "My phone ran out of battery; can you help me?"
+  },
+  {
+    "level": "smooth",
+    "word": "bateria",
+    "pt": "O meu telemóvel ficou sem bateria, pode ajudar-me?",
+    "en": "My phone ran out of battery; can you help me?"
+  },
+  {
+    "level": "smooth",
+    "word": "mapa",
+    "pt": "Acho que me perdi, pode mostrar-me o caminho no mapa?",
+    "en": "I think I’m lost; can you show me the way on the map?"
+  },
+  {
+    "level": "sturdy",
+    "word": "tente",
+    "pt": "Por mais que tente, ainda me custa habituar ao sotaque daqui.",
+    "en": "No matter how hard I try, I still find the local accent difficult."
+  },
+  {
+    "level": "sturdy",
+    "word": "sotaque",
+    "pt": "Por mais que tente, ainda me custa habituar ao sotaque daqui.",
+    "en": "No matter how hard I try, I still find the local accent difficult."
+  },
+  {
+    "level": "sturdy",
+    "word": "situação",
+    "pt": "Oxalá a situação se resolva o mais rapidamente possível.",
+    "en": "Hopefully the situation will be resolved as quickly as possible."
+  },
+  {
+    "level": "sturdy",
+    "word": "possível",
+    "pt": "Oxalá a situação se resolva o mais rapidamente possível.",
+    "en": "Hopefully the situation will be resolved as quickly as possible."
+  },
+  {
+    "level": "sturdy",
+    "word": "factos",
+    "pt": "Temos de encarar os factos, as coisas não correram como planeado.",
+    "en": "We have to face the facts; things did not go as planned."
+  },
+  {
+    "level": "sturdy",
+    "word": "sentido",
+    "pt": "Isso não faz o menor sentido, estás a ver as coisas ao contrário.",
+    "en": "That makes no sense at all; you’re looking at things the wrong way round."
+  },
+  {
+    "level": "sturdy",
+    "word": "contrário",
+    "pt": "Isso não faz o menor sentido, estás a ver as coisas ao contrário.",
+    "en": "That makes no sense at all; you’re looking at things the wrong way round."
+  },
+  {
+    "level": "sturdy",
+    "word": "assunto",
+    "pt": "No que toca a este assunto, prefiro manter-me neutro.",
+    "en": "On this matter, I prefer to remain neutral."
+  },
+  {
+    "level": "sturdy",
+    "word": "prefiro",
+    "pt": "No que toca a este assunto, prefiro manter-me neutro.",
+    "en": "On this matter, I prefer to remain neutral."
+  },
+  {
+    "level": "sturdy",
+    "word": "claramente",
+    "pt": "Não fiques a engolir sapos, diz claramente o que pensas.",
+    "en": "Don’t just put up with things; say clearly what you think."
+  },
+  {
+    "level": "sturdy",
+    "word": "Gostaria",
+    "pt": "Gostaria que revíssemos os termos do contrato antes de avançarmos.",
+    "en": "I would like us to review the contract terms before moving forward."
+  },
+  {
+    "level": "sturdy",
+    "word": "termos",
+    "pt": "Gostaria que revíssemos os termos do contrato antes de avançarmos.",
+    "en": "I would like us to review the contract terms before moving forward."
+  },
+  {
+    "level": "sturdy",
+    "word": "contrato",
+    "pt": "Gostaria que revíssemos os termos do contrato antes de avançarmos.",
+    "en": "I would like us to review the contract terms before moving forward."
+  },
+  {
+    "level": "sturdy",
+    "word": "antes",
+    "pt": "Gostaria que revíssemos os termos do contrato antes de avançarmos.",
+    "en": "I would like us to review the contract terms before moving forward."
+  },
+  {
+    "level": "sturdy",
+    "word": "Agradeço",
+    "pt": "Agradeço desde já a sua disponibilidade para reunir comigo.",
+    "en": "Thank you in advance for your availability to meet with me."
+  },
+  {
+    "level": "sturdy",
+    "word": "disponibilidade",
+    "pt": "Agradeço desde já a sua disponibilidade para reunir comigo.",
+    "en": "Thank you in advance for your availability to meet with me."
+  },
+  {
+    "level": "sturdy",
+    "word": "reunir",
+    "pt": "Agradeço desde já a sua disponibilidade para reunir comigo.",
+    "en": "Thank you in advance for your availability to meet with me."
+  },
+  {
+    "level": "sturdy",
+    "word": "processo",
+    "pt": "Precisamos de otimizar este processo para evitar desperdício de tempo.",
+    "en": "We need to optimise this process to avoid wasting time."
+  },
+  {
+    "level": "sturdy",
+    "word": "evitar",
+    "pt": "Precisamos de otimizar este processo para evitar desperdício de tempo.",
+    "en": "We need to optimise this process to avoid wasting time."
+  },
+  {
+    "level": "sturdy",
+    "word": "desperdício",
+    "pt": "Precisamos de otimizar este processo para evitar desperdício de tempo.",
+    "en": "We need to optimise this process to avoid wasting time."
+  },
+  {
+    "level": "sturdy",
+    "word": "acordado",
+    "pt": "Ficou acordado que a entrega seria feita até ao final da semana.",
+    "en": "It was agreed that delivery would be made by the end of the week."
+  },
+  {
+    "level": "sturdy",
+    "word": "entrega",
+    "pt": "Ficou acordado que a entrega seria feita até ao final da semana.",
+    "en": "It was agreed that delivery would be made by the end of the week."
+  },
+  {
+    "level": "sturdy",
+    "word": "final",
+    "pt": "Ficou acordado que a entrega seria feita até ao final da semana.",
+    "en": "It was agreed that delivery would be made by the end of the week."
+  },
+  {
+    "level": "sturdy",
+    "word": "semana",
+    "pt": "Ficou acordado que a entrega seria feita até ao final da semana.",
+    "en": "It was agreed that delivery would be made by the end of the week."
+  },
+  {
+    "level": "sturdy",
+    "word": "soubesse",
+    "pt": "Se eu soubesse que ia demorar tanto, teria saído mais cedo.",
+    "en": "If I had known it would take so long, I would have left earlier."
+  },
+  {
+    "level": "sturdy",
+    "word": "demorar",
+    "pt": "Se eu soubesse que ia demorar tanto, teria saído mais cedo.",
+    "en": "If I had known it would take so long, I would have left earlier."
+  },
+  {
+    "level": "sturdy",
+    "word": "cedo",
+    "pt": "Se eu soubesse que ia demorar tanto, teria saído mais cedo.",
+    "en": "If I had known it would take so long, I would have left earlier."
+  },
+  {
+    "level": "sturdy",
+    "word": "faças",
+    "pt": "Desde que faças a tua parte, não haverá qualquer problema.",
+    "en": "As long as you do your part, there will be no problem."
+  },
+  {
+    "level": "sturdy",
+    "word": "parte",
+    "pt": "Desde que faças a tua parte, não haverá qualquer problema.",
+    "en": "As long as you do your part, there will be no problem."
+  },
+  {
+    "level": "sturdy",
+    "word": "qualquer",
+    "pt": "Desde que faças a tua parte, não haverá qualquer problema.",
+    "en": "As long as you do your part, there will be no problem."
+  },
+  {
+    "level": "sturdy",
+    "word": "imprevisto",
+    "pt": "Caso surja algum imprevisto, entrarei em contacto imediatamente.",
+    "en": "If an unexpected issue arises, I will contact you immediately."
+  },
+  {
+    "level": "sturdy",
+    "word": "contacto",
+    "pt": "Caso surja algum imprevisto, entrarei em contacto imediatamente.",
+    "en": "If an unexpected issue arises, I will contact you immediately."
+  },
+  {
+    "level": "sturdy",
+    "word": "imediatamente",
+    "pt": "Caso surja algum imprevisto, entrarei em contacto imediatamente.",
+    "en": "If an unexpected issue arises, I will contact you immediately."
+  },
+  {
+    "level": "sturdy",
+    "word": "problema",
+    "pt": "Desde que faças a tua parte, não haverá qualquer problema.",
+    "en": "As long as you do your part, there won’t be any problem."
+  },
+  {
+    "level": "sturdy",
+    "word": "cuidado",
+    "pt": "Vale mais prevenir do que remediar, por isso convém ter cuidado.",
+    "en": "It’s better to be safe than sorry, so it’s best to be careful."
+  },
+  {
+    "level": "sturdy",
+    "word": "convém",
+    "pt": "Vale mais prevenir do que remediar, por isso convém ter cuidado.",
+    "en": "It’s better to be safe than sorry, so it’s best to be careful."
+  },
+  {
+    "level": "sturdy",
+    "word": "tanto",
+    "pt": "Se eu soubesse que ia demorar tanto, teria saído mais cedo.",
+    "en": "If I had known it would take so long, I would have left earlier."
+  },
+  {
+    "level": "sturdy",
+    "word": "planeado",
+    "pt": "Temos de encarar os factos, as coisas não correram como planeado.",
+    "en": "We have to face the facts; things did not go as planned."
+  },
+  {
+    "level": "sturdy",
+    "word": "avançar",
+    "pt": "Não vale a pena chorar sobre o leite derramado, temos de avançar.",
+    "en": "There’s no point crying over spilt milk; we have to move forward."
+  },
+  {
+    "level": "sturdy",
+    "word": "pena",
+    "pt": "Não vale a pena chorar sobre o leite derramado, temos de avançar.",
+    "en": "There’s no point crying over spilt milk; we have to move forward."
+  }
+]

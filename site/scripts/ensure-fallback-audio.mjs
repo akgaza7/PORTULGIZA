@@ -17,7 +17,9 @@ const normal=s=>s.trim().normalize("NFC").toLocaleLowerCase("pt-PT").replace(/[.
 const valid=async url=>{try{return url?.startsWith("/audio/pt-pt/")&&(await stat(join(root,"public",url))).size>300}catch{return false}};
 const voices={feminine:"pt+f3",masculine:"pt+m3"};
 async function main(){
- const phrases=JSON.parse(await readFile(join(root,"scripts/game-voice-phrases.json"),"utf8"));
+ const gamePhrases=JSON.parse(await readFile(join(root,"scripts/game-voice-phrases.json"),"utf8"));
+ const discoverPhrases=JSON.parse(await readFile(join(root,"lib/discover-examples.json"),"utf8")).map(entry=>entry.pt);
+ const phrases=[...new Set([...gamePhrases,...discoverPhrases])];
  const src=await readFile(manifestPath,"utf8"),start=src.indexOf("= {")+2,end=src.lastIndexOf("}")+1;
  const manifest=JSON.parse(src.slice(start,end)),normalized=new Map(Object.entries(manifest).map(([k,v])=>[normal(k),v]));
  const missing=[];

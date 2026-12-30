@@ -1,3 +1,5 @@
+import discoverExampleContent from './discover-examples.json';
+
 export type JourneyLevel = 'start'|'smooth'|'sturdy';
 export type Pair = { pt:string; en:string; id:string };
 export type JourneyUnit = { slug:string; title:string; description:string; words:Pair[]; sentences:Pair[] };
@@ -51,5 +53,13 @@ export const JOURNEY:Record<JourneyLevel,JourneyUnit[]> = {
 export const STAGES = ['Discover','Recognise','Recall','Construct','Practise independently','Apply','Consolidate'] as const;
 export const progressKey=(level:JourneyLevel,slug:string)=>`${level}:${slug}`;
 export const canonical=(s:string)=>s.trim().normalize('NFC').toLocaleLowerCase('pt-PT').replace(/[.!?…,;:]+$/u,'').replace(/\s+/g,' ');
+// Discover examples are teaching material only; they do not change quiz or sentence-builder pools.
+const discoverExamples=new Map<string,Pair>(discoverExampleContent.map(entry=>[`${entry.level}:${canonical(entry.word)}`,{id:`example:${entry.level}:${canonical(entry.word)}`,pt:entry.pt,en:entry.en}]));
+export function discoverExample(level:JourneyLevel,word:Pair,pool:Pair[]):Pair|undefined{
+ const explicit=discoverExamples.get(`${level}:${canonical(word.pt)}`);if(explicit)return explicit;
+ const tokens=(text:string)=>canonical(text).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+ const target=tokens(word.pt);
+ return pool.find(p=>{const parts=tokens(p.pt);return p.id.startsWith('s')&&parts.length>target.length&&parts.some((_,i)=>target.every((t,j)=>parts[i+j]===t));});
+}
 export const shuffle=<T,>(array:readonly T[]):T[]=>{const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 export const finalItems=(level:JourneyLevel):Pair[]=>{const units=JOURNEY[level];const result:Pair[]=[];const seen=new Set<string>();const buckets=units.map(u=>shuffle([...u.words,...u.sentences]).map(p=>({...p,id:`${u.slug}:${p.id}`})));while(result.length<10&&buckets.some(b=>b.length)){for(const b of buckets){if(result.length>=10)break;const i=b.pop();if(i&&!seen.has(canonical(i.pt))){seen.add(canonical(i.pt));result.push(i);}}}return shuffle(result);};

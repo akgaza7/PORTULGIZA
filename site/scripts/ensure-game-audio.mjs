@@ -22,7 +22,8 @@ if(process.argv[2]==="--worker"){
 }
 const exec=promisify(execFile);
 const source=await readFile(path.join(root,"lib/item-match-content.ts"),"utf8");
-const phrases=[...new Set([...source.matchAll(/"pt":\s*"((?:\\.|[^"\\])*)"/g)].map(m=>JSON.parse('"'+m[1]+'"')).concat("Tente outra vez."))];
+const discoverPhrases=JSON.parse(await readFile(path.join(root,"lib/discover-examples.json"),"utf8")).map(entry=>entry.pt);
+const phrases=[...new Set([...discoverPhrases,...[...source.matchAll(/"pt":\s*"((?:\\.|[^"\\])*)"/g)].map(m=>JSON.parse('"'+m[1]+'"')),"Tente outra vez."])];
 const existing=await readFile(manifestPath,"utf8");
 const start=existing.indexOf("= {")+2,end=existing.lastIndexOf("}")+1;
 const manifest=JSON.parse(existing.slice(start,end));
