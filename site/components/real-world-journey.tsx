@@ -23,6 +23,12 @@ function selectTest(unit:JourneyUnit){const a=shuffle(unit.words).slice(0,5),b=s
 function stageItems(unit:JourneyUnit,stage:number,missed:string[]){if(stage<=2)return shuffle(unit.words);if(stage<=5)return shuffle(unit.sentences);if(stage===6){const all=[...unit.words,...unit.sentences],weak=all.filter(p=>missed.includes(p.id));return shuffle(weak.length?weak:all);}return selectTest(unit);}
 function ProgressSteps({stage}:{stage:number}){return <ol className="rw-stage-list" aria-label="Learning stages">{[...STAGES,'Unit test'].map((name,i)=><li key={name} className={i===stage?'rw-active':i<stage?'rw-past':''} aria-current={i===stage?'step':undefined}><strong>{i<stage?'✓':i+1}</strong><span>{name}</span></li>)}</ol>}
 
+// Reset the viewport only when the learner opens a new view or advances to a question.
+function schedulePageTop() {
+  const frame=window.requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:"instant"}));
+  return ()=>window.cancelAnimationFrame(frame);
+}
+
 function Activity({level,items,pool,stage,final=false,onAttempt,onFinish}:{level:JourneyLevel;items:Pair[];pool:Pair[];stage:number;final?:boolean;onAttempt:(item:Pair,answer:string,correct:boolean,kind:'sentenceBuilder'|'listening'|'flashcard'|'roleplay'|'quiz',prompt:string,expected:string)=>void;onFinish:(correct:number,total:number,missed:Pair[])=>void}){
  const [index,setIndex]=useState(0),[chosen,setChosen]=useState<string|null>(null),[result,setResult]=useState<'correct'|'wrong'|null>(null),[selection,setSelection]=useState<number[]>([]),[showTranscript,setShowTranscript]=useState(false),[right,setRight]=useState(0),[wrongItems,setWrongItems]=useState<Pair[]>([]);
  const locked=useRef(false); const item=items[index]; const testing=stage===7||final;const builder=stage===3||stage===4;const englishChoices=stage===0||stage===1||(testing&&index%2===0);const expected=builder||!englishChoices?item.pt:item.en;
@@ -30,6 +36,7 @@ function Activity({level,items,pool,stage,final=false,onAttempt,onFinish}:{level
  const options=useMemo(()=>{const field=englishChoices?'en':'pt';const similar=pool.filter(p=>p.id!==item.id&&canonical(p[field])!==canonical(item[field]));const distinct=[...new Map(shuffle(similar).map(p=>[canonical(p[field]),p[field]])).values()].slice(0,3);return shuffle([item[field],...distinct]);},[item,englishChoices,pool]);
  const contextSentence=stage===0?pool.find(p=>p.id.startsWith('s')&&canonical(p.pt).includes(canonical(item.pt))&&canonical(p.pt)!==canonical(item.pt)):undefined;
  const questionPrompt=(englishChoices?`What does “${item.pt}” mean?`:`How do you say “${item.en}” in Portuguese?`);
+ useEffect(()=>schedulePageTop(),[index]);
  useEffect(()=>{if(stage===0||stage===1||stage===3)speakEuropeanPortuguese(item.pt);return()=>stopPortugueseVoice();},[item.pt,stage]);
  const complete=(answer:string)=>{if(locked.current||result==='correct'||(testing&&result))return;locked.current=true;const correct=canonical(answer)===canonical(expected);setChosen(answer);setResult(correct?'correct':'wrong');const kind=testing?'quiz':builder?'sentenceBuilder':stage===1?'listening':stage===5?'roleplay':'flashcard';onAttempt(item,answer,correct,kind,questionPrompt,expected);if(correct)setRight(v=>v+1);else setWrongItems(prev=>prev.some(p=>p.id===item.id)?prev:[...prev,item]);if(correct||testing)speakEuropeanPortuguese(item.pt);else stopPortugueseVoice();};
  const retry=()=>{locked.current=false;setChosen(null);setResult(null);setSelection([]);};
@@ -51,6 +58,7 @@ export function RealWorldJourney({level='start',initialSlug}:{level?:JourneyLeve
  const access=getLearningAccess(progress,subscriptionStatus,trialEndsAt,new Date(),higherAccess,ownerAccess);
  const allowed=level==='start'?access.canAccessStart:level==='smooth'?access.canAccessSmooth:access.canAccessSturdy;
  const units=JOURNEY[level];const [active,setActive]=useState<string|null>(initialSlug&&units.some(u=>u.slug===initialSlug)?initialSlug:null);const [stage,setStage]=useState(0);const [round,setRound]=useState(0);const [roundItems,setRoundItems]=useState<Pair[]>([]);const [stageResult,setStageResult]=useState<{correct:number;total:number;missed:Pair[]}|null>(null);const [sessionMisses,setSessionMisses]=useState<string[]>([]);const started=useRef(false);
+ useEffect(()=>schedulePageTop(),[active,round,stageResult,ready,allowed]);
  const records=progress.realWorldJourney??{};const lesson=units.find(u=>u.slug===active);const final=active==='final';const pool=useMemo(()=>final?units.flatMap(u=>[...u.words,...u.sentences].map(p=>({...p,id:`${u.slug}:${p.id}`}))):lesson?[...lesson.words,...lesson.sentences]:[],[final,lesson,units]);
  const allPassed=units.every(u=>records[progressKey(level,u.slug)]?.passed);
  const testOnly=ownerAccess&&!access.isPaidSubscriber&&!access.isTrialActive;
