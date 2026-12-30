@@ -1,4 +1,6 @@
 "use client";
+
+import { JOURNEY, canonical, type JourneyLevel } from "@/lib/journey-content";
 import type { Route } from "next";
 
 import { useEffect, useRef, useState } from "react";
@@ -39,6 +41,12 @@ const activityLabels: Record<LearningAnswer["activity"], string> = {
 };
 
 function findAnswerPhrase(answer: LearningAnswer) {
+  const journeyLevel=answer.prompt.match(/^(START|SMOOTH|STURDY) · /)?.[1]?.toLowerCase() as JourneyLevel|undefined;
+  if(journeyLevel){
+    const unit=JOURNEY[journeyLevel]?.find(u=>u.slug===answer.lessonSlug);
+    const pair=unit&&[...unit.words,...unit.sentences].find(p=>canonical(p.pt)===canonical(answer.correctAnswer)||canonical(p.en)===canonical(answer.correctAnswer));
+    if(pair)return {portuguese:pair.pt,english:pair.en,genderCue:undefined};
+  }
   const correctAnswer = answer.correctAnswer.trim().toLocaleLowerCase("pt-PT");
   const lesson = lessons.find((candidate) => candidate.slug === answer.lessonSlug);
   const prompt = answer.prompt.toLocaleLowerCase("pt-PT");

@@ -33,7 +33,7 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
         <div className="pg-hero-copy">
         {ownerAccess && <p className="pg-owner-notice"><strong>OWNER TEST ACCESS</strong><br/>All learning levels unlocked.{!access.isPaidSubscriber&&!access.isTrialActive?" Test scores are not saved.":""}</p>}
         <h1>14 days free. No credit card.</h1>
-        <p><strong>START:</strong> 10 required games + extra transport practice + real world lessons. <strong>SMOOTH &amp; STURDY:</strong> 3 previews each.</p>
+        <p><strong>START:</strong> 10 required games + extra transport practice. All levels have a seven-stage Real World Learning Journey.</p>
         <p>Pass both learning modes, then subscribe to unlock the next level.</p>
         {!signedIn && <Link href="/sign-up" className="home-trial-link pg-start-action">Start free trial</Link>}
       </div><div className="pg-hero-art" aria-hidden="true"/>
@@ -48,8 +48,8 @@ export function DashboardShell({ signedIn }: { signedIn: boolean }) {
           <div className="learning-choice-levels" aria-label="Real world mode learning levels">
             {([
               {id:"start",difficulty:"Beginner",allowed:access.canAccessStart,href:"/study/start",previous:""},
-              {id:"smooth",difficulty:"Intermediate",allowed:access.canAccessSmooth,href:"/lesson/greetings?level=Intermediate#translate-crisis-game",previous:"START"},
-              {id:"sturdy",difficulty:"Advanced",allowed:access.canAccessSturdy,href:"/lesson/greetings?level=Advanced#translate-crisis-game",previous:"SMOOTH"}
+              {id:"smooth",difficulty:"Intermediate",allowed:access.canAccessSmooth,href:"/lesson/greetings?level=Intermediate",previous:"START"},
+              {id:"sturdy",difficulty:"Advanced",allowed:access.canAccessSturdy,href:"/lesson/greetings?level=Advanced",previous:"SMOOTH"}
             ] as const).map(item => {
               const name = item.id.toUpperCase();
               const locked = item.id !== "start" && !item.allowed;

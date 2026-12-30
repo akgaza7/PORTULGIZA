@@ -58,6 +58,7 @@ export type AppProgress = {
   completedLessons: Record<string, LessonRecord>;
   practiceByLesson: Record<string, LessonPracticeRecord>;
   answerHistory: LearningAnswer[];
+  realWorldJourney?: Record<string, {stage:number;missed:string[];passed:boolean;score?:number}>;
   levelStudyResults?: Partial<Record<ScenarioLevel,ScenarioResult>>;
   levelTestResults?: Partial<Record<"start"|ScenarioLevel,ScenarioResult>>;
 };
