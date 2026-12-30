@@ -2407,5 +2407,89 @@ export const portugueseAudioManifest: Record<string, { feminine: string; masculi
   "dezembro": {
     "feminine": "/audio/pt-pt/natural-feminine-575bb429408c1233.mp3",
     "masculine": "/audio/pt-pt/natural-masculine-575bb429408c1233.mp3"
+  },
+  "Obrigada pela ajuda.": {
+    "feminine": "/audio/pt-pt/natural-feminine-f596edf715633e6e.mp3",
+    "masculine": ""
+  },
+  "Não, está tudo bem.": {
+    "feminine": "/audio/pt-pt/natural-feminine-5af0c19437ffb163.mp3",
+    "masculine": ""
+  },
+  "Desculpe, pode ajudar-me?": {
+    "feminine": "/audio/pt-pt/natural-feminine-0d733744a2c4625b.mp3",
+    "masculine": ""
+  },
+  "De nada, foi um prazer.": {
+    "feminine": "/audio/pt-pt/natural-feminine-a12bc95e368849ff.mp3",
+    "masculine": ""
+  },
+  "Queria um copo de água, por favor.": {
+    "feminine": "/audio/pt-pt/natural-feminine-c3b0e54f8b900883.mp3",
+    "masculine": ""
+  },
+  "Queria um pouco de queijo, por favor.": {
+    "feminine": "/audio/pt-pt/natural-feminine-d15678ca7fa7df87.mp3",
+    "masculine": ""
+  },
+  "Queria uma sopa, por favor.": {
+    "feminine": "/audio/pt-pt/natural-feminine-e8d586afbcfa5138.mp3",
+    "masculine": ""
+  },
+  "Queria um pouco de açúcar, por favor.": {
+    "feminine": "/audio/pt-pt/natural-feminine-6b3082fb6d594df7.mp3",
+    "masculine": ""
+  },
+  "Tenho dois irmãos.": {
+    "feminine": "/audio/pt-pt/natural-feminine-8324def62a6bb53a.mp3",
+    "masculine": ""
+  },
+  "São quatro horas.": {
+    "feminine": "/audio/pt-pt/natural-feminine-395e7e82a121d27e.mp3",
+    "masculine": ""
+  },
+  "São cinco horas.": {
+    "feminine": "/audio/pt-pt/natural-feminine-85a485ac79bc9dce.mp3",
+    "masculine": ""
+  },
+  "São seis horas.": {
+    "feminine": "/audio/pt-pt/natural-feminine-65b4e3622dd78e0c.mp3",
+    "masculine": ""
+  },
+  "São nove horas.": {
+    "feminine": "/audio/pt-pt/natural-feminine-2c56787f46745750.mp3",
+    "masculine": ""
+  },
+  "São dez horas.": {
+    "feminine": "/audio/pt-pt/natural-feminine-36d8a409f440dccd.mp3",
+    "masculine": ""
+  },
+  "Fiquei muito contente por te ver hoje.": {
+    "feminine": "/audio/pt-pt/natural-feminine-db42ea13d57ec7cd.mp3",
+    "masculine": ""
+  },
+  "Prefiro uma mesa junto à janela.": {
+    "feminine": "/audio/pt-pt/natural-feminine-b0a2c7625f42750a.mp3",
+    "masculine": ""
+  },
+  "pouco": {
+    "feminine": "/audio/pt-pt/natural-feminine-ab0d3809ca42f1a6.mp3",
+    "masculine": ""
+  },
+  "irmãos": {
+    "feminine": "/audio/pt-pt/natural-feminine-c83b9024cc09fc53.mp3",
+    "masculine": ""
+  },
+  "te": {
+    "feminine": "/audio/pt-pt/natural-feminine-2d6c9a90dd38f685.mp3",
+    "masculine": ""
+  },
+  "junto": {
+    "feminine": "/audio/pt-pt/natural-feminine-0a6196d024f4a165.mp3",
+    "masculine": ""
+  },
+  "janela": {
+    "feminine": "/audio/pt-pt/natural-feminine-cbe1dbcd749e0047.mp3",
+    "masculine": ""
   }
 };

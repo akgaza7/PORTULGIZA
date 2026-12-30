@@ -37,7 +37,7 @@ for(const text of phrases){
   missing.push({text,prior});
 }
 console.log("Game audio: "+missing.length+" missing or incomplete phrases out of "+phrases.length);
-const completed=[];
+const completed=[];let partialUpdates=false;
 let cursor=0,failures=0;
 async function worker(){
   while(cursor<missing.length&&failures<8){
@@ -56,9 +56,9 @@ async function worker(){
       }catch(e){failures++;console.warn("Audio generation unavailable for "+gender+" / "+text+" — "+String(e.code??e.message).slice(0,120));await unlink(base+".mp3").catch(()=>{});}
       if(failures>=8)break;
     }
-    if(result.feminine||result.masculine){manifest[text]={feminine:result.feminine??result.masculine,masculine:result.masculine??result.feminine};completed.push(text)}
+    if(result.feminine||result.masculine){manifest[text]={feminine:result.feminine??prior?.feminine??"",masculine:result.masculine??prior?.masculine??""};if(result.feminine&&result.masculine)completed.push(text);else partialUpdates=true;}
   }
 }
 await Promise.all(Array.from({length:4},worker));
-if(completed.length)await writeFile(manifestPath,existing.slice(0,start)+JSON.stringify(manifest,null,2)+existing.slice(end));
+if(completed.length||partialUpdates)await writeFile(manifestPath,existing.slice(0,start)+JSON.stringify(manifest,null,2)+existing.slice(end));
 console.log("Game audio: saved "+completed.length+"/"+missing.length+" missing phrases; "+Math.max(0,missing.length-completed.length)+" still unavailable (device voice fallback).");
