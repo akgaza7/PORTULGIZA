@@ -1,12 +1,12 @@
 "use client";
 
-import { JOURNEY, canonical, type JourneyLevel } from "@/lib/journey-content";
+import { JOURNEY, canonical, STAGES, progressKey, type JourneyLevel } from "@/lib/journey-content";
 import type { Route } from "next";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import type { LearningSummary } from "@/lib/dashboard-summary";
-import { studyLessonPassed } from "@/lib/progression-rules";
+import { studyLessonPassed, journeyUnitPassed, journeyLevelProgress, journeyCompletionScore, PASS_PERCENT } from "@/lib/progression-rules";
 import { GAME_TITLES, gameChecklistItem, studyChecklistItem } from "@/lib/pass-checklist";
 import { DashboardAtAGlance } from "@/components/dashboard-at-a-glance";
 import { PassChecklist } from "@/components/pass-checklist";
@@ -167,7 +167,7 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
   const mastery = calculateCourseMastery(progress, lessons.map(lesson=>lesson.slug));
   const completed = lessons.filter(lesson=>studyLessonPassed(progress,lesson.slug)).length;
   const progression=summary?.progression;
-  const studyScore = accountDashboard ? summary?.study.score??null : mastery.score;
+  const studyScore = ready ? journeyCompletionScore(progress, progression?.unlocked.sturdy ? "sturdy" : progression?.unlocked.smooth ? "smooth" : "start") : null;
 
   useEffect(()=>{
     let active=true;
@@ -205,29 +205,26 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
   // Prioritise a previously attempted game that still needs improvement, then a new game.
   pendingGames.sort((a,b) => Number(b[1].rounds > 0) - Number(a[1].rounds > 0) || (a[1].bestQualifyingAccuracy ?? -1) - (b[1].bestQualifyingAccuracy ?? -1));
   const pendingGame = pendingGames[0];
-  const activeStudyPassed = activeLevel === "start" ? summary?.study.completed : Number(((activeLevel === "smooth" ? progression?.smoothStudy : progression?.sturdyStudy)?.bestScore ?? 0) >=60);
-  const activeStudyTotal = activeLevel === "start" ? summary?.study.totalLessons : 1;
+  const studyStatus = journeyLevelProgress(progress,activeLevel);
+  const activeStudyPassed = studyStatus.passed;
+  const activeStudyTotal = studyStatus.total;
   const nextGame = !summary ? {title:"Saved scores unavailable",detail:state === "error" ? "Refresh scores to see your next game." : "Loading your next game…"} : pendingGame ? {
     title:gameNames[pendingGame[0]],
     detail:pendingGame[1].bestQualifyingAccuracy !== null ? "Best qualifying score: " + pendingGame[1].bestQualifyingAccuracy + "%. Aim for 60% or more." : "Aim for 60% in a completed round (5+ answers).",
     href:"/arcade/" + activeLevel + "?game=" + pendingGame[0]
   } : {title:"✓ All " + activeLevel.toUpperCase() + " games passed",detail:"Great work! Practise any game again to build confidence.",href:"/arcade/" + activeLevel};
-  const pendingStudy = summary?.study.lessons.filter(item => !item.passed).sort((a,b) => Number(b.bestQuiz !== null) - Number(a.bestQuiz !== null) || (a.bestQuiz ?? -1) - (b.bestQuiz ?? -1))[0];
-  const scenario = activeLevel === "smooth" ? progression?.smoothStudy : progression?.sturdyStudy;
-  const nextStudy = !summary ? {title:"Saved scores unavailable",detail:state === "error" ? "Refresh scores to see your next lesson." : "Loading your next lesson…"} : activeLevel !== "start" ? {
-    title:(scenario?.bestScore ?? 0) >=60 ? "✓ Sentence challenge passed" : activeLevel.toUpperCase() + " sentence challenge",
-    detail:scenario ? "Best score: " + scenario.bestScore + "%. Aim for 60% or more." : "Aim for 60% in the sentence challenge.",
-    href:"/lesson/greetings?level=" + (activeLevel === "smooth" ? "Intermediate" : "Advanced") + "#translate-crisis-game"
-  } : pendingStudy ? {
+  const pendingStudy=JOURNEY[activeLevel].find(u=>!journeyUnitPassed(progress,activeLevel,u.slug));
+  const studyHref=journeyHref(activeLevel);
+  const nextStudy = !ready ? {title:"Loading your next lesson…",detail:"Your learning progress is loading."} : pendingStudy ? {
     title:pendingStudy.title,
-    detail:pendingStudy.bestQuiz === null ? "Complete the quiz and Phrase Builder." : pendingStudy.bestQuiz <60 ? "Best quiz: " + pendingStudy.bestQuiz + "%. Aim for 60% or more." + (!pendingStudy.phraseDone ? " Complete Phrase Builder too." : "") : "Complete Phrase Builder to pass this lesson.",
-    href:"/lesson/" + pendingStudy.slug
-  } : {title:"✓ All START Study lessons passed",detail:topics.length ? "Revise " + topics[0].title + " to strengthen your knowledge." : "Excellent work! Revisit lessons to keep your skills fresh.",href:topics.length ? "/lesson/" + topics[0].slug : "/study/start"};
+    detail:`${Math.min(7,progress.realWorldJourney?.[progressKey(activeLevel,pendingStudy.slug)]?.stage??0)}/7 stages complete · pass the unit test at ${PASS_PERCENT}%.`,
+    href:studyHref
+  } : !studyStatus.finalPassed ? {title:activeLevel.toUpperCase()+" final level test",detail:"All four unit tests passed. Aim for 60% or more in your final test.",href:studyHref} : {title:"✓ All "+activeLevel.toUpperCase()+" Study passed",detail:"Revisit any lesson to keep your skills fresh.",href:studyHref};
   const nextGoal = !progression ? "Your saved progress will determine your next milestone." :
     progression.sturdyPassed ? "Congratulations! You passed all three levels." :
-    progression.smoothPassed ? (progression.unlocked.sturdy ? "Pass STURDY Games and Study." : "Subscribe to unlock STURDY.") :
-    progression.startPassed ? (progression.unlocked.smooth ? "Pass " + (10-progression.smoothGamesPassed) + " more SMOOTH games" + ((progression.smoothStudy?.bestScore??0)>=60 ? "." : " and the Study sentence challenge.") : "Subscribe to unlock SMOOTH.") :
-    "Pass START Games and Study to progress to SMOOTH. Subscription is required.";
+    progression.smoothPassed&&!progression.unlocked.sturdy ? "Subscribe to unlock STURDY." :
+    progression.startPassed&&!progression.unlocked.smooth ? "Subscribe to unlock SMOOTH." :
+    `Pass ${Math.max(0,10-(currentGames?.gamesPassed??0))} remaining ${activeLevel.toUpperCase()} games and ${studyStatus.total-studyStatus.passed} remaining Study tests.`;
 
 
   return (
@@ -256,6 +253,8 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         study={nextStudy}
       />
 
+      <JourneyProgressTables progress={progress} ready={ready??false} unlocked={progression?.unlocked}/>
+
       <details id="words-to-revise" className="pg-progress-details pg-revision-priority scroll-mt-6" open={reviewExpanded} onToggle={event=>setReviewExpanded(event.currentTarget.open)}><summary>WORDS TO REVISE <span>{summary ? `${answers.needsPractice.length + totalRevisions} items to practise` : "Loading…"}</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel dashboard-revision-panel" aria-labelledby="game-revision-heading">
         <h3 id="game-revision-heading">Games · Do again ({totalRevisions})</h3>
@@ -277,11 +276,11 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           </div>
         </div>
       </section></div></details>
-      <section className="pg-level-tests" aria-label="Level tests"><strong>LEVEL TESTS · 60% to pass</strong>{(["start","smooth","sturdy"] as const).map(level=>{const result=progress.levelTestResults?.[level];const available=level==="start"||progression?.unlocked[level];return available?<Link key={level} href={("/assessment/"+level) as Route}>{level.toUpperCase()} {result?`· ${result.bestScore}%`:"· Take test"}</Link>:<span key={level} className="pg-test-locked">{level.toUpperCase()} · Locked</span>})}</section>
+      <section className="pg-level-tests" aria-label="Level tests"><strong>OPTIONAL PLACEMENT TESTS · 60% pass mark</strong>{(["start","smooth","sturdy"] as const).map(level=>{const result=progress.levelTestResults?.[level];const available=level==="start"||progression?.unlocked[level];return available?<Link key={level} href={("/assessment/"+level) as Route}>{level.toUpperCase()} {result?`· ${result.bestScore}%`:"· Take test"}</Link>:<span key={level} className="pg-test-locked">{level.toUpperCase()} · Locked</span>})}</section>
       <details className="pg-progress-details"><summary>PASS CHECKLIST <span>Requirements and milestones</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel dashboard-achievements" aria-labelledby="milestone-heading">
         <h3 id="milestone-heading">Unlock SMOOTH — START pass checklist</h3>
-        <p>See exactly what you have passed and what you still need to improve. Pass all ten Games and all four Study lessons.</p>
+        <p>See exactly what you have passed and what you still need to improve. Pass all ten Games and all four Study unit tests and the final level test.</p>
         <div className="dashboard-summary-grid">
           <div className="dashboard-milestone dashboard-milestone--games">
             <h4>{completedGames===10?"🏆 All ten Games passed!":"Games · your next goal"}</h4>
@@ -292,27 +291,27 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
             {startGameChecklist?<PassChecklist items={startGameChecklist} label="START Games pass checklist"/>:<p role="status">Saved game pass requirements {state==="error"?"unavailable — refresh scores to retry.":"loading…"}</p>}
           </div>
           <div className="dashboard-milestone dashboard-milestone--study">
-            <h4>{summary?.study.completed===lessons.length?"🏆 START Study passed!":"Study · your next goal"}</h4>
-            <div className="dashboard-metric-line"><span>Lessons passed</span><strong>{summary?summary.study.completed+"/"+summary.study.totalLessons:"—"}</strong></div>
-            <ScoreBar label="START Study lessons passed" value={summary?100*summary.study.completed/summary.study.totalLessons:null}/>
-            <p>{summary?.study.completed===lessons.length?"Muito bem! You have passed every START Study lesson.":summary?.study.completed?"Excellent progress. Keep going one lesson at a time.":"Start with a lesson and build your confidence."}</p>
-            <p className="dashboard-help">Pass every START lesson with at least 60% in its quiz and complete its Phrase Builder. A pass stays earned when you practise again.</p>
+            <h4>{summary&&summary.study.completed===summary.study.totalLessons?"🏆 START Study passed!":"Study · your next goal"}</h4>
+            <div className="dashboard-metric-line"><span>Tests passed</span><strong>{summary?summary.study.completed+"/"+summary.study.totalLessons:"—"}</strong></div>
+            <ScoreBar label="START Study tests passed" value={summary?100*summary.study.completed/summary.study.totalLessons:null}/>
+            <p>{summary&&summary.study.completed===summary.study.totalLessons?"Muito bem! You have passed every START Study test.":summary?.study.completed?"Excellent progress. Keep going one lesson at a time.":"Start with a lesson and build your confidence."}</p>
+            <p className="dashboard-help">Complete the seven learning stages in each unit, then pass all four unit tests and the final level test with at least 60%. A pass stays earned when you practise again.</p>
             {startStudyChecklist?<PassChecklist items={startStudyChecklist} label="START Study pass checklist"/>:<p role="status">Saved Study pass requirements {state==="error"?"unavailable — refresh scores to retry.":"loading…"}</p>}
           </div>
         </div>
         {progression&&<div className="dashboard-unlock-status" data-passed={progression.startPassed}>
           <strong>{progression.startPassed?(progression.unlocked.smooth?"🏆 START passed — SMOOTH unlocked!":"🏆 START passed — subscribe to unlock SMOOTH"):"SMOOTH unlocks when you pass both START Games and START Study"}</strong>
-          <p>{!progression.startPassed?`${10-progression.startGamesPassed} games and ${progression.startStudyTotal-progression.startStudyPassed} Study lessons left to pass. An active subscription is also required.`:progression.unlocked.smooth?"Congratulations! Your progress has earned the next level.":"Your passes are saved. You also need an active subscription."}</p>
-          {progression.unlocked.smooth&&<div className="dashboard-unlock-links" data-learning-level="smooth"><Link href="/arcade/smooth">SMOOTH Games</Link><Link href="/lesson/greetings?level=Intermediate#translate-crisis-game">SMOOTH Study</Link></div>}
+          <p>{!progression.startPassed?`${10-progression.startGamesPassed} games and ${progression.startStudyTotal-progression.startStudyPassed} Study tests left to pass. An active subscription is also required.`:progression.unlocked.smooth?"Congratulations! Your progress has earned the next level.":"Your passes are saved. You also need an active subscription."}</p>
+          {progression.unlocked.smooth&&<div className="dashboard-unlock-links" data-learning-level="smooth"><Link href="/arcade/smooth">SMOOTH Games</Link><Link href="/lesson/greetings?level=Intermediate">SMOOTH Study</Link></div>}
         </div>}
         {progression?.startPassed&&<div className="dashboard-unlock-status" data-passed={progression.smoothPassed}>
           <strong>{progression.smoothPassed?(progression.unlocked.sturdy?"🏆 SMOOTH passed — STURDY unlocked!":"🏆 SMOOTH passed"):"Your next milestone: pass SMOOTH"}</strong>
-          <p>Games passed: {progression.smoothGamesPassed}/10. Study: {progression.smoothStudy?`best sentence challenge ${progression.smoothStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (60% required). Both paths must be passed to unlock STURDY.</p>
-          {progression.unlocked.sturdy&&<div className="dashboard-unlock-links" data-learning-level="sturdy"><Link href="/arcade/sturdy">STURDY Games</Link><Link href="/lesson/greetings?level=Advanced#translate-crisis-game">STURDY Study</Link></div>}
+          <p>Games passed: {progression.smoothGamesPassed}/10. Study: {journeyLevelProgress(progress,"smooth").passed}/{journeyLevelProgress(progress,"smooth").total} unit and final tests passed (60% required). Both paths must be passed to unlock STURDY.</p>
+          {progression.unlocked.sturdy&&<div className="dashboard-unlock-links" data-learning-level="sturdy"><Link href="/arcade/sturdy">STURDY Games</Link><Link href="/lesson/greetings?level=Advanced">STURDY Study</Link></div>}
         </div>}
-        {progression?.smoothPassed&&<div className="dashboard-unlock-status" data-passed={progression.sturdyPassed}><strong>{progression.sturdyPassed?"🏆 Muito bem! All three levels passed!":"Your final milestone: pass STURDY"}</strong><p>Games passed: {progression.sturdyGamesPassed}/10. Study: {progression.sturdyStudy?`best sentence challenge ${progression.sturdyStudy.bestScore}%`:"complete the ten-situation sentence challenge"} (60% required).</p></div>}
+        {progression?.smoothPassed&&<div className="dashboard-unlock-status" data-passed={progression.sturdyPassed}><strong>{progression.sturdyPassed?"🏆 Muito bem! All three levels passed!":"Your final milestone: pass STURDY"}</strong><p>Games passed: {progression.sturdyGamesPassed}/10. Study: {journeyLevelProgress(progress,"sturdy").passed}/{journeyLevelProgress(progress,"sturdy").total} unit and final tests passed (60% required).</p></div>}
       </section></div></details>
-      <details className="pg-progress-details"><summary>PERFORMANCE BREAKDOWN <span>Scores and learning curve</span></summary><div className="pg-progress-detail-body">
+      <details className="pg-progress-details"><summary>PERFORMANCE BREAKDOWN <span>Game accuracy and Study progress</span></summary><div className="pg-progress-detail-body">
       <div className="dashboard-summary-grid">
         <section className="dashboard-score-panel dashboard-arcade-panel" aria-labelledby="arcade-score-heading">
           <h3 id="arcade-score-heading">Arcade games</h3>
@@ -336,39 +335,21 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
         </section>
         <section className="dashboard-score-panel dashboard-study-panel" aria-labelledby="study-score-heading">
           <h3 id="study-score-heading">Study</h3>
-          <p>Guided lessons, quizzes, vocabulary and sentence practice.</p>
-          <div className="dashboard-metric-line"><span>Study mastery</span><strong>{studyScore===null?"—":`${studyScore}/100`}</strong></div>
-          <ScoreBar label="Study mastery" value={studyScore}/>
-          <p className="dashboard-proficiency-stage">{studyScore!==null?getMasteryStage(studyScore):"Loading proficiency…"}</p>
+          <p>Real World Mode Learning — seven stages, four unit tests and the final level test.</p>
+          <div className="dashboard-metric-line"><span>Study progress</span><strong>{studyScore===null?"—":`${studyScore}%`}</strong></div>
+          <ScoreBar label="Study progress" value={studyScore}/>
+          <p className="dashboard-proficiency-stage">{activeLevel.toUpperCase()+" learning progress"}</p>
           <div className="dashboard-stats-grid">
-            <div><span>Lessons completed</span><strong>{accountDashboard?summary?`${summary.study.completed}/${summary.study.totalLessons}`:"—":`${completed}/${lessons.length}`}</strong></div>
+            <div><span>Tests passed</span><strong>{ready?`${studyStatus.passed}/${studyStatus.total}`:"—"}</strong></div>
             <div><span>Correct items</span><strong>{ready?count(answers.correct.length):"—"}</strong></div>
             <div><span>Items to revise</span><strong>{ready?count(answers.needsPractice.length):"—"}</strong></div>
           </div>
-          <p className="dashboard-help">A weighted score out of 100 from six Study activities, not the number of words answered. Arcade points do not affect this score.</p>
-          {accountDashboard&&ready&&summary&&studyScore!==mastery.score&&<p className="dashboard-help">Your latest Study progress is updating. The score above is the last saved result; refresh to check again.</p>}
+          <p className="dashboard-help">Progress is the proportion of required stages and tests completed. Game results are recorded separately.</p>
 
         </section>
       </div>
-      <div className="dashboard-proficiency-grid">
-        <section className="dashboard-detail-panel" aria-labelledby="proficiency-heading">
-          <h3 id="proficiency-heading">Building proficiency</h3>
-          <p>See how each part of Study contributes to your mastery score.</p>
-          {ready?<div className="dashboard-skill-list">{Object.entries(breakdownLabels).map(([key,label])=>{
-            const value=mastery.breakdown[key as keyof typeof mastery.breakdown];
-            return <div key={key}><div className="dashboard-skill-label"><span>{label}</span><strong>{value}/100</strong></div><ScoreBar label={label} value={value}/></div>;
-          })}</div>:<p>Loading your Study activity…</p>}
-          <p className="dashboard-help">These are activity-based learning indicators, not a formal language proficiency qualification.</p>
-        </section>
-        <section className="dashboard-detail-panel" aria-labelledby="learning-curve-heading">
-          <h3 id="learning-curve-heading">Your learning curve</h3>
-          <p>Compare your first and latest recorded quiz scores on the same lesson.</p>
-          {!ready?<p>Loading quiz history…</p>:quizHistory.length?<div className="dashboard-curve-list">{quizHistory.map(item=><div key={item.slug}><Link href={`/lesson/${item.slug}`}>{item.title}</Link><div className="dashboard-curve-scores"><span>First: {item.first}%</span><span>{item.total>1?`Latest: ${item.latest}%`:"One attempt"}</span>{item.total>1&&<strong className={item.latest<item.first?"curve-decrease":""}>{item.latest-item.first>0?"+":""}{item.latest-item.first} pts</strong>}</div><ScoreBar label={`${item.title} latest quiz score`} value={item.latest}/></div>)}</div>:<p>Complete a quiz to see your first result here. Repeat it to track improvement.</p>}
-          <p className="dashboard-help">Recorded lesson quizzes only; comparisons are not a combined Study and Games percentage.</p>
-        </section>
-      </div>
       </div></details>
-      <details className="pg-progress-details"><summary>GAME &amp; STUDY RESULTS <span>Individual results</span></summary><div className="pg-progress-detail-body">
+      <details className="pg-progress-details"><summary>GAME RESULTS <span>Individual results</span></summary><div className="pg-progress-detail-body">
       <section className="dashboard-detail-panel" aria-labelledby="game-results-heading">
         <h3 id="game-results-heading">Arcade game results</h3>
         <p>See your best points, answer accuracy, vocabulary learned and next practice target for each game.</p>
@@ -381,21 +362,43 @@ function AccountProgressDashboard({ progress, subscriptionStatus, accountDashboa
           </article>)}</div>
         </div>)}
       </section>
-      <section className="dashboard-detail-panel" aria-labelledby="study-results-heading">
-        <h3 id="study-results-heading">START Study results</h3>
-        <p>Each lesson shows the best quiz score, Phrase Builder completion and the next step.</p>
-        {!ready?<p>Loading your lessons…</p>:<div className="dashboard-study-rows">{lessons.map(lesson=>{
-          const record=progress.completedLessons[lesson.slug],phraseDone=Boolean(progress.practiceByLesson[lesson.slug]?.phraseBuilderCompleted),passed=studyLessonPassed(progress,lesson.slug);
-          const latest=record?.quizAttempts?.at(-1)?.score;
-          const misses=answers.needsPractice.filter(item=>item.lessonSlug===lesson.slug).length;
-          return <article key={lesson.slug} className="dashboard-study-row"><div><h4>{lesson.title}</h4><span data-passed={passed}>{passed?"✓ Passed":record||phraseDone?"In progress":"Not started"}</span></div><dl><div><dt>Best quiz</dt><dd>{record?record.bestScore+"%":"—"}</dd></div><div><dt>Latest quiz</dt><dd>{latest===undefined?"—":latest+"%"}</dd></div><div><dt>Phrase Builder</dt><dd>{phraseDone?"✓ Complete":"To do"}</dd></div><div><dt>To revise</dt><dd>{misses}</dd></div></dl><Link href={`/lesson/${lesson.slug}`}>{passed?(misses?"Revise lesson":"Practise again"):!phraseDone?"Complete Phrase Builder":"Complete quiz"} →</Link></article>
-        })}</div>}
-      </section>
-      {progression&&(progression.unlocked.smooth||progression.smoothStudy||progression.sturdyStudy)&&<section className="dashboard-detail-panel" aria-labelledby="higher-study-heading"><h3 id="higher-study-heading">Higher-level Study results</h3><div className="dashboard-study-rows">{(["smooth","sturdy"] as const).filter(level=>progression.unlocked[level]||progression[level==="smooth"?"smoothStudy":"sturdyStudy"]).map(level=>{const result=progression[level==="smooth"?"smoothStudy":"sturdyStudy"];return <article key={level} className="dashboard-study-row"><div><h4>{level.toUpperCase()} Study · sentence challenge</h4><span data-passed={(result?.bestScore??0)>=60}>{(result?.bestScore??0)>=60?"✓ Passed":result?"Keep practising":"Not completed"}</span></div><dl><div><dt>Best score</dt><dd>{result?result.bestScore+"%":"—"}</dd></div><div><dt>Latest score</dt><dd>{result?result.latestScore+"%":"—"}</dd></div><div><dt>Pass target</dt><dd>60% (6/10)</dd></div></dl>{progression.unlocked[level]&&<Link href={`/lesson/greetings?level=${level==="smooth"?"Intermediate":"Advanced"}#translate-crisis-game`}>Practise challenge →</Link>}</article>})}</div></section>}
       </div></details>
 
     </section>
   );
+}
+
+function journeyHref(level:JourneyLevel):Route {return (level==="start"?"/study/start":"/lesson/greetings?level="+(level==="smooth"?"Intermediate":"Advanced")) as Route;}
+
+function JourneyProgressTables({progress,ready,unlocked}:{progress:AppProgress;ready:boolean;unlocked?:{smooth:boolean;sturdy:boolean}}){
+ return <section className="dashboard-detail-panel" aria-labelledby="journey-tables-heading" id="real-world-progress">
+  <style>{`
+  .rw-dashboard-level{border:1px solid #c7be9f;border-radius:16px;background:#fffbed;overflow:hidden;margin-top:16px;color:#122638}
+  .rw-dashboard-level header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#143447;color:white;border-bottom:4px solid var(--journey-color)}
+  .rw-dashboard-level header h4{font-weight:850;font-size:1.2rem;margin:0}.rw-dashboard-level header a{color:#ffdf65;text-decoration:underline;font-weight:700}
+  .rw-dashboard-scroll{overflow-x:auto}.rw-dashboard-table{width:100%;min-width:980px;border-collapse:separate;border-spacing:0;font-size:.8rem;text-align:center}
+  .rw-dashboard-table th,.rw-dashboard-table td{padding:11px 8px;border-right:1px solid #d8d6c7;border-bottom:1px solid #d8d6c7;vertical-align:middle}
+  .rw-dashboard-table thead th{background:#e5f0ec;font-weight:800;line-height:1.25}.rw-dashboard-table tbody th{min-width:165px;text-align:left;background:#fff8df;font-weight:800}
+  .rw-dashboard-table td{min-width:78px;background:#fffdf5;color:#55636b}.rw-dashboard-table td[data-status="done"]{background:#daf3e5;color:#095e49;font-weight:800}
+  .rw-dashboard-table td[data-status="current"]{background:#fff0ad;color:#583b00;box-shadow:inset 0 0 0 2px #e2b63a;font-weight:800}
+  .rw-dashboard-table td small{display:block;font-size:.69rem;font-weight:600;margin-top:3px}
+  .rw-dashboard-final{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;font-weight:700;background:#fff8df}
+  .rw-dashboard-final strong[data-passed="true"]{color:#00795e}.rw-dashboard-final a{color:#075f70;text-decoration:underline}
+  `}</style>
+  <h3 id="journey-tables-heading">Real World Mode Learning</h3>
+  <p>Each lesson follows the same seven stages, then a unit test. Complete all four unit tests before the final level test.</p>
+  {!ready?<p role="status">Loading your learning tables…</p>:(["start","smooth","sturdy"] as const).map(level=>{
+   const status=journeyLevelProgress(progress,level),available=level==="start"||unlocked?.[level];
+   return <article className="rw-dashboard-level" key={level} style={{"--journey-color":{start:"#0c9a7b",smooth:"#55a2dd",sturdy:"#e04a42"}[level]} as CSSProperties}>
+    <header><h4>{level.toUpperCase()} · {status.unitPassed}/{status.unitTotal} units passed</h4>{available?<Link href={journeyHref(level)}>Continue learning →</Link>:<span>Locked</span>}</header>
+    <div className="rw-dashboard-scroll" tabIndex={0} aria-label={level.toUpperCase()+" learning progress table"}>
+     <table className="rw-dashboard-table"><thead><tr><th scope="col">Lesson</th>{STAGES.map((name,i)=><th scope="col" key={name}>{i+1}<br/>{name}</th>)}<th scope="col">8<br/>Unit test</th></tr></thead><tbody>
+      {JOURNEY[level].map(unit=>{const r=progress.realWorldJourney?.[progressKey(level,unit.slug)],passed=journeyUnitPassed(progress,level,unit.slug);return <tr key={unit.slug}><th scope="row">{unit.title}</th>{STAGES.map((name,i)=>{const s=r?.stages?.[i],done=(r?.stage??0)>i||Boolean(s?.finished),current=!done&&available&&(r?.stage??0)===i;return <td key={name} data-status={done?"done":current?"current":"pending"}>{done?"✓ Complete":s?s.completed+"/"+s.total:current?"To do":"—"}{s&&<small>{s.firstCorrect} first time · {s.neededRetry} retry</small>}</td>})}<td data-status={passed?"done":(r?.stage??0)>=7?"current":"pending"}>{passed?"✓ Passed":r?.score!==undefined?"Retry":"—"}{r?.score!==undefined&&<small>Best {r.score}%</small>}</td></tr>})}
+     </tbody></table>
+    </div><div className="rw-dashboard-final"><span>Final level test · {PASS_PERCENT}% to pass</span><strong data-passed={status.finalPassed}>{status.finalPassed?"✓ Passed · "+status.finalResult?.bestScore+"%":status.finalResult?"Best "+status.finalResult.bestScore+"% · Try again":status.unitPassed===status.unitTotal?"Ready to take":"Locked until all four unit tests pass"}</strong>{available&&status.unitPassed===status.unitTotal&&<Link href={journeyHref(level)}>{status.finalPassed?"Practise again":"Take final test"} →</Link>}</div>
+   </article>;
+  })}
+ </section>;
 }
 
 function CompactStudyProgress({ progress }: StudentProgressDashboardProps) {
@@ -426,7 +429,7 @@ function CompactStudyProgress({ progress }: StudentProgressDashboardProps) {
     >
       <div>
         <h2 id="student-progress-heading" className="font-display text-2xl font-bold sm:text-3xl">
-          Study mastery
+          Study progress
         </h2>
         <div className="mt-3" aria-label={`Current learning level: ${learningLevel}, ${levelDescription[learningLevel]}`}>
           <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink/65">Current learning level</p>
@@ -436,15 +439,15 @@ function CompactStudyProgress({ progress }: StudentProgressDashboardProps) {
         </div>
       </div>
 
-      <div className="mt-4" aria-label={`Study mastery: ${masteryScore} out of 100`}>
+      <div className="mt-4" aria-label={`Study progress: ${masteryScore} out of 100`}>
         <div className="mb-2 flex items-center justify-between gap-3 text-sm font-semibold text-ink/70">
-          <span>Study mastery</span>
+          <span>Study progress</span>
           <span>{masteryScore}/100</span>
         </div>
         <div
           className="h-6 overflow-hidden rounded-full bg-white/80"
           role="progressbar"
-          aria-label="Study mastery"
+          aria-label="Study progress"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={masteryScore}
@@ -456,7 +459,7 @@ function CompactStudyProgress({ progress }: StudentProgressDashboardProps) {
         </div>
       </div>
 
-      <p className="mt-3 text-sm text-ink/70">Study mastery measures guided learning, not Arcade scores. <Link href="/dashboard" className="font-bold text-ocean underline">View Dashboard</Link></p>
+      <p className="mt-3 text-sm text-ink/70">Study progress measures guided learning, not Arcade scores. <Link href="/dashboard" className="font-bold text-ocean underline">View Dashboard</Link></p>
       <div ref={reviewPanelsRef} className="mt-4 grid items-start gap-3 md:grid-cols-2">
         <div className="rounded-[1.5rem] border border-portugalGreen/15 bg-portugalGreen/5 p-3 sm:p-4">
           <div className="mb-3 flex items-center justify-between gap-3">

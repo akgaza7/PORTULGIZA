@@ -10,6 +10,12 @@ export function gameChecklistItem(id:keyof typeof GAME_TITLES,result:GamePassInp
   return {id,name:GAME_TITLES[id],passed:result.passed,score,next,href:"/arcade/"+level+"?game="+id};
 }
 export function studyChecklistItem(result:StartStudyPassDetail):PassChecklistItem{
+  if(result.kind){
+    const isFinal=result.kind==="final";
+    const score=(isFinal?(result.phraseDone?"Four unit tests passed":"Complete all four unit tests"):`${result.stagesCompleted??0}/7 stages complete`)+" · "+(result.bestQuiz===null?"Test not taken":"Best test: "+result.bestQuiz+"% / "+PASS_PERCENT+"%");
+    const next=result.passed?"Pass earned":!result.phraseDone?(isFinal?"Pass all four unit tests to unlock the final test.":"Complete all seven stages."):"Pass the "+(isFinal?"final level":"unit")+" test with at least "+PASS_PERCENT+"%.";
+    return {id:result.slug,name:result.title,passed:result.passed,score,next,href:"/study/start"};
+  }
   const score=(result.bestQuiz===null?"Quiz not taken":"Best quiz: "+result.bestQuiz+"% / "+PASS_PERCENT+"%")+" · Phrase Builder "+(result.phraseDone?"complete":"to do");
   const tasks:string[]=[];
   if(!result.phraseDone)tasks.push("Complete Phrase Builder");

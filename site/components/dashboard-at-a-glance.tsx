@@ -28,7 +28,7 @@ export function DashboardAtAGlance({ steps, accuracy, mastery, nextGoal, games, 
     <div className="pg-glance-overview">
       <div className="pg-glance-metrics" aria-label="Proficiency indicators">
         {metric("GAMES ACCURACY",accuracy,"Correct answers","games")}
-        {metric("STUDY MASTERY",mastery,"Guided learning","study")}
+        {metric("STUDY PROGRESS",mastery,"Stages and tests completed","study")}
       </div>
       {passes&&<section className="pg-pass-summary" aria-label={passes.level+" pass progress"}><h4>{passes.level} · PASSES EARNED</h4>{segments("Games",passes.games,10,"games")}{segments("Study",passes.study,passes.studyTotal,"study")}</section>}
     </div>

@@ -48,6 +48,14 @@ export type PracticeActivity =
   | "listeningMatch"
   | "memoryReview";
 
+export type JourneyStageStats = {
+  total:number; completed:number; firstCorrect:number; neededRetry:number; finished:boolean; updatedAt:string;
+};
+export type JourneyLessonProgress = {
+  stage:number; missed:string[]; passed:boolean; score?:number;
+  stages?:Partial<Record<number,JourneyStageStats>>; updatedAt?:string;
+};
+
 export type AppProgress = {
   curriculumVersion: 2;
   updatedAt: string | null;
@@ -58,7 +66,8 @@ export type AppProgress = {
   completedLessons: Record<string, LessonRecord>;
   practiceByLesson: Record<string, LessonPracticeRecord>;
   answerHistory: LearningAnswer[];
-  realWorldJourney?: Record<string, {stage:number;missed:string[];passed:boolean;score?:number}>;
+  realWorldJourney?: Record<string, JourneyLessonProgress>;
+  realWorldFinalResults?: Partial<Record<"start"|ScenarioLevel,ScenarioResult>>;
   levelStudyResults?: Partial<Record<ScenarioLevel,ScenarioResult>>;
   levelTestResults?: Partial<Record<"start"|ScenarioLevel,ScenarioResult>>;
 };
@@ -429,7 +438,7 @@ export function useProgressState() {
           if(remoteProgress.curriculumVersion===defaultProgress.curriculumVersion)selected=remoteProgress;
           const local=loadProgress(key);
           const valid=accountSubscriptionStatus==="active" || (accountSubscriptionStatus==="trialing"&&Date.parse(accountTrialEndsAt??"")>Date.now());
-          if(valid && remote.progress && (Date.parse(local.updatedAt??"")||0)>(Date.parse(remote.updated_at??remoteProgress.updatedAt??"")||0))selected=local;
+          if(valid && (Date.parse(local.updatedAt??"")||0)>(Date.parse(remote.updated_at??remoteProgress.updatedAt??"")||0))selected=local;
           selectedScope={key,authenticated:true,purgedAt};
         } else if(response.status===401) {
           selectedScope={key:STORAGE_KEY+":guest",authenticated:false,purgedAt:null};
