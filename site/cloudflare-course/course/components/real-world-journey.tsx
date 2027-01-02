@@ -201,14 +201,14 @@ export function RealWorldJourney({level='start',initialSlug,sounds=false,assessm
  <div className="rw-body">
  {active?<><div className="pt-topline">
    <button type="button" onClick={back} className="rw-link">← {final?'Test overview':'All lessons'}</button>
-   <p>{levelNames[level]} · {final?'Final test':lesson?.title}</p></div>
+   <p>{(level!=='start'||final)&&`${levelNames[level]} · `}{final?'Final test':lesson?.title}</p></div>
    <VoiceControls compact/>
    {!final&&<details className="pt-steps" key={stage}><summary>{stage===7?"Unit test":"Step "+(stage+1)+" of 7"} · Lesson plan</summary><ProgressSteps stage={stage}/></details>}
   </>:showPronunciation?<VoiceControls compact/>:null}
  {!active?showPronunciation?<JourneyPronunciation level={level} onBack={closePronunciation}/>:assessment?
   <><h1>{levelNames[level]} level test</h1>{testPanel}</>:
   <>
-   <div className="pt-study-head"><p className="pt-kicker">{levelNames[level]} · Study</p>
+   <div className="pt-study-head"><p className="pt-kicker">{level==='start'?'Study':`${levelNames[level]} · Study`}</p>
     <h1>High-frequency words</h1></div>
    <section className="pt-feature" aria-label="Your next lesson">
     <StudyView level={level} unit={focus}/>
