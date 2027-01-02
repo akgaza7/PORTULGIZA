@@ -44,9 +44,15 @@ export function CourseMap({dashboard=false}:{dashboard?:boolean}){
     <span className="pt-level-name">{l.toUpperCase()}</span>
     <span className="pt-level-description">{names[i]}</span>
     <span className="pt-level-access">
-     {enabled&&s.complete&&<b>Passed</b>}
-     <span className="sr-only">{enabled?"Unlocked":"Locked"}</span>
-     <LevelLock unlocked={enabled}/>
+     {enabled&&s.complete?<>
+      <b>Passed</b>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#15803d" strokeWidth="3.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+       <path d="m4 12 5.5 5.5L20 6.5"/>
+      </svg>
+     </>:<>
+      <span className="sr-only">{enabled?"Unlocked":"Locked"}</span>
+      <LevelLock unlocked={enabled}/>
+     </>}
     </span>
    </summary>
    {!enabled?<p>Pass the {levels[i-1]?.toUpperCase()} level test with 60% to unlock {l.toUpperCase()}.</p>:<>
