@@ -96,13 +96,13 @@ function Trail({level}:{level:JourneyLevel}){
  const points=path.map(i=>letters[i]).concat(finger?[{...finger,letter:""}]:[]);
  return <div className="trail-round">
   <div className="trail-status"><span>{level.toUpperCase()} · Bonus</span>
-  <span className="trail-stars" aria-label={stars.length+" stars today"}>{"★".repeat(Math.min(5,stars.length))}{"☆".repeat(Math.max(0,5-stars.length))} <b>{stars.length} today</b></span></div>
+  <span className="trail-stars" aria-label={stars.length+(stars.length===1?" star today":" stars today")}>{"★".repeat(Math.min(5,stars.length))}{"☆".repeat(Math.max(0,5-stars.length))} <b>{stars.length} today</b></span></div>
   <div className="trail-model"><span>{item.en}</span>
    <strong lang="pt-PT">{show?answer:Array.from(answer,(_,i)=>chosen[i]||"＿").join(" ")}</strong>
    <span className="trail-cue">{show?soundCue(item.pt):"Trace or tap the letters in order."}</span>
   </div>
   {learn?<div className="trail-learn">
-   <p>Listen and say the word. Then join the letters with your finger or mouse. You can also tap each one.</p>
+   <p>Say it aloud. Then trace or tap the letters in order.</p>
    <button className="trail-primary" onClick={start}>Hear it &amp; play →</button>
   </div>:<div className="trail-actions">
     <button onClick={()=>speakEuropeanPortuguese(item.pt)}>🔊 Listen</button>

@@ -36,7 +36,7 @@ export function DailyLink(){
  },[]);
  return <section className="pg-daily">
   <div className="pg-daily-row"><div><h2>Word Trail <span>★ {count} today</span></h2>
-   <p>Join the letters. Earn a star for each new word. Aim for five a day.</p></div>
+   <p>Connect the letters. Aim for five stars a day.</p></div>
    <Link href="/word-trail">Play Word Trail →</Link>
   </div>
   <Reminder/>

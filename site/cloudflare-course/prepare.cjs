@@ -27,3 +27,5 @@ fs.writeFileSync("scripts/course-backup.mjs",local);
 fs.writeFileSync(backup,"await import('../cloudflare-course/course-speech.mjs');\nawait import('./course-backup.mjs');\n");
 
 fs.copyFileSync(path.join(__dirname,"phone-preview.html"),"public/phone-preview.html");
+
+require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'scenes.cjs')],{stdio:'inherit'});

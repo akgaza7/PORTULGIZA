@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect, useId } from "react";
-import { speakEuropeanPortuguese } from "@/components/speech-button";
+import { speakEuropeanPortuguese, stopPortugueseVoice } from "@/components/speech-button";
 import { isVoiceEnabled, subscribeVoicePreference } from "@/lib/voice-preference";
 import { JOURNEY, canonical, discoverExample, type JourneyLevel, type JourneyUnit, type Pair } from "@/lib/journey-content";
 import {soundUnits} from "@/lib/frequency-games";
@@ -141,11 +141,11 @@ export function JourneyPronunciation({level,onBack}:{level:JourneyLevel;onBack:(
    }
   `}</style>
   <button type="button" className="rw-link" onClick={onBack}>← All {level.toUpperCase()} lessons</button>
-  <h2 id="rw-pronunciation-title">Sound it out · {level.toUpperCase()}</h2><p>Choose a set. Listen to the European Portuguese, then say it aloud.</p>
-  <details className="rw-pron-tip"><summary style={{cursor:"pointer",fontWeight:800}}>How to read the guides</summary><p>CAPITALS = stress; ~ = nasal vowel (no separate m, n or g); (uh) = very light vowel, sometimes barely heard; zh = s in “measure”; sh = sh in “shop”; ny = nh; ly = lh; r = a light tap, rr = a stronger throat sound. Vowels written ay or oh are closer to pure vowels than the English glides.</p><p>These are approximate reading aids for English speakers, not exact phonetic transcriptions. Regional accents and connected speech vary — follow the European Portuguese audio first.</p></details>
-  <nav aria-label="Choose pronunciation lesson">{units.map((u,i)=><button type="button" key={u.slug} aria-pressed={selected===i} onClick={()=>{setSelected(i);setSearch("");}}>{i===0?'High-frequency words':u.title}</button>)}</nav>
-  <label className="rw-pron-search">Find a word in this lesson<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Portuguese or English"/></label>
-  <h3>{unit.title}</h3><p>CAPITALS show the stress. A tilde (~) marks a nasal sound.</p>
+  <h1 id="rw-pronunciation-title">Sound it out</h1><p>Listen first, then say each word aloud.</p>
+  <details className="rw-pron-tip"><summary style={{cursor:"pointer",fontWeight:800}}>How to read the guides</summary><p>Capitals mark the stressed part. The ~ means a nasal sound, with no separate m, n or g. Say (uh) very lightly. Read zh like the s in “measure”, sh as in “shop”, ny like nh and ly like lh. A single r can be a light tap and rr a stronger throat sound.</p><p>These tips are approximate. Follow the European Portuguese recording as you practise.</p></details>
+  <label className="pt-pick">Choose a lesson<select value={selected} onChange={e=>{stopPortugueseVoice();setSelected(Number(e.target.value));setSearch("");}}>{units.map((u,i)=><option value={i} key={u.slug}>{u.title}</option>)}</select></label>
+  <label className="rw-pron-search">Find a word<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Portuguese or English"/></label>
+  <h3>{unit.title}</h3>
   <div className="rw-pron-table-scroll" tabIndex={0}><table className="rw-pron-table"><thead><tr><th scope="col">Portuguese</th><th scope="col">Sound it out</th><th scope="col">English</th><th scope="col">Voice</th></tr></thead><tbody>
   {core.map(word=><tr key={word.id}><td lang="pt-PT">{word.pt}</td><td>{soundCue(word.pt)}{notes[canonical(word.pt)]&&<small>{notes[canonical(word.pt)]}</small>}</td><td>{word.en}</td><td><Listen text={word.pt}/></td></tr>)}
   {!core.length&&<tr><td colSpan={4}>No matching core vocabulary.</td></tr>}</tbody></table></div>

@@ -9,12 +9,12 @@ select{width:100%;margin:8px 0 16px}a{display:inline-block;background:#ffdf65;te
 figure{margin:0 auto;max-width:100%}iframe{box-sizing:content-box;display:block;border:9px solid #122e3d;border-radius:26px;box-shadow:0 14px 35px #17395222;background:white}figcaption{text-align:center;font-weight:600;font-size:.86rem;margin:12px 0}
 @media(max-width:795px){main{display:flex;flex-direction:column;padding:12px;gap:16px}aside{padding:0;position:static;width:100%}h1{font-size:1.7rem;margin:5px 0}aside p{font-size:.88rem;margin:5px 0 10px}nav{display:flex;gap:6px;flex-wrap:wrap}button,a{font-size:.86rem;padding:8px 10px}select{width:auto;margin:0 6px 10px}a{margin:8px 0}figure{align-self:center}}
 </style></head><body><main>
-<aside><strong>PORTULGIZA · TEST SITE</strong><h1>Phone preview</h1><p>Scroll inside the phone and try the lesson. Tap <b>Sound it out</b> to hear the slower voice.</p>
+<aside><strong>PORTULGIZA · TEST SITE</strong><h1>Phone preview</h1><p>Scroll inside the phone and try the lesson. Try the scenes on <b>Home</b> or open <b>Numbers</b> and tap <b>Sound it out</b>.</p>
 <label>Screen <select id="size"><option value="390,844">Standard · 390 px</option><option value="320,640">Small · 320 px</option><option value="360,800">Compact · 360 px</option><option value="430,932">Large · 430 px</option></select></label>
-<nav><button data-url="/study/start?unit=numbers" aria-pressed="true">Numbers · um</button><button data-url="/word-trail">Word Trail</button><button data-url="/sounds/start?unit=numbers">Sound it out</button><button data-url="/study/start">Study</button><button data-url="/arcade/start">Games</button><button data-url="/dashboard">Dashboard</button><button data-url="/">Home</button></nav>
-<a href="/study/start?unit=numbers" target="_blank" rel="noopener" id="direct">Open page on its own ↗</a>
+<nav><button aria-pressed="true" data-url="/">Home</button><button data-url="/study/start?unit=numbers">Numbers · um</button><button data-url="/word-trail">Word Trail</button><button data-url="/sounds/start?unit=numbers">Sound it out</button><button data-url="/study/start">Study</button><button data-url="/arcade/start">Games</button><button data-url="/dashboard">Dashboard</button></nav>
+<a href="/" target="_blank" rel="noopener" id="direct">Open page on its own ↗</a>
 <p>Practice here shares this browser’s test progress. No accounts or payments.</p></aside>
-<figure><iframe title="Portulgiza phone screen" src="/study/start?unit=numbers" width="390" height="844" allow="autoplay"></iframe><figcaption></figcaption></figure>
+<figure><iframe title="Portulgiza phone screen" src="/" width="390" height="844" allow="autoplay"></iframe><figcaption></figcaption></figure>
 </main><script>
 const frame=document.querySelector("iframe"),picker=document.querySelector("select");
 function fit(){const [w,h]=picker.value.split(",").map(Number);frame.width=Math.min(w,document.documentElement.clientWidth-44);frame.height=h;document.querySelector("figcaption").textContent=frame.width+" × "+h+" CSS pixels"}
