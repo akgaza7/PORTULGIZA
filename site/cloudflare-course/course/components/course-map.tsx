@@ -25,7 +25,7 @@ export function CourseMap({dashboard=false}:{dashboard?:boolean}){
  <Link className="pt-text" href={dashboard?"/study/"+current:"/arcade/"+current}>{dashboard?"All lessons":"Games"}</Link></div></div>;
  return <main className="pt-map" data-portuguese-voice-managed="true">
  {!dashboard?<><div className="pt-welcome">
- <div><h1>Speak Portuguese in everyday life</h1>{ready?now:<p role="status">Finding your next lesson…</p>}</div>
+ <div><h1>A little learning everyday</h1>{ready?now:<p role="status">Finding your next lesson…</p>}</div>
  <Place/></div></>:<><h1>My dashboard</h1>{ready&&now}</>}
  {ready&&<>
  <section className="pt-levels" id="arcade-heading" aria-label="Learning levels"><h2>{dashboard?"Your progress":"Learning levels"}</h2>

@@ -36,9 +36,49 @@ export function tiles(text:string){
  });
 }
 export function extend(path:number[],i:number){
- if(path.length>1&&i===path[path.length-2])return path.slice(0,-1);
  return path.includes(i)?path:[...path,i];
 }
+
+// Use the nearest tile, even just outside its painted edge. Never undo a
+// selection on a crossing. A quick swipe may cross a tile between samples.
+export type TrailPoint={x:number;y:number};
+export function hitTile(letters:TrailPoint[],path:number[],width:number,size:number,to:TrailPoint,from?:TrailPoint){
+ const last=path.length===letters.length-1;
+ const radius=size/2+(last?Math.max(16,width*.065):Math.min(10,width*.035));
+ const dx=from?to.x-from.x:0,dy=from?to.y-from.y:0;
+ const length2=dx*dx+dy*dy;
+ let nearest=-1,distance=Infinity,crossed=-1,first=1;
+ for(let i=0;i<letters.length;i++){
+  const x=letters[i].x*width/100,y=letters[i].y*width/100;
+  const d=Math.hypot(x-to.x,y-to.y);
+  if(d<distance){nearest=i;distance=d}
+  if(!from||!length2||path.includes(i))continue;
+  const t=((x-from.x)*dx+(y-from.y)*dy)/length2;
+  if(t>0&&t<first&&Math.hypot(x-from.x-t*dx,y-from.y-t*dy)<(last?radius:size*.44)){
+   crossed=i;first=t;
+  }
+ }
+ if(distance<=radius&&!path.includes(nearest))return nearest;
+ return crossed;
+}
+
+const praise=[
+ {pt:"Muito bem!",en:"Well done!"},
+ {pt:"Continua assim!",en:"Keep it up!"},
+ {pt:"Excelente!",en:"Excellent!"},
+ {pt:"Mantém o foco!",en:"Stay focused!"},
+ {pt:"Boa!",en:"Nice one!"},
+ {pt:"Conseguiste!",en:"You did it!"},
+ {pt:"Fantástico!",en:"Fantastic!"},
+ {pt:"Parabéns!",en:"Congratulations!"}
+];
+// Leave a quiet round after praise and avoid repeating the previous phrase.
+export function encouragement(previous:string,justPlayed:boolean){
+ if(justPlayed||Math.random()>=.4)return null;
+ const options=praise.filter(p=>p.pt!==previous);
+ return options[Math.floor(Math.random()*options.length)];
+}
+
 export function reminder(time:string,origin:string,now=new Date()){
  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error("Choose a time");
  const [h,m]=time.split(":").map(Number);
