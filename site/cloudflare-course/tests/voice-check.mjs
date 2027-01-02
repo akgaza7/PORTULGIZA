@@ -8,7 +8,13 @@ const manifest=JSON.parse(raw.slice(raw.indexOf("= {")+2,raw.lastIndexOf("}")+1)
 const map=new Map(Object.entries(manifest).map(([key,v])=>[norm(key),v]));
 assert.equal(norm("  OLÁ,  como está? "), "olá, como está");
 assert.equal(plan("Olá, salto desconhecido.",p=>p==="olá"?p:null),null);
+const words=Object.keys(JSON.parse(read("../course/lib/pronunciation-cues.json")));
+const prompts=new Set([...phrases,...words].map(norm));
 const intro=phrases.slice(10,20);
+for(const {pt} of JSON.parse(read("../course/lib/discover-examples.json")))assert.ok(prompts.has(norm(pt)),pt);
+for(const text of phrases)for(const token of norm(text).match(/[\p{L}]+(?:-[\p{L}]+)*/gu)||[]){
+  assert.ok(prompts.has(token)||map.has(token),token);
+}
 for(const gender of ["feminine","masculine"]){
   const lookup=k=>map.get(k)?.[gender];
   for(const text of intro){

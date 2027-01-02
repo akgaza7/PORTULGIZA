@@ -9,7 +9,7 @@ import {execFileSync} from "node:child_process";
 import {norm,plan,trim,sentence} from "./sentence-pcm.mjs";
 
 const require=createRequire(import.meta.url);
-const phrases=require("./voice-phrases.json");
+const phrases=[...require("./voice-phrases.json"),...Object.keys(require("./course/lib/pronunciation-cues.json"))];
 const manifestPath="lib/portuguese-audio-manifest.ts";
 const source=fs.readFileSync(manifestPath,"utf8");
 const start=source.indexOf("= {")+2,end=source.lastIndexOf("}")+1;
@@ -99,7 +99,7 @@ for(const g of genders){
   const gaps=missing().filter(row=>row.g===g);
   const sentences=gaps.filter(row=>row.text.includes(" "));
   console.log("Course voice "+g+": "+gaps.length+" backups including "+sentences.length+" phrases.");
-  if(g==="feminine" && gaps.some(row=>phrases.slice(10,20).includes(row.text)))throw Error("Opening lesson needs clear female sentences");
+  if(gaps.length)throw Error("Preserve the previous test deployment until all "+g+" prompts have clear audio.");
 }
 for(const text of new Set([...Object.keys(manifest),...phrases])){
   const entry=byText.get(norm(text));

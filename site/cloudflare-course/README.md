@@ -9,4 +9,4 @@ Each of four units has seven stages and a unit check. The 10 core games require 
 From site/cloudflare-course run `node tests/compile.cjs && node tests/check.cjs`. Compilation creates local test fixtures under tests. Use a scratch checkout.
 
 
-Run `node tests/voice-check.mjs` before export. The static test export fills missing course clips with the established Portugal speakers, then assembles available same-speaker phrases offline. It rejects any build that would use the basic synthetic voice in the first ten female sentence examples. Review the per-voice backup count in the build log. Recheck speech service permissions and licensing before any commercial release.
+Run `node tests/voice-check.mjs` before export. The static test export fills missing course clips with the established Portugal speakers, then assembles available same-speaker phrases offline. It rejects builds missing either speaker for any course prompt or individual pronunciation word. Review the per-voice backup count in the build log. Recheck speech service permissions and licensing before any commercial release.
