@@ -83,20 +83,21 @@ function Trail({level}:{level:JourneyLevel}){
  const show=help||preview||solved;
  function clear(){
   if(won.current)return;
+  // Ignore the rest of this drag, including the release on the final tile.
+  drag.current=null;previousPoint.current=undefined;
   current.current=[];setPath([]);setNote("");setFinger(null);setPreview(true);
  }
  function visit(i:number){
   if(won.current||i<0||i>=letters.length)return;
-  let prev=current.current;
-  if(prev.length===letters.length)prev=[];
+  const prev=current.current;
   const next=extend(prev,i);
   if(prev===next)return;
   current.current=next;setPreview(false);setPath(next);setNote("");
   if(next.length!==letters.length)return;
   const guess=next.map(n=>letters[n].letter).join("");
   if(guess!==answer){
-   setHelp(true);setNote("Try again. Start with "+answer[0]+".");
-   speakEuropeanPortuguese(item.pt,{guide:true});return;
+   clear();setHelp(true);setNote("Try again. Start with "+answer[0]+".");
+   speakEuropeanPortuguese("Tenta outra vez!");return;
   }
   won.current=true;setSolved(true);setFinger(null);
   const cheer=encouragement(lastPraise.current,previousCheer.current);
@@ -117,7 +118,7 @@ function Trail({level}:{level:JourneyLevel}){
   const index=hitTile(letters,current.current,rect.width,refs.current[0]?.offsetWidth||44,{x,y},previousPoint.current);
   previousPoint.current={x,y};
   if(index!==-1)visit(index);
-  if(!won.current&&current.current.length<letters.length)setFinger({x:100*x/rect.width,y:100*y/rect.height});
+  if(drag.current===e.pointerId&&!won.current&&current.current.length<letters.length)setFinger({x:100*x/rect.width,y:100*y/rect.height});
   else setFinger(null);
  }
  function release(e:Touch<HTMLDivElement>){
@@ -144,7 +145,6 @@ function Trail({level}:{level:JourneyLevel}){
     if(won.current||drag.current!==null||e.button!==0||!e.isPrimary)return;
     e.preventDefault();drag.current=e.pointerId;e.currentTarget.setPointerCapture(e.pointerId);
     previousPoint.current=undefined;
-    if(current.current.length===letters.length)clear();
     move(e);
    }}
    onPointerMove={move}
