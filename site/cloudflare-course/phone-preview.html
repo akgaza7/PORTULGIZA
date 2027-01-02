@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portulgiza · Phone preview</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#143646;background:#f3f6f1}
+main{max-width:986px;margin:auto;display:grid;grid-template-columns:296px minmax(0,1fr);gap:clamp(18px,5vw,72px);padding:26px;align-items:start;justify-content:center}
+aside{padding-top:36px;position:sticky;top:0}strong{color:#00685f;letter-spacing:.1em;font-size:.77rem}h1{font-size:2.4rem;letter-spacing:-.05em;line-height:1;margin:12px 0 16px}p{font-size:.96rem;line-height:1.5}
+nav{display:grid;gap:8px}button,select,a{font:inherit;font-weight:700;padding:10px 14px;border:1px solid #b0cfc5;border-radius:11px;background:white;text-align:left;min-height:44px;color:#12384c;cursor:pointer}button[aria-pressed=true]{background:#124662;color:white;border-color:#124662}
+select{width:100%;margin:8px 0 16px}a{display:inline-block;background:#ffdf65;text-decoration:none;margin-top:16px}label{font-size:.9rem;font-weight:700}
+figure{margin:0 auto;max-width:100%}iframe{box-sizing:content-box;display:block;border:9px solid #122e3d;border-radius:26px;box-shadow:0 14px 35px #17395222;background:white}figcaption{text-align:center;font-weight:600;font-size:.86rem;margin:12px 0}
+@media(max-width:795px){main{display:flex;flex-direction:column;padding:12px;gap:16px}aside{padding:0;position:static;width:100%}h1{font-size:1.7rem;margin:5px 0}aside p{font-size:.88rem;margin:5px 0 10px}nav{display:flex;gap:6px;flex-wrap:wrap}button,a{font-size:.86rem;padding:8px 10px}select{width:auto;margin:0 6px 10px}a{margin:8px 0}figure{align-self:center}}
+</style></head><body><main>
+<aside><strong>PORTULGIZA · TEST SITE</strong><h1>Phone preview</h1><p>Scroll inside the phone and try the lesson. Tap <b>Sound it out</b> to hear the slower voice.</p>
+<label>Screen <select id="size"><option value="390,844">Standard · 390 px</option><option value="320,640">Small · 320 px</option><option value="360,800">Compact · 360 px</option><option value="430,932">Large · 430 px</option></select></label>
+<nav><button data-url="/study/start?unit=numbers" aria-pressed="true">Numbers · um</button><button data-url="/word-trail">Word Trail</button><button data-url="/sounds/start?unit=numbers">Sound it out</button><button data-url="/study/start">Study</button><button data-url="/arcade/start">Games</button><button data-url="/dashboard">Dashboard</button><button data-url="/">Home</button></nav>
+<a href="/study/start?unit=numbers" target="_blank" rel="noopener" id="direct">Open page on its own ↗</a>
+<p>Practice here shares this browser’s test progress. No accounts or payments.</p></aside>
+<figure><iframe title="Portulgiza phone screen" src="/study/start?unit=numbers" width="390" height="844" allow="autoplay"></iframe><figcaption></figcaption></figure>
+</main><script>
+const frame=document.querySelector("iframe"),picker=document.querySelector("select");
+function fit(){const [w,h]=picker.value.split(",").map(Number);frame.width=Math.min(w,document.documentElement.clientWidth-44);frame.height=h;document.querySelector("figcaption").textContent=frame.width+" × "+h+" CSS pixels"}
+fit();picker.onchange=fit;window.onresize=fit;
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>{document.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));frame.src=b.dataset.url;document.getElementById("direct").href=b.dataset.url;});
+</script></body></html>

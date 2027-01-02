@@ -4,6 +4,7 @@ import {JOURNEY,progressKey} from "@/lib/journey-content";
 import {canOpen,courseStatus,gameNames,levels} from "@/lib/course-status";
 import {journeyUnitPassed} from "@/lib/progression-rules";
 import Link from "next/link";
+import {DailyLink} from "./daily-practice";
 import {useEffect,useState} from "react";
 
 const names=["Everyday essentials","Everyday conversation","More complex ideas"];
@@ -41,11 +42,18 @@ export function CourseMap({dashboard=false}:{dashboard?:boolean}){
  .hf-list b{font-size:.8rem;white-space:nowrap}.hf-map progress{width:100%;accent-color:#00685f;height:12px}
  .hf-map summary{cursor:pointer;font-weight:800}
  .hf-map aside{margin-top:22px;background:#e6f5ed;border-left:4px solid #11806e;padding:16px;border-radius:8px}
+ .hf-map .hf-list li{padding:0}
+ .hf-map .hf-list a{display:flex;align-items:center;min-height:46px;padding:8px 0;flex:1;line-height:1.4;font-size:.97rem}
+ .hf-map summary{min-height:46px;padding:11px 0}
+ .hf-map .hf-list b{font-size:.88rem}
+ .hf-map .hf-examples{overflow-wrap:anywhere}
+ @media(max-width:540px){.hf-map .hf-count{font-size:15px;flex-wrap:wrap}.hf-map .eyebrow{font-size:.78rem;line-height:1.55;letter-spacing:.1em}.hf-map h1{font-size:clamp(27px,7.9vw,32px);line-height:1.14}}
  @media(max-width:910px){.hf-levels{grid-template-columns:1fr}.hf-map{max-width:700px}.hf-inner{gap:10px;padding:17px}.hf-intro{margin-bottom:16px}}
  `}</style>
  <header className="hf-intro"><p className="eyebrow">European Portuguese · {dashboard?"My progress":"Three levels"}</p>
  <h1>{dashboard?"My dashboard":"High-frequency words"}</h1>
  <p>{dashboard?"Choose an unfinished unit or game to continue. A tick means you’ve passed.":"Learn ten words at a time. Hear them in sentences, try them in the arcade and take a test to move up."}</p></header>
+ {dashboard&&<div style={{marginBottom:22}}><DailyLink/></div>}
  {ready?<section className="hf-levels" id="arcade-heading" aria-label="Learning levels">{levels.map((l,i)=>{
   const status=courseStatus(progress,l), units=JOURNEY[l], enabled=canOpen(progress,l);
   const gameCount=10-status.remaining.length;
@@ -71,6 +79,7 @@ export function CourseMap({dashboard=false}:{dashboard?:boolean}){
    </div>
   </article>
  })}</section>:<p role="status">Checking your progress…</p>}
+ {!dashboard&&<DailyLink/>}
  <aside><strong>How to move up</strong><p>Pass the four unit tests and ten core games with 60% or more. For games, complete at least five questions in a round. Transport Quest is extra practice. Then get 12 out of 20 on the final test. You can revisit mistakes and try again.</p></aside>
  </main>;
 }

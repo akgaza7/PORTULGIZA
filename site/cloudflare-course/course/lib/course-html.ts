@@ -2,6 +2,7 @@
 import type {JourneyLevel} from './journey-content';
 export function courseHtml(source:string,level:JourneyLevel){
  const edits:[string,string][]=[
+  ['<div class="hero-buttons">','<div class="hero-buttons"><a class="pg-word-trail" href="/word-trail?level='+level+'">★ WORD TRAIL · BONUS</a>'],
   ["href=\"/subscribe\"><span>Subscribe £4.99</span><small>Monthly</small>","href=\"/sounds/"+level+"\"><span>Sound it out</span>"],
   ["id=\"pauseSubscribe\" class=\"pg-pause-subscribe\">SUBSCRIBE","id=\"pauseSubscribe\" class=\"pg-pause-subscribe\">SOUND IT OUT"],
   ["else navigateArcade(\"progress\",true)","else window.location.assign(\"/dashboard\")"],
@@ -24,7 +25,7 @@ export function courseHtml(source:string,level:JourneyLevel){
   [" to review in your dashboard."," to review below."],
   ["summary+='<div class=\"pg-calendar-pass\" data-passed=\"'+passed+'\">'+percent+'% · Pass mark 60%</div><button","summary+='<button"],
   ["\"MUITO BEM!\",text,\"▶ PLAY AGAIN\",summary","m.completed>=5&&frequencyPct>=60?\"MUITO BEM!\":\"KEEP PRACTISING\",text,\"▶ PLAY AGAIN\",summary"],
-  ["</head>","<style>\n.pg-arcade .pg-scramble-game .pg-scramble-rack{display:flex!important;justify-content:center;flex-wrap:wrap;gap:6px}\n.pg-arcade .pg-scramble-letter{min-width:34px;max-width:14%;flex:1}\n.pg-arcade .pg-jar-label{overflow-wrap:anywhere;font-size:clamp(11px,1.3vw,17px)}\n.pg-arcade .pg-week-tile,.pg-arcade .pg-week-slot{overflow-wrap:anywhere;white-space:normal;height:auto;min-height:48px}\n.pg-arcade .pg-jar-pile{justify-content:center}\n</style></head>"]
+  ["</head>","<style>\n.pg-arcade .pg-scramble-game .pg-scramble-rack{display:flex!important;justify-content:center;flex-wrap:wrap;gap:6px}\n.pg-arcade .pg-scramble-letter{min-width:34px;max-width:14%;flex:1}\n.pg-arcade .pg-jar-label{overflow-wrap:anywhere;font-size:clamp(11px,1.3vw,17px)}\n.pg-arcade .pg-week-tile,.pg-arcade .pg-week-slot{overflow-wrap:anywhere;white-space:normal;height:auto;min-height:48px}\n.pg-arcade .pg-jar-pile{justify-content:center}\n.pg-arcade .hero-buttons .pg-word-trail{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;padding:10px 14px;background:#ffdb52;color:#142e45;font-weight:900;font-size:15px;line-height:1.35;text-align:center;text-decoration:none}\n@media(max-width:760px){.pg-arcade .lobby .game-info .cafe-count,.pg-arcade .lobby .game-info .game-meta{font-size:13px;line-height:1.38;white-space:normal}.pg-arcade .lobby .game-info{gap:7px}.pg-arcade .lobby .game-info strong{font-size:15px;line-height:1.3}.pg-arcade .lobby .game-card{padding:10px;gap:8px}.pg-arcade .lobby .game-grid{row-gap:14px}.pg-arcade .lobby .game-info .game-meta span:last-child{color:#e3f8ef}}\n</style></head>"]
  ];
  for(const [from,to] of edits){
   if(!source.includes(from))throw new Error('Unexpected arcade revision near '+from.slice(0,30));

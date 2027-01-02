@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useId } from "react";
 import { speakEuropeanPortuguese } from "@/components/speech-button";
+import { isVoiceEnabled, subscribeVoicePreference } from "@/lib/voice-preference";
 import { JOURNEY, canonical, discoverExample, type JourneyLevel, type JourneyUnit, type Pair } from "@/lib/journey-content";
 import {soundUnits} from "@/lib/frequency-games";
 import cueData from "@/lib/pronunciation-cues.json";
@@ -10,6 +11,22 @@ const cues:Record<string,string>=cueData;
 const tokens=(text:string)=>text.normalize("NFC").toLocaleLowerCase("pt-PT").match(/[\p{L}]+(?:-[\p{L}]+)*/gu)??[];
 export function soundCue(text:string){return tokens(text).map(word=>cues[word]??word).join("  ·  ");}
 const notes:Record<string,string>={
+ "um":"Round your lips for “oo”. Let some air flow through your nose. Keep it to one sound, with no separate m at the end.",
+ "olá":"Start softly with “oh”, then put the stress on “LAH”. Say both parts together.",
+ "água":"Start with a strong “AH”. Glide straight into the softer “gwuh”.",
+ "chá":"The ch sounds like sh in “shop”. Make one long “ah” sound after it.",
+ "dois":"Glide from “oy” into a soft sh at the end.",
+ "três":"Use one syllable. Listen for the soft sh at the end.",
+ "quatro":"Start with “kw” as in “quick”. Stress the first part and keep the last part soft.",
+ "cinco":"Start with an s sound. Let the first vowel resonate through your nose before the k sound.",
+ "sete":"Stress the first part and keep the final vowel very light.",
+ "oito":"Glide through “oy” and end with a soft “too”.",
+ "nove":"Stress the first part. The final e is very faint.",
+ "dez":"Start with a d and finish with a soft sh.",
+ "casa":"The s between the vowels sounds like z. Stress the first part.",
+ "aqui":"Keep the first sound short. Stress the final “kee”.",
+ "hoje":"The h is silent. The j sounds like the s in “measure”.",
+ "café":"Keep the first syllable light and stress the final é.",
  "desculpe":"The initial d is very light and the unstressed e can almost disappear. The s sounds like sh; do not pronounce the word as ‘des-CUL-pay’.",
  "queijo":"The letters ei form a single gliding vowel (often close to uh-y around Lisbon). The j sounds like the s in ‘measure’. The final o sounds like oo.",
  "dia":"Keep the d as a d, not the Brazilian-style j sound. Stress the ee.",
@@ -22,12 +39,45 @@ const notes:Record<string,string>={
  "obrigado":"Keep the d, but it can be softer than a strong English d between vowels.",
  "obrigada":"Keep the d, but it can be softer than a strong English d between vowels."
 };
+function guideTip(text:string,cue:string){
+ const note=notes[canonical(text)];
+ if(note)return note;
+ if(cue.includes("~"))return "Let some air flow through your nose on the vowel marked ~. Then say the whole word.";
+ if(cue.includes("(uh)"))return "Keep the sound marked (uh) very light. It can be almost silent.";
+ if(cue.includes("zh"))return "Say zh like the s in “measure”. Join the sounds together.";
+ return cue.includes("-")?"Say each part slowly. Put the stress on the part in capitals, then say it all together.":"Listen to the sound, then say it aloud. Repeat until it feels familiar.";
+}
 export function SoundOutHelp({text,disabled=false}:{text:string;disabled?:boolean}){
  const [open,setOpen]=useState(false);
- const key=canonical(text);
- return <div className="rw-sound-help" key={key}>
-  <button type="button" className="rw-sound-toggle" aria-expanded={open} disabled={disabled} onClick={()=>setOpen(v=>!v)}>{open?"Hide sound-out guide":"Sound it out"} {open?"−":"＋"}</button>
-  {open&&<div className="rw-sound-note"><strong>{soundCue(text)}</strong><p>{notes[key]??"Capital letters mark the stressed syllable. Listen to the Portuguese voice, then say it aloud."}</p><small>~ = nasal sound · (uh) = very light vowel · zh = s in measure</small></div>}
+ const [muted,setMuted]=useState(false);
+ const panel=useId();
+ const cue=soundCue(text);
+ useEffect(()=>{
+   if(!open)return;
+   const update=()=>setMuted(!isVoiceEnabled());
+   update();
+   return subscribeVoicePreference(update);
+ },[open]);
+ function toggle(){
+   if(disabled)return;
+   if(!open){
+     const enabled=isVoiceEnabled();
+     setMuted(!enabled);
+     // Keep playback in the tap handler so phone browsers allow it.
+     if(enabled)speakEuropeanPortuguese(text,{guide:true});
+   }
+   setOpen(!open);
+ }
+ return <div className="rw-sound-help" data-portuguese-voice-managed="true">
+  <button type="button" className="rw-sound-toggle" aria-controls={open?panel:undefined} aria-expanded={open} disabled={disabled} onClick={toggle}>{open?"Hide sound-out guide":"Sound it out"} {open?"−":"＋"}</button>
+  {open&&<div id={panel} className="rw-sound-note">
+   <strong>{cue}</strong>
+   <p>{guideTip(text,cue)}</p>
+   {muted?<small>Voice is off. Turn it on above to listen.</small>:<>
+    <button type="button" className="guide-replay" disabled={disabled} onClick={()=>speakEuropeanPortuguese(text,{guide:true})}><span aria-hidden="true">🔊</span> Hear it slowly</button>
+    <small>Now say it aloud.</small>
+   </>}
+  </div>}
  </div>;
 }
 function Listen({text}:{text:string}){
@@ -73,7 +123,11 @@ export function JourneyPronunciation({level,onBack}:{level:JourneyLevel;onBack:(
    @media(max-width:760px){
     .rw-pronunciation{border:0;padding:0;background:none}
     .rw-pronunciation nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .rw-pronunciation nav button{padding:10px;font-size:14px}
+    .rw-pronunciation nav button{padding:10px;font-size:14px;min-height:46px;overflow-wrap:anywhere}
+    .rw-pronunciation summary{min-height:44px;line-height:1.5;padding:10px 0}
+    .rw-pronunciation .rw-pron-tip{padding:4px 14px}
+    .rw-pronunciation .rw-sound-listen{min-height:46px}
+    .rw-pronunciation .rw-pron-table small{font-size:.92rem;color:#304955}
     .rw-pron-table-scroll{border:0;overflow:visible}
     .rw-pronunciation .rw-pron-table,.rw-pron-table tbody{display:block;min-width:0;width:100%}
     .rw-pron-table thead{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}

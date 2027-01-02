@@ -25,3 +25,5 @@ const local=fs.readFileSync(backup,'utf8')
  .replace('"-s","145"','"-s","138","-a","75","-g","2"');
 fs.writeFileSync("scripts/course-backup.mjs",local);
 fs.writeFileSync(backup,"await import('../cloudflare-course/course-speech.mjs');\nawait import('./course-backup.mjs');\n");
+
+fs.copyFileSync(path.join(__dirname,"phone-preview.html"),"public/phone-preview.html");

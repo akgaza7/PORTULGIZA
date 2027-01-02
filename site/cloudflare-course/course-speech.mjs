@@ -31,6 +31,8 @@ const jobs=[];
 for(const g of genders)for(const text of prompts){
   if(!byText.get(norm(text))?.[g])jobs.push({text,g});
 }
+const guideWords=require("./guide-words.json");
+const guideJobs=genders.flatMap(g=>guideWords.map(text=>({text,g,guide:true})));
 const missing=()=>jobs.filter(({text,g})=>!byText.get(norm(text))?.[g]);
 function save(text,g,bytes,ext){
   const hash=createHash("sha256").update(bytes).digest("hex").slice(0,20);
@@ -46,25 +48,29 @@ function install(pkg){
     {timeout:60000,stdio:"pipe"});
 }
 async function fullSentences(){
-  if(!jobs.length)return;
+  if(!jobs.length&&!guideJobs.length)return;
   // The original locked build dependency uses a retired speech endpoint.
   try{install("@andresaya/edge-tts@1.9.2")}catch{install("@andresaya/edge-tts@1.8.3")}
   const {EdgeTTS}=createRequire(path.join(temp,"package.json"))("@andresaya/edge-tts");
-  const until=Date.now()+240000;
+  const queue=[...jobs,...guideJobs];
+  const until=Date.now()+390000;
   let cursor=0,failures=0;
+  const retries=new Set();
   async function record(){
-    while(cursor<jobs.length && failures<5 && Date.now()<until) {
-      const {text,g}=jobs[cursor++];
+    while(cursor<queue.length && failures<5 && Date.now()<until) {
+      const {text,g,guide}=queue[cursor++];
       try{
         const tts=new EdgeTTS({timeout:11000});
-        await Promise.race([tts.synthesize(text,voices[g],{rate:"-8%",timeout:11000}),
+        await Promise.race([tts.synthesize(text,voices[g],{rate:guide?"-32%":"-8%",timeout:11000}),
           new Promise((_,reject)=>setTimeout(()=>reject(Error("timeout")),15000).unref())]);
         const mp3=tts.toBuffer();
         if(mp3.length<1200 || !(mp3.toString("ascii",0,3)==="ID3"||
           (mp3[0]===255 && (mp3[1]&224)===224)))throw Error("Invalid audio");
-        save(text,g,mp3,"mp3");
+        save(guide?"guide:"+text:text,g,mp3,"mp3");
       }catch(e){
-        failures++;
+        const key=(guide?"guide:":"")+g+":"+text;
+        if(!retries.has(key)){retries.add(key);queue.push({text,g,guide});if(retries.size>8&&cursor<=10)failures=5;}
+        else failures++;
         console.warn("Lesson voice unavailable",g,e.code||e.name,e.status||"");
       }
     }
@@ -101,7 +107,10 @@ for(const g of genders){
   console.log("Course voice "+g+": "+gaps.length+" backups including "+sentences.length+" phrases.");
   if(gaps.length)throw Error("Preserve the previous test deployment until all "+g+" prompts have clear audio.");
 }
-for(const text of new Set([...Object.keys(manifest),...phrases])){
+const guideCoverage=guideJobs.filter(({text,g})=>byText.get("guide:"+norm(text))?.[g]);
+console.log("Slow guide recordings: "+guideCoverage.length+" of "+guideJobs.length);
+if(guideCoverage.length!==guideJobs.length)throw Error("Incomplete slow recordings. Retain the previous preview.");
+for(const text of new Set([...Object.keys(manifest),...phrases,...guideWords.map(s=>"guide:"+norm(s))])){
   const entry=byText.get(norm(text));
   if(entry) manifest[text]={feminine:entry.feminine||"",masculine:entry.masculine||""};
 }
