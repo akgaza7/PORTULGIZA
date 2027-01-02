@@ -8,6 +8,13 @@ import {DailyLink} from "./daily-practice";
 import {Place} from "./portugal";
 import {useEffect,useState} from "react";
 const names=["Everyday essentials","Everyday conversation","More complex ideas"];
+function LevelLock({unlocked}:{unlocked:boolean}){
+ return <svg className="pt-level-lock" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+  <path d={unlocked?"M7 11V7a5 5 0 0 1 9.5-2.2":"M7 11V7a5 5 0 0 1 10 0v4"}/>
+  <rect x="4" y="11" width="16" height="11" rx="2.5" fill="currentColor" fillOpacity=".09"/>
+  <path d="M12 15.5v2"/>
+ </svg>;
+}
 export function CourseMap({dashboard=false}:{dashboard?:boolean}){
  const {progress,ready}=useProgressState();
  const [,refresh]=useState(0);
@@ -31,8 +38,17 @@ export function CourseMap({dashboard=false}:{dashboard?:boolean}){
  <section className="pt-levels" id="arcade-heading" aria-label="Learning levels"><h2>{dashboard?"Your progress":"Learning levels"}</h2>
  {levels.map((l,i)=>{
   const s=courseStatus(progress,l),enabled=canOpen(progress,l);
+  const active=enabled&&l===current&&!s.complete;
   return <details key={l} open={dashboard&&current===l} className="pt-level">
-   <summary><span className="pt-level-name">{l.toUpperCase()}</span><span>{names[i]}</span><b>{s.complete?"Passed":enabled?current===l?"Current":"Review":"Locked"}</b></summary>
+   <summary aria-current={active?"step":undefined}>
+    <span className="pt-level-name">{l.toUpperCase()}</span>
+    <span className="pt-level-description">{names[i]}</span>
+    <span className="pt-level-access">
+     {enabled&&s.complete&&<b>Passed</b>}
+     <span className="sr-only">{enabled?"Unlocked":"Locked"}</span>
+     <LevelLock unlocked={enabled}/>
+    </span>
+   </summary>
    {!enabled?<p>Pass the {levels[i-1]?.toUpperCase()} level test with 60% to unlock {l.toUpperCase()}.</p>:<>
     <div className="pt-shortcuts"><Link href={"/study/"+l}>Study</Link><Link href={"/sounds/"+l}>Sound it out</Link><a href={"/arcade/"+l}>Games</a></div>
     <details className="pt-list" open={dashboard&&current===l&&s.unitPassed<4}><summary>Units passed · {s.unitPassed}/4</summary>
