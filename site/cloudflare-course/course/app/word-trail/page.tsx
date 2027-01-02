@@ -97,7 +97,10 @@ function Trail({level}:{level:JourneyLevel}){
   const guess=next.map(n=>letters[n].letter).join("");
   if(guess!==answer){
    clear();setHelp(true);setNote("Try again. Start with "+answer[0]+".");
-   speakEuropeanPortuguese("Tenta outra vez!");return;
+   // Wait for the prompt to finish before playing the separate slow recording.
+   const repeatWord=()=>{if(!won.current)speakEuropeanPortuguese(item.pt,{guide:true})};
+   speakEuropeanPortuguese("Tenta outra vez!",{onEnd:repeatWord,onError:repeatWord});
+   return;
   }
   won.current=true;setSolved(true);setFinger(null);
   const cheer=encouragement(lastPraise.current,previousCheer.current);
